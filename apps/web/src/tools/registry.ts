@@ -43057,6 +43057,105 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'image-to-ascii-art',
+    name: '图片转 ASCII 字符画生成器',
+    nameEn: 'Image to ASCII Art Generator',
+    description:
+      '在浏览器本地把图片按亮度映射为字符梯度画：Canvas 解码后盒式降采样到目标列数，Rec.601 亮度经亮度/对比度/反相调节映射到可选 10 或 70 字符梯度，支持字符长宽比补偿、单色文本与彩色 HTML 两种预览，可复制或导出 .txt。图片全程不出设备，零新增依赖。',
+    descriptionEn:
+      'Converts images into ASCII gradient art entirely in the browser: after Canvas decoding it box-downsamples to the target column count, maps Rec.601 luminance through brightness/contrast/inversion adjustments onto a choice of 10- or 70-character ramps, compensates for character aspect ratio, and offers monochrome text or colorized HTML previews with copy and .txt export. Images never leave the device and no new dependencies are added.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/image-to-ascii-art',
+    iconName: 'Image',
+    tags: ['ASCII', '字符画', '图片处理', '灰度', 'Canvas', '本地导出'],
+    tagsEn: ['ASCII', 'ASCII Art', 'Image', 'Grayscale', 'Canvas', 'Local Export'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '图片转 ASCII 字符画生成器把任意 PNG/JPEG/WebP/GIF 图片在浏览器本地转换为由明暗字符组成的文本艺术图，像素到字符的映射抽为纯函数，支持宽度、长宽比补偿、色调调节与彩色预览，适合终端展示、文档插图与趣味创作。',
+        coreFeatures: [
+          '本地解码：拖拽或选择图片后经 Canvas 读取像素，不上传任何服务器',
+          '盒式降采样：按目标列数聚合源像素并以 Rec.601 权重计算亮度，透明像素按白底合成',
+          '可调映射：20–240 列宽度、字符长宽比补偿、亮度/对比度滑块与明暗反相',
+          '双梯度与双预览：标准 10 字符或精细 70 字符梯度，单色文本与按字符着色的彩色 HTML',
+          '一键复制与导出 .txt，零新增依赖、断网可用',
+        ],
+        howToUse: [
+          '拖拽或点击上传 PNG / JPEG / WebP / GIF 图片',
+          '调整输出列数、长宽比补偿、亮度对比度与字符梯度',
+          '在单色文本与彩色 HTML 预览间切换，满意后复制或导出 .txt',
+        ],
+        useCases: [
+          '为终端启动画面、README 或命令行工具制作字符画资源',
+          '在无图形环境下用文本快速预览图像轮廓',
+          '教学演示数字图像的采样、灰度化与量化过程',
+        ],
+        privacyNote:
+          '图片仅在浏览器内存中经 Canvas 解码与降采样，不会上传或持久化到任何服务器，关闭页面即释放。',
+        faqs: [
+          {
+            question: '为什么输出的字符画看起来被拉长或压扁？',
+            answer:
+              '终端字符的行高通常大于字宽，直接按像素映射会导致纵向拉伸；工具提供 0.45–0.55 的字符长宽比补偿系数，按行数折算后比例更接近原图。',
+          },
+          {
+            question: '透明背景的 PNG 会怎么处理？',
+            answer:
+              '透明像素先与白色背景按 alpha 合成再计算亮度，避免透明区域被误判为纯黑；半透明边缘因此呈现自然的灰度过渡。',
+          },
+          {
+            question: '彩色 HTML 模式和单色文本有什么区别？',
+            answer:
+              '单色模式只输出纯文本字符，可直接粘贴到终端或 .txt；彩色模式在每个字符上叠加降采样后的平均 RGB，生成可注入网页的 HTML（已做转义），适合页面展示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'An in-browser generator that turns any PNG/JPEG/WebP/GIF image into text art built from light-and-dark characters. The pixel-to-character mapping is isolated as pure functions, with adjustable width, aspect-ratio compensation, tone controls and color preview, ideal for terminal art, documentation illustrations and creative projects.',
+        coreFeatures: [
+          'Local decoding: drag or pick an image and read pixels via Canvas without uploading anything',
+          'Box downsampling: aggregate source pixels to the target column count and compute Rec.601 luminance, compositing transparent pixels over white',
+          'Adjustable mapping: 20–240 columns, character aspect-ratio compensation, brightness/contrast sliders and inversion',
+          'Two ramps and previews: a standard 10-character or detailed 70-character ramp, with monochrome text and per-character colorized HTML',
+          'One-click copy and .txt export, zero new dependencies and fully offline operation',
+        ],
+        howToUse: [
+          'Drag or select a PNG / JPEG / WebP / GIF image',
+          'Adjust output columns, aspect-ratio compensation, brightness, contrast and the character ramp',
+          'Switch between monochrome text and colorized HTML preview, then copy or export .txt',
+        ],
+        useCases: [
+          'Creating ASCII assets for terminal splash screens, READMEs and CLI tools',
+          'Previewing image outlines as text in graphics-free environments',
+          'Teaching sampling, grayscale conversion and quantization in digital imaging',
+        ],
+        privacyNote:
+          'Images are decoded and downsampled only in browser memory via Canvas, never uploaded or persisted to a server, and are released when the page closes.',
+        faqs: [
+          {
+            question: 'Why does the ASCII output look stretched or squashed?',
+            answer:
+              'Terminal line height usually exceeds character width, so naive pixel mapping stretches the image vertically. The tool offers a 0.45–0.55 character aspect-ratio factor that adjusts row count to keep proportions close to the original.',
+          },
+          {
+            question: 'How are transparent PNG backgrounds handled?',
+            answer:
+              'Transparent pixels are alpha-composited over a white background before luminance calculation, so transparent areas are not mistaken for pure black and semi-transparent edges get natural gray transitions.',
+          },
+          {
+            question: 'What is the difference between colorized HTML and monochrome mode?',
+            answer:
+              'Monochrome mode emits plain text ready for terminals or .txt files; color mode adds the downsampled average RGB to each character and produces escaped HTML suitable for web pages.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
