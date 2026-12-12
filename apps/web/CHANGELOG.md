@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-13 ：【Agent自主迭代】新增 W3C Trace Context 编解码、ENS Namehash、NTC 热敏电阻、惠斯通电桥与图片转 ASCII 字符画 5 个协议/工程/媒体工具
+
+- **新增**：W3C Trace Context 编解码器（w3c-trace-context-codec）— 按 W3C Trace Context Level 2 在本地生成、解析与校验 traceparent（version 00、16 字节 trace-id、8 字节 parent-id、trace-flags，全零非法 ID 与保留版本 ff 拦截）与 tracestate（key=value 成员、32 成员上限、键值字符集与重复键校验、512 字符软上限告警），生成/解析/tracestate 编辑三 Tab，合法输入解析-拼装可逆，26 个 Vitest 用例，纯本地运算零依赖
+- **新增**：ENS Namehash 计算器（ens-namehash-calculator）— 按 EIP-137 从右向左执行 node = keccak256(node ‖ keccak256(label)) 迭代出 32 字节 namehash node，内置零依赖纯 TS BigInt Keccak-256（填充域 0x01，非 SHA3 的 0x06），支持 NFKC 归一化、大小写与首尾点处理、根域空串全零边界与空标签报错，逐级展示 label hash 与累计 node，EIP-137 官方向量逐字节复核，15 个 Vitest 用例，纯本地运算零依赖
+- **新增**：NTC 热敏电阻阻值-温度计算器（ntc-thermistor-calculator）— B（β）参数模型与 Steinhart-Hart 三系数双模型双向换算，三点标定值经高斯消元拟合 A/B/C 系数，支持分压电路实测电压反推 NTC 阻值与温度及自定义区间 R-T 对照表，矩阵奇异等非物理输入明确报错，17 个 Vitest 用例，纯本地运算零依赖
+- **新增**：惠斯通电桥计算器（wheatstone-bridge-calculator）— 按 R1·R4 = R2·R3 平衡条件判定四臂电桥状态、计算两中点电位与差分输出 Vout = VA − VD，R4 留空时自动反解未知臂，附内联 SVG 拓扑图与应变片单臂微变（0.1%–10%）精确值/线性近似/相对误差对照表，电阻输入支持 Ω/k/M 后缀解析，14 个 Vitest 用例，纯本地运算零依赖
+- **新增**：图片转 ASCII 字符画生成器（image-to-ascii-art）— Canvas 本地解码后盒式降采样到 20–240 目标列，Rec.601 亮度（透明像素白底合成）经亮度/对比度/反相调节映射到 10 或 70 字符梯度，支持字符长宽比补偿、单色文本与按字符着色的彩色 HTML 双预览及 .txt 导出，像素映射全部抽为纯函数，15 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-12 ：【Agent自主迭代】新增 RFC 7807 问题详情、JSDoc/TSDoc 注释块、Erlang C 坐席测算、LEI 校验与 SDP 解析生成 5 个协议/工程工具
 
 - **新增**：RFC 7807 Problem Details 生成解析器（problem-details-generator）— 按 RFC 7807 / RFC 9457 生成与解析 `application/problem+json` 错误对象，覆盖 type URI 规范化（about:blank 缺省）、status 100–599 与 HTTP 标准短语对照、保留字段（type/title/status/detail/instance）与扩展成员命名校验（字母/下划线开头、仅字母数字下划线连字符），生成/解析双 Tab，13 个 Vitest 用例，纯本地运算零依赖
