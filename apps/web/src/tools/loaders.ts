@@ -445,4 +445,5 @@ export const toolLoaders: Record<
   'erlang-c-calculator': () => import('./erlang-c-calculator'),
   'problem-details-generator': () => import('./problem-details-generator'),
   'jsdoc-tsdoc-generator': () => import('./jsdoc-tsdoc-generator'),
+  'sdp-parser-generator': () => import('./sdp-parser-generator'),
 };

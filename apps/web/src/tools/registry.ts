@@ -42542,6 +42542,106 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'sdp-parser-generator',
+    name: 'SDP 会话描述解析与生成器',
+    nameEn: 'SDP Parser & Generator (RFC 8866)',
+    description:
+      '按 RFC 8866 解析 v=/o=/s=/t=/c=/m=/a= 行式会话描述，分层展示会话级与媒体级字段，校验必填行、固定行序、端口范围、传输协议及 rtpmap/fmtp 与 payload 的引用关系，并标注 ICE、DTLS 指纹、BUNDLE、rtcp-mux 等 WebRTC 兼容性问题；同时支持表单生成合规 SDP 与 offer/answer 协商比对，全部在浏览器本地完成。',
+    descriptionEn:
+      'Parse RFC 8866 line-oriented session descriptions (v=/o=/s=/t=/c=/m=/a=) into a session/media field tree, validate required lines, fixed ordering, port ranges, transport protocols and rtpmap/fmtp payload references, and flag WebRTC compatibility issues around ICE, DTLS fingerprints, BUNDLE and rtcp-mux; also build compliant SDP from a form and compare offer/answer negotiation—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sdp-parser-generator',
+    iconName: 'Wifi',
+    tags: ['SDP', 'RFC 8866', 'WebRTC', 'offer/answer', '协议解析'],
+    tagsEn: ['SDP', 'RFC 8866', 'WebRTC', 'Offer/Answer', 'Protocol Parser'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'SDP（Session Description Protocol，RFC 8866）是 SIP、WebRTC（RTCPeerConnection）、RTSP 等场景描述多媒体会话的标准文本协议，用 v=、o=、s=、t=、c=、m=、a= 等单行字段表达会话元数据、媒体端口、传输协议与 codec。本工具把容易出错的手写与排查过程结构化：解析模式按会话级 / 媒体级分层展示字段树并做规范校验与 WebRTC 兼容性提示；生成模式通过表单选择媒体、codec、传输模式与 ICE/DTLS 信息输出符合行序的 SDP；比对模式对 offer 与 answer 做媒体方向、codec 交集、端口协商与协议一致性分析。',
+        coreFeatures: [
+          '分层解析：自动按 m= 切分媒体段，提取端口、协议、payload、rtpmap、fmtp 与 candidate',
+          'RFC 8866 校验：必填行、v= 版本、t= 时间、固定行序、端口 0–65535、媒体类型与协议、c= 连接数据',
+          '引用一致性：检查动态 payload（96–127）是否缺少 rtpmap，rtpmap/fmtp 编号是否在 m= 列表内',
+          'WebRTC 提示：识别 ice-ufrag/ice-pwd/candidate、fingerprint、setup、BUNDLE、rtcp-mux、mid 缺失',
+          '表单生成与 offer/answer 比对：输出 CRLF 行序 SDP，并分析共同 codec、端口 0 拒绝与协议差异',
+        ],
+        howToUse: [
+          '在「解析与校验」标签粘贴 SDP，查看媒体段字段表、规范问题与 WebRTC 兼容性提示',
+          '在「生成 SDP」标签填写会话字段、添加音频 / 视频媒体与 codec，复制实时生成的文本',
+          '在「offer / answer 比对」标签分别粘贴两份 SDP，查看逐媒体的协商结果与拒绝标记',
+        ],
+        useCases: [
+          '排查 WebRTC RTCPeerConnection 协商失败、ICE/DTLS 属性缺失或 BUNDLE 配置问题',
+          '为 SIP / RTSP 设备手写或核对 m= 端口、payload type 与 rtpmap/fmtp 对应关系',
+          '教学与联调时理解 offer/answer 模型中 codec 交集、方向属性与端口拒绝语义',
+        ],
+        privacyNote:
+          '所有 SDP 文本仅在浏览器内存中做确定性解析、校验与生成，刷新即消失，不会上传或存储任何会话描述数据。',
+        faqs: [
+          {
+            question: '错误、警告与提示三个级别有什么区别？',
+            answer:
+              '错误（error）表示违反 RFC 8866 硬性规定，如缺少必填行、端口越界或行顺序错误，valid 会判定为不通过；警告（warning）表示可能影响互通的可疑写法，如动态 payload 缺少 rtpmap；提示（info）主要来自 WebRTC 兼容性检查，如缺少 rtcp-mux 或 candidate，不影响 SDP 本身的语法合法性。',
+          },
+          {
+            question: 'answer 里 m= 端口为 0 代表什么？',
+            answer:
+              'RFC 3264 的 offer/answer 模型规定，answer 中把某媒体段端口置为 0 表示明确拒绝该媒体流；工具的比对页会把该媒体标记为「拒绝」，并在备注中说明端口拒绝语义。',
+          },
+          {
+            question: '生成的 SDP 能直接用于生产 WebRTC 会话吗？',
+            answer:
+              '生成器输出结构与行序符合 RFC 8866、并可在解析页回验通过，但其中的 ICE 候选、DTLS 指纹、SSRC 等需要替换为真实协商值；它适合作为模板与教学样例，实际会话参数仍应由 RTCPeerConnection 等栈生成。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Session Description Protocol (RFC 8866) is the standard text protocol used by SIP, WebRTC (RTCPeerConnection) and RTSP to describe multimedia sessions with single-line fields such as v=, o=, s=, t=, c=, m= and a= covering session metadata, media ports, transport protocols and codecs. This tool structures the error-prone work of writing and debugging SDP: parse mode renders a session/media field tree with specification validation and WebRTC compatibility hints; generate mode builds ordering-compliant SDP from a form with media, codecs, transport mode and ICE/DTLS settings; compare mode analyzes offer/answer negotiation across media direction, codec intersection, ports and protocol consistency.',
+        coreFeatures: [
+          'Layered parsing: splits media sections by m= and extracts ports, protocols, payloads, rtpmap, fmtp and candidates',
+          'RFC 8866 validation: required lines, v= version, t= timing, fixed ordering, ports 0–65535, media types, protocols and c= connection data',
+          'Reference consistency: flags dynamic payloads (96–127) without rtpmap and rtpmap/fmtp IDs absent from the m= list',
+          'WebRTC hints: detects missing ice-ufrag/ice-pwd/candidate, fingerprint, setup, BUNDLE, rtcp-mux and mid',
+          'Form generation and offer/answer comparison: emits CRLF-ordered SDP and analyzes shared codecs, port-zero rejection and protocol differences',
+        ],
+        howToUse: [
+          'Paste SDP in the Parse & Validate tab to inspect per-media field tables, specification issues and WebRTC hints',
+          'In the Generate tab fill session fields, add audio/video media and codecs, then copy the live SDP output',
+          'In the Offer/Answer tab paste two SDP documents and review the per-media negotiation result and rejection flags',
+        ],
+        useCases: [
+          'Debugging failed WebRTC RTCPeerConnection negotiation, missing ICE/DTLS attributes or BUNDLE configuration',
+          'Writing or checking m= ports, payload types and rtpmap/fmtp mappings for SIP/RTSP devices',
+          'Teaching and integration work on the offer/answer model, codec intersection, direction attributes and port rejection',
+        ],
+        privacyNote:
+          'All SDP text is parsed, validated and generated deterministically in browser memory and vanishes on refresh; no session description data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'What is the difference between error, warning and info?',
+            answer:
+            'An error breaks a hard RFC 8866 rule, such as a missing required line, an out-of-range port or wrong line ordering, and makes the document invalid; a warning marks a suspicious pattern that may hurt interop, such as a dynamic payload without rtpmap; info items come mainly from the WebRTC checks (for example missing rtcp-mux or candidates) and do not affect syntactic validity.',
+          },
+          {
+            question: 'What does an m= port of 0 mean in an answer?',
+            answer:
+            'Under the RFC 3264 offer/answer model, an answer sets a media section port to 0 to explicitly reject that media stream; the comparison tab marks the media as rejected and explains the port-rejection semantics in its notes.',
+          },
+          {
+            question: 'Can generated SDP be used directly in a production WebRTC session?',
+            answer:
+            'The generator produces RFC 8866-compliant structure and ordering that passes the parser, but ICE candidates, DTLS fingerprints and SSRC values must be replaced with real negotiated values; it is best used as a template and teaching sample while production parameters are produced by a stack such as RTCPeerConnection.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
