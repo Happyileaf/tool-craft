@@ -42642,6 +42642,121 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'w3c-trace-context-codec',
+    name: 'W3C Trace Context 编解码器',
+    nameEn: 'W3C Trace Context Codec',
+    description:
+      '按 W3C Trace Context Level 2 规范在浏览器本地生成、解析与校验 traceparent 与 tracestate 请求头。traceparent 侧以 Web Crypto 随机字节构造 version-trace-id-parent-id-trace-flags 四段结构，解析时逐字段校验段数、十六进制字符集、长度、全零 ID 与保留版本号并给出具体错误原因；tracestate 侧支持有序 key=value 成员的解析、增删排序编辑与拼装，覆盖成员上限 32、键名/值规则、重复键与 512 字符软上限告警。合法输入解析-拼装可逆，零新增依赖、不发起网络请求。',
+    descriptionEn:
+      'Generates, parses and validates traceparent and tracestate headers fully in the browser per the W3C Trace Context Level 2 specification. The traceparent tab builds the four-segment version-trace-id-parent-id-trace-flags header from Web Crypto random bytes and reports field-specific errors for segment count, hex charset, length, all-zero ids and reserved versions; the tracestate tab parses, edits (add/remove/reorder) and rebuilds the ordered key=value member list, enforcing the 32-member cap, key/value rules, duplicate keys and the 512-character soft-limit warning. Valid input round-trips losslessly, with zero new dependencies and no network calls.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/w3c-trace-context-codec',
+    iconName: 'Satellite',
+    tags: ['Trace Context', 'traceparent', 'tracestate', 'W3C', '可观测性', '请求头'],
+    tagsEn: ['Trace Context', 'traceparent', 'tracestate', 'W3C', 'Observability', 'HTTP Header'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01',
+    doc: {
+      zh: {
+        whatIsIt:
+          'W3C Trace Context 编解码器是一款纯浏览器本地运行的分布式追踪调试工具，覆盖 W3C Trace Context Level 2 定义的 traceparent 与 tracestate 两个传播请求头：既能生成合法头字段，也能解析外部传入的头并逐字段定位格式问题，还能可视化编辑 tracestate 成员列表。',
+        coreFeatures: [
+          'traceparent 生成：Web Crypto 安全随机数产出 16 字节 trace-id 与 8 字节 parent-id，保证非全零，sampled 标志可切换',
+          '严格校验：段数、hex 字符集、字段长度、全零非法 ID、保留版本 ff 与未知版本逐条给出错误原因',
+          '字段对照表：解析结果展示 version / trace-id / parent-id / trace-flags 及 sampled 位含义',
+          'tracestate 编辑：有序 key=value 成员增删与拼装，自动校验键名（含 tenant@vendor）、值字符集、重复键与 32 成员上限',
+          '软上限告警：tracestate 超过 512 字符给出传播裁剪建议，合法输入解析-拼装完全可逆',
+          '纯本地运算：零新增依赖、不发起网络请求，敏感追踪 ID 不出浏览器',
+        ],
+        howToUse: [
+          '在「生成」标签点击生成按钮，获得随机 trace-id/parent-id 与完整 traceparent，可一键复制',
+          '在「解析」标签粘贴待校验的 traceparent，逐字段查看合法性与错误原因',
+          '在「tracestate」标签按 key=value 形式增删、排序成员，实时查看拼装结果与告警',
+        ],
+        useCases: [
+          '调试微服务间分布式追踪上下文传播问题，快速判断头字段是否合法',
+          '为 HTTP/gRPC 客户端手工构造合规的 traceparent 请求头',
+          '校验网关或消息中间件透传后的 tracestate 顺序与成员合法性',
+          '学习 W3C Trace Context 规范中字段编码与校验规则',
+        ],
+        privacyNote:
+          '所有随机数生成、解析与校验逻辑均在浏览器本地完成，零新增依赖、不发起任何网络请求，追踪 ID 等敏感数据不会离开设备。',
+        faqs: [
+          {
+            question: 'traceparent 各段分别表示什么？',
+            answer:
+              '四段以连字符分隔：2 位 hex 的版本号（当前固定 00）、32 位 hex 的 trace-id（整条追踪唯一）、16 位 hex 的 parent-id（当前 Span 标识）与 2 位 hex 的 trace-flags（最低位为 sampled 采样标志）。',
+          },
+          {
+            question: '为什么全零的 trace-id 或 parent-id 非法？',
+            answer:
+              '规范将全零值（32 个 0 或 16 个 0）明确定义为无效 ID，用于表示“ID 缺失”的异常状态；解析器遇到全零必须拒绝该头字段，本工具会直接标出具体非法字段。',
+          },
+          {
+            question: 'tracestate 的顺序为什么重要？',
+            answer:
+              'tracestate 是有序列表，越靠左的成员代表越近的服务节点，跨服务传播时新成员应插入头部而非追加；本工具解析时严格保持顺序，编辑结果也按列表顺序拼装。',
+          },
+          {
+            question: '512 字符软上限告警意味着头非法吗？',
+            answer:
+              '不意味着非法。RFC 建议 tracestate 超过 512 字符时传播方应考虑裁剪旧成员，工具仅给出告警；真正的硬错误是成员超过 32 个、键值非法或键重复。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local distributed-tracing debugger for the two propagation headers defined by W3C Trace Context Level 2: it generates compliant traceparent headers, parses incoming headers with field-level error localization, and provides visual editing of tracestate member lists.',
+        coreFeatures: [
+          'traceparent generation: Web Crypto random bytes produce a 16-byte trace-id and 8-byte parent-id, guaranteed non-zero, with a toggleable sampled flag',
+          'Strict validation: segment count, hex charset, field length, all-zero ids, reserved version ff and unknown versions each produce a specific error message',
+          'Field table: parsed version / trace-id / parent-id / trace-flags with the sampled bit explained',
+          'tracestate editing: add/remove ordered key=value members and rebuild the header, validating keys (including tenant@vendor), value charset, duplicate keys and the 32-member cap',
+          'Soft-limit warning: tracestate above 512 characters suggests trimming, while valid input round-trips losslessly',
+          'Fully local: zero new dependencies, no network calls, sensitive trace ids never leave the browser',
+        ],
+        howToUse: [
+          'On the Generate tab, click the generate button to obtain a random trace-id/parent-id and a complete traceparent, ready to copy',
+          'On the Parse tab, paste a traceparent to inspect each field and the exact validation error if any',
+          'On the tracestate tab, add, remove and reorder key=value members and review the rebuilt header and warnings live',
+        ],
+        useCases: [
+          'Debugging context propagation across microservices and deciding whether a header is well-formed',
+          'Hand-crafting compliant traceparent headers for HTTP/gRPC clients',
+          'Checking tracestate ordering and member validity after gateways or messaging middleware',
+          'Learning the field encoding and validation rules of the W3C Trace Context specification',
+        ],
+        privacyNote:
+          'All random generation, parsing and validation runs locally in the browser with zero new dependencies and no network calls; sensitive trace ids never leave the device.',
+        faqs: [
+          {
+            question: 'What do the traceparent segments mean?',
+            answer:
+              'Four hyphen-separated segments: a 2-hex version (currently fixed at 00), a 32-hex trace-id unique to the whole trace, a 16-hex parent-id identifying the current span, and 2-hex trace-flags whose lowest bit is the sampled flag.',
+          },
+          {
+            question: 'Why are all-zero trace-ids or parent-ids invalid?',
+            answer:
+              'The specification defines all-zero values explicitly as invalid ids that signal a missing id; parsers must reject such headers, and this tool flags the exact offending field.',
+          },
+          {
+            question: 'Why does tracestate ordering matter?',
+            answer:
+              'tracestate is an ordered list where leftmost members belong to the closest service nodes; when propagating, new members are prepended rather than appended. The parser preserves order and the editor rebuilds headers in list order.',
+          },
+          {
+            question: 'Does the 512-character soft-limit warning make the header invalid?',
+            answer:
+              'No. The RFC recommends trimming older members above 512 characters, so the tool only warns; hard errors are more than 32 members, invalid keys/values or duplicate keys.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

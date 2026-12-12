@@ -446,4 +446,5 @@ export const toolLoaders: Record<
   'problem-details-generator': () => import('./problem-details-generator'),
   'jsdoc-tsdoc-generator': () => import('./jsdoc-tsdoc-generator'),
   'sdp-parser-generator': () => import('./sdp-parser-generator'),
+  'w3c-trace-context-codec': () => import('./w3c-trace-context-codec'),
 };
