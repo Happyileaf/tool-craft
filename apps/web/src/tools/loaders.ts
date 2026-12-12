@@ -442,4 +442,5 @@ export const toolLoaders: Record<
   'http2-frame-parser': () => import('./http2-frame-parser'),
   'universal-links-generator': () => import('./universal-links-generator'),
   'lei-validator': () => import('./lei-validator'),
+  'erlang-c-calculator': () => import('./erlang-c-calculator'),
 };

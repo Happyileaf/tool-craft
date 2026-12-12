@@ -42240,6 +42240,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'erlang-c-calculator',
+    name: 'Erlang C 呼叫中心坐席计算器',
+    nameEn: 'Erlang C Call Center Calculator',
+    description:
+      '基于 M/M/c 排队模型，输入来话量、平均处理时长 AHT 与统计周期，已知坐席数即可计算等待概率 Pw、平均等待速度 ASA、服务水平与占用率；或给定目标服务水平反算最少在线坐席，并计入 shrinkage 线务损耗给出排班建议，附坐席灵敏度对照表，全部在浏览器本地完成。',
+    descriptionEn:
+      'An M/M/c queuing-model calculator: enter call volume, average handle time (AHT) and interval to derive wait probability Pw, average speed of answer (ASA), service level and occupancy for a given agent count, or reverse-engineer the minimum agents for a target service level with shrinkage-adjusted scheduling, plus an agent sensitivity table—all computed locally in the browser.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/erlang-c-calculator',
+    iconName: 'Gauge',
+    tags: ['Erlang C', '呼叫中心', '坐席规划', '服务水平', '占用率'],
+    tagsEn: ['Erlang C', 'Call Center', 'Workforce Management', 'Service Level', 'Occupancy'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Erlang C 呼叫中心坐席计算器基于 M/M/c 排队模型（呼叫到达服从泊松过程、处理时长指数分布、先到先服务单一队列），把来话量、平均处理时长 AHT 与统计周期换算为业务强度 u（Erlang），再结合坐席数 n 计算等待概率 Pw、平均等待速度 ASA、目标时限内接通的服务水平与坐席占用率；也支持给定目标服务水平反算满足要求的最少在线坐席，并按 shrinkage 线务损耗（休假、培训、事后处理等）折算实际排班人数，适用于呼叫中心排班、容量规划与服务水平评估。',
+        coreFeatures: [
+          '服务水平正算：已知坐席数求等待概率 Pw、ASA、20 秒服务水平与占用率',
+          '坐席数反算：给定目标服务水平（如 80/20）求最少在线坐席，并按 shrinkage 折算排班人数',
+          '稳定递推：复用 Erlang B 稳定递推求 Pw，避免大坐席数下阶乘溢出，并校验 n > u 的稳定前提',
+          '灵敏度对照表：从稳定下限逐行递增坐席数，对照 Pw、服务水平、ASA 与占用率变化',
+          '诊断提示：坐席不足导致系统不稳定、占用率过高或过低时给出明确中文告警',
+        ],
+        howToUse: [
+          '在「计算器」中填入 30 分钟内来话量、平均处理时长 AHT（秒）',
+          '选择「服务水平正算」并填在线坐席数，实时查看 Pw、服务水平、ASA 与占用率',
+          '或切换「坐席数反算」，设置目标服务水平与 shrinkage，获取最少在线坐席与排班建议',
+          '在「坐席灵敏度对照表」中调整最大坐席数，比较不同坐席规模下的指标',
+        ],
+        useCases: [
+          '呼叫中心上线前按预测来话量与 AHT 估算所需坐席与排班人数',
+          '评估当前坐席配置能否达到 80/20 等服务水平承诺',
+          '通过灵敏度对照表平衡服务水平与人力成本，确定合理占用率区间',
+        ],
+        privacyNote:
+          '所有话务与排班数据仅在浏览器内存中做确定性数值计算，刷新即消失，不上传或存储任何数据。',
+        faqs: [
+          {
+            question: 'Erlang C 和已有的 Erlang B 有什么区别？',
+            answer:
+              'Erlang B 描述阻塞清除（M/M/c/c）模型，中继线全忙时新呼叫立即被拒绝，用于中继线 / 线路规划；Erlang C 描述排队等待（M/M/c）模型，坐席全忙时呼叫进入队列等待，用于呼叫中心坐席与服务水平规划，二者数学上通过 Erlang B 阻塞概率关联但指标与场景不同。',
+          },
+          {
+            question: '为什么提示坐席数必须大于业务强度？',
+            answer:
+              '业务强度 u = 来话量 × AHT ÷ 周期，单位 Erlang，表示同时处于处理中的平均呼叫数。若坐席数 n ≤ u，处理能力不足以抵消到达速率，队列会无限增长、系统不稳定，因此计算器要求 n 严格大于 u 才给出服务水平结果。',
+          },
+          {
+            question: 'shrinkage 线务损耗如何影响排班？',
+            answer:
+              '在线坐席只反映真正接线的人数，而员工还有休假、培训、会议、事后处理等不可接线时间。排班建议坐席 = 在线坐席 ÷ (1 − shrinkage)，例如 shrinkage 30% 时，24 名在线坐席约需 35 人排班。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Erlang C Call Center Calculator applies the M/M/c queuing model (Poisson arrivals, exponentially distributed handle time, a single first-come-first-served queue) to convert call volume, average handle time and interval into traffic intensity u in Erlang, then derives wait probability Pw, average speed of answer, service level within a target threshold and occupancy for a given agent count. It can also reverse-engineer the minimum online agents for a target service level and translate that into scheduled headcount using shrinkage, supporting scheduling, capacity planning and service-level reviews.',
+        coreFeatures: [
+          'Forward calculation: wait probability Pw, ASA, 20-second service level and occupancy from a known agent count',
+          'Reverse calculation: minimum online agents for a target service level (e.g. 80/20), with shrinkage-adjusted scheduling',
+          'Stable recursion: reuses the Erlang B recursion for Pw to avoid factorial overflow and enforces the n > u stability condition',
+          'Sensitivity table: agent counts stepped up from the stability floor with Pw, service level, ASA and occupancy',
+          'Diagnostics: clear warnings for unstable under-staffing and excessive or low occupancy',
+        ],
+        howToUse: [
+          'Enter the call volume within 30 minutes and the average handle time in seconds in the calculator tab',
+          'Choose forward mode and an online agent count to read Pw, service level, ASA and occupancy live',
+          'Or switch to reverse mode, set the target service level and shrinkage to obtain minimum agents and scheduling advice',
+          'Adjust the maximum agent count in the sensitivity table to compare metrics across staffing levels',
+        ],
+        useCases: [
+          'Estimating required agents and scheduled headcount from forecast volume and AHT before launch',
+          'Checking whether current staffing meets service-level commitments such as 80/20',
+          'Balancing service level against labor cost via the sensitivity table and a sensible occupancy band',
+        ],
+        privacyNote:
+          'All traffic and scheduling figures are computed deterministically in browser memory and vanish on refresh; no data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'How does Erlang C differ from the existing Erlang B tool?',
+            answer:
+              'Erlang B models blocked-calls-cleared (M/M/c/c), where a new call is rejected when all servers are busy, and is used for trunk/line planning. Erlang C models blocked-calls-delayed (M/M/c), where callers queue when all agents are busy, and is used for call-center staffing and service-level planning. They are mathematically linked through the Erlang B blocking probability but target different metrics and scenarios.',
+          },
+          {
+            question: 'Why must the agent count exceed the traffic intensity?',
+            answer:
+              'Traffic intensity u = calls × AHT ÷ interval in Erlang is the average number of calls being handled simultaneously. If agents n ≤ u, service capacity cannot keep up with the arrival rate, the queue grows without bound and the system is unstable, so results are only produced when n is strictly greater than u.',
+          },
+          {
+            question: 'How does shrinkage affect scheduling?',
+            answer:
+              'Online agents only represent staff actually taking calls, while leave, training, meetings and wrap-up make agents unavailable. Scheduled agents = online agents ÷ (1 − shrinkage); for example, 24 online agents at 30% shrinkage require roughly 35 scheduled staff.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
