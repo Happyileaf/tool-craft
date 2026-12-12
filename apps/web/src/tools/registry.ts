@@ -42957,6 +42957,106 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'wheatstone-bridge-calculator',
+    name: '惠斯通电桥计算器',
+    nameEn: 'Wheatstone Bridge Calculator',
+    description:
+      '在浏览器本地分析四臂惠斯通电桥：按 R1·R4 = R2·R3 平衡条件判断桥路状态、计算两中点差分输出电压，支持留空未知臂 R4 自动求解，并提供单臂微变（应变片）输出对照表与内联拓扑图。电阻输入支持 k/M/Ω 后缀，纯公式计算、零新增依赖。',
+    descriptionEn:
+      'Analyzes a four-arm Wheatstone bridge fully in the browser: it applies the R1·R4 = R2·R3 balance condition, computes the differential midpoint output voltage, solves an unknown R4 arm when left blank, and provides a single-arm small-change (strain-gauge) output table alongside an inline topology diagram. Resistance inputs accept k/M/Ω suffixes; pure formula calculation with zero new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/wheatstone-bridge-calculator',
+    iconName: 'FlaskConical',
+    tags: ['惠斯通电桥', '应变片', '电阻测量', '差分电压', '传感器', '嵌入式'],
+    tagsEn: ['Wheatstone Bridge', 'Strain Gauge', 'Resistance', 'Differential Voltage', 'Sensor', 'Embedded'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1000',
+    doc: {
+      zh: {
+        whatIsIt:
+          '惠斯通电桥计算器面向传感器与测量电路设计，按经典四臂拓扑计算平衡条件、差分输出与未知电阻，并给出应变片场景下单臂微小变化的线性化输出对照，全部在浏览器本地完成。',
+        coreFeatures: [
+          '平衡判定：按 R1·R4 = R2·R3 判断电桥是否平衡并给出偏差量',
+          '差分输出：计算左右支路中点电位 VA、VD 与桥路输出 Vout = VA − VD',
+          '未知臂求解：R4 留空时按平衡条件自动反算未知电阻',
+          '微变分析：单臂按 0.1%–10% 变化时的理想输出与线性近似对照表',
+          '友好输入：电阻支持 k/M/Ω 后缀解析，内联 SVG 拓扑图，零新增依赖',
+        ],
+        howToUse: [
+          '按拓扑图填写四个桥臂电阻，求解未知臂时将 R4 留空',
+          '填写激励电压后查看中点电位、差分输出与平衡状态',
+          '在微变对照表中查看应变片小信号输出与线性误差',
+        ],
+        useCases: [
+          '应变片、压力传感器电桥调理电路的参数设计',
+          '实验课或量产工装中由三臂已知电阻推算未知电阻',
+          '评估单臂小应变下电桥输出线性度与 ADC 采样量程',
+        ],
+        privacyNote:
+          '全部计算基于浏览器本地公式运算，不发起网络请求，电路参数不会离开设备。',
+        faqs: [
+          {
+            question: '电桥平衡的条件是什么？',
+            answer:
+              '对臂电阻乘积相等，即 R1·R4 = R2·R3；此时两个中点电位相同，差分输出 Vout 为零。',
+          },
+          {
+            question: '为什么微变对照表中线性近似和精确值有偏差？',
+            answer:
+              '线性近似假设电阻变化量远小于基值，忽略了分母中的二次项；变化分数越大（如超过 5%）非线性误差越明显，表中同时给出精确分压结果用于对比。',
+          },
+          {
+            question: '可以直接输入 10k、2.2M 这样的阻值吗？',
+            answer:
+              '可以。电阻输入框支持 k、M 与 Ω 后缀（大小写均可），工具会自动换算为欧姆；无法解析或非正值会给出明确错误提示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A Wheatstone bridge workbench for sensor and measurement-circuit design that computes the balance condition, differential output and unknown resistance of the classic four-arm topology, plus linearized single-arm output for strain-gauge scenarios, entirely in the browser.',
+        coreFeatures: [
+          'Balance check: apply R1·R4 = R2·R3 and report the balance state and deviation',
+          'Differential output: compute midpoint potentials VA and VD and the bridge output Vout = VA − VD',
+          'Unknown-arm solve: leave R4 blank to derive it automatically from the balance condition',
+          'Small-change analysis: ideal output versus linear approximation for single-arm changes from 0.1% to 10%',
+          'Friendly input: resistance fields parse k/M/Ω suffixes, with an inline SVG topology diagram and zero new dependencies',
+        ],
+        howToUse: [
+          'Fill the four arm resistors according to the topology diagram; leave R4 blank to solve an unknown arm',
+          'Enter the excitation voltage to review the midpoint potentials, differential output and balance state',
+          'Use the small-change table to inspect strain-gauge small-signal output and linearity error',
+        ],
+        useCases: [
+          'Designing signal-conditioning circuits for strain-gauge and pressure-sensor bridges',
+          'Deriving an unknown resistance from three known arms in labs or production fixtures',
+          'Estimating bridge output linearity and ADC range under small single-arm strain',
+        ],
+        privacyNote:
+          'Everything is computed locally from in-browser formulas with no network calls; circuit parameters never leave the device.',
+        faqs: [
+          {
+            question: 'What is the bridge balance condition?',
+            answer:
+              'Equal products of opposite arms: R1·R4 = R2·R3. The two midpoint potentials are then equal and the differential output Vout is zero.',
+          },
+          {
+            question: 'Why do the linear approximation and exact values in the small-change table differ?',
+            answer:
+              'The linear approximation assumes the resistance change is far smaller than the base value and ignores quadratic terms in the denominator. Above roughly 5% change the non-linear error grows, so the table also shows the exact divider result.',
+          },
+          {
+            question: 'Can I type resistances such as 10k or 2.2M directly?',
+            answer:
+              'Yes. Resistance fields accept k, M and Ω suffixes (case-insensitive) and convert them to ohms; unparseable or non-positive values produce a clear error message.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

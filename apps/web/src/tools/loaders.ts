@@ -449,4 +449,5 @@ export const toolLoaders: Record<
   'w3c-trace-context-codec': () => import('./w3c-trace-context-codec'),
   'ens-namehash-calculator': () => import('./ens-namehash-calculator'),
   'ntc-thermistor-calculator': () => import('./ntc-thermistor-calculator'),
+  'wheatstone-bridge-calculator': () => import('./wheatstone-bridge-calculator'),
 };
