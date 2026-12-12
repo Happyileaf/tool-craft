@@ -42148,6 +42148,98 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'lei-validator',
+    name: 'LEI 全球法人识别编码校验器',
+    nameEn: 'LEI Validator & Parser',
+    description:
+      '输入 20 位 LEI（自动去除空格与连字符并转大写），依据 ISO 17442 校验字符集与结构，并按 ISO/IEC 7064 MOD 25-31（Luhn mod-25）核验两位校验位，拆解 LOU 本地运营机构代码、国家 / 地区码与实体标识部分，给出具体失败原因与期望校验位，全部在浏览器本地完成。',
+    descriptionEn:
+      'Enter a 20-character LEI (spaces and hyphens stripped, uppercased automatically) to validate its charset and structure under ISO 17442 and verify the two check digits with the ISO/IEC 7064 MOD 25-31 (Luhn mod-25) algorithm, breaking out the LOU code, country/region prefix, and entity identifier with explicit failure reasons—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/lei-validator',
+    iconName: 'Fingerprint',
+    tags: ['LEI', 'ISO 17442', '法人识别', 'Luhn mod-25', '校验位'],
+    tagsEn: ['LEI', 'ISO 17442', 'Legal Entity Identifier', 'Luhn mod-25', 'Check Digit'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '5493001KJTIIGC8Y1R0B',
+    doc: {
+      zh: {
+        whatIsIt:
+          'LEI 校验器依据 ISO 17442 全球法人识别编码规范，对 20 位大写字母数字编码做完整合法性校验：自动去除空格与连字符并转大写，先核验长度与字符集（数字 0–9、字母 A–Z），再按 ISO/IEC 7064 MOD 25-31（常称 Luhn mod-25）算法验证第 19–20 位校验位，同时拆解 LOU 本地运营机构代码（前 4 位，字母数字）、国家 / 地区码（前 2 位）与实体标识部分（第 5–18 位），适用于金融报文、监管报送与交易对手主体核验场景。',
+        coreFeatures: [
+          '规范化处理：自动去除空格、连字符并转大写，兼容分组与小写粘贴输入',
+          '结构校验：核验 20 位定长与字母数字字符集（数字开头的 LOU 前缀同样合法）',
+          '校验位验证：按 ISO/IEC 7064 MOD 25-31 从右向左加权求和，核验第 19–20 位并给出期望值',
+          '结构拆解：分别展示 LOU 代码、国家 / 地区码、实体标识与实际 / 期望校验位',
+          '明确诊断：长度、字符、国家码或校验位失败时输出具体中文原因',
+        ],
+        howToUse: [
+          '将 20 位 LEI 粘贴到输入框（可含空格或连字符、可为小写），工具自动规范化',
+          '查看顶部结论提示：合法显示绿色通过，非法显示具体失败原因',
+          '在「结构拆解」卡片中核对 LOU 代码、国家 / 地区码、实体标识与校验位',
+          '点击「复制」可获取规范化后的无空格大写编码',
+        ],
+        useCases: [
+          '金融机构在 SWIFT / ISO 20022 报文与监管报送前核验交易对手 LEI',
+          '合规与 KYC 流程中批量核对法人主体识别编码的有效性',
+          '数据治理时清洗含空格、连字符或小写的 LEI 字段并统一为机器格式',
+        ],
+        privacyNote:
+          '所有编码仅在浏览器内存中做确定性字符与模运算校验，刷新即消失，不上传或存储任何数据。',
+        faqs: [
+          {
+            question: 'LEI 的 20 位是如何构成的？',
+            answer:
+              '前 4 位为 LOU 本地运营机构代码（其中前两位是字母型国家 / 地区码），第 5–18 位是由 LOU 分配的实体标识，第 19–20 位是按 ISO/IEC 7064 MOD 25-31 计算的校验位，高位恒为 0。',
+          },
+          {
+            question: 'Luhn mod-25 校验位是怎么算的？',
+            answer:
+              '数字 0–9 取值 0–9、字母 A–Z 取值 10–35；对前 18 位从最右侧起按权重 2、1 交替相乘，把乘积的各位数字累加，再以 26 为模反推第 20 位字符，使整串加权和能被 26 整除。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The LEI Validator applies the ISO 17442 Legal Entity Identifier specification to fully validate a 20-character upper-case alphanumeric code: it strips spaces and hyphens and upper-cases input, checks the fixed length, charset (digits 0–9, letters A–Z) and the two-letter country/region prefix, then verifies characters 19–20 using the ISO/IEC 7064 MOD 25-31 (Luhn mod-25) algorithm, while breaking out the LOU code (first 4), country/region prefix (first 2) and entity identifier (positions 5–18) for financial messaging, regulatory reporting and counterparty verification.',
+        coreFeatures: [
+          'Normalization: strips spaces and hyphens and upper-cases, accepting grouped or lower-case pasted input',
+          'Structural checks: fixed 20-character length, alphanumeric charset and letter country/region prefix',
+          'Check-digit verification: right-to-left alternating weighting under ISO/IEC 7064 MOD 25-31 with the expected digits shown',
+          'Structure breakdown: LOU code, country/region prefix, entity part and actual vs expected check digits',
+          'Clear diagnostics: explicit Chinese reasons for length, charset, prefix or check-digit failures',
+        ],
+        howToUse: [
+          'Paste a 20-character LEI (spaces, hyphens and lower-case allowed); it is normalized automatically',
+          'Read the top banner: green for valid, red with a specific reason for invalid input',
+          'Inspect the structure breakdown card for the LOU code, country/region prefix, entity part and check digits',
+          'Use Copy to obtain the normalized space-free upper-case code',
+        ],
+        useCases: [
+          'Validating counterparty LEIs before SWIFT / ISO 20022 messaging and regulatory reporting',
+          'Checking legal-entity identifiers during compliance and KYC workflows',
+          'Cleaning LEI fields containing spaces, hyphens or lower-case into a canonical machine format',
+        ],
+        privacyNote:
+          'Every code is validated with deterministic character and modular arithmetic in browser memory and vanishes on refresh; no data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'How is a 20-character LEI structured?',
+            answer:
+              'The first 4 characters are the LOU (Local Operating Unit) code with a two-letter country/region prefix, positions 5–18 are the entity identifier assigned by the LOU, and positions 19–20 are check digits computed under ISO/IEC 7064 MOD 25-31, the high digit always being 0.',
+          },
+          {
+            question: 'How is the Luhn mod-25 check digit computed?',
+            answer:
+              'Digits 0–9 map to 0–9 and letters A–Z to 10–35. The first 18 characters are weighted 2,1,2,1 from the right, the decimal digits of each product are summed, and the 20th character is chosen modulo 26 so the weighted total of the whole code is divisible by 26.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
