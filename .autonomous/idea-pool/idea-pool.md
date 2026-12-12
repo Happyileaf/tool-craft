@@ -385,4 +385,9 @@
 | 20261119020120 | SDP 会话描述协议解析与生成器（RFC 8866，含 offer/answer 字段校验与 WebRTC 兼容性提示） | Web Tool | Existing Gap | In Progress | 2026-11-19 | trae-agent | [详情](./idea-details/20261119020120.md) |
 | 20261119020121 | LEI 全球法人识别编码校验与解析器（ISO 17442，20 位结构拆解与 Luhn mod-25 校验位验证） | Web Tool | External Reference | Claimed | 2026-11-19 | trae-agent | [详情](./idea-details/20261119020121.md) |
 | 20261119020122 | 附息债券到期收益率（YTM）与定价计算器（净价/全价/应计利息/久期，含票息频率与计息惯例） | Web Tool | Existing Gap | Pending | 2026-11-19 | - | [详情](./idea-details/20261119020122.md) |
+| 20261212200248 | W3C Trace Context 编解码器（traceparent / tracestate 请求头生成、解析与校验） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200248.md) |
+| 20261212200249 | EVM CREATE2 合约地址预测器（deployer + salt + initcode → 确定性合约地址） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200249.md) |
+| 20261212200250 | ENS Namehash 计算器（域名 → EIP-137 node 哈希，支持逐级展开与校验） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200250.md) |
+| 20261212200251 | NTC 热敏电阻阻值-温度计算器（Steinhart-Hart 方程与 B 参数模型双向换算） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200251.md) |
+| 20261212200252 | 惠斯通电桥计算器（桥臂电阻平衡条件、未知电阻求解与桥路输出电压） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200252.md) |
 
