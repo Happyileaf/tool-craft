@@ -43362,6 +43362,111 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'nodal-analysis-solver',
+    name: '节点电压法电路求解器',
+    nameEn: 'Nodal Analysis Circuit Solver',
+    description:
+      '对任意线性电阻电路做节点电压法（Nodal Analysis）求解：用表单描述节点、节点间电阻连接、独立电流源注入与参考地，工具按 KCL 自动组装节点导纳矩阵 G（对角自导纳、非对角互导纳取负）与电流向量 I，经部分主元高斯消元求解 G·V=I 得到各节点电压，并回代每条支路电流、电阻功耗与功率平衡校验，含「列方程→矩阵填充→消元→回代」教学矩阵视图。对悬空节点、零电阻短路、奇异矩阵给出明确错误。纯浏览器本地线性代数、零新增依赖。',
+    descriptionEn:
+      'A nodal-analysis solver for arbitrary linear resistive circuits. Describe nodes, inter-node resistors, independent current-source injections and the reference ground in a form, and the tool builds the nodal conductance matrix G (diagonal self-conductance, negative mutual conductance off-diagonal) and current vector I from KCL, solves G·V=I with partial-pivot Gaussian elimination, then back-substitutes every branch current, resistor power and the power-balance check. A teaching matrix view covers equation setup, stamping, elimination and back-substitution, with explicit errors for floating nodes, zero-resistance shorts and singular matrices. All linear algebra runs locally with no new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/nodal-analysis-solver',
+    iconName: 'PlugZap',
+    tags: ['节点电压法', '电路分析', 'KCL', '导纳矩阵', '高斯消元', '线性代数'],
+    tagsEn: ['Nodal Analysis', 'Circuit Analysis', 'KCL', 'Conductance Matrix', 'Gaussian Elimination', 'Linear Algebra'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '节点电压法电路求解器是一款纯浏览器工具，把教科书里的节点电压法（Nodal Analysis）做成任意拓扑的通用求解器。用户只需用表单描述节点、电阻连接、电流源与参考地，工具就自动按基尔霍夫电流定律（KCL）组装节点导纳矩阵 G 和电流注入向量 I，通过部分主元高斯消元求解线性方程组 G·V=I，得到每个非参考节点的电压，并进一步回代支路电流、电阻耗散功率，最后用功率平衡验证结果自洽。',
+        coreFeatures: [
+          '任意拓扑：支持 1–12 个节点、电阻接地或节点互连、多个独立电流源',
+          '自动列方程：按 KCL 生成导纳矩阵，对角线为自导纳、非对角线为互导纳取负',
+          '部分主元高斯消元：数值稳定地求解 G·V=I，奇异矩阵（悬空 / 不连通 / 无地）明确报错',
+          '回代输出每条支路电流（from→to）、电导、电阻与耗散功率',
+          '功率平衡校验：电阻总耗散与电流源总提供功率之差以残差形式展示',
+          '教学矩阵视图直观呈现「列方程 → 矩阵填充 → 消元 → 回代」全过程',
+        ],
+        howToUse: [
+          '设置节点总数 N 与参考地节点（0 表示额外虚拟地，所有编号节点均为未知量）',
+          '在电阻连接表添加支路：填写起始节点、终止节点（to=0 接地）与电阻值（欧姆，必须为正）',
+          '在电流源表填写注入节点与电流（A，正值向节点注入、负值抽出）',
+          '查看各节点电压、导纳矩阵 G 与电流向量 I 的教学视图',
+          '在支路表核对电流与功耗，并确认功率平衡残差接近 0；报错时按提示检查悬空节点或短路',
+        ],
+        useCases: [
+          '电路课程作业与自学，验证手算的节点电压方程与解',
+          '工程中快速估算直流电阻网络的节点电位、支路电流与功耗',
+          '教学演示 KCL、导纳矩阵组装与线性方程组求解的对应关系',
+        ],
+        privacyNote:
+          '所有电路数据与线性代数计算均在浏览器本地完成，不发起网络请求，电路参数不会离开设备。',
+        faqs: [
+          {
+            question: '为什么会提示导纳矩阵奇异？',
+            answer:
+              '奇异意味着节点电压没有唯一解，常见原因有：某个节点没有任何电阻连接（悬空节点）、电路被分成互不连通的几块、或缺少有效参考地。请检查每个非参考节点是否都至少通过一条电阻支路与电路其余部分相连，并确认参考地设置正确。',
+          },
+          {
+            question: '为什么不允许零电阻？',
+            answer:
+              '节点电压法基于电导 G=1/R 组装矩阵，零电阻对应无穷大电导，会使导纳矩阵元素发散。等电位节点应在建模时合并为同一个节点，而不是用零电阻短路连接。',
+          },
+          {
+            question: '功率平衡残差应该是多少？',
+            answer:
+              '理想线性电阻电路中，电流源提供的总功率等于所有电阻耗散的总功率，残差应接近浮点误差量级（通常小于 1e-6 W）。若残差明显偏大，往往说明输入单位或电流方向有误，可结合支路电流方向 from→to 复核。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Nodal Analysis Circuit Solver is a fully browser-local tool that turns textbook nodal analysis into a general solver for arbitrary topologies. After you describe nodes, resistor connections, current sources and the reference ground in a form, it applies Kirchhoff’s Current Law to build the nodal conductance matrix G and the current-injection vector I, solves the linear system G·V=I with partial-pivot Gaussian elimination, and returns every non-reference node voltage before back-substituting branch currents, resistor dissipation and a power-balance verification.',
+        coreFeatures: [
+          'Arbitrary topology: 1–12 nodes, resistors to ground or between nodes, multiple independent current sources',
+          'Automatic equation setup via KCL: diagonal self-conductance and negative mutual conductance off-diagonal',
+          'Partial-pivot Gaussian elimination solves G·V=I robustly and reports singular matrices (floating/disconnected/no ground)',
+          'Back-substitution gives every branch current (from→to), conductance, resistance and dissipated power',
+          'Power-balance check showing the residual between total resistor dissipation and total source power',
+          'Teaching matrix view that maps equation setup, stamping, elimination and back-substitution',
+        ],
+        howToUse: [
+          'Set the node count N and reference node (0 means an external virtual ground so every numbered node is unknown)',
+          'Add branches in the resistor table: from-node, to-node (to=0 for ground) and a positive resistance in ohms',
+          'Add current sources with the injection node and current in amperes (positive injects, negative extracts)',
+          'Read node voltages and the teaching view of the conductance matrix G and current vector I',
+          'Verify branch currents and power in the branch table, confirm the power-balance residual is near zero, and follow error messages to fix floating nodes or shorts',
+        ],
+        useCases: [
+          'Circuit coursework and self-study, verifying hand-derived nodal equations and solutions',
+          'Quick engineering estimates of node potentials, branch currents and power in DC resistor networks',
+          'Teaching how KCL, conductance-matrix stamping and linear-system solving relate to each other',
+        ],
+        privacyNote:
+          'All circuit data and linear algebra run locally in the browser with no network requests; circuit parameters never leave the device.',
+        faqs: [
+          {
+            question: 'Why does it say the conductance matrix is singular?',
+            answer:
+              'A singular matrix means node voltages are not uniquely determined. Typical causes are a node without any resistor connection (floating node), the circuit splitting into disconnected parts, or a missing valid reference ground. Check that every non-reference node connects through at least one resistor to the rest of the circuit and that the ground is set correctly.',
+          },
+          {
+            question: 'Why is zero resistance not allowed?',
+            answer:
+              'Nodal analysis stamps conductance G=1/R, so zero resistance implies infinite conductance and diverging matrix entries. Equi-potential points should be merged into a single node when modeling, rather than shorted with a zero-ohm resistor.',
+          },
+          {
+            question: 'What should the power-balance residual be?',
+            answer:
+              'In an ideal linear resistive circuit the total power supplied by current sources equals the total power dissipated in resistors, so the residual should be near floating-point error (typically below 1e-6 W). A noticeably larger residual usually indicates a unit or current-direction mistake; cross-check the branch current direction from→to.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
