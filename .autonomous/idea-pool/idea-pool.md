@@ -390,9 +390,9 @@
 | 20261212200250 | ENS Namehash 计算器（域名 → EIP-137 node 哈希，支持逐级展开与校验） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200250.md) |
 | 20261212200251 | NTC 热敏电阻阻值-温度计算器（Steinhart-Hart 方程与 B 参数模型双向换算） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200251.md) |
 | 20261212200252 | 惠斯通电桥计算器（桥臂电阻平衡条件、未知电阻求解与桥路输出电压） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200252.md) |
-| 20261213020358 | 定积分数值计算器（自适应 Simpson / 梯形 / Gauss 求积，含收敛误差估计） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213020358.md) |
-| 20261213020359 | 贝叶斯定理概率更新计算器（先验 / 似然 / 证据 → 后验，含全概率展开与多假设对比） | Web Tool | Exploration | Pending | 2026-12-13 | - | [详情](./idea-details/20261213020359.md) |
-| 20261213020360 | 线性电阻电路节点电压法求解器（导纳矩阵 G·V=I 自动列方程，含多节点教学视图） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213020360.md) |
+| 20261213020358 | 定积分数值计算器（自适应 Simpson / 梯形 / Gauss 求积，含收敛误差估计） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020358.md) |
+| 20261213020359 | 贝叶斯定理概率更新计算器（先验 / 似然 / 证据 → 后验，含全概率展开与多假设对比） | Web Tool | Exploration | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020359.md) |
+| 20261213020360 | 线性电阻电路节点电压法求解器（导纳矩阵 G·V=I 自动列方程，含多节点教学视图） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020360.md) |
 | 20261213020361 | WebP（RIFF/VP8/VP8L）文件结构只读解析器（chunk 树、帧参数与元数据字节布局查看） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213020361.md) |
-| 20261213020362 | 水溶液 pH 与缓冲溶液计算器（强酸强碱 / 弱酸弱碱 / Henderson–Hasselbalch，含稀释与滴定节点） | Web Tool | Exploration | Pending | 2026-12-13 | - | [详情](./idea-details/20261213020362.md) |
+| 20261213020362 | 水溶液 pH 与缓冲溶液计算器（强酸强碱 / 弱酸弱碱 / Henderson–Hasselbalch，含稀释与滴定节点） | Web Tool | Exploration | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020362.md) |
 

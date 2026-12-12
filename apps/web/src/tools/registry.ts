@@ -43156,6 +43156,422 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'definite-integral-calculator',
+    name: '定积分数值计算器',
+    nameEn: 'Definite Integral Numerical Calculator',
+    description:
+      '对仅含变量 x 的被积函数在给定区间上做定积分数值求积：提供复合梯形法、复合 Simpson 1/3、复合 Simpson 3/8、自适应 Simpson 与 5 点 Gauss–Legendre 五种方法，自动给出收敛误差估计、函数求值次数与逐段贡献。被积函数复用站点数学表达式求值器解析，纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Numerically integrate a univariate function f(x) over a given interval with five methods: composite trapezoidal, composite Simpson 1/3, composite Simpson 3/8, adaptive Simpson and 5-point Gauss–Legendre quadrature. It reports a convergence error estimate, evaluation count and per-panel contributions, reusing the site math-expression evaluator with fully local, zero-new-dependency computation.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/definite-integral-calculator',
+    iconName: 'Sigma',
+    tags: ['定积分', '数值积分', 'Simpson', 'Gauss 求积', '自适应', '高等数学'],
+    tagsEn: ['Definite Integral', 'Numerical Integration', 'Simpson Rule', 'Gauss Quadrature', 'Adaptive', 'Calculus'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '定积分数值计算器是一款纯浏览器工具，用于在没有解析原函数或原函数难以求解时，用数值方法估算 ∫ₐᵇ f(x) dx。工具内置复合梯形法、复合 Simpson 1/3 法、复合 Simpson 3/8 法、自适应 Simpson 法与 5 点 Gauss–Legendre 求积，并对每种方法给出收敛误差估计、实际函数求值次数与逐段积分贡献，便于教学对照与方法选型。',
+        coreFeatures: [
+          '五种求积方法：梯形、Simpson 1/3、Simpson 3/8、自适应 Simpson 与 5 点 Gauss–Legendre',
+          '收敛误差估计：复合 / Gauss 法用 Richardson 倍区间对照，自适应法用递归残差 |S2−S1|/15',
+          '自适应 Simpson 按目标容差自动细分区间，并以 24 层递归上限防止病态函数失控',
+          '逐段贡献表：展示每个子区间的端点与该段积分近似值，直观理解分段求积',
+          '表达式复用站点数学求值器，支持四则、幂、括号、pi/e 与 sin、cos、sqrt、exp、log 等函数，零新增依赖',
+        ],
+        howToUse: [
+          '输入仅含变量 x 的被积函数，例如 x^2、sin(x) 或 4/(1+x^2)',
+          '填写积分下限 a 与上限 b；a > b 时结果自动取负，a = b 时恒为 0',
+          '选择求积方法：自适应 Simpson 适合大多数场景，Gauss 法适合光滑函数高精度',
+          '复合方法设置子区间数 n（Simpson 1/3 需偶数、3/8 需 3 的倍数，工具会自动对齐）',
+          '查看积分近似值、误差估计与逐段贡献表，并可用一键示例对照解析解',
+        ],
+        useCases: [
+          '工程与物理中对实测数据或无原函数的表达式估算面积、功、概率等量',
+          '高等数学数值积分教学，对比不同阶数方法的精度与收敛速度',
+          '在解析积分困难时快速获得带误差量级的可靠近似值',
+        ],
+        privacyNote:
+          '所有表达式解析与数值求积均在浏览器本地完成，不发起任何网络请求，输入的函数与数据不会离开设备。',
+        faqs: [
+          {
+            question: '五种方法应该如何选择？',
+            answer:
+              '光滑函数优先用 5 点 Gauss–Legendre（少量求值即可达高精度）或自适应 Simpson；函数不够光滑或需要稳健通用方案时用复合 Simpson；仅需粗略估计或函数近似线性时梯形法即可；自适应 Simpson 会按容差在变化剧烈处自动加密区间。',
+          },
+          {
+            question: '收敛误差估计是怎么来的，可信吗？',
+            answer:
+              '复合方法与 Gauss 法通过把网格加密一倍后比较两次结果（Richardson 外推）估计误差量级，自适应 Simpson 则用整段与对半两段 Simpson 值之差除以 15 作为局部残差。误差估计反映的是近似量级而非严格误差界，对含奇点或强振荡函数应配合减小容差、增加分段复核。',
+          },
+          {
+            question: '为什么子区间数有时会被自动调整？',
+            answer:
+              '复合 Simpson 1/3 要求子区间数为偶数、Simpson 3/8 要求为 3 的倍数。当输入的 n 不满足对应约束时，工具会向上取整到最近的合法值，保证公式系数正确，并在结果中回传实际使用的分段数。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Definite Integral Numerical Calculator is a fully browser-local tool for estimating ∫ₐᵇ f(x) dx numerically when an antiderivative is unavailable or hard to derive. It bundles the composite trapezoidal rule, composite Simpson 1/3 and 3/8 rules, adaptive Simpson and 5-point Gauss–Legendre quadrature, reporting a convergence error estimate, the number of function evaluations and per-panel contributions for teaching and method selection.',
+        coreFeatures: [
+          'Five quadrature methods: trapezoidal, Simpson 1/3, Simpson 3/8, adaptive Simpson and 5-point Gauss–Legendre',
+          'Convergence error estimates: Richardson grid-doubling for composite/Gauss methods, recursive |S2−S1|/15 residual for adaptive Simpson',
+          'Adaptive Simpson refines intervals to a target tolerance with a 24-level recursion cap to contain pathological functions',
+          'Per-panel table showing endpoints and the integral contribution of every sub-interval',
+          'Reuses the site math-expression evaluator (arithmetic, powers, parentheses, pi/e and sin/cos/sqrt/exp/log) with zero new dependencies',
+        ],
+        howToUse: [
+          'Enter a univariate function of x such as x^2, sin(x) or 4/(1+x^2)',
+          'Set the lower bound a and upper bound b; a > b returns a negative value and a = b returns 0',
+          'Pick a method: adaptive Simpson for general use, Gauss quadrature for high accuracy on smooth functions',
+          'For composite methods choose the sub-interval count n (the tool aligns it to even / multiples of three automatically)',
+          'Read the approximate integral, error estimate and per-panel table, and compare against analytical answers via the examples',
+        ],
+        useCases: [
+          'Estimating area, work, probability and similar quantities from measured data or expressions without an antiderivative',
+          'Teaching numerical integration and comparing the accuracy and convergence of different-order methods',
+          'Obtaining reliable approximations with an error magnitude when analytical integration is impractical',
+        ],
+        privacyNote:
+          'All expression parsing and numerical integration run locally in the browser with no network requests; your functions and data never leave the device.',
+        faqs: [
+          {
+            question: 'How do I choose among the five methods?',
+            answer:
+              'Prefer 5-point Gauss–Legendre for smooth functions (high accuracy with few evaluations) or adaptive Simpson for general use; choose composite Simpson for less smooth functions needing a robust general-purpose scheme, and the trapezoidal rule for rough estimates or nearly linear integrands. Adaptive Simpson automatically concentrates panels where the function changes rapidly.',
+          },
+          {
+            question: 'How is the convergence error estimate derived and is it reliable?',
+            answer:
+              'Composite and Gauss methods estimate the error magnitude by doubling the grid and comparing the two results (Richardson extrapolation); adaptive Simpson uses one fifteenth of the difference between the whole-interval and split Simpson estimates as the local residual. It is an error magnitude rather than a strict bound, so for singular or strongly oscillating integrands reduce the tolerance and add panels to cross-check.',
+          },
+          {
+            question: 'Why is my sub-interval count sometimes adjusted automatically?',
+            answer:
+              'Composite Simpson 1/3 requires an even number of sub-intervals and Simpson 3/8 requires a multiple of three. When the entered n violates a constraint, the tool rounds it up to the nearest valid value so the formula coefficients stay correct, and reports the subdivision count actually used.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'bayes-theorem-calculator',
+    name: '贝叶斯定理概率更新计算器',
+    nameEn: 'Bayes Theorem Probability Update Calculator',
+    description:
+      '做可解释的贝叶斯条件概率更新：单假设模式输入先验 P(H)、真阳率 P(E|H) 与假阳率 P(E|¬H)，经全概率公式展开证据 P(E) 并输出后验 P(H|E)、P(H|¬E)、似然比与先验/后验对比；多假设模式对一组互斥假设按联合概率归一化，输出全部后验并做条形对比，直观呈现「基础概率忽略」。所有概率做 [0,1] 与归一化校验，证据为零时给出明确错误。纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Explainable Bayesian conditional-probability updates. Single-hypothesis mode takes a prior P(H), sensitivity P(E|H) and false-positive rate P(E|¬H), expands the evidence P(E) by the law of total probability and reports the posteriors P(H|E) and P(H|¬E), the likelihood ratio and a prior-versus-posterior comparison. Multi-hypothesis mode normalizes joint probabilities across mutually exclusive hypotheses and ranks every posterior with bars, making base-rate neglect visible. All probabilities are validated on [0,1] with clear zero-evidence errors, computed fully locally with no new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/bayes-theorem-calculator',
+    iconName: 'Percent',
+    tags: ['贝叶斯', '条件概率', '后验概率', '全概率公式', '概率更新', '统计推断'],
+    tagsEn: ['Bayes Theorem', 'Conditional Probability', 'Posterior', 'Total Probability', 'Probability Update', 'Statistical Inference'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '贝叶斯定理概率更新计算器是一款纯浏览器工具，把贝叶斯定理 P(H|E)=P(E|H)P(H)/P(E) 的推导过程透明化。单假设模式面向诊断检测、风控分类等二分类场景，自动用全概率公式展开证据概率并给出阳性 / 阴性证据下的两种后验；多假设模式面向多分类与统计学习入门，对互斥且穷尽的假设集合做联合概率归一化，并以条形与表格对比全部后验，帮助理解先验、似然如何共同决定结论。',
+        coreFeatures: [
+          '单假设模式：先验、真阳率、假阳率 → 证据 P(E)、后验 P(H|E) 与 P(H|¬E)、似然比',
+          '全概率公式自动展开 P(E)=P(E|H)P(H)+P(E|¬H)P(¬H)，并展示后验相对先验的变化量',
+          '多假设模式：互斥假设先验与似然 → 联合概率归一化，按后验降序输出并标注最大后验',
+          '先验 / 后验条形对比，直观呈现「基础概率忽略」等直觉偏差',
+          '完整输入校验：概率限定 [0,1]、多假设先验之和必须为 1、证据概率为 0 时给出可定位错误',
+        ],
+        howToUse: [
+          '选择单假设或多假设模式',
+          '单假设：填写先验 P(H)、真阳率 P(E|H)、假阳率 P(E|¬H)，或点击医学检测等示例一键填充',
+          '多假设：为每条假设填写标签、先验与似然，保证先验之和为 100%，可增删假设（2–8 条）',
+          '查看证据概率、各后验、似然比以及先验 / 后验条形对比',
+          '当出现错误提示时，按提示检查越界概率、先验归一化或全零似然',
+        ],
+        useCases: [
+          '医学诊断、欺诈检测、垃圾邮件过滤等场景下解释检测结果的真实概率',
+          '统计与机器学习入门教学，演示先验、似然、证据与后验的关系',
+          'A/B 决策与假设竞赛，比较多个互斥解释在观察证据下的相对可信度',
+        ],
+        privacyNote:
+          '所有概率输入与贝叶斯计算均在浏览器本地完成，不发起网络请求，数据不会离开设备。',
+        faqs: [
+          {
+            question: '为什么检测准确率很高，阳性结果的患病概率却可能很低？',
+            answer:
+              '这就是「基础概率忽略」。当疾病罕见（先验很低）时，即使假阳率不高，大量健康人中的假阳性也会稀释真阳性，使后验 P(H|E) 远低于直觉。工具通过全概率展开把这一过程显式展示出来。',
+          },
+          {
+            question: '多假设模式为什么要求先验之和等于 1？',
+            answer:
+              '多假设贝叶斯更新要求假设集合互斥且穷尽，即所有可能情况的先验概率之和必须为 1。若不归一化，联合概率 P(E|Hᵢ)P(Hᵢ) 除以证据 P(E) 后无法得到合法的后验分布，工具会在偏差超过容差时报错并提示当前先验之和。',
+          },
+          {
+            question: '什么情况下会出现「证据概率为 0」错误？',
+            answer:
+              '当所有假设在当前先验下的似然都为 0 时，全概率公式给出 P(E)=0，此时条件概率 P(H|E) 在数学上无定义。单假设模式下即真阳率与假阳率在先验下使证据不可能发生；需要至少为某个具有正先验的假设设置正似然。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Bayes Theorem Probability Update Calculator is a fully browser-local tool that makes the derivation of P(H|E)=P(E|H)P(H)/P(E) transparent. Single-hypothesis mode serves binary classification tasks such as diagnostic testing and risk scoring, expanding the evidence with the law of total probability and returning posteriors under positive and negative evidence. Multi-hypothesis mode handles multi-class and introductory statistical-learning settings, normalizing joint probabilities over mutually exclusive, exhaustive hypotheses and comparing every posterior with bars and a table so the roles of prior and likelihood are clear.',
+        coreFeatures: [
+          'Single-hypothesis mode: prior, sensitivity and false-positive rate → evidence P(E), posteriors P(H|E) and P(H|¬E), likelihood ratio',
+          'Automatic total-probability expansion P(E)=P(E|H)P(H)+P(E|¬H)P(¬H) with the posterior-vs-prior shift',
+          'Multi-hypothesis mode: priors and likelihoods → normalized joint probabilities, posteriors ranked descending with the maximum flagged',
+          'Prior/posterior bar comparison that exposes base-rate neglect and related intuition gaps',
+          'Full validation: probabilities on [0,1], priors summing to one for multiple hypotheses, and locatable errors when evidence is zero',
+        ],
+        howToUse: [
+          'Choose single-hypothesis or multi-hypothesis mode',
+          'Single mode: enter the prior P(H), sensitivity P(E|H) and false-positive rate P(E|¬H), or load the medical-test example',
+          'Multi mode: fill each hypothesis label, prior and likelihood, keep priors summing to 100%, and add or remove hypotheses (2–8)',
+          'Read the evidence probability, posteriors, likelihood ratio and the prior/posterior bar comparison',
+          'On error, follow the message to fix out-of-range probabilities, prior normalization or all-zero likelihoods',
+        ],
+        useCases: [
+          'Explaining the real probability behind medical, fraud or spam-filter test results',
+          'Teaching introductory statistics and machine learning: prior, likelihood, evidence and posterior',
+          'A/B decisions and hypothesis contests comparing mutually exclusive explanations after observing evidence',
+        ],
+        privacyNote:
+          'All probability inputs and Bayesian computation run locally in the browser with no network requests; data never leaves the device.',
+        faqs: [
+          {
+            question: 'Why can a highly accurate test still yield a low probability of disease after a positive result?',
+            answer:
+              'This is base-rate neglect. When a disease is rare (very low prior), false positives among the many healthy people outweigh true positives even with a low false-positive rate, so the posterior P(H|E) is much lower than intuition suggests. The tool shows this explicitly through the total-probability expansion.',
+          },
+          {
+            question: 'Why must the priors sum to one in multi-hypothesis mode?',
+            answer:
+              'Multi-hypothesis Bayesian updating assumes mutually exclusive and exhaustive hypotheses, so their priors must sum to one. Without normalization, dividing the joint terms P(E|Hᵢ)P(Hᵢ) by the evidence P(E) would not produce a valid posterior distribution; the tool raises an error with the current sum when the deviation exceeds tolerance.',
+          },
+          {
+            question: 'When does the "evidence probability is zero" error occur?',
+            answer:
+              'When every hypothesis has zero likelihood under the current priors, the law of total probability gives P(E)=0 and the conditional P(H|E) is mathematically undefined. In single mode this happens when sensitivity and false-positive rate make the evidence impossible; at least one hypothesis with a positive prior needs a positive likelihood.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'nodal-analysis-solver',
+    name: '节点电压法电路求解器',
+    nameEn: 'Nodal Analysis Circuit Solver',
+    description:
+      '对任意线性电阻电路做节点电压法（Nodal Analysis）求解：用表单描述节点、节点间电阻连接、独立电流源注入与参考地，工具按 KCL 自动组装节点导纳矩阵 G（对角自导纳、非对角互导纳取负）与电流向量 I，经部分主元高斯消元求解 G·V=I 得到各节点电压，并回代每条支路电流、电阻功耗与功率平衡校验，含「列方程→矩阵填充→消元→回代」教学矩阵视图。对悬空节点、零电阻短路、奇异矩阵给出明确错误。纯浏览器本地线性代数、零新增依赖。',
+    descriptionEn:
+      'A nodal-analysis solver for arbitrary linear resistive circuits. Describe nodes, inter-node resistors, independent current-source injections and the reference ground in a form, and the tool builds the nodal conductance matrix G (diagonal self-conductance, negative mutual conductance off-diagonal) and current vector I from KCL, solves G·V=I with partial-pivot Gaussian elimination, then back-substitutes every branch current, resistor power and the power-balance check. A teaching matrix view covers equation setup, stamping, elimination and back-substitution, with explicit errors for floating nodes, zero-resistance shorts and singular matrices. All linear algebra runs locally with no new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/nodal-analysis-solver',
+    iconName: 'PlugZap',
+    tags: ['节点电压法', '电路分析', 'KCL', '导纳矩阵', '高斯消元', '线性代数'],
+    tagsEn: ['Nodal Analysis', 'Circuit Analysis', 'KCL', 'Conductance Matrix', 'Gaussian Elimination', 'Linear Algebra'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '节点电压法电路求解器是一款纯浏览器工具，把教科书里的节点电压法（Nodal Analysis）做成任意拓扑的通用求解器。用户只需用表单描述节点、电阻连接、电流源与参考地，工具就自动按基尔霍夫电流定律（KCL）组装节点导纳矩阵 G 和电流注入向量 I，通过部分主元高斯消元求解线性方程组 G·V=I，得到每个非参考节点的电压，并进一步回代支路电流、电阻耗散功率，最后用功率平衡验证结果自洽。',
+        coreFeatures: [
+          '任意拓扑：支持 1–12 个节点、电阻接地或节点互连、多个独立电流源',
+          '自动列方程：按 KCL 生成导纳矩阵，对角线为自导纳、非对角线为互导纳取负',
+          '部分主元高斯消元：数值稳定地求解 G·V=I，奇异矩阵（悬空 / 不连通 / 无地）明确报错',
+          '回代输出每条支路电流（from→to）、电导、电阻与耗散功率',
+          '功率平衡校验：电阻总耗散与电流源总提供功率之差以残差形式展示',
+          '教学矩阵视图直观呈现「列方程 → 矩阵填充 → 消元 → 回代」全过程',
+        ],
+        howToUse: [
+          '设置节点总数 N 与参考地节点（0 表示额外虚拟地，所有编号节点均为未知量）',
+          '在电阻连接表添加支路：填写起始节点、终止节点（to=0 接地）与电阻值（欧姆，必须为正）',
+          '在电流源表填写注入节点与电流（A，正值向节点注入、负值抽出）',
+          '查看各节点电压、导纳矩阵 G 与电流向量 I 的教学视图',
+          '在支路表核对电流与功耗，并确认功率平衡残差接近 0；报错时按提示检查悬空节点或短路',
+        ],
+        useCases: [
+          '电路课程作业与自学，验证手算的节点电压方程与解',
+          '工程中快速估算直流电阻网络的节点电位、支路电流与功耗',
+          '教学演示 KCL、导纳矩阵组装与线性方程组求解的对应关系',
+        ],
+        privacyNote:
+          '所有电路数据与线性代数计算均在浏览器本地完成，不发起网络请求，电路参数不会离开设备。',
+        faqs: [
+          {
+            question: '为什么会提示导纳矩阵奇异？',
+            answer:
+              '奇异意味着节点电压没有唯一解，常见原因有：某个节点没有任何电阻连接（悬空节点）、电路被分成互不连通的几块、或缺少有效参考地。请检查每个非参考节点是否都至少通过一条电阻支路与电路其余部分相连，并确认参考地设置正确。',
+          },
+          {
+            question: '为什么不允许零电阻？',
+            answer:
+              '节点电压法基于电导 G=1/R 组装矩阵，零电阻对应无穷大电导，会使导纳矩阵元素发散。等电位节点应在建模时合并为同一个节点，而不是用零电阻短路连接。',
+          },
+          {
+            question: '功率平衡残差应该是多少？',
+            answer:
+              '理想线性电阻电路中，电流源提供的总功率等于所有电阻耗散的总功率，残差应接近浮点误差量级（通常小于 1e-6 W）。若残差明显偏大，往往说明输入单位或电流方向有误，可结合支路电流方向 from→to 复核。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Nodal Analysis Circuit Solver is a fully browser-local tool that turns textbook nodal analysis into a general solver for arbitrary topologies. After you describe nodes, resistor connections, current sources and the reference ground in a form, it applies Kirchhoff’s Current Law to build the nodal conductance matrix G and the current-injection vector I, solves the linear system G·V=I with partial-pivot Gaussian elimination, and returns every non-reference node voltage before back-substituting branch currents, resistor dissipation and a power-balance verification.',
+        coreFeatures: [
+          'Arbitrary topology: 1–12 nodes, resistors to ground or between nodes, multiple independent current sources',
+          'Automatic equation setup via KCL: diagonal self-conductance and negative mutual conductance off-diagonal',
+          'Partial-pivot Gaussian elimination solves G·V=I robustly and reports singular matrices (floating/disconnected/no ground)',
+          'Back-substitution gives every branch current (from→to), conductance, resistance and dissipated power',
+          'Power-balance check showing the residual between total resistor dissipation and total source power',
+          'Teaching matrix view that maps equation setup, stamping, elimination and back-substitution',
+        ],
+        howToUse: [
+          'Set the node count N and reference node (0 means an external virtual ground so every numbered node is unknown)',
+          'Add branches in the resistor table: from-node, to-node (to=0 for ground) and a positive resistance in ohms',
+          'Add current sources with the injection node and current in amperes (positive injects, negative extracts)',
+          'Read node voltages and the teaching view of the conductance matrix G and current vector I',
+          'Verify branch currents and power in the branch table, confirm the power-balance residual is near zero, and follow error messages to fix floating nodes or shorts',
+        ],
+        useCases: [
+          'Circuit coursework and self-study, verifying hand-derived nodal equations and solutions',
+          'Quick engineering estimates of node potentials, branch currents and power in DC resistor networks',
+          'Teaching how KCL, conductance-matrix stamping and linear-system solving relate to each other',
+        ],
+        privacyNote:
+          'All circuit data and linear algebra run locally in the browser with no network requests; circuit parameters never leave the device.',
+        faqs: [
+          {
+            question: 'Why does it say the conductance matrix is singular?',
+            answer:
+              'A singular matrix means node voltages are not uniquely determined. Typical causes are a node without any resistor connection (floating node), the circuit splitting into disconnected parts, or a missing valid reference ground. Check that every non-reference node connects through at least one resistor to the rest of the circuit and that the ground is set correctly.',
+          },
+          {
+            question: 'Why is zero resistance not allowed?',
+            answer:
+              'Nodal analysis stamps conductance G=1/R, so zero resistance implies infinite conductance and diverging matrix entries. Equi-potential points should be merged into a single node when modeling, rather than shorted with a zero-ohm resistor.',
+          },
+          {
+            question: 'What should the power-balance residual be?',
+            answer:
+              'In an ideal linear resistive circuit the total power supplied by current sources equals the total power dissipated in resistors, so the residual should be near floating-point error (typically below 1e-6 W). A noticeably larger residual usually indicates a unit or current-direction mistake; cross-check the branch current direction from→to.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ph-buffer-calculator',
+    name: '水溶液 pH 与缓冲溶液计算器',
+    nameEn: 'Aqueous pH & Buffer Solution Calculator',
+    description:
+      '面向 25 ℃ 水溶液的酸碱平衡计算（理想稀溶液、忽略活度系数）：强酸 / 强碱由浓度直接求 pH，极稀溶液自动纳入水的自电离（Kw=1e-14）；弱酸 / 弱碱输入 Ka（或 pKa）与分析浓度，解一元二次平衡方程求 [H⁺]，并判定近似式（c/Ka≥500）是否成立；缓冲溶液按 Henderson–Hasselbalch 方程由共轭酸碱对浓度与 pKa 求 pH，并反向给出目标 pH 下的酸碱投料比；等浓度滴定给出当量点体积与当量点 pH。所有结果标注假设与适用边界，浓度非法或 pKa 超界给出明确提示。纯浏览器本地方程求解、零新增依赖。',
+    descriptionEn:
+      'Acid-base equilibrium calculations for aqueous solutions at 25 °C under ideal dilute-solution assumptions (activity coefficients ignored, Kw=1e-14). Strong acids/bases derive pH directly from concentration and include water autoionization for very dilute solutions; weak acids/bases solve the quadratic equilibrium equation from Ka (or pKa) and analytical concentration, flagging whether the c/Ka≥500 approximation holds; buffers use the Henderson–Hasselbalch equation for pH from a conjugate pair and pKa, with a reverse target-pH mixing ratio; equimolar titration reports equivalence-point volume and pH. Every result states its assumptions and validity range, with explicit errors for invalid concentrations or pKa. All equation solving runs locally with no new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/ph-buffer-calculator',
+    iconName: 'FlaskConical',
+    tags: ['pH', '酸碱平衡', '缓冲溶液', 'Henderson-Hasselbalch', '电离常数', '滴定'],
+    tagsEn: ['pH', 'Acid-Base Equilibrium', 'Buffer Solution', 'Henderson-Hasselbalch', 'Ionization Constant', 'Titration'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '水溶液 pH 与缓冲溶液计算器是一款纯浏览器工具，覆盖 25 ℃ 下常见的酸碱平衡计算。它基于理想稀溶液、忽略活度系数、Kw=1.0×10⁻¹⁴ 的假设：强酸强碱完全电离并在极稀时纳入水的自电离修正；弱酸弱碱由 Ka（或 pKa）与分析浓度解一元二次平衡方程得到 [H⁺]，同时判断 c/Ka≥500 的近似式是否成立；缓冲溶液用 Henderson–Hasselbalch 方程求 pH 并支持目标 pH 的反向投料比；等浓度一元酸碱滴定给出当量点体积与当量点 pH。每一步都给出电离平衡展开与适用边界。',
+        coreFeatures: [
+          '强酸 / 强碱：完全电离求 pH，浓度 ≤1e-7 mol/L 时解二次方程纳入水的自电离',
+          '弱酸 / 弱碱：解 Ka=x²/(c−x) 的一元二次正根，标注 c/Ka≥500 近似式是否成立',
+          'pKa 与 Ka 互转，内置醋酸、甲酸、次氯酸、铵根常见 pKa 快速填充',
+          '缓冲溶液：Henderson–Hasselbalch 方程 pH=pKa+log([A⁻]/[HA])，并求目标 pH 的投料比',
+          '等浓度滴定：强酸-强碱当量点 pH=7、弱酸-强碱按共轭碱水解求当量点 pH（>7）',
+          '统一输出 pH、pOH、[H⁺]、[OH⁻] 与可视化 pH 色标，非法浓度 / pKa 超界明确报错',
+        ],
+        howToUse: [
+          '选择计算模式：强酸、强碱、弱酸、弱碱、缓冲溶液 (H-H) 或滴定当量点',
+          '填入分析浓度 c（mol/L，合理区间 1e-12～20）；弱酸 / 弱碱 / 缓冲模式再填 pKa（或用常见 pKa 标签）',
+          '缓冲模式额外填写弱酸 [HA] 与共轭碱 [A⁻] 浓度，并可设置目标 pH 查看投料比 [A⁻]/[HA]',
+          '滴定模式填写分析物体积并选择弱酸-强碱或强酸-强碱，读取当量点体积与 pH',
+          '查看结果卡中的电离平衡展开、近似式标记与 pH 色标；出现报错时按提示核对浓度与 pKa 范围',
+        ],
+        useCases: [
+          '化学课程作业与自学，验证手算的弱酸 pH、缓冲溶液 pH 与滴定当量点',
+          '实验配液时估算缓冲体系 pH，或按目标 pH 反推共轭酸碱对的投料比例',
+          '教学演示水的自电离、近似式适用条件与 Henderson–Hasselbalch 方程',
+        ],
+        privacyNote:
+          '所有浓度、pKa 与平衡方程计算均在浏览器本地完成，不发起网络请求，输入数据不会离开设备。',
+        faqs: [
+          {
+            question: '为什么极稀强酸的 pH 不会超过 7？',
+            answer:
+              '当强酸浓度低到与纯水中的 [H⁺]=1e-7 相当甚至更低时，水自身电离贡献的 H⁺ 不可忽略。工具会解电荷平衡二次方程 [H⁺]²−c[H⁺]−Kw=0，因此极稀强酸的 pH 只会趋近 7 而不会变成碱性，而不是简单用 pH=−log(c) 得到大于 7 的错误结果。',
+          },
+          {
+            question: '“近似式成立（c/K≥500）”是什么意思？',
+            answer:
+              '弱酸严格解需要解二次方程 Ka=x²/(c−x)。当 c/Ka≥500 时，电离出的 x 相对于 c 很小，可忽略分母中的 x，使用近似式 [H⁺]≈√(Ka·c)，误差通常小于 5%。不满足该条件时工具改用精确二次根，并明确标记近似式不成立。',
+          },
+          {
+            question: '缓冲溶液计算有哪些前提？',
+            answer:
+              'Henderson–Hasselbalch 方程适用于由弱酸 HA 与其共轭碱 A⁻ 组成、两者浓度均不可忽略的缓冲体系，缓冲能力最强的区间约为 pKa±1。计算假设 25 ℃、理想稀溶液并忽略活度系数；浓溶液、高离子强度或需要活度修正的精密实验应另行校正。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Aqueous pH & Buffer Solution Calculator is a fully browser-local tool covering common acid-base equilibrium calculations at 25 °C. Under ideal dilute-solution assumptions (activity coefficients ignored, Kw=1.0×10⁻¹⁴), strong acids/bases ionize completely and include water autoionization for very dilute solutions; weak acids/bases solve the quadratic equilibrium equation from Ka (or pKa) and analytical concentration to obtain [H⁺], indicating whether the c/Ka≥500 approximation holds; buffers apply the Henderson–Hasselbalch equation for pH and support a reverse target-pH mixing ratio; equimolar monoprotic titration reports equivalence-point volume and pH. Each step shows the equilibrium derivation and its validity range.',
+        coreFeatures: [
+          'Strong acid/base: complete ionization, solving a quadratic to include water autoionization at concentrations ≤1e-7 mol/L',
+          'Weak acid/base: positive root of Ka=x²/(c−x), flagging whether the c/Ka≥500 approximation is valid',
+          'pKa↔Ka conversion with one-click common pKa values (acetic, formic, hypochlorous, ammonium)',
+          'Buffers: Henderson–Hasselbalch pH=pKa+log([A⁻]/[HA]) plus the mixing ratio for a target pH',
+          'Equimolar titration: strong-acid/strong-base equivalence at pH=7, weak-acid/strong-base via conjugate-base hydrolysis (pH>7)',
+          'Unified pH, pOH, [H⁺], [OH⁻] output with a visual pH scale and explicit errors for invalid concentration or pKa',
+        ],
+        howToUse: [
+          'Pick a mode: strong acid, strong base, weak acid, weak base, buffer (H-H), or titration equivalence point',
+          'Enter the analytical concentration c (mol/L, valid range 1e-12–20); weak/buffer modes also take a pKa or a common-pKa tag',
+          'In buffer mode enter the weak acid [HA] and conjugate base [A⁻] concentrations, optionally setting a target pH for the [A⁻]/[HA] ratio',
+          'In titration mode enter analyte volume and choose weak-acid/strong-base or strong-acid/strong-base, then read equivalence volume and pH',
+          'Review the equilibrium derivation, approximation flag and pH scale in the result card; on error, recheck the concentration and pKa ranges',
+        ],
+        useCases: [
+          'Chemistry coursework and self-study, verifying hand calculations of weak-acid pH, buffer pH and titration equivalence points',
+          'Estimating buffer pH during solution preparation, or deriving a conjugate-pair mixing ratio for a target pH',
+          'Teaching water autoionization, approximation thresholds and the Henderson–Hasselbalch equation',
+        ],
+        privacyNote:
+          'All concentrations, pKa values and equilibrium equations are computed locally in the browser with no network requests; inputs never leave the device.',
+        faqs: [
+          {
+            question: 'Why does a very dilute strong acid never show pH above 7?',
+            answer:
+              'When the acid concentration approaches or falls below the pure-water [H⁺]=1e-7, the H⁺ contributed by water autoionization can no longer be ignored. The tool solves the charge-balance quadratic [H⁺]²−c[H⁺]−Kw=0, so the pH of a dilute strong acid only approaches 7 rather than turning basic—the incorrect result a naive pH=−log(c) would give.',
+          },
+          {
+            question: 'What does “approximation valid (c/K≥500)” mean?',
+            answer:
+              'The exact weak-acid solution requires the quadratic Ka=x²/(c−x). When c/Ka≥500, the ionized fraction x is small relative to c, so x in the denominator can be dropped and [H⁺]≈√(Ka·c) holds within roughly 5%. Otherwise the tool uses the exact quadratic root and explicitly marks the approximation as invalid.',
+          },
+          {
+            question: 'What assumptions does the buffer calculation rely on?',
+            answer:
+              'The Henderson–Hasselbalch equation applies to a buffer of a weak acid HA and its conjugate base A⁻, both present at non-negligible concentrations, with the strongest buffering range around pKa±1. It assumes 25 °C, ideal dilute solutions and ignores activity coefficients; concentrated or high-ionic-strength work requiring activity corrections needs additional adjustment.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
