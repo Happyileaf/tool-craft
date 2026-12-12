@@ -42757,6 +42757,106 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'ens-namehash-calculator',
+    name: 'ENS Namehash 计算器',
+    nameEn: 'ENS Namehash Calculator',
+    description:
+      '按 EIP-137 在浏览器本地将域名迭代为 32 字节 namehash node：从右向左对每级标签执行 node = keccak256(node || keccak256(label))，输出 0x 形式最终哈希并展示逐级 label hash 与累计 node 展开表。内置零依赖纯 TS Keccak-256 实现，支持 NFKC 归一化、大小写与首尾点处理，覆盖根域空串全零边界，空标签与连续点等非法输入明确报错，EIP-137 官方向量可逐字节复核。',
+    descriptionEn:
+      'Turns domain names into 32-byte EIP-137 namehash nodes entirely in the browser: labels are processed right to left with node = keccak256(node || keccak256(label)), producing the final 0x-prefixed hash alongside a step-by-step table of per-label hashes and cumulative nodes. It ships a dependency-free pure-TypeScript Keccak-256 implementation, applies NFKC normalization plus case and leading/trailing-dot handling, covers the all-zero root-node edge case, reports empty labels and consecutive dots as explicit errors, and matches the official EIP-137 test vectors byte for byte.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ens-namehash-calculator',
+    iconName: 'Hash',
+    tags: ['ENS', 'Namehash', 'EIP-137', 'Keccak-256', '以太坊', '域名'],
+    tagsEn: ['ENS', 'Namehash', 'EIP-137', 'Keccak-256', 'Ethereum', 'Domain'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'foo.eth',
+    doc: {
+      zh: {
+        whatIsIt:
+          'ENS Namehash 计算器是一款纯浏览器本地运行的以太坊域名服务辅助工具，按 EIP-137 把可读域名（如 vitalik.eth 或多级子域）确定性地转换为链上解析使用的 32 字节 node 哈希，并把每一级标签的 label hash 与累计 node 逐步展开，方便合约与 DApp 开发调试。',
+        coreFeatures: [
+          'EIP-137 迭代算法：按点拆标签、从右向左执行 node = keccak256(node || keccak256(label))',
+          '逐级展开表：展示每个标签的 label hash、累计 node 与处理步骤，可独立复算',
+          '名称规范化：NFKC 归一化、小写转换、首尾点裁剪，空白与连续点/空标签明确报错',
+          '根域边界：空字符串正确输出 32 字节全零 node',
+          '零依赖 Keccak-256：工具内纯 TS BigInt 实现，不引入任何新依赖、不发起网络请求',
+        ],
+        howToUse: [
+          '在输入框填写完整域名，例如 foo.eth 或 sub.foo.eth',
+          '查看输出区的最终 0x node、标签数组与逐级展开表',
+          '使用复制按钮获取 node，填入合约调用或解析脚本',
+        ],
+        useCases: [
+          '开发 ENS 解析合约或 DApp 时核对链上 node 参数',
+          '验证离线构造的 namehash 与官方 EIP-137 向量是否一致',
+          '学习 ENS 名称哈希的逐级迭代过程与 Keccak-256 用法',
+        ],
+        privacyNote:
+          '全部哈希计算在浏览器本地完成，使用工具自带的零依赖 Keccak-256 实现，域名不会上传到任何服务器。',
+        faqs: [
+          {
+            question: 'namehash 和 keccak256 直接哈希域名有什么区别？',
+            answer:
+              'namehash 是分层迭代哈希：先对每个标签单独 keccak256，再从右向左把标签哈希与当前 node 拼接后再次 keccak256；因此它支持按层级推导子域 node，而对整个域名字符串直接 keccak256 得到的是完全不同的值。',
+          },
+          {
+            question: '为什么空字符串的结果是全零？',
+            answer:
+              'EIP-137 定义根域（root）的 node 为 32 字节全零，它是逐级迭代的初始值；空输入即代表根域，因此输出 0x0000…0000。',
+          },
+          {
+            question: '大写域名或带尾点的输入会被如何处理？',
+            answer:
+              '工具先做 NFKC 归一化、转小写并裁剪首尾点，再拆分标签，所以 FOO.ETH 与 foo.eth. 会得到与 foo.eth 完全相同的 node；但连续点产生的空标签属于非法名称，会直接报错。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local Ethereum Name Service helper that converts human-readable names such as vitalik.eth or multi-level subdomains into the 32-byte node hashes used by on-chain resolution per EIP-137, exposing every label hash and cumulative node step by step for smart-contract and DApp debugging.',
+        coreFeatures: [
+          'EIP-137 iteration: split on dots and apply node = keccak256(node || keccak256(label)) right to left',
+          'Step table: per-label hashes, cumulative nodes and step count, each independently reproducible',
+          'Name normalization: NFKC, lowercasing and leading/trailing-dot trimming, with explicit errors for blank input and empty labels from consecutive dots',
+          'Root edge case: an empty string correctly yields the 32-byte all-zero node',
+          'Dependency-free Keccak-256: a pure TypeScript BigInt implementation with no new packages and no network calls',
+        ],
+        howToUse: [
+          'Enter a full domain such as foo.eth or sub.foo.eth in the input box',
+          'Review the final 0x node, the label array and the step-by-step table',
+          'Use the copy button to paste the node into contract calls or resolution scripts',
+        ],
+        useCases: [
+          'Checking on-chain node parameters while building ENS resolver contracts or DApps',
+          'Verifying offline namehash output against the official EIP-137 vectors',
+          'Learning the hierarchical ENS hashing process and Keccak-256 usage',
+        ],
+        privacyNote:
+          'All hashing happens locally in the browser using the bundled dependency-free Keccak-256 implementation; domain names are never uploaded.',
+        faqs: [
+          {
+            question: 'How is namehash different from hashing the whole domain with keccak256?',
+            answer:
+              'namehash is a hierarchical iterative hash: each label is hashed separately, then combined right to left with the current node and hashed again. This lets child nodes be derived per level, whereas directly hashing the full domain string produces an unrelated value.',
+          },
+          {
+            question: 'Why does an empty string produce all zeros?',
+            answer:
+              'EIP-137 defines the root node as 32 zero bytes, which is the starting value of the iteration; an empty input denotes the root, so it returns 0x0000…0000.',
+          },
+          {
+            question: 'How are uppercase names or trailing dots handled?',
+            answer:
+              'Input is NFKC-normalized, lowercased and trimmed of leading/trailing dots before splitting, so FOO.ETH and foo.eth. match foo.eth exactly; however empty labels created by consecutive dots are invalid and raise an explicit error.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

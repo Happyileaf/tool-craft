@@ -447,4 +447,5 @@ export const toolLoaders: Record<
   'jsdoc-tsdoc-generator': () => import('./jsdoc-tsdoc-generator'),
   'sdp-parser-generator': () => import('./sdp-parser-generator'),
   'w3c-trace-context-codec': () => import('./w3c-trace-context-codec'),
+  'ens-namehash-calculator': () => import('./ens-namehash-calculator'),
 };
