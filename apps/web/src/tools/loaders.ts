@@ -452,4 +452,5 @@ export const toolLoaders: Record<
   'wheatstone-bridge-calculator': () => import('./wheatstone-bridge-calculator'),
   'image-to-ascii-art': () => import('./image-to-ascii-art'),
   'definite-integral-calculator': () => import('./definite-integral-calculator'),
+  'bayes-theorem-calculator': () => import('./bayes-theorem-calculator'),
 };

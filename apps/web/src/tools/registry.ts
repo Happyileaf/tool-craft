@@ -43259,6 +43259,109 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'bayes-theorem-calculator',
+    name: '贝叶斯定理概率更新计算器',
+    nameEn: 'Bayes Theorem Probability Update Calculator',
+    description:
+      '做可解释的贝叶斯条件概率更新：单假设模式输入先验 P(H)、真阳率 P(E|H) 与假阳率 P(E|¬H)，经全概率公式展开证据 P(E) 并输出后验 P(H|E)、P(H|¬E)、似然比与先验/后验对比；多假设模式对一组互斥假设按联合概率归一化，输出全部后验并做条形对比，直观呈现「基础概率忽略」。所有概率做 [0,1] 与归一化校验，证据为零时给出明确错误。纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Explainable Bayesian conditional-probability updates. Single-hypothesis mode takes a prior P(H), sensitivity P(E|H) and false-positive rate P(E|¬H), expands the evidence P(E) by the law of total probability and reports the posteriors P(H|E) and P(H|¬E), the likelihood ratio and a prior-versus-posterior comparison. Multi-hypothesis mode normalizes joint probabilities across mutually exclusive hypotheses and ranks every posterior with bars, making base-rate neglect visible. All probabilities are validated on [0,1] with clear zero-evidence errors, computed fully locally with no new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/bayes-theorem-calculator',
+    iconName: 'Percent',
+    tags: ['贝叶斯', '条件概率', '后验概率', '全概率公式', '概率更新', '统计推断'],
+    tagsEn: ['Bayes Theorem', 'Conditional Probability', 'Posterior', 'Total Probability', 'Probability Update', 'Statistical Inference'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '贝叶斯定理概率更新计算器是一款纯浏览器工具，把贝叶斯定理 P(H|E)=P(E|H)P(H)/P(E) 的推导过程透明化。单假设模式面向诊断检测、风控分类等二分类场景，自动用全概率公式展开证据概率并给出阳性 / 阴性证据下的两种后验；多假设模式面向多分类与统计学习入门，对互斥且穷尽的假设集合做联合概率归一化，并以条形与表格对比全部后验，帮助理解先验、似然如何共同决定结论。',
+        coreFeatures: [
+          '单假设模式：先验、真阳率、假阳率 → 证据 P(E)、后验 P(H|E) 与 P(H|¬E)、似然比',
+          '全概率公式自动展开 P(E)=P(E|H)P(H)+P(E|¬H)P(¬H)，并展示后验相对先验的变化量',
+          '多假设模式：互斥假设先验与似然 → 联合概率归一化，按后验降序输出并标注最大后验',
+          '先验 / 后验条形对比，直观呈现「基础概率忽略」等直觉偏差',
+          '完整输入校验：概率限定 [0,1]、多假设先验之和必须为 1、证据概率为 0 时给出可定位错误',
+        ],
+        howToUse: [
+          '选择单假设或多假设模式',
+          '单假设：填写先验 P(H)、真阳率 P(E|H)、假阳率 P(E|¬H)，或点击医学检测等示例一键填充',
+          '多假设：为每条假设填写标签、先验与似然，保证先验之和为 100%，可增删假设（2–8 条）',
+          '查看证据概率、各后验、似然比以及先验 / 后验条形对比',
+          '当出现错误提示时，按提示检查越界概率、先验归一化或全零似然',
+        ],
+        useCases: [
+          '医学诊断、欺诈检测、垃圾邮件过滤等场景下解释检测结果的真实概率',
+          '统计与机器学习入门教学，演示先验、似然、证据与后验的关系',
+          'A/B 决策与假设竞赛，比较多个互斥解释在观察证据下的相对可信度',
+        ],
+        privacyNote:
+          '所有概率输入与贝叶斯计算均在浏览器本地完成，不发起网络请求，数据不会离开设备。',
+        faqs: [
+          {
+            question: '为什么检测准确率很高，阳性结果的患病概率却可能很低？',
+            answer:
+              '这就是「基础概率忽略」。当疾病罕见（先验很低）时，即使假阳率不高，大量健康人中的假阳性也会稀释真阳性，使后验 P(H|E) 远低于直觉。工具通过全概率展开把这一过程显式展示出来。',
+          },
+          {
+            question: '多假设模式为什么要求先验之和等于 1？',
+            answer:
+              '多假设贝叶斯更新要求假设集合互斥且穷尽，即所有可能情况的先验概率之和必须为 1。若不归一化，联合概率 P(E|Hᵢ)P(Hᵢ) 除以证据 P(E) 后无法得到合法的后验分布，工具会在偏差超过容差时报错并提示当前先验之和。',
+          },
+          {
+            question: '什么情况下会出现「证据概率为 0」错误？',
+            answer:
+              '当所有假设在当前先验下的似然都为 0 时，全概率公式给出 P(E)=0，此时条件概率 P(H|E) 在数学上无定义。单假设模式下即真阳率与假阳率在先验下使证据不可能发生；需要至少为某个具有正先验的假设设置正似然。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Bayes Theorem Probability Update Calculator is a fully browser-local tool that makes the derivation of P(H|E)=P(E|H)P(H)/P(E) transparent. Single-hypothesis mode serves binary classification tasks such as diagnostic testing and risk scoring, expanding the evidence with the law of total probability and returning posteriors under positive and negative evidence. Multi-hypothesis mode handles multi-class and introductory statistical-learning settings, normalizing joint probabilities over mutually exclusive, exhaustive hypotheses and comparing every posterior with bars and a table so the roles of prior and likelihood are clear.',
+        coreFeatures: [
+          'Single-hypothesis mode: prior, sensitivity and false-positive rate → evidence P(E), posteriors P(H|E) and P(H|¬E), likelihood ratio',
+          'Automatic total-probability expansion P(E)=P(E|H)P(H)+P(E|¬H)P(¬H) with the posterior-vs-prior shift',
+          'Multi-hypothesis mode: priors and likelihoods → normalized joint probabilities, posteriors ranked descending with the maximum flagged',
+          'Prior/posterior bar comparison that exposes base-rate neglect and related intuition gaps',
+          'Full validation: probabilities on [0,1], priors summing to one for multiple hypotheses, and locatable errors when evidence is zero',
+        ],
+        howToUse: [
+          'Choose single-hypothesis or multi-hypothesis mode',
+          'Single mode: enter the prior P(H), sensitivity P(E|H) and false-positive rate P(E|¬H), or load the medical-test example',
+          'Multi mode: fill each hypothesis label, prior and likelihood, keep priors summing to 100%, and add or remove hypotheses (2–8)',
+          'Read the evidence probability, posteriors, likelihood ratio and the prior/posterior bar comparison',
+          'On error, follow the message to fix out-of-range probabilities, prior normalization or all-zero likelihoods',
+        ],
+        useCases: [
+          'Explaining the real probability behind medical, fraud or spam-filter test results',
+          'Teaching introductory statistics and machine learning: prior, likelihood, evidence and posterior',
+          'A/B decisions and hypothesis contests comparing mutually exclusive explanations after observing evidence',
+        ],
+        privacyNote:
+          'All probability inputs and Bayesian computation run locally in the browser with no network requests; data never leaves the device.',
+        faqs: [
+          {
+            question: 'Why can a highly accurate test still yield a low probability of disease after a positive result?',
+            answer:
+              'This is base-rate neglect. When a disease is rare (very low prior), false positives among the many healthy people outweigh true positives even with a low false-positive rate, so the posterior P(H|E) is much lower than intuition suggests. The tool shows this explicitly through the total-probability expansion.',
+          },
+          {
+            question: 'Why must the priors sum to one in multi-hypothesis mode?',
+            answer:
+              'Multi-hypothesis Bayesian updating assumes mutually exclusive and exhaustive hypotheses, so their priors must sum to one. Without normalization, dividing the joint terms P(E|Hᵢ)P(Hᵢ) by the evidence P(E) would not produce a valid posterior distribution; the tool raises an error with the current sum when the deviation exceeds tolerance.',
+          },
+          {
+            question: 'When does the "evidence probability is zero" error occur?',
+            answer:
+              'When every hypothesis has zero likelihood under the current priors, the law of total probability gives P(E)=0 and the conditional P(H|E) is mathematically undefined. In single mode this happens when sensitivity and false-positive rate make the evidence impossible; at least one hypothesis with a positive prior needs a positive likelihood.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
