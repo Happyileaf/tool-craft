@@ -305,7 +305,7 @@
 | 20261112020117 | RAID 磁盘阵列容量与容错规划计算器（RAID 0/1/5/6/10 容量、可用率与故障容忍度） | Web Tool | Exploration | Claimed | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020117.md) |
 | 20261112020118 | 卡诺图（Karnaugh Map）化简器与 SOP/POS 表达式生成（2–4 变量） | Web Tool | Exploration | Claimed | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020118.md) |
 | 20261112020119 | 抛体运动计算器与轨迹可视化（斜抛/平抛/自由落体，含空气阻力可选模型） | Web Tool | Exploration | Pending | 2026-11-12 | | [详情](./idea-details/20261112020119.md) |
-| 20261112020120 | 图片转 ASCII 字符画生成器（灰度/彩色字符映射、可调宽度与对比度，本地导出） | Web Tool | Exploration | Pending | 2026-11-12 | | [详情](./idea-details/20261112020120.md) |
+| 20261112020120 | 图片转 ASCII 字符画生成器（灰度/彩色字符映射、可调宽度与对比度，本地导出） | Web Tool | Exploration | In Progress | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020120.md) |
 | 20261112080434 | Fletcher 校验和计算器（Fletcher-16 / Fletcher-32 / Fletcher-64） | Web Tool | Existing Gap | In Progress | 2026-11-12 | trae-agent | [详情](./idea-details/20261112080434.md) |
 | 20261112140147 | RFC 7239 Forwarded HTTP 头解析与生成器（代理链 for/by/proto/host 编解码） | Web Tool | Exploration | In Progress | 2026-11-12 | 20261112180415 (trae-agent) | [详情](./idea-details/20261112140147.md) |
 | 20261112140148 | RFC 6570 URI Template 展开器（Level 1–4 表达式与变量值编解码） | Web Tool | Exploration | In Progress | 2026-11-12 | 20261112180415 (trae-agent) | [详情](./idea-details/20261112140148.md) |
@@ -385,9 +385,9 @@
 | 20261119020120 | SDP 会话描述协议解析与生成器（RFC 8866，含 offer/answer 字段校验与 WebRTC 兼容性提示） | Web Tool | Existing Gap | In Progress | 2026-11-19 | trae-agent | [详情](./idea-details/20261119020120.md) |
 | 20261119020121 | LEI 全球法人识别编码校验与解析器（ISO 17442，20 位结构拆解与 Luhn mod-25 校验位验证） | Web Tool | External Reference | Claimed | 2026-11-19 | trae-agent | [详情](./idea-details/20261119020121.md) |
 | 20261119020122 | 附息债券到期收益率（YTM）与定价计算器（净价/全价/应计利息/久期，含票息频率与计息惯例） | Web Tool | Existing Gap | Pending | 2026-11-19 | - | [详情](./idea-details/20261119020122.md) |
-| 20261212200248 | W3C Trace Context 编解码器（traceparent / tracestate 请求头生成、解析与校验） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200248.md) |
+| 20261212200248 | W3C Trace Context 编解码器（traceparent / tracestate 请求头生成、解析与校验） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200248.md) |
 | 20261212200249 | EVM CREATE2 合约地址预测器（deployer + salt + initcode → 确定性合约地址） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200249.md) |
-| 20261212200250 | ENS Namehash 计算器（域名 → EIP-137 node 哈希，支持逐级展开与校验） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200250.md) |
-| 20261212200251 | NTC 热敏电阻阻值-温度计算器（Steinhart-Hart 方程与 B 参数模型双向换算） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200251.md) |
-| 20261212200252 | 惠斯通电桥计算器（桥臂电阻平衡条件、未知电阻求解与桥路输出电压） | Web Tool | Existing Gap | Pending | 2026-12-12 | - | [详情](./idea-details/20261212200252.md) |
+| 20261212200250 | ENS Namehash 计算器（域名 → EIP-137 node 哈希，支持逐级展开与校验） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200250.md) |
+| 20261212200251 | NTC 热敏电阻阻值-温度计算器（Steinhart-Hart 方程与 B 参数模型双向换算） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200251.md) |
+| 20261212200252 | 惠斯通电桥计算器（桥臂电阻平衡条件、未知电阻求解与桥路输出电压） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200252.md) |
 

@@ -42642,6 +42642,520 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'w3c-trace-context-codec',
+    name: 'W3C Trace Context 编解码器',
+    nameEn: 'W3C Trace Context Codec',
+    description:
+      '按 W3C Trace Context Level 2 规范在浏览器本地生成、解析与校验 traceparent 与 tracestate 请求头。traceparent 侧以 Web Crypto 随机字节构造 version-trace-id-parent-id-trace-flags 四段结构，解析时逐字段校验段数、十六进制字符集、长度、全零 ID 与保留版本号并给出具体错误原因；tracestate 侧支持有序 key=value 成员的解析、增删排序编辑与拼装，覆盖成员上限 32、键名/值规则、重复键与 512 字符软上限告警。合法输入解析-拼装可逆，零新增依赖、不发起网络请求。',
+    descriptionEn:
+      'Generates, parses and validates traceparent and tracestate headers fully in the browser per the W3C Trace Context Level 2 specification. The traceparent tab builds the four-segment version-trace-id-parent-id-trace-flags header from Web Crypto random bytes and reports field-specific errors for segment count, hex charset, length, all-zero ids and reserved versions; the tracestate tab parses, edits (add/remove/reorder) and rebuilds the ordered key=value member list, enforcing the 32-member cap, key/value rules, duplicate keys and the 512-character soft-limit warning. Valid input round-trips losslessly, with zero new dependencies and no network calls.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/w3c-trace-context-codec',
+    iconName: 'Satellite',
+    tags: ['Trace Context', 'traceparent', 'tracestate', 'W3C', '可观测性', '请求头'],
+    tagsEn: ['Trace Context', 'traceparent', 'tracestate', 'W3C', 'Observability', 'HTTP Header'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01',
+    doc: {
+      zh: {
+        whatIsIt:
+          'W3C Trace Context 编解码器是一款纯浏览器本地运行的分布式追踪调试工具，覆盖 W3C Trace Context Level 2 定义的 traceparent 与 tracestate 两个传播请求头：既能生成合法头字段，也能解析外部传入的头并逐字段定位格式问题，还能可视化编辑 tracestate 成员列表。',
+        coreFeatures: [
+          'traceparent 生成：Web Crypto 安全随机数产出 16 字节 trace-id 与 8 字节 parent-id，保证非全零，sampled 标志可切换',
+          '严格校验：段数、hex 字符集、字段长度、全零非法 ID、保留版本 ff 与未知版本逐条给出错误原因',
+          '字段对照表：解析结果展示 version / trace-id / parent-id / trace-flags 及 sampled 位含义',
+          'tracestate 编辑：有序 key=value 成员增删与拼装，自动校验键名（含 tenant@vendor）、值字符集、重复键与 32 成员上限',
+          '软上限告警：tracestate 超过 512 字符给出传播裁剪建议，合法输入解析-拼装完全可逆',
+          '纯本地运算：零新增依赖、不发起网络请求，敏感追踪 ID 不出浏览器',
+        ],
+        howToUse: [
+          '在「生成」标签点击生成按钮，获得随机 trace-id/parent-id 与完整 traceparent，可一键复制',
+          '在「解析」标签粘贴待校验的 traceparent，逐字段查看合法性与错误原因',
+          '在「tracestate」标签按 key=value 形式增删、排序成员，实时查看拼装结果与告警',
+        ],
+        useCases: [
+          '调试微服务间分布式追踪上下文传播问题，快速判断头字段是否合法',
+          '为 HTTP/gRPC 客户端手工构造合规的 traceparent 请求头',
+          '校验网关或消息中间件透传后的 tracestate 顺序与成员合法性',
+          '学习 W3C Trace Context 规范中字段编码与校验规则',
+        ],
+        privacyNote:
+          '所有随机数生成、解析与校验逻辑均在浏览器本地完成，零新增依赖、不发起任何网络请求，追踪 ID 等敏感数据不会离开设备。',
+        faqs: [
+          {
+            question: 'traceparent 各段分别表示什么？',
+            answer:
+              '四段以连字符分隔：2 位 hex 的版本号（当前固定 00）、32 位 hex 的 trace-id（整条追踪唯一）、16 位 hex 的 parent-id（当前 Span 标识）与 2 位 hex 的 trace-flags（最低位为 sampled 采样标志）。',
+          },
+          {
+            question: '为什么全零的 trace-id 或 parent-id 非法？',
+            answer:
+              '规范将全零值（32 个 0 或 16 个 0）明确定义为无效 ID，用于表示“ID 缺失”的异常状态；解析器遇到全零必须拒绝该头字段，本工具会直接标出具体非法字段。',
+          },
+          {
+            question: 'tracestate 的顺序为什么重要？',
+            answer:
+              'tracestate 是有序列表，越靠左的成员代表越近的服务节点，跨服务传播时新成员应插入头部而非追加；本工具解析时严格保持顺序，编辑结果也按列表顺序拼装。',
+          },
+          {
+            question: '512 字符软上限告警意味着头非法吗？',
+            answer:
+              '不意味着非法。RFC 建议 tracestate 超过 512 字符时传播方应考虑裁剪旧成员，工具仅给出告警；真正的硬错误是成员超过 32 个、键值非法或键重复。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local distributed-tracing debugger for the two propagation headers defined by W3C Trace Context Level 2: it generates compliant traceparent headers, parses incoming headers with field-level error localization, and provides visual editing of tracestate member lists.',
+        coreFeatures: [
+          'traceparent generation: Web Crypto random bytes produce a 16-byte trace-id and 8-byte parent-id, guaranteed non-zero, with a toggleable sampled flag',
+          'Strict validation: segment count, hex charset, field length, all-zero ids, reserved version ff and unknown versions each produce a specific error message',
+          'Field table: parsed version / trace-id / parent-id / trace-flags with the sampled bit explained',
+          'tracestate editing: add/remove ordered key=value members and rebuild the header, validating keys (including tenant@vendor), value charset, duplicate keys and the 32-member cap',
+          'Soft-limit warning: tracestate above 512 characters suggests trimming, while valid input round-trips losslessly',
+          'Fully local: zero new dependencies, no network calls, sensitive trace ids never leave the browser',
+        ],
+        howToUse: [
+          'On the Generate tab, click the generate button to obtain a random trace-id/parent-id and a complete traceparent, ready to copy',
+          'On the Parse tab, paste a traceparent to inspect each field and the exact validation error if any',
+          'On the tracestate tab, add, remove and reorder key=value members and review the rebuilt header and warnings live',
+        ],
+        useCases: [
+          'Debugging context propagation across microservices and deciding whether a header is well-formed',
+          'Hand-crafting compliant traceparent headers for HTTP/gRPC clients',
+          'Checking tracestate ordering and member validity after gateways or messaging middleware',
+          'Learning the field encoding and validation rules of the W3C Trace Context specification',
+        ],
+        privacyNote:
+          'All random generation, parsing and validation runs locally in the browser with zero new dependencies and no network calls; sensitive trace ids never leave the device.',
+        faqs: [
+          {
+            question: 'What do the traceparent segments mean?',
+            answer:
+              'Four hyphen-separated segments: a 2-hex version (currently fixed at 00), a 32-hex trace-id unique to the whole trace, a 16-hex parent-id identifying the current span, and 2-hex trace-flags whose lowest bit is the sampled flag.',
+          },
+          {
+            question: 'Why are all-zero trace-ids or parent-ids invalid?',
+            answer:
+              'The specification defines all-zero values explicitly as invalid ids that signal a missing id; parsers must reject such headers, and this tool flags the exact offending field.',
+          },
+          {
+            question: 'Why does tracestate ordering matter?',
+            answer:
+              'tracestate is an ordered list where leftmost members belong to the closest service nodes; when propagating, new members are prepended rather than appended. The parser preserves order and the editor rebuilds headers in list order.',
+          },
+          {
+            question: 'Does the 512-character soft-limit warning make the header invalid?',
+            answer:
+              'No. The RFC recommends trimming older members above 512 characters, so the tool only warns; hard errors are more than 32 members, invalid keys/values or duplicate keys.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ens-namehash-calculator',
+    name: 'ENS Namehash 计算器',
+    nameEn: 'ENS Namehash Calculator',
+    description:
+      '按 EIP-137 在浏览器本地将域名迭代为 32 字节 namehash node：从右向左对每级标签执行 node = keccak256(node || keccak256(label))，输出 0x 形式最终哈希并展示逐级 label hash 与累计 node 展开表。内置零依赖纯 TS Keccak-256 实现，支持 NFKC 归一化、大小写与首尾点处理，覆盖根域空串全零边界，空标签与连续点等非法输入明确报错，EIP-137 官方向量可逐字节复核。',
+    descriptionEn:
+      'Turns domain names into 32-byte EIP-137 namehash nodes entirely in the browser: labels are processed right to left with node = keccak256(node || keccak256(label)), producing the final 0x-prefixed hash alongside a step-by-step table of per-label hashes and cumulative nodes. It ships a dependency-free pure-TypeScript Keccak-256 implementation, applies NFKC normalization plus case and leading/trailing-dot handling, covers the all-zero root-node edge case, reports empty labels and consecutive dots as explicit errors, and matches the official EIP-137 test vectors byte for byte.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ens-namehash-calculator',
+    iconName: 'Hash',
+    tags: ['ENS', 'Namehash', 'EIP-137', 'Keccak-256', '以太坊', '域名'],
+    tagsEn: ['ENS', 'Namehash', 'EIP-137', 'Keccak-256', 'Ethereum', 'Domain'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'foo.eth',
+    doc: {
+      zh: {
+        whatIsIt:
+          'ENS Namehash 计算器是一款纯浏览器本地运行的以太坊域名服务辅助工具，按 EIP-137 把可读域名（如 vitalik.eth 或多级子域）确定性地转换为链上解析使用的 32 字节 node 哈希，并把每一级标签的 label hash 与累计 node 逐步展开，方便合约与 DApp 开发调试。',
+        coreFeatures: [
+          'EIP-137 迭代算法：按点拆标签、从右向左执行 node = keccak256(node || keccak256(label))',
+          '逐级展开表：展示每个标签的 label hash、累计 node 与处理步骤，可独立复算',
+          '名称规范化：NFKC 归一化、小写转换、首尾点裁剪，空白与连续点/空标签明确报错',
+          '根域边界：空字符串正确输出 32 字节全零 node',
+          '零依赖 Keccak-256：工具内纯 TS BigInt 实现，不引入任何新依赖、不发起网络请求',
+        ],
+        howToUse: [
+          '在输入框填写完整域名，例如 foo.eth 或 sub.foo.eth',
+          '查看输出区的最终 0x node、标签数组与逐级展开表',
+          '使用复制按钮获取 node，填入合约调用或解析脚本',
+        ],
+        useCases: [
+          '开发 ENS 解析合约或 DApp 时核对链上 node 参数',
+          '验证离线构造的 namehash 与官方 EIP-137 向量是否一致',
+          '学习 ENS 名称哈希的逐级迭代过程与 Keccak-256 用法',
+        ],
+        privacyNote:
+          '全部哈希计算在浏览器本地完成，使用工具自带的零依赖 Keccak-256 实现，域名不会上传到任何服务器。',
+        faqs: [
+          {
+            question: 'namehash 和 keccak256 直接哈希域名有什么区别？',
+            answer:
+              'namehash 是分层迭代哈希：先对每个标签单独 keccak256，再从右向左把标签哈希与当前 node 拼接后再次 keccak256；因此它支持按层级推导子域 node，而对整个域名字符串直接 keccak256 得到的是完全不同的值。',
+          },
+          {
+            question: '为什么空字符串的结果是全零？',
+            answer:
+              'EIP-137 定义根域（root）的 node 为 32 字节全零，它是逐级迭代的初始值；空输入即代表根域，因此输出 0x0000…0000。',
+          },
+          {
+            question: '大写域名或带尾点的输入会被如何处理？',
+            answer:
+              '工具先做 NFKC 归一化、转小写并裁剪首尾点，再拆分标签，所以 FOO.ETH 与 foo.eth. 会得到与 foo.eth 完全相同的 node；但连续点产生的空标签属于非法名称，会直接报错。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local Ethereum Name Service helper that converts human-readable names such as vitalik.eth or multi-level subdomains into the 32-byte node hashes used by on-chain resolution per EIP-137, exposing every label hash and cumulative node step by step for smart-contract and DApp debugging.',
+        coreFeatures: [
+          'EIP-137 iteration: split on dots and apply node = keccak256(node || keccak256(label)) right to left',
+          'Step table: per-label hashes, cumulative nodes and step count, each independently reproducible',
+          'Name normalization: NFKC, lowercasing and leading/trailing-dot trimming, with explicit errors for blank input and empty labels from consecutive dots',
+          'Root edge case: an empty string correctly yields the 32-byte all-zero node',
+          'Dependency-free Keccak-256: a pure TypeScript BigInt implementation with no new packages and no network calls',
+        ],
+        howToUse: [
+          'Enter a full domain such as foo.eth or sub.foo.eth in the input box',
+          'Review the final 0x node, the label array and the step-by-step table',
+          'Use the copy button to paste the node into contract calls or resolution scripts',
+        ],
+        useCases: [
+          'Checking on-chain node parameters while building ENS resolver contracts or DApps',
+          'Verifying offline namehash output against the official EIP-137 vectors',
+          'Learning the hierarchical ENS hashing process and Keccak-256 usage',
+        ],
+        privacyNote:
+          'All hashing happens locally in the browser using the bundled dependency-free Keccak-256 implementation; domain names are never uploaded.',
+        faqs: [
+          {
+            question: 'How is namehash different from hashing the whole domain with keccak256?',
+            answer:
+              'namehash is a hierarchical iterative hash: each label is hashed separately, then combined right to left with the current node and hashed again. This lets child nodes be derived per level, whereas directly hashing the full domain string produces an unrelated value.',
+          },
+          {
+            question: 'Why does an empty string produce all zeros?',
+            answer:
+              'EIP-137 defines the root node as 32 zero bytes, which is the starting value of the iteration; an empty input denotes the root, so it returns 0x0000…0000.',
+          },
+          {
+            question: 'How are uppercase names or trailing dots handled?',
+            answer:
+              'Input is NFKC-normalized, lowercased and trimmed of leading/trailing dots before splitting, so FOO.ETH and foo.eth. match foo.eth exactly; however empty labels created by consecutive dots are invalid and raise an explicit error.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ntc-thermistor-calculator',
+    name: 'NTC 热敏电阻阻值-温度计算器',
+    nameEn: 'NTC Thermistor Calculator',
+    description:
+      '在浏览器本地完成 NTC 热敏电阻阻值与温度的双向换算：支持 B 参数模型与 Steinhart-Hart 方程两种模型，可由三点标定值高斯消元拟合 A/B/C 系数，并能从分压电路实测电压反推电阻与温度，附 R-T 对照表。纯数值计算、零新增依赖，固定向量可复算验收。',
+    descriptionEn:
+      'Performs bidirectional NTC thermistor resistance-temperature conversion fully in the browser: it supports both the B-parameter model and the Steinhart-Hart equation, fits A/B/C coefficients from three calibration points via Gaussian elimination, derives resistance and temperature from measured divider voltages, and includes an R-T lookup table. Pure numeric computation with zero new dependencies and reproducible fixed-vector tests.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/ntc-thermistor-calculator',
+    iconName: 'Gauge',
+    tags: ['NTC', '热敏电阻', 'Steinhart-Hart', 'B 参数', '分压电路', '嵌入式'],
+    tagsEn: ['NTC', 'Thermistor', 'Steinhart-Hart', 'B-parameter', 'Voltage Divider', 'Embedded'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '10000',
+    doc: {
+      zh: {
+        whatIsIt:
+          'NTC 热敏电阻阻值-温度计算器面向硬件与嵌入式工程师，把数据手册里的 B 参数或 Steinhart-Hart 系数变成可交互的双向换算工具，并支持从分压采样电压反推被测温度，全程在浏览器本地完成。',
+        coreFeatures: [
+          '双模型支持：B 参数方程与三阶 Steinhart-Hart 方程可切换，阻值→温度、温度→阻值双向求解',
+          '系数拟合：输入三个标定点（温度与阻值）经高斯消元自动求解 Steinhart-Hart 的 A/B/C 系数',
+          '分压反推：给定上拉电阻、激励电压与 ADC 实测电压，反算热敏电阻阻值并换算温度',
+          'R-T 对照表：按自定义区间与步长生成阻值-温度序列，便于固件查表',
+          '纯本地数值计算：零新增依赖、不发起网络请求',
+        ],
+        howToUse: [
+          '选择计算模型（B 参数或 Steinhart-Hart）与换算方向',
+          '填写模型参数与已知阻值或温度，实时查看换算结果',
+          '需要分压场景时切到分压模式，填写上拉电阻、激励与实测电压',
+        ],
+        useCases: [
+          '固件中 NTC 采样值到温度的换算逻辑设计与验证',
+          '根据数据手册三点标定数据拟合 Steinhart-Hart 系数',
+          '生成 R-T 查找表写入嵌入式程序存储空间',
+        ],
+        privacyNote:
+          '所有参数与计算均在浏览器本地完成，不涉及任何网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'B 参数模型和 Steinhart-Hart 模型怎么选？',
+            answer:
+              'B 参数模型只需要标称阻值 R0、标称温度 T0 与 B 值，适合窄温区快速估算；Steinhart-Hart 用三个系数描述非线性，宽温区精度更高，可用三个标定点拟合得到。',
+          },
+          {
+            question: '为什么分压反推需要上拉电阻和激励电压？',
+            answer:
+              'MCU 的 ADC 只能测电压，NTC 与固定上拉电阻组成分压网络后，实测电压与激励电压之比唯一确定 NTC 当前阻值，再代入温度模型即可得到温度。',
+          },
+          {
+            question: '拟合 Steinhart-Hart 系数时报错是什么原因？',
+            answer:
+              '三个标定点必须温度互不相同且阻值为正，否则方程组矩阵奇异无法消元；请核对数据手册标定点，避免重复温度或零/负阻值。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'An NTC thermistor workbench for hardware and embedded engineers that turns datasheet B-parameters or Steinhart-Hart coefficients into an interactive bidirectional calculator, including temperature recovery from voltage-divider samples, entirely in the browser.',
+        coreFeatures: [
+          'Two models: switch between the B-parameter equation and the cubic Steinhart-Hart equation, solving both resistance-to-temperature and temperature-to-resistance',
+          'Coefficient fitting: derive Steinhart-Hart A/B/C coefficients from three calibration points via Gaussian elimination',
+          'Divider inversion: recover thermistor resistance and temperature from the pull-up resistor, excitation voltage and measured ADC voltage',
+          'R-T table: generate resistance-temperature series over a custom range and step for firmware lookup tables',
+          'Fully local numeric computation with zero new dependencies and no network calls',
+        ],
+        howToUse: [
+          'Choose a model (B-parameter or Steinhart-Hart) and the conversion direction',
+          'Fill in the model parameters and the known resistance or temperature to see live results',
+          'Switch to divider mode for sampling scenarios and enter the pull-up resistor, excitation and measured voltages',
+        ],
+        useCases: [
+          'Designing and validating NTC sample-to-temperature logic in firmware',
+          'Fitting Steinhart-Hart coefficients from three datasheet calibration points',
+          'Generating R-T lookup tables for embedded program memory',
+        ],
+        privacyNote:
+          'All parameters and calculations stay local in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'When should I use the B-parameter model instead of Steinhart-Hart?',
+            answer:
+              'The B-parameter model only needs R0, T0 and B and is good for quick estimates over a narrow range; Steinhart-Hart uses three coefficients for better wide-range accuracy and can be fitted from three calibration points.',
+          },
+          {
+            question: 'Why does divider inversion need the pull-up resistor and excitation voltage?',
+            answer:
+              'An MCU ADC measures voltage only. The NTC and fixed pull-up form a divider, so the ratio of measured to excitation voltage uniquely determines the NTC resistance, which is then fed into the temperature model.',
+          },
+          {
+            question: 'What causes an error when fitting Steinhart-Hart coefficients?',
+            answer:
+              'The three calibration points must have distinct temperatures and positive resistances, otherwise the matrix is singular and elimination fails. Check the datasheet points for duplicate temperatures or zero/negative resistances.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'wheatstone-bridge-calculator',
+    name: '惠斯通电桥计算器',
+    nameEn: 'Wheatstone Bridge Calculator',
+    description:
+      '在浏览器本地分析四臂惠斯通电桥：按 R1·R4 = R2·R3 平衡条件判断桥路状态、计算两中点差分输出电压，支持留空未知臂 R4 自动求解，并提供单臂微变（应变片）输出对照表与内联拓扑图。电阻输入支持 k/M/Ω 后缀，纯公式计算、零新增依赖。',
+    descriptionEn:
+      'Analyzes a four-arm Wheatstone bridge fully in the browser: it applies the R1·R4 = R2·R3 balance condition, computes the differential midpoint output voltage, solves an unknown R4 arm when left blank, and provides a single-arm small-change (strain-gauge) output table alongside an inline topology diagram. Resistance inputs accept k/M/Ω suffixes; pure formula calculation with zero new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/wheatstone-bridge-calculator',
+    iconName: 'FlaskConical',
+    tags: ['惠斯通电桥', '应变片', '电阻测量', '差分电压', '传感器', '嵌入式'],
+    tagsEn: ['Wheatstone Bridge', 'Strain Gauge', 'Resistance', 'Differential Voltage', 'Sensor', 'Embedded'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1000',
+    doc: {
+      zh: {
+        whatIsIt:
+          '惠斯通电桥计算器面向传感器与测量电路设计，按经典四臂拓扑计算平衡条件、差分输出与未知电阻，并给出应变片场景下单臂微小变化的线性化输出对照，全部在浏览器本地完成。',
+        coreFeatures: [
+          '平衡判定：按 R1·R4 = R2·R3 判断电桥是否平衡并给出偏差量',
+          '差分输出：计算左右支路中点电位 VA、VD 与桥路输出 Vout = VA − VD',
+          '未知臂求解：R4 留空时按平衡条件自动反算未知电阻',
+          '微变分析：单臂按 0.1%–10% 变化时的理想输出与线性近似对照表',
+          '友好输入：电阻支持 k/M/Ω 后缀解析，内联 SVG 拓扑图，零新增依赖',
+        ],
+        howToUse: [
+          '按拓扑图填写四个桥臂电阻，求解未知臂时将 R4 留空',
+          '填写激励电压后查看中点电位、差分输出与平衡状态',
+          '在微变对照表中查看应变片小信号输出与线性误差',
+        ],
+        useCases: [
+          '应变片、压力传感器电桥调理电路的参数设计',
+          '实验课或量产工装中由三臂已知电阻推算未知电阻',
+          '评估单臂小应变下电桥输出线性度与 ADC 采样量程',
+        ],
+        privacyNote:
+          '全部计算基于浏览器本地公式运算，不发起网络请求，电路参数不会离开设备。',
+        faqs: [
+          {
+            question: '电桥平衡的条件是什么？',
+            answer:
+              '对臂电阻乘积相等，即 R1·R4 = R2·R3；此时两个中点电位相同，差分输出 Vout 为零。',
+          },
+          {
+            question: '为什么微变对照表中线性近似和精确值有偏差？',
+            answer:
+              '线性近似假设电阻变化量远小于基值，忽略了分母中的二次项；变化分数越大（如超过 5%）非线性误差越明显，表中同时给出精确分压结果用于对比。',
+          },
+          {
+            question: '可以直接输入 10k、2.2M 这样的阻值吗？',
+            answer:
+              '可以。电阻输入框支持 k、M 与 Ω 后缀（大小写均可），工具会自动换算为欧姆；无法解析或非正值会给出明确错误提示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A Wheatstone bridge workbench for sensor and measurement-circuit design that computes the balance condition, differential output and unknown resistance of the classic four-arm topology, plus linearized single-arm output for strain-gauge scenarios, entirely in the browser.',
+        coreFeatures: [
+          'Balance check: apply R1·R4 = R2·R3 and report the balance state and deviation',
+          'Differential output: compute midpoint potentials VA and VD and the bridge output Vout = VA − VD',
+          'Unknown-arm solve: leave R4 blank to derive it automatically from the balance condition',
+          'Small-change analysis: ideal output versus linear approximation for single-arm changes from 0.1% to 10%',
+          'Friendly input: resistance fields parse k/M/Ω suffixes, with an inline SVG topology diagram and zero new dependencies',
+        ],
+        howToUse: [
+          'Fill the four arm resistors according to the topology diagram; leave R4 blank to solve an unknown arm',
+          'Enter the excitation voltage to review the midpoint potentials, differential output and balance state',
+          'Use the small-change table to inspect strain-gauge small-signal output and linearity error',
+        ],
+        useCases: [
+          'Designing signal-conditioning circuits for strain-gauge and pressure-sensor bridges',
+          'Deriving an unknown resistance from three known arms in labs or production fixtures',
+          'Estimating bridge output linearity and ADC range under small single-arm strain',
+        ],
+        privacyNote:
+          'Everything is computed locally from in-browser formulas with no network calls; circuit parameters never leave the device.',
+        faqs: [
+          {
+            question: 'What is the bridge balance condition?',
+            answer:
+              'Equal products of opposite arms: R1·R4 = R2·R3. The two midpoint potentials are then equal and the differential output Vout is zero.',
+          },
+          {
+            question: 'Why do the linear approximation and exact values in the small-change table differ?',
+            answer:
+              'The linear approximation assumes the resistance change is far smaller than the base value and ignores quadratic terms in the denominator. Above roughly 5% change the non-linear error grows, so the table also shows the exact divider result.',
+          },
+          {
+            question: 'Can I type resistances such as 10k or 2.2M directly?',
+            answer:
+              'Yes. Resistance fields accept k, M and Ω suffixes (case-insensitive) and convert them to ohms; unparseable or non-positive values produce a clear error message.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'image-to-ascii-art',
+    name: '图片转 ASCII 字符画生成器',
+    nameEn: 'Image to ASCII Art Generator',
+    description:
+      '在浏览器本地把图片按亮度映射为字符梯度画：Canvas 解码后盒式降采样到目标列数，Rec.601 亮度经亮度/对比度/反相调节映射到可选 10 或 70 字符梯度，支持字符长宽比补偿、单色文本与彩色 HTML 两种预览，可复制或导出 .txt。图片全程不出设备，零新增依赖。',
+    descriptionEn:
+      'Converts images into ASCII gradient art entirely in the browser: after Canvas decoding it box-downsamples to the target column count, maps Rec.601 luminance through brightness/contrast/inversion adjustments onto a choice of 10- or 70-character ramps, compensates for character aspect ratio, and offers monochrome text or colorized HTML previews with copy and .txt export. Images never leave the device and no new dependencies are added.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/image-to-ascii-art',
+    iconName: 'Image',
+    tags: ['ASCII', '字符画', '图片处理', '灰度', 'Canvas', '本地导出'],
+    tagsEn: ['ASCII', 'ASCII Art', 'Image', 'Grayscale', 'Canvas', 'Local Export'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '图片转 ASCII 字符画生成器把任意 PNG/JPEG/WebP/GIF 图片在浏览器本地转换为由明暗字符组成的文本艺术图，像素到字符的映射抽为纯函数，支持宽度、长宽比补偿、色调调节与彩色预览，适合终端展示、文档插图与趣味创作。',
+        coreFeatures: [
+          '本地解码：拖拽或选择图片后经 Canvas 读取像素，不上传任何服务器',
+          '盒式降采样：按目标列数聚合源像素并以 Rec.601 权重计算亮度，透明像素按白底合成',
+          '可调映射：20–240 列宽度、字符长宽比补偿、亮度/对比度滑块与明暗反相',
+          '双梯度与双预览：标准 10 字符或精细 70 字符梯度，单色文本与按字符着色的彩色 HTML',
+          '一键复制与导出 .txt，零新增依赖、断网可用',
+        ],
+        howToUse: [
+          '拖拽或点击上传 PNG / JPEG / WebP / GIF 图片',
+          '调整输出列数、长宽比补偿、亮度对比度与字符梯度',
+          '在单色文本与彩色 HTML 预览间切换，满意后复制或导出 .txt',
+        ],
+        useCases: [
+          '为终端启动画面、README 或命令行工具制作字符画资源',
+          '在无图形环境下用文本快速预览图像轮廓',
+          '教学演示数字图像的采样、灰度化与量化过程',
+        ],
+        privacyNote:
+          '图片仅在浏览器内存中经 Canvas 解码与降采样，不会上传或持久化到任何服务器，关闭页面即释放。',
+        faqs: [
+          {
+            question: '为什么输出的字符画看起来被拉长或压扁？',
+            answer:
+              '终端字符的行高通常大于字宽，直接按像素映射会导致纵向拉伸；工具提供 0.45–0.55 的字符长宽比补偿系数，按行数折算后比例更接近原图。',
+          },
+          {
+            question: '透明背景的 PNG 会怎么处理？',
+            answer:
+              '透明像素先与白色背景按 alpha 合成再计算亮度，避免透明区域被误判为纯黑；半透明边缘因此呈现自然的灰度过渡。',
+          },
+          {
+            question: '彩色 HTML 模式和单色文本有什么区别？',
+            answer:
+              '单色模式只输出纯文本字符，可直接粘贴到终端或 .txt；彩色模式在每个字符上叠加降采样后的平均 RGB，生成可注入网页的 HTML（已做转义），适合页面展示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'An in-browser generator that turns any PNG/JPEG/WebP/GIF image into text art built from light-and-dark characters. The pixel-to-character mapping is isolated as pure functions, with adjustable width, aspect-ratio compensation, tone controls and color preview, ideal for terminal art, documentation illustrations and creative projects.',
+        coreFeatures: [
+          'Local decoding: drag or pick an image and read pixels via Canvas without uploading anything',
+          'Box downsampling: aggregate source pixels to the target column count and compute Rec.601 luminance, compositing transparent pixels over white',
+          'Adjustable mapping: 20–240 columns, character aspect-ratio compensation, brightness/contrast sliders and inversion',
+          'Two ramps and previews: a standard 10-character or detailed 70-character ramp, with monochrome text and per-character colorized HTML',
+          'One-click copy and .txt export, zero new dependencies and fully offline operation',
+        ],
+        howToUse: [
+          'Drag or select a PNG / JPEG / WebP / GIF image',
+          'Adjust output columns, aspect-ratio compensation, brightness, contrast and the character ramp',
+          'Switch between monochrome text and colorized HTML preview, then copy or export .txt',
+        ],
+        useCases: [
+          'Creating ASCII assets for terminal splash screens, READMEs and CLI tools',
+          'Previewing image outlines as text in graphics-free environments',
+          'Teaching sampling, grayscale conversion and quantization in digital imaging',
+        ],
+        privacyNote:
+          'Images are decoded and downsampled only in browser memory via Canvas, never uploaded or persisted to a server, and are released when the page closes.',
+        faqs: [
+          {
+            question: 'Why does the ASCII output look stretched or squashed?',
+            answer:
+              'Terminal line height usually exceeds character width, so naive pixel mapping stretches the image vertically. The tool offers a 0.45–0.55 character aspect-ratio factor that adjusts row count to keep proportions close to the original.',
+          },
+          {
+            question: 'How are transparent PNG backgrounds handled?',
+            answer:
+              'Transparent pixels are alpha-composited over a white background before luminance calculation, so transparent areas are not mistaken for pure black and semi-transparent edges get natural gray transitions.',
+          },
+          {
+            question: 'What is the difference between colorized HTML and monochrome mode?',
+            answer:
+              'Monochrome mode emits plain text ready for terminals or .txt files; color mode adds the downsampled average RGB to each character and produces escaped HTML suitable for web pages.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
