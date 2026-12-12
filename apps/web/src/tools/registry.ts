@@ -42342,6 +42342,106 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'problem-details-generator',
+    name: 'RFC 7807 Problem Details 生成解析器',
+    nameEn: 'RFC 7807 Problem Details Generator',
+    description:
+      '在 application/problem+json 与结构化错误对象之间双向转换：填写 type、title、status、detail、instance 与任意扩展字段即可生成合法 JSON 并给出响应头建议，或粘贴现有 Problem Details 做字段类型、状态码范围与扩展成员名校验，拆解标准成员与扩展字段，全部在浏览器本地完成。',
+    descriptionEn:
+      'Convert between application/problem+json and structured error objects: fill in type, title, status, detail, instance and arbitrary extension members to generate valid JSON with a suggested response header, or paste an existing Problem Details document to validate member types, status-code range and extension names, splitting standard members from extensions—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/problem-details-generator',
+    iconName: 'Bug',
+    tags: ['RFC 7807', 'Problem Details', 'HTTP 错误', 'API', 'JSON'],
+    tagsEn: ['RFC 7807', 'Problem Details', 'HTTP Errors', 'API', 'JSON'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'RFC 7807 Problem Details 生成解析器面向 REST API 的标准化错误响应，定义了 application/problem+json 媒体类型，用 type（问题类型 URI，缺省 about:blank）、title（问题摘要）、status（HTTP 状态码）、detail（本次具体解释）、instance（具体资源 URI）五个标准成员，加上任意自定义扩展成员来描述一次 HTTP 错误。工具支持按字段生成合法 JSON、给出 Content-Type 响应头建议，以及解析与校验既有 Problem Details 文档（含保留成员类型、100–599 状态码范围与扩展成员名合法性），帮助后端与联调人员统一错误报文格式。',
+        coreFeatures: [
+          '双向转换：表单生成 problem+json，或粘贴 JSON 解析为标准成员与扩展字段',
+          '规范校验：校验 URI 形态、status 必须为 100–599 整数、字符串成员类型',
+          '扩展管理：扩展字段以 JSON 对象录入，拒绝占用保留成员名或非法成员名',
+          '响应头建议：自动给出 Content-Type: application/problem+json; charset=utf-8',
+          '常用状态码快捷填充与逐字段错误诊断，结果一键复制',
+        ],
+        howToUse: [
+          '在「生成」标签填写 title、status 等字段，扩展字段以 JSON 对象方式可选录入',
+          '查看实时输出的 JSON 与顶部字段诊断，修正后点击复制并配合建议的响应头返回',
+          '切换到「解析」标签粘贴既有 Problem Details，核对标准成员与扩展字段拆解',
+        ],
+        useCases: [
+          '后端服务统一 4xx / 5xx 错误响应结构，避免自定义错误格式碎片化',
+          '前后端联调时快速构造或核对 application/problem+json 报文',
+          '为 OpenAPI 文档中的错误响应生成可复用的真实样例',
+        ],
+        privacyNote:
+          '所有错误对象与 JSON 仅在浏览器内存中做确定性组装、解析与校验，刷新即消失，不上传或存储任何数据。',
+        faqs: [
+          {
+            question: 'Problem Details 和普通 JSON 错误体有什么区别？',
+            answer:
+              'RFC 7807 规定了标准媒体类型 application/problem+json 与一组语义明确的保留成员（type/title/status/detail/instance），使错误可被机器统一识别，同时允许通过扩展成员携带业务数据；普通自定义 JSON 错误体缺少跨系统的一致约定。',
+          },
+          {
+            question: 'type 留空时为什么是 about:blank？',
+            answer:
+              'RFC 7807 规定当问题没有专属类型 URI 时使用 about:blank，此时 title 应当与 HTTP 状态码的标准原因短语一致，工具在 type 留空时自动填入该缺省值。',
+          },
+          {
+            question: '扩展字段有什么命名限制？',
+            answer:
+              '扩展成员不能使用 type、title、status、detail、instance 这五个保留名，成员名须以字母或下划线开头，仅含字母、数字、下划线与连字符，否则工具会报错提示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RFC 7807 Problem Details Generator targets standardized REST API error responses and the application/problem+json media type. It describes an HTTP error with five standard members—type (a problem-type URI, defaulting to about:blank), title, status, detail and instance—plus arbitrary custom extension members. The tool builds valid JSON from a form with a suggested Content-Type header, or parses and validates an existing document (reserved member types, the 100–599 status-code range and legal extension names), helping backend and integration teams keep error payloads consistent.',
+        coreFeatures: [
+          'Bidirectional: form-to-problem+json generation or JSON parsing into standard and extension members',
+          'Spec validation: URI shape, integer status within 100–599, and string member types',
+          'Extension handling: extensions entered as a JSON object; reserved or illegal names are rejected',
+          'Header advice: Content-Type: application/problem+json; charset=utf-8 is suggested automatically',
+          'Common status-code presets, field-level diagnostics and one-click copy',
+        ],
+        howToUse: [
+          'In the Generate tab fill in title, status and other fields, optionally adding extensions as a JSON object',
+          'Review the live JSON and field diagnostics, fix issues, then copy and return it with the suggested header',
+          'Switch to the Parse tab to paste an existing Problem Details and inspect the standard and extension breakdown',
+        ],
+        useCases: [
+          'Standardizing 4xx/5xx error responses across backend services instead of ad-hoc formats',
+          'Quickly building or checking application/problem+json payloads during front-to-back integration',
+          'Producing realistic reusable samples for error responses in OpenAPI documentation',
+        ],
+        privacyNote:
+          'Every error object and JSON document is assembled, parsed and validated deterministically in browser memory and vanishes on refresh; no data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'How does Problem Details differ from an ordinary JSON error body?',
+            answer:
+              'RFC 7807 defines a standard media type, application/problem+json, and a set of well-defined reserved members (type/title/status/detail/instance) so errors can be interpreted uniformly across systems, while extension members carry business data; bespoke JSON error bodies lack such a shared convention.',
+          },
+          {
+            question: 'Why is an empty type represented as about:blank?',
+            answer:
+              'RFC 7807 mandates about:blank when a problem has no dedicated type URI, in which case title should match the standard reason phrase of the HTTP status code; the tool fills this default automatically when type is left empty.',
+          },
+          {
+            question: 'What naming limits apply to extension fields?',
+            answer:
+            'Extension members must not reuse the reserved names type, title, status, detail or instance, and member names must start with a letter or underscore and contain only letters, digits, underscores and hyphens, otherwise the tool reports an error.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

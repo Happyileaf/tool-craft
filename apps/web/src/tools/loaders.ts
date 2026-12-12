@@ -443,4 +443,5 @@ export const toolLoaders: Record<
   'universal-links-generator': () => import('./universal-links-generator'),
   'lei-validator': () => import('./lei-validator'),
   'erlang-c-calculator': () => import('./erlang-c-calculator'),
+  'problem-details-generator': () => import('./problem-details-generator'),
 };
