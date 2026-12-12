@@ -448,4 +448,5 @@ export const toolLoaders: Record<
   'sdp-parser-generator': () => import('./sdp-parser-generator'),
   'w3c-trace-context-codec': () => import('./w3c-trace-context-codec'),
   'ens-namehash-calculator': () => import('./ens-namehash-calculator'),
+  'ntc-thermistor-calculator': () => import('./ntc-thermistor-calculator'),
 };

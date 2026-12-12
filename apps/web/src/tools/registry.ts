@@ -42857,6 +42857,106 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'ntc-thermistor-calculator',
+    name: 'NTC 热敏电阻阻值-温度计算器',
+    nameEn: 'NTC Thermistor Calculator',
+    description:
+      '在浏览器本地完成 NTC 热敏电阻阻值与温度的双向换算：支持 B 参数模型与 Steinhart-Hart 方程两种模型，可由三点标定值高斯消元拟合 A/B/C 系数，并能从分压电路实测电压反推电阻与温度，附 R-T 对照表。纯数值计算、零新增依赖，固定向量可复算验收。',
+    descriptionEn:
+      'Performs bidirectional NTC thermistor resistance-temperature conversion fully in the browser: it supports both the B-parameter model and the Steinhart-Hart equation, fits A/B/C coefficients from three calibration points via Gaussian elimination, derives resistance and temperature from measured divider voltages, and includes an R-T lookup table. Pure numeric computation with zero new dependencies and reproducible fixed-vector tests.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/ntc-thermistor-calculator',
+    iconName: 'Gauge',
+    tags: ['NTC', '热敏电阻', 'Steinhart-Hart', 'B 参数', '分压电路', '嵌入式'],
+    tagsEn: ['NTC', 'Thermistor', 'Steinhart-Hart', 'B-parameter', 'Voltage Divider', 'Embedded'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '10000',
+    doc: {
+      zh: {
+        whatIsIt:
+          'NTC 热敏电阻阻值-温度计算器面向硬件与嵌入式工程师，把数据手册里的 B 参数或 Steinhart-Hart 系数变成可交互的双向换算工具，并支持从分压采样电压反推被测温度，全程在浏览器本地完成。',
+        coreFeatures: [
+          '双模型支持：B 参数方程与三阶 Steinhart-Hart 方程可切换，阻值→温度、温度→阻值双向求解',
+          '系数拟合：输入三个标定点（温度与阻值）经高斯消元自动求解 Steinhart-Hart 的 A/B/C 系数',
+          '分压反推：给定上拉电阻、激励电压与 ADC 实测电压，反算热敏电阻阻值并换算温度',
+          'R-T 对照表：按自定义区间与步长生成阻值-温度序列，便于固件查表',
+          '纯本地数值计算：零新增依赖、不发起网络请求',
+        ],
+        howToUse: [
+          '选择计算模型（B 参数或 Steinhart-Hart）与换算方向',
+          '填写模型参数与已知阻值或温度，实时查看换算结果',
+          '需要分压场景时切到分压模式，填写上拉电阻、激励与实测电压',
+        ],
+        useCases: [
+          '固件中 NTC 采样值到温度的换算逻辑设计与验证',
+          '根据数据手册三点标定数据拟合 Steinhart-Hart 系数',
+          '生成 R-T 查找表写入嵌入式程序存储空间',
+        ],
+        privacyNote:
+          '所有参数与计算均在浏览器本地完成，不涉及任何网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'B 参数模型和 Steinhart-Hart 模型怎么选？',
+            answer:
+              'B 参数模型只需要标称阻值 R0、标称温度 T0 与 B 值，适合窄温区快速估算；Steinhart-Hart 用三个系数描述非线性，宽温区精度更高，可用三个标定点拟合得到。',
+          },
+          {
+            question: '为什么分压反推需要上拉电阻和激励电压？',
+            answer:
+              'MCU 的 ADC 只能测电压，NTC 与固定上拉电阻组成分压网络后，实测电压与激励电压之比唯一确定 NTC 当前阻值，再代入温度模型即可得到温度。',
+          },
+          {
+            question: '拟合 Steinhart-Hart 系数时报错是什么原因？',
+            answer:
+              '三个标定点必须温度互不相同且阻值为正，否则方程组矩阵奇异无法消元；请核对数据手册标定点，避免重复温度或零/负阻值。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'An NTC thermistor workbench for hardware and embedded engineers that turns datasheet B-parameters or Steinhart-Hart coefficients into an interactive bidirectional calculator, including temperature recovery from voltage-divider samples, entirely in the browser.',
+        coreFeatures: [
+          'Two models: switch between the B-parameter equation and the cubic Steinhart-Hart equation, solving both resistance-to-temperature and temperature-to-resistance',
+          'Coefficient fitting: derive Steinhart-Hart A/B/C coefficients from three calibration points via Gaussian elimination',
+          'Divider inversion: recover thermistor resistance and temperature from the pull-up resistor, excitation voltage and measured ADC voltage',
+          'R-T table: generate resistance-temperature series over a custom range and step for firmware lookup tables',
+          'Fully local numeric computation with zero new dependencies and no network calls',
+        ],
+        howToUse: [
+          'Choose a model (B-parameter or Steinhart-Hart) and the conversion direction',
+          'Fill in the model parameters and the known resistance or temperature to see live results',
+          'Switch to divider mode for sampling scenarios and enter the pull-up resistor, excitation and measured voltages',
+        ],
+        useCases: [
+          'Designing and validating NTC sample-to-temperature logic in firmware',
+          'Fitting Steinhart-Hart coefficients from three datasheet calibration points',
+          'Generating R-T lookup tables for embedded program memory',
+        ],
+        privacyNote:
+          'All parameters and calculations stay local in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'When should I use the B-parameter model instead of Steinhart-Hart?',
+            answer:
+              'The B-parameter model only needs R0, T0 and B and is good for quick estimates over a narrow range; Steinhart-Hart uses three coefficients for better wide-range accuracy and can be fitted from three calibration points.',
+          },
+          {
+            question: 'Why does divider inversion need the pull-up resistor and excitation voltage?',
+            answer:
+              'An MCU ADC measures voltage only. The NTC and fixed pull-up form a divider, so the ratio of measured to excitation voltage uniquely determines the NTC resistance, which is then fed into the temperature model.',
+          },
+          {
+            question: 'What causes an error when fitting Steinhart-Hart coefficients?',
+            answer:
+              'The three calibration points must have distinct temperatures and positive resistances, otherwise the matrix is singular and elimination fails. Check the datasheet points for duplicate temperatures or zero/negative resistances.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
