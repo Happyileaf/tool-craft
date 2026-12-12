@@ -43156,6 +43156,109 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'definite-integral-calculator',
+    name: '定积分数值计算器',
+    nameEn: 'Definite Integral Numerical Calculator',
+    description:
+      '对仅含变量 x 的被积函数在给定区间上做定积分数值求积：提供复合梯形法、复合 Simpson 1/3、复合 Simpson 3/8、自适应 Simpson 与 5 点 Gauss–Legendre 五种方法，自动给出收敛误差估计、函数求值次数与逐段贡献。被积函数复用站点数学表达式求值器解析，纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Numerically integrate a univariate function f(x) over a given interval with five methods: composite trapezoidal, composite Simpson 1/3, composite Simpson 3/8, adaptive Simpson and 5-point Gauss–Legendre quadrature. It reports a convergence error estimate, evaluation count and per-panel contributions, reusing the site math-expression evaluator with fully local, zero-new-dependency computation.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/definite-integral-calculator',
+    iconName: 'Sigma',
+    tags: ['定积分', '数值积分', 'Simpson', 'Gauss 求积', '自适应', '高等数学'],
+    tagsEn: ['Definite Integral', 'Numerical Integration', 'Simpson Rule', 'Gauss Quadrature', 'Adaptive', 'Calculus'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '定积分数值计算器是一款纯浏览器工具，用于在没有解析原函数或原函数难以求解时，用数值方法估算 ∫ₐᵇ f(x) dx。工具内置复合梯形法、复合 Simpson 1/3 法、复合 Simpson 3/8 法、自适应 Simpson 法与 5 点 Gauss–Legendre 求积，并对每种方法给出收敛误差估计、实际函数求值次数与逐段积分贡献，便于教学对照与方法选型。',
+        coreFeatures: [
+          '五种求积方法：梯形、Simpson 1/3、Simpson 3/8、自适应 Simpson 与 5 点 Gauss–Legendre',
+          '收敛误差估计：复合 / Gauss 法用 Richardson 倍区间对照，自适应法用递归残差 |S2−S1|/15',
+          '自适应 Simpson 按目标容差自动细分区间，并以 24 层递归上限防止病态函数失控',
+          '逐段贡献表：展示每个子区间的端点与该段积分近似值，直观理解分段求积',
+          '表达式复用站点数学求值器，支持四则、幂、括号、pi/e 与 sin、cos、sqrt、exp、log 等函数，零新增依赖',
+        ],
+        howToUse: [
+          '输入仅含变量 x 的被积函数，例如 x^2、sin(x) 或 4/(1+x^2)',
+          '填写积分下限 a 与上限 b；a > b 时结果自动取负，a = b 时恒为 0',
+          '选择求积方法：自适应 Simpson 适合大多数场景，Gauss 法适合光滑函数高精度',
+          '复合方法设置子区间数 n（Simpson 1/3 需偶数、3/8 需 3 的倍数，工具会自动对齐）',
+          '查看积分近似值、误差估计与逐段贡献表，并可用一键示例对照解析解',
+        ],
+        useCases: [
+          '工程与物理中对实测数据或无原函数的表达式估算面积、功、概率等量',
+          '高等数学数值积分教学，对比不同阶数方法的精度与收敛速度',
+          '在解析积分困难时快速获得带误差量级的可靠近似值',
+        ],
+        privacyNote:
+          '所有表达式解析与数值求积均在浏览器本地完成，不发起任何网络请求，输入的函数与数据不会离开设备。',
+        faqs: [
+          {
+            question: '五种方法应该如何选择？',
+            answer:
+              '光滑函数优先用 5 点 Gauss–Legendre（少量求值即可达高精度）或自适应 Simpson；函数不够光滑或需要稳健通用方案时用复合 Simpson；仅需粗略估计或函数近似线性时梯形法即可；自适应 Simpson 会按容差在变化剧烈处自动加密区间。',
+          },
+          {
+            question: '收敛误差估计是怎么来的，可信吗？',
+            answer:
+              '复合方法与 Gauss 法通过把网格加密一倍后比较两次结果（Richardson 外推）估计误差量级，自适应 Simpson 则用整段与对半两段 Simpson 值之差除以 15 作为局部残差。误差估计反映的是近似量级而非严格误差界，对含奇点或强振荡函数应配合减小容差、增加分段复核。',
+          },
+          {
+            question: '为什么子区间数有时会被自动调整？',
+            answer:
+              '复合 Simpson 1/3 要求子区间数为偶数、Simpson 3/8 要求为 3 的倍数。当输入的 n 不满足对应约束时，工具会向上取整到最近的合法值，保证公式系数正确，并在结果中回传实际使用的分段数。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Definite Integral Numerical Calculator is a fully browser-local tool for estimating ∫ₐᵇ f(x) dx numerically when an antiderivative is unavailable or hard to derive. It bundles the composite trapezoidal rule, composite Simpson 1/3 and 3/8 rules, adaptive Simpson and 5-point Gauss–Legendre quadrature, reporting a convergence error estimate, the number of function evaluations and per-panel contributions for teaching and method selection.',
+        coreFeatures: [
+          'Five quadrature methods: trapezoidal, Simpson 1/3, Simpson 3/8, adaptive Simpson and 5-point Gauss–Legendre',
+          'Convergence error estimates: Richardson grid-doubling for composite/Gauss methods, recursive |S2−S1|/15 residual for adaptive Simpson',
+          'Adaptive Simpson refines intervals to a target tolerance with a 24-level recursion cap to contain pathological functions',
+          'Per-panel table showing endpoints and the integral contribution of every sub-interval',
+          'Reuses the site math-expression evaluator (arithmetic, powers, parentheses, pi/e and sin/cos/sqrt/exp/log) with zero new dependencies',
+        ],
+        howToUse: [
+          'Enter a univariate function of x such as x^2, sin(x) or 4/(1+x^2)',
+          'Set the lower bound a and upper bound b; a > b returns a negative value and a = b returns 0',
+          'Pick a method: adaptive Simpson for general use, Gauss quadrature for high accuracy on smooth functions',
+          'For composite methods choose the sub-interval count n (the tool aligns it to even / multiples of three automatically)',
+          'Read the approximate integral, error estimate and per-panel table, and compare against analytical answers via the examples',
+        ],
+        useCases: [
+          'Estimating area, work, probability and similar quantities from measured data or expressions without an antiderivative',
+          'Teaching numerical integration and comparing the accuracy and convergence of different-order methods',
+          'Obtaining reliable approximations with an error magnitude when analytical integration is impractical',
+        ],
+        privacyNote:
+          'All expression parsing and numerical integration run locally in the browser with no network requests; your functions and data never leave the device.',
+        faqs: [
+          {
+            question: 'How do I choose among the five methods?',
+            answer:
+              'Prefer 5-point Gauss–Legendre for smooth functions (high accuracy with few evaluations) or adaptive Simpson for general use; choose composite Simpson for less smooth functions needing a robust general-purpose scheme, and the trapezoidal rule for rough estimates or nearly linear integrands. Adaptive Simpson automatically concentrates panels where the function changes rapidly.',
+          },
+          {
+            question: 'How is the convergence error estimate derived and is it reliable?',
+            answer:
+              'Composite and Gauss methods estimate the error magnitude by doubling the grid and comparing the two results (Richardson extrapolation); adaptive Simpson uses one fifteenth of the difference between the whole-interval and split Simpson estimates as the local residual. It is an error magnitude rather than a strict bound, so for singular or strongly oscillating integrands reduce the tolerance and add panels to cross-check.',
+          },
+          {
+            question: 'Why is my sub-interval count sometimes adjusted automatically?',
+            answer:
+              'Composite Simpson 1/3 requires an even number of sub-intervals and Simpson 3/8 requires a multiple of three. When the entered n violates a constraint, the tool rounds it up to the nearest valid value so the formula coefficients stay correct, and reports the subdivision count actually used.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
