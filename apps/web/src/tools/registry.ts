@@ -42352,7 +42352,7 @@ sqrt(area) + 2 * r`,
       'Convert between application/problem+json and structured error objects: fill in type, title, status, detail, instance and arbitrary extension members to generate valid JSON with a suggested response header, or paste an existing Problem Details document to validate member types, status-code range and extension names, splitting standard members from extensions—entirely locally in the browser.',
     category: ToolCategoryEnum.DEV_CODE,
     path: '/tools/problem-details-generator',
-    iconName: 'Bug',
+    iconName: 'ScrollText',
     tags: ['RFC 7807', 'Problem Details', 'HTTP 错误', 'API', 'JSON'],
     tagsEn: ['RFC 7807', 'Problem Details', 'HTTP Errors', 'API', 'JSON'],
     isPopular: false,
@@ -42437,6 +42437,106 @@ sqrt(area) + 2 * r`,
             question: 'What naming limits apply to extension fields?',
             answer:
             'Extension members must not reuse the reserved names type, title, status, detail or instance, and member names must start with a letter or underscore and contain only letters, digits, underscores and hyphens, otherwise the tool reports an error.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'jsdoc-tsdoc-generator',
+    name: 'JSDoc / TSDoc 注释块生成解析器',
+    nameEn: 'JSDoc / TSDoc Docblock Generator & Parser',
+    description:
+      '在函数签名与标准注释块之间双向转换：粘贴 function、箭头函数或方法简写即可解析参数类型、可选与剩余参数、泛型及返回类型，自动生成含 @param、@returns、@template 的 JSDoc / TSDoc 注释块；也可把现有注释块拆解为主体描述与结构化标签表格，全部在浏览器本地完成。',
+    descriptionEn:
+      'Convert between function signatures and standard docblocks in both directions: paste a function declaration, arrow function or method shorthand to parse parameter types, optional/rest parameters, generics and the return type, then generate a JSDoc / TSDoc block with @param, @returns and @template; or break an existing docblock down into its description and a structured tag table—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/jsdoc-tsdoc-generator',
+    iconName: 'FileCode',
+    tags: ['JSDoc', 'TSDoc', '注释', '文档', 'TypeScript'],
+    tagsEn: ['JSDoc', 'TSDoc', 'Docblock', 'Documentation', 'TypeScript'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'JSDoc / TSDoc 注释块生成解析器面向 JavaScript / TypeScript 开发者的文档注释工作流。生成方向把常见函数或方法签名（含 TS 类型标注、可选参数 ?、默认值、剩余参数 ... 与泛型 <T>）解析为函数名、参数列表与返回类型，再据此产出带 @param、@returns、@template 标签的标准注释块骨架；解析方向则把已有的 /** ... */ 注释块剥离外壳与星号前缀，识别 @param/@arg、@returns/@return、@deprecated 等标签，输出主体描述与标签、参数名、类型、说明的结构化表格，便于核对与回填。',
+        coreFeatures: [
+          '签名解析：支持 function 声明、async 函数、箭头函数与对象 / 类方法简写，嵌套括号与泛型可正确拆分',
+          '参数识别：区分普通、可选（? 或默认值）与剩余（...）参数，保留类型标注原文',
+          '注释生成：自动输出 @param、@returns（void 时省略）与 @template 标签，描述留 TODO 占位',
+          '注释解析：把现有注释块拆解为描述与结构化标签，@param 进一步分离花括号类型与参数名',
+          '内置多组签名样例一键载入，结果一键复制，全程纯浏览器本地运算',
+        ],
+        howToUse: [
+          '在「签名 → 注释块」标签粘贴或选择函数签名，可选填写一句话函数描述',
+          '查看解析出的函数名、参数标签与返回类型，复制下方实时生成的注释块粘贴到源码',
+          '切换到「注释块 → 结构化解析」标签粘贴现有注释块，核对描述与标签表格',
+        ],
+        useCases: [
+          '为遗留或新写的 TS 函数快速补齐统一风格的 JSDoc / TSDoc 注释骨架',
+          '代码评审时把冗长注释块结构化，核对参数与返回值文档是否和签名一致',
+          '教学场景下演示函数签名各组成部分与文档标签之间的对应关系',
+        ],
+        privacyNote:
+          '签名与注释块文本只在浏览器内存中做确定性解析与生成，刷新即消失，不会上传或存储任何代码内容。',
+        faqs: [
+          {
+            question: '能解析任意复杂的 TypeScript 语法吗？',
+            answer:
+              '工具聚焦常见、可确定的签名形态，对嵌套泛型、联合类型、默认值与剩余参数做了括号深度感知拆分；但不追求完整编译器级语法覆盖，遇到无法识别的形态会给出诊断提示，并按匿名函数等方式尽量兜底。',
+          },
+          {
+            question: '生成的注释块里为什么有 TODO 字样？',
+            answer:
+              '工具只能从签名推断名称与类型，无法知道参数的业务含义，因此参数与返回值说明统一留 TODO 占位，提醒开发者补充真实语义；在描述框填写一句话后会替换主体描述占位。',
+          },
+          {
+            question: 'JSDoc 和 TSDoc 的输出有区别吗？',
+            answer:
+              '两者标签语法高度兼容，生成器默认输出两者通用的 @param、@returns、@template 形式；对带 TypeScript 类型标注的签名，类型会写入花括号中，既可作为 JSDoc 类型提示，也与 TSDoc 约定保持一致。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The JSDoc / TSDoc Docblock Generator & Parser supports the documentation-comment workflow of JavaScript / TypeScript developers. In generation mode it parses common function or method signatures (including TS type annotations, optional parameters via ? or defaults, rest parameters ... and generics <T>) into a name, parameter list and return type, then emits a standard docblock skeleton with @param, @returns and @template tags. In parsing mode it strips the /** ... */ wrapper and star prefixes from an existing block, recognizes tags such as @param/@arg, @returns/@return and @deprecated, and produces a structured table of the description, tag, parameter name, type and explanation for easy review and back-filling.',
+        coreFeatures: [
+          'Signature parsing: function declarations, async functions, arrow functions and object/class method shorthand, with nesting-aware splitting of parentheses and generics',
+          'Parameter awareness: distinguishes plain, optional (? or default value) and rest (...) parameters while preserving the raw type text',
+          'Docblock generation: emits @param, @returns (omitted for void) and @template tags with TODO placeholders for descriptions',
+          'Docblock parsing: breaks an existing block into description and structured tags, splitting @param brace types from parameter names',
+          'Built-in one-click signature samples, one-click copy of results, and fully local in-browser processing',
+        ],
+        howToUse: [
+          'In the "Signature to Docblock" tab, paste or pick a function signature and optionally enter a one-line description',
+          'Review the parsed name, parameter tags and return type, then copy the live-generated docblock into your source',
+          'Switch to the "Docblock to Structure" tab, paste an existing block, and inspect the description and tag table',
+        ],
+        useCases: [
+          'Quickly adding consistently styled JSDoc / TSDoc skeletons to new or legacy TypeScript functions',
+          'Structuring long comment blocks during code review to check whether parameter and return docs match the signature',
+          'Teaching how the parts of a function signature map to documentation tags',
+        ],
+        privacyNote:
+          'Signature and docblock text is parsed and generated deterministically in browser memory and vanishes on refresh; no code content is ever uploaded or stored.',
+        faqs: [
+          {
+            question: 'Can it parse arbitrarily complex TypeScript syntax?',
+            answer:
+            'The tool focuses on common, deterministic signature shapes and uses depth-aware splitting for nested generics, union types, defaults and rest parameters, but it does not aim for full compiler-level coverage; unrecognized shapes produce diagnostics and graceful fallbacks such as treating the function as anonymous.',
+          },
+          {
+            question: 'Why do generated blocks contain TODO text?',
+            answer:
+            'Only names and types can be inferred from a signature, not the business meaning of each parameter, so parameter and return descriptions are left as TODO placeholders reminding developers to add real semantics; entering a description replaces the main description placeholder.',
+          },
+          {
+            question: 'Is the output different between JSDoc and TSDoc?',
+            answer:
+            'Their tag syntax is highly compatible, so the generator emits @param, @returns and @template forms valid for both; for typed TypeScript signatures the types are written inside braces, serving both as JSDoc type hints and as TSDoc-conformant annotations.',
           },
         ],
       },
