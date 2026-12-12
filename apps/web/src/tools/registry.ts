@@ -43467,6 +43467,111 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'ph-buffer-calculator',
+    name: '水溶液 pH 与缓冲溶液计算器',
+    nameEn: 'Aqueous pH & Buffer Solution Calculator',
+    description:
+      '面向 25 ℃ 水溶液的酸碱平衡计算（理想稀溶液、忽略活度系数）：强酸 / 强碱由浓度直接求 pH，极稀溶液自动纳入水的自电离（Kw=1e-14）；弱酸 / 弱碱输入 Ka（或 pKa）与分析浓度，解一元二次平衡方程求 [H⁺]，并判定近似式（c/Ka≥500）是否成立；缓冲溶液按 Henderson–Hasselbalch 方程由共轭酸碱对浓度与 pKa 求 pH，并反向给出目标 pH 下的酸碱投料比；等浓度滴定给出当量点体积与当量点 pH。所有结果标注假设与适用边界，浓度非法或 pKa 超界给出明确提示。纯浏览器本地方程求解、零新增依赖。',
+    descriptionEn:
+      'Acid-base equilibrium calculations for aqueous solutions at 25 °C under ideal dilute-solution assumptions (activity coefficients ignored, Kw=1e-14). Strong acids/bases derive pH directly from concentration and include water autoionization for very dilute solutions; weak acids/bases solve the quadratic equilibrium equation from Ka (or pKa) and analytical concentration, flagging whether the c/Ka≥500 approximation holds; buffers use the Henderson–Hasselbalch equation for pH from a conjugate pair and pKa, with a reverse target-pH mixing ratio; equimolar titration reports equivalence-point volume and pH. Every result states its assumptions and validity range, with explicit errors for invalid concentrations or pKa. All equation solving runs locally with no new dependencies.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/ph-buffer-calculator',
+    iconName: 'FlaskConical',
+    tags: ['pH', '酸碱平衡', '缓冲溶液', 'Henderson-Hasselbalch', '电离常数', '滴定'],
+    tagsEn: ['pH', 'Acid-Base Equilibrium', 'Buffer Solution', 'Henderson-Hasselbalch', 'Ionization Constant', 'Titration'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '水溶液 pH 与缓冲溶液计算器是一款纯浏览器工具，覆盖 25 ℃ 下常见的酸碱平衡计算。它基于理想稀溶液、忽略活度系数、Kw=1.0×10⁻¹⁴ 的假设：强酸强碱完全电离并在极稀时纳入水的自电离修正；弱酸弱碱由 Ka（或 pKa）与分析浓度解一元二次平衡方程得到 [H⁺]，同时判断 c/Ka≥500 的近似式是否成立；缓冲溶液用 Henderson–Hasselbalch 方程求 pH 并支持目标 pH 的反向投料比；等浓度一元酸碱滴定给出当量点体积与当量点 pH。每一步都给出电离平衡展开与适用边界。',
+        coreFeatures: [
+          '强酸 / 强碱：完全电离求 pH，浓度 ≤1e-7 mol/L 时解二次方程纳入水的自电离',
+          '弱酸 / 弱碱：解 Ka=x²/(c−x) 的一元二次正根，标注 c/Ka≥500 近似式是否成立',
+          'pKa 与 Ka 互转，内置醋酸、甲酸、次氯酸、铵根常见 pKa 快速填充',
+          '缓冲溶液：Henderson–Hasselbalch 方程 pH=pKa+log([A⁻]/[HA])，并求目标 pH 的投料比',
+          '等浓度滴定：强酸-强碱当量点 pH=7、弱酸-强碱按共轭碱水解求当量点 pH（>7）',
+          '统一输出 pH、pOH、[H⁺]、[OH⁻] 与可视化 pH 色标，非法浓度 / pKa 超界明确报错',
+        ],
+        howToUse: [
+          '选择计算模式：强酸、强碱、弱酸、弱碱、缓冲溶液 (H-H) 或滴定当量点',
+          '填入分析浓度 c（mol/L，合理区间 1e-12～20）；弱酸 / 弱碱 / 缓冲模式再填 pKa（或用常见 pKa 标签）',
+          '缓冲模式额外填写弱酸 [HA] 与共轭碱 [A⁻] 浓度，并可设置目标 pH 查看投料比 [A⁻]/[HA]',
+          '滴定模式填写分析物体积并选择弱酸-强碱或强酸-强碱，读取当量点体积与 pH',
+          '查看结果卡中的电离平衡展开、近似式标记与 pH 色标；出现报错时按提示核对浓度与 pKa 范围',
+        ],
+        useCases: [
+          '化学课程作业与自学，验证手算的弱酸 pH、缓冲溶液 pH 与滴定当量点',
+          '实验配液时估算缓冲体系 pH，或按目标 pH 反推共轭酸碱对的投料比例',
+          '教学演示水的自电离、近似式适用条件与 Henderson–Hasselbalch 方程',
+        ],
+        privacyNote:
+          '所有浓度、pKa 与平衡方程计算均在浏览器本地完成，不发起网络请求，输入数据不会离开设备。',
+        faqs: [
+          {
+            question: '为什么极稀强酸的 pH 不会超过 7？',
+            answer:
+              '当强酸浓度低到与纯水中的 [H⁺]=1e-7 相当甚至更低时，水自身电离贡献的 H⁺ 不可忽略。工具会解电荷平衡二次方程 [H⁺]²−c[H⁺]−Kw=0，因此极稀强酸的 pH 只会趋近 7 而不会变成碱性，而不是简单用 pH=−log(c) 得到大于 7 的错误结果。',
+          },
+          {
+            question: '“近似式成立（c/K≥500）”是什么意思？',
+            answer:
+              '弱酸严格解需要解二次方程 Ka=x²/(c−x)。当 c/Ka≥500 时，电离出的 x 相对于 c 很小，可忽略分母中的 x，使用近似式 [H⁺]≈√(Ka·c)，误差通常小于 5%。不满足该条件时工具改用精确二次根，并明确标记近似式不成立。',
+          },
+          {
+            question: '缓冲溶液计算有哪些前提？',
+            answer:
+              'Henderson–Hasselbalch 方程适用于由弱酸 HA 与其共轭碱 A⁻ 组成、两者浓度均不可忽略的缓冲体系，缓冲能力最强的区间约为 pKa±1。计算假设 25 ℃、理想稀溶液并忽略活度系数；浓溶液、高离子强度或需要活度修正的精密实验应另行校正。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Aqueous pH & Buffer Solution Calculator is a fully browser-local tool covering common acid-base equilibrium calculations at 25 °C. Under ideal dilute-solution assumptions (activity coefficients ignored, Kw=1.0×10⁻¹⁴), strong acids/bases ionize completely and include water autoionization for very dilute solutions; weak acids/bases solve the quadratic equilibrium equation from Ka (or pKa) and analytical concentration to obtain [H⁺], indicating whether the c/Ka≥500 approximation holds; buffers apply the Henderson–Hasselbalch equation for pH and support a reverse target-pH mixing ratio; equimolar monoprotic titration reports equivalence-point volume and pH. Each step shows the equilibrium derivation and its validity range.',
+        coreFeatures: [
+          'Strong acid/base: complete ionization, solving a quadratic to include water autoionization at concentrations ≤1e-7 mol/L',
+          'Weak acid/base: positive root of Ka=x²/(c−x), flagging whether the c/Ka≥500 approximation is valid',
+          'pKa↔Ka conversion with one-click common pKa values (acetic, formic, hypochlorous, ammonium)',
+          'Buffers: Henderson–Hasselbalch pH=pKa+log([A⁻]/[HA]) plus the mixing ratio for a target pH',
+          'Equimolar titration: strong-acid/strong-base equivalence at pH=7, weak-acid/strong-base via conjugate-base hydrolysis (pH>7)',
+          'Unified pH, pOH, [H⁺], [OH⁻] output with a visual pH scale and explicit errors for invalid concentration or pKa',
+        ],
+        howToUse: [
+          'Pick a mode: strong acid, strong base, weak acid, weak base, buffer (H-H), or titration equivalence point',
+          'Enter the analytical concentration c (mol/L, valid range 1e-12–20); weak/buffer modes also take a pKa or a common-pKa tag',
+          'In buffer mode enter the weak acid [HA] and conjugate base [A⁻] concentrations, optionally setting a target pH for the [A⁻]/[HA] ratio',
+          'In titration mode enter analyte volume and choose weak-acid/strong-base or strong-acid/strong-base, then read equivalence volume and pH',
+          'Review the equilibrium derivation, approximation flag and pH scale in the result card; on error, recheck the concentration and pKa ranges',
+        ],
+        useCases: [
+          'Chemistry coursework and self-study, verifying hand calculations of weak-acid pH, buffer pH and titration equivalence points',
+          'Estimating buffer pH during solution preparation, or deriving a conjugate-pair mixing ratio for a target pH',
+          'Teaching water autoionization, approximation thresholds and the Henderson–Hasselbalch equation',
+        ],
+        privacyNote:
+          'All concentrations, pKa values and equilibrium equations are computed locally in the browser with no network requests; inputs never leave the device.',
+        faqs: [
+          {
+            question: 'Why does a very dilute strong acid never show pH above 7?',
+            answer:
+              'When the acid concentration approaches or falls below the pure-water [H⁺]=1e-7, the H⁺ contributed by water autoionization can no longer be ignored. The tool solves the charge-balance quadratic [H⁺]²−c[H⁺]−Kw=0, so the pH of a dilute strong acid only approaches 7 rather than turning basic—the incorrect result a naive pH=−log(c) would give.',
+          },
+          {
+            question: 'What does “approximation valid (c/K≥500)” mean?',
+            answer:
+              'The exact weak-acid solution requires the quadratic Ka=x²/(c−x). When c/Ka≥500, the ionized fraction x is small relative to c, so x in the denominator can be dropped and [H⁺]≈√(Ka·c) holds within roughly 5%. Otherwise the tool uses the exact quadratic root and explicitly marks the approximation as invalid.',
+          },
+          {
+            question: 'What assumptions does the buffer calculation rely on?',
+            answer:
+              'The Henderson–Hasselbalch equation applies to a buffer of a weak acid HA and its conjugate base A⁻, both present at non-negligible concentrations, with the strongest buffering range around pKa±1. It assumes 25 °C, ideal dilute solutions and ignores activity coefficients; concentrated or high-ionic-strength work requiring activity corrections needs additional adjustment.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

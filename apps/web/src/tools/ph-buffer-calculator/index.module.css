@@ -1,0 +1,66 @@
+.container {
+  padding: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+.statsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.monoStat :global(.ant-statistic-content) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.fieldRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.field {
+  min-width: 180px;
+}
+
+.phScale {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  margin: 28px 8px 8px;
+  background: linear-gradient(90deg, #f5222d 0%, #fa8c16 25%, #fadb14 45%, #52c41a 50%, #13c2c2 65%, #1677ff 85%, #722ed1 100%);
+}
+
+.phMarker {
+  position: absolute;
+  top: -7px;
+  width: 4px;
+  height: 28px;
+  background: #000;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.scaleLabels {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 8px;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.45);
+}

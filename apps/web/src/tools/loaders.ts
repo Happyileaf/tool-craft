@@ -454,4 +454,5 @@ export const toolLoaders: Record<
   'definite-integral-calculator': () => import('./definite-integral-calculator'),
   'bayes-theorem-calculator': () => import('./bayes-theorem-calculator'),
   'nodal-analysis-solver': () => import('./nodal-analysis-solver'),
+  'ph-buffer-calculator': () => import('./ph-buffer-calculator'),
 };
