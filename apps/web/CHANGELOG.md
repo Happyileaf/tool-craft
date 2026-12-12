@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-12 ：【Agent自主迭代】新增 RFC 7807 问题详情、JSDoc/TSDoc 注释块、Erlang C 坐席测算、LEI 校验与 SDP 解析生成 5 个协议/工程工具
+
+- **新增**：RFC 7807 Problem Details 生成解析器（problem-details-generator）— 按 RFC 7807 / RFC 9457 生成与解析 `application/problem+json` 错误对象，覆盖 type URI 规范化（about:blank 缺省）、status 100–599 与 HTTP 标准短语对照、保留字段（type/title/status/detail/instance）与扩展成员命名校验（字母/下划线开头、仅字母数字下划线连字符），生成/解析双 Tab，13 个 Vitest 用例，纯本地运算零依赖
+- **新增**：JSDoc / TSDoc 注释块生成解析器（jsdoc-tsdoc-generator）— 函数签名与标准注释块双向转换，括号/泛型深度感知拆分参数，识别可选（?/默认值）、剩余（...）参数与 @template 泛型，自动产出 @param/@returns（void 省略）骨架，并可把现有注释块拆解为描述与结构化标签表格，内置多组签名样例，12 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Erlang C 呼叫中心坐席与服务水平计算器（erlang-c-calculator）— 基于 M/M/c 排队模型，稳定递推 Erlang B 后计算等待概率 Pw、服务水平、ASA 与占用率，支持目标服务水平反算坐席数（含 shrinkage 线务损耗）与坐席灵敏度对照表，固定向量（u=20,n=24 时 Pw≈0.2981、SL20≈0.8089、ASA≈13.41s），13 个 Vitest 用例，纯本地运算零依赖
+- **新增**：LEI 全球法人识别编码校验器（lei-validator）— 按 ISO 17442 校验 20 位大写字母数字结构（LOU 前缀允许字母数字）与 ISO/IEC 7064 MOD 25-31（Luhn mod-26）双字符校验位，支持空格/连字符/小写输入规范化、逐字段拆解与期望值对照，单条与批量双视图，15 个 Vitest 用例，纯本地运算零依赖
+- **新增**：SDP 会话描述解析与生成器（sdp-parser-generator）— 按 RFC 8866 分层解析 v/o/s/t/c/m/a 行式描述并校验必填行、固定行序、端口范围、传输协议与 rtpmap/fmtp/payload 引用一致性，针对 ICE（ufrag/pwd/candidate）、DTLS 指纹与 setup、BUNDLE、rtcp-mux、mid 给出 WebRTC 兼容性提示，支持表单生成 CRLF 合规 SDP 与 offer/answer 协商比对（共同 codec、端口 0 拒绝、协议差异），25 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-11-19 ：【Agent自主迭代】新增 I2C 地址换算、Erlang B、MTA-STS/TLS-RPT、HTTP/2 帧解析与跨平台深链关联文件 5 个通信协议/工程工具
 
 - **新增**：I2C 7 位/8 位地址双向换算器（i2c-address-converter）— 按 NXP UM10204 在 7 位地址（0x00–0x77）与 8 位读写地址（左移一位 +R/W）间双向换算，支持 `0x`/`$`/十进制输入、保留段（0x00–0x07、0x78–0x7F）识别与越界校验，19 个 Vitest 用例，纯本地运算零依赖
