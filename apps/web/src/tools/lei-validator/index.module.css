@@ -1,0 +1,41 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
+}
+
+.leiInput {
+  font-family: var(--font-mono, monospace);
+  letter-spacing: 1px;
+}
+
+.hint {
+  color: rgb(0 0 0 / 45%);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.label {
+  color: rgb(0 0 0 / 45%);
+  font-size: 13px;
+}
+
+.mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+}
+
+.muted {
+  color: rgb(0 0 0 / 35%);
+}
+
+.errorText {
+  color: #cf1322;
+}
+
+.copyRow {
+  width: 100%;
+  justify-content: space-between;
+}

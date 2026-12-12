@@ -42148,6 +42148,500 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'lei-validator',
+    name: 'LEI 全球法人识别编码校验器',
+    nameEn: 'LEI Validator & Parser',
+    description:
+      '输入 20 位 LEI（自动去除空格与连字符并转大写），依据 ISO 17442 校验字符集与结构，并按 ISO/IEC 7064 MOD 25-31（Luhn mod-25）核验两位校验位，拆解 LOU 本地运营机构代码、国家 / 地区码与实体标识部分，给出具体失败原因与期望校验位，全部在浏览器本地完成。',
+    descriptionEn:
+      'Enter a 20-character LEI (spaces and hyphens stripped, uppercased automatically) to validate its charset and structure under ISO 17442 and verify the two check digits with the ISO/IEC 7064 MOD 25-31 (Luhn mod-25) algorithm, breaking out the LOU code, country/region prefix, and entity identifier with explicit failure reasons—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/lei-validator',
+    iconName: 'Fingerprint',
+    tags: ['LEI', 'ISO 17442', '法人识别', 'Luhn mod-25', '校验位'],
+    tagsEn: ['LEI', 'ISO 17442', 'Legal Entity Identifier', 'Luhn mod-25', 'Check Digit'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '5493001KJTIIGC8Y1R0B',
+    doc: {
+      zh: {
+        whatIsIt:
+          'LEI 校验器依据 ISO 17442 全球法人识别编码规范，对 20 位大写字母数字编码做完整合法性校验：自动去除空格与连字符并转大写，先核验长度与字符集（数字 0–9、字母 A–Z），再按 ISO/IEC 7064 MOD 25-31（常称 Luhn mod-25）算法验证第 19–20 位校验位，同时拆解 LOU 本地运营机构代码（前 4 位，字母数字）、国家 / 地区码（前 2 位）与实体标识部分（第 5–18 位），适用于金融报文、监管报送与交易对手主体核验场景。',
+        coreFeatures: [
+          '规范化处理：自动去除空格、连字符并转大写，兼容分组与小写粘贴输入',
+          '结构校验：核验 20 位定长与字母数字字符集（数字开头的 LOU 前缀同样合法）',
+          '校验位验证：按 ISO/IEC 7064 MOD 25-31 从右向左加权求和，核验第 19–20 位并给出期望值',
+          '结构拆解：分别展示 LOU 代码、国家 / 地区码、实体标识与实际 / 期望校验位',
+          '明确诊断：长度、字符、国家码或校验位失败时输出具体中文原因',
+        ],
+        howToUse: [
+          '将 20 位 LEI 粘贴到输入框（可含空格或连字符、可为小写），工具自动规范化',
+          '查看顶部结论提示：合法显示绿色通过，非法显示具体失败原因',
+          '在「结构拆解」卡片中核对 LOU 代码、国家 / 地区码、实体标识与校验位',
+          '点击「复制」可获取规范化后的无空格大写编码',
+        ],
+        useCases: [
+          '金融机构在 SWIFT / ISO 20022 报文与监管报送前核验交易对手 LEI',
+          '合规与 KYC 流程中批量核对法人主体识别编码的有效性',
+          '数据治理时清洗含空格、连字符或小写的 LEI 字段并统一为机器格式',
+        ],
+        privacyNote:
+          '所有编码仅在浏览器内存中做确定性字符与模运算校验，刷新即消失，不上传或存储任何数据。',
+        faqs: [
+          {
+            question: 'LEI 的 20 位是如何构成的？',
+            answer:
+              '前 4 位为 LOU 本地运营机构代码（其中前两位是字母型国家 / 地区码），第 5–18 位是由 LOU 分配的实体标识，第 19–20 位是按 ISO/IEC 7064 MOD 25-31 计算的校验位，高位恒为 0。',
+          },
+          {
+            question: 'Luhn mod-25 校验位是怎么算的？',
+            answer:
+              '数字 0–9 取值 0–9、字母 A–Z 取值 10–35；对前 18 位从最右侧起按权重 2、1 交替相乘，把乘积的各位数字累加，再以 26 为模反推第 20 位字符，使整串加权和能被 26 整除。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The LEI Validator applies the ISO 17442 Legal Entity Identifier specification to fully validate a 20-character upper-case alphanumeric code: it strips spaces and hyphens and upper-cases input, checks the fixed length, charset (digits 0–9, letters A–Z) and the two-letter country/region prefix, then verifies characters 19–20 using the ISO/IEC 7064 MOD 25-31 (Luhn mod-25) algorithm, while breaking out the LOU code (first 4), country/region prefix (first 2) and entity identifier (positions 5–18) for financial messaging, regulatory reporting and counterparty verification.',
+        coreFeatures: [
+          'Normalization: strips spaces and hyphens and upper-cases, accepting grouped or lower-case pasted input',
+          'Structural checks: fixed 20-character length, alphanumeric charset and letter country/region prefix',
+          'Check-digit verification: right-to-left alternating weighting under ISO/IEC 7064 MOD 25-31 with the expected digits shown',
+          'Structure breakdown: LOU code, country/region prefix, entity part and actual vs expected check digits',
+          'Clear diagnostics: explicit Chinese reasons for length, charset, prefix or check-digit failures',
+        ],
+        howToUse: [
+          'Paste a 20-character LEI (spaces, hyphens and lower-case allowed); it is normalized automatically',
+          'Read the top banner: green for valid, red with a specific reason for invalid input',
+          'Inspect the structure breakdown card for the LOU code, country/region prefix, entity part and check digits',
+          'Use Copy to obtain the normalized space-free upper-case code',
+        ],
+        useCases: [
+          'Validating counterparty LEIs before SWIFT / ISO 20022 messaging and regulatory reporting',
+          'Checking legal-entity identifiers during compliance and KYC workflows',
+          'Cleaning LEI fields containing spaces, hyphens or lower-case into a canonical machine format',
+        ],
+        privacyNote:
+          'Every code is validated with deterministic character and modular arithmetic in browser memory and vanishes on refresh; no data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'How is a 20-character LEI structured?',
+            answer:
+              'The first 4 characters are the LOU (Local Operating Unit) code with a two-letter country/region prefix, positions 5–18 are the entity identifier assigned by the LOU, and positions 19–20 are check digits computed under ISO/IEC 7064 MOD 25-31, the high digit always being 0.',
+          },
+          {
+            question: 'How is the Luhn mod-25 check digit computed?',
+            answer:
+              'Digits 0–9 map to 0–9 and letters A–Z to 10–35. The first 18 characters are weighted 2,1,2,1 from the right, the decimal digits of each product are summed, and the 20th character is chosen modulo 26 so the weighted total of the whole code is divisible by 26.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'erlang-c-calculator',
+    name: 'Erlang C 呼叫中心坐席计算器',
+    nameEn: 'Erlang C Call Center Calculator',
+    description:
+      '基于 M/M/c 排队模型，输入来话量、平均处理时长 AHT 与统计周期，已知坐席数即可计算等待概率 Pw、平均等待速度 ASA、服务水平与占用率；或给定目标服务水平反算最少在线坐席，并计入 shrinkage 线务损耗给出排班建议，附坐席灵敏度对照表，全部在浏览器本地完成。',
+    descriptionEn:
+      'An M/M/c queuing-model calculator: enter call volume, average handle time (AHT) and interval to derive wait probability Pw, average speed of answer (ASA), service level and occupancy for a given agent count, or reverse-engineer the minimum agents for a target service level with shrinkage-adjusted scheduling, plus an agent sensitivity table—all computed locally in the browser.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/erlang-c-calculator',
+    iconName: 'Gauge',
+    tags: ['Erlang C', '呼叫中心', '坐席规划', '服务水平', '占用率'],
+    tagsEn: ['Erlang C', 'Call Center', 'Workforce Management', 'Service Level', 'Occupancy'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Erlang C 呼叫中心坐席计算器基于 M/M/c 排队模型（呼叫到达服从泊松过程、处理时长指数分布、先到先服务单一队列），把来话量、平均处理时长 AHT 与统计周期换算为业务强度 u（Erlang），再结合坐席数 n 计算等待概率 Pw、平均等待速度 ASA、目标时限内接通的服务水平与坐席占用率；也支持给定目标服务水平反算满足要求的最少在线坐席，并按 shrinkage 线务损耗（休假、培训、事后处理等）折算实际排班人数，适用于呼叫中心排班、容量规划与服务水平评估。',
+        coreFeatures: [
+          '服务水平正算：已知坐席数求等待概率 Pw、ASA、20 秒服务水平与占用率',
+          '坐席数反算：给定目标服务水平（如 80/20）求最少在线坐席，并按 shrinkage 折算排班人数',
+          '稳定递推：复用 Erlang B 稳定递推求 Pw，避免大坐席数下阶乘溢出，并校验 n > u 的稳定前提',
+          '灵敏度对照表：从稳定下限逐行递增坐席数，对照 Pw、服务水平、ASA 与占用率变化',
+          '诊断提示：坐席不足导致系统不稳定、占用率过高或过低时给出明确中文告警',
+        ],
+        howToUse: [
+          '在「计算器」中填入 30 分钟内来话量、平均处理时长 AHT（秒）',
+          '选择「服务水平正算」并填在线坐席数，实时查看 Pw、服务水平、ASA 与占用率',
+          '或切换「坐席数反算」，设置目标服务水平与 shrinkage，获取最少在线坐席与排班建议',
+          '在「坐席灵敏度对照表」中调整最大坐席数，比较不同坐席规模下的指标',
+        ],
+        useCases: [
+          '呼叫中心上线前按预测来话量与 AHT 估算所需坐席与排班人数',
+          '评估当前坐席配置能否达到 80/20 等服务水平承诺',
+          '通过灵敏度对照表平衡服务水平与人力成本，确定合理占用率区间',
+        ],
+        privacyNote:
+          '所有话务与排班数据仅在浏览器内存中做确定性数值计算，刷新即消失，不上传或存储任何数据。',
+        faqs: [
+          {
+            question: 'Erlang C 和已有的 Erlang B 有什么区别？',
+            answer:
+              'Erlang B 描述阻塞清除（M/M/c/c）模型，中继线全忙时新呼叫立即被拒绝，用于中继线 / 线路规划；Erlang C 描述排队等待（M/M/c）模型，坐席全忙时呼叫进入队列等待，用于呼叫中心坐席与服务水平规划，二者数学上通过 Erlang B 阻塞概率关联但指标与场景不同。',
+          },
+          {
+            question: '为什么提示坐席数必须大于业务强度？',
+            answer:
+              '业务强度 u = 来话量 × AHT ÷ 周期，单位 Erlang，表示同时处于处理中的平均呼叫数。若坐席数 n ≤ u，处理能力不足以抵消到达速率，队列会无限增长、系统不稳定，因此计算器要求 n 严格大于 u 才给出服务水平结果。',
+          },
+          {
+            question: 'shrinkage 线务损耗如何影响排班？',
+            answer:
+              '在线坐席只反映真正接线的人数，而员工还有休假、培训、会议、事后处理等不可接线时间。排班建议坐席 = 在线坐席 ÷ (1 − shrinkage)，例如 shrinkage 30% 时，24 名在线坐席约需 35 人排班。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Erlang C Call Center Calculator applies the M/M/c queuing model (Poisson arrivals, exponentially distributed handle time, a single first-come-first-served queue) to convert call volume, average handle time and interval into traffic intensity u in Erlang, then derives wait probability Pw, average speed of answer, service level within a target threshold and occupancy for a given agent count. It can also reverse-engineer the minimum online agents for a target service level and translate that into scheduled headcount using shrinkage, supporting scheduling, capacity planning and service-level reviews.',
+        coreFeatures: [
+          'Forward calculation: wait probability Pw, ASA, 20-second service level and occupancy from a known agent count',
+          'Reverse calculation: minimum online agents for a target service level (e.g. 80/20), with shrinkage-adjusted scheduling',
+          'Stable recursion: reuses the Erlang B recursion for Pw to avoid factorial overflow and enforces the n > u stability condition',
+          'Sensitivity table: agent counts stepped up from the stability floor with Pw, service level, ASA and occupancy',
+          'Diagnostics: clear warnings for unstable under-staffing and excessive or low occupancy',
+        ],
+        howToUse: [
+          'Enter the call volume within 30 minutes and the average handle time in seconds in the calculator tab',
+          'Choose forward mode and an online agent count to read Pw, service level, ASA and occupancy live',
+          'Or switch to reverse mode, set the target service level and shrinkage to obtain minimum agents and scheduling advice',
+          'Adjust the maximum agent count in the sensitivity table to compare metrics across staffing levels',
+        ],
+        useCases: [
+          'Estimating required agents and scheduled headcount from forecast volume and AHT before launch',
+          'Checking whether current staffing meets service-level commitments such as 80/20',
+          'Balancing service level against labor cost via the sensitivity table and a sensible occupancy band',
+        ],
+        privacyNote:
+          'All traffic and scheduling figures are computed deterministically in browser memory and vanish on refresh; no data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'How does Erlang C differ from the existing Erlang B tool?',
+            answer:
+              'Erlang B models blocked-calls-cleared (M/M/c/c), where a new call is rejected when all servers are busy, and is used for trunk/line planning. Erlang C models blocked-calls-delayed (M/M/c), where callers queue when all agents are busy, and is used for call-center staffing and service-level planning. They are mathematically linked through the Erlang B blocking probability but target different metrics and scenarios.',
+          },
+          {
+            question: 'Why must the agent count exceed the traffic intensity?',
+            answer:
+              'Traffic intensity u = calls × AHT ÷ interval in Erlang is the average number of calls being handled simultaneously. If agents n ≤ u, service capacity cannot keep up with the arrival rate, the queue grows without bound and the system is unstable, so results are only produced when n is strictly greater than u.',
+          },
+          {
+            question: 'How does shrinkage affect scheduling?',
+            answer:
+              'Online agents only represent staff actually taking calls, while leave, training, meetings and wrap-up make agents unavailable. Scheduled agents = online agents ÷ (1 − shrinkage); for example, 24 online agents at 30% shrinkage require roughly 35 scheduled staff.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'problem-details-generator',
+    name: 'RFC 7807 Problem Details 生成解析器',
+    nameEn: 'RFC 7807 Problem Details Generator',
+    description:
+      '在 application/problem+json 与结构化错误对象之间双向转换：填写 type、title、status、detail、instance 与任意扩展字段即可生成合法 JSON 并给出响应头建议，或粘贴现有 Problem Details 做字段类型、状态码范围与扩展成员名校验，拆解标准成员与扩展字段，全部在浏览器本地完成。',
+    descriptionEn:
+      'Convert between application/problem+json and structured error objects: fill in type, title, status, detail, instance and arbitrary extension members to generate valid JSON with a suggested response header, or paste an existing Problem Details document to validate member types, status-code range and extension names, splitting standard members from extensions—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/problem-details-generator',
+    iconName: 'ScrollText',
+    tags: ['RFC 7807', 'Problem Details', 'HTTP 错误', 'API', 'JSON'],
+    tagsEn: ['RFC 7807', 'Problem Details', 'HTTP Errors', 'API', 'JSON'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'RFC 7807 Problem Details 生成解析器面向 REST API 的标准化错误响应，定义了 application/problem+json 媒体类型，用 type（问题类型 URI，缺省 about:blank）、title（问题摘要）、status（HTTP 状态码）、detail（本次具体解释）、instance（具体资源 URI）五个标准成员，加上任意自定义扩展成员来描述一次 HTTP 错误。工具支持按字段生成合法 JSON、给出 Content-Type 响应头建议，以及解析与校验既有 Problem Details 文档（含保留成员类型、100–599 状态码范围与扩展成员名合法性），帮助后端与联调人员统一错误报文格式。',
+        coreFeatures: [
+          '双向转换：表单生成 problem+json，或粘贴 JSON 解析为标准成员与扩展字段',
+          '规范校验：校验 URI 形态、status 必须为 100–599 整数、字符串成员类型',
+          '扩展管理：扩展字段以 JSON 对象录入，拒绝占用保留成员名或非法成员名',
+          '响应头建议：自动给出 Content-Type: application/problem+json; charset=utf-8',
+          '常用状态码快捷填充与逐字段错误诊断，结果一键复制',
+        ],
+        howToUse: [
+          '在「生成」标签填写 title、status 等字段，扩展字段以 JSON 对象方式可选录入',
+          '查看实时输出的 JSON 与顶部字段诊断，修正后点击复制并配合建议的响应头返回',
+          '切换到「解析」标签粘贴既有 Problem Details，核对标准成员与扩展字段拆解',
+        ],
+        useCases: [
+          '后端服务统一 4xx / 5xx 错误响应结构，避免自定义错误格式碎片化',
+          '前后端联调时快速构造或核对 application/problem+json 报文',
+          '为 OpenAPI 文档中的错误响应生成可复用的真实样例',
+        ],
+        privacyNote:
+          '所有错误对象与 JSON 仅在浏览器内存中做确定性组装、解析与校验，刷新即消失，不上传或存储任何数据。',
+        faqs: [
+          {
+            question: 'Problem Details 和普通 JSON 错误体有什么区别？',
+            answer:
+              'RFC 7807 规定了标准媒体类型 application/problem+json 与一组语义明确的保留成员（type/title/status/detail/instance），使错误可被机器统一识别，同时允许通过扩展成员携带业务数据；普通自定义 JSON 错误体缺少跨系统的一致约定。',
+          },
+          {
+            question: 'type 留空时为什么是 about:blank？',
+            answer:
+              'RFC 7807 规定当问题没有专属类型 URI 时使用 about:blank，此时 title 应当与 HTTP 状态码的标准原因短语一致，工具在 type 留空时自动填入该缺省值。',
+          },
+          {
+            question: '扩展字段有什么命名限制？',
+            answer:
+              '扩展成员不能使用 type、title、status、detail、instance 这五个保留名，成员名须以字母或下划线开头，仅含字母、数字、下划线与连字符，否则工具会报错提示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RFC 7807 Problem Details Generator targets standardized REST API error responses and the application/problem+json media type. It describes an HTTP error with five standard members—type (a problem-type URI, defaulting to about:blank), title, status, detail and instance—plus arbitrary custom extension members. The tool builds valid JSON from a form with a suggested Content-Type header, or parses and validates an existing document (reserved member types, the 100–599 status-code range and legal extension names), helping backend and integration teams keep error payloads consistent.',
+        coreFeatures: [
+          'Bidirectional: form-to-problem+json generation or JSON parsing into standard and extension members',
+          'Spec validation: URI shape, integer status within 100–599, and string member types',
+          'Extension handling: extensions entered as a JSON object; reserved or illegal names are rejected',
+          'Header advice: Content-Type: application/problem+json; charset=utf-8 is suggested automatically',
+          'Common status-code presets, field-level diagnostics and one-click copy',
+        ],
+        howToUse: [
+          'In the Generate tab fill in title, status and other fields, optionally adding extensions as a JSON object',
+          'Review the live JSON and field diagnostics, fix issues, then copy and return it with the suggested header',
+          'Switch to the Parse tab to paste an existing Problem Details and inspect the standard and extension breakdown',
+        ],
+        useCases: [
+          'Standardizing 4xx/5xx error responses across backend services instead of ad-hoc formats',
+          'Quickly building or checking application/problem+json payloads during front-to-back integration',
+          'Producing realistic reusable samples for error responses in OpenAPI documentation',
+        ],
+        privacyNote:
+          'Every error object and JSON document is assembled, parsed and validated deterministically in browser memory and vanishes on refresh; no data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'How does Problem Details differ from an ordinary JSON error body?',
+            answer:
+              'RFC 7807 defines a standard media type, application/problem+json, and a set of well-defined reserved members (type/title/status/detail/instance) so errors can be interpreted uniformly across systems, while extension members carry business data; bespoke JSON error bodies lack such a shared convention.',
+          },
+          {
+            question: 'Why is an empty type represented as about:blank?',
+            answer:
+              'RFC 7807 mandates about:blank when a problem has no dedicated type URI, in which case title should match the standard reason phrase of the HTTP status code; the tool fills this default automatically when type is left empty.',
+          },
+          {
+            question: 'What naming limits apply to extension fields?',
+            answer:
+            'Extension members must not reuse the reserved names type, title, status, detail or instance, and member names must start with a letter or underscore and contain only letters, digits, underscores and hyphens, otherwise the tool reports an error.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'jsdoc-tsdoc-generator',
+    name: 'JSDoc / TSDoc 注释块生成解析器',
+    nameEn: 'JSDoc / TSDoc Docblock Generator & Parser',
+    description:
+      '在函数签名与标准注释块之间双向转换：粘贴 function、箭头函数或方法简写即可解析参数类型、可选与剩余参数、泛型及返回类型，自动生成含 @param、@returns、@template 的 JSDoc / TSDoc 注释块；也可把现有注释块拆解为主体描述与结构化标签表格，全部在浏览器本地完成。',
+    descriptionEn:
+      'Convert between function signatures and standard docblocks in both directions: paste a function declaration, arrow function or method shorthand to parse parameter types, optional/rest parameters, generics and the return type, then generate a JSDoc / TSDoc block with @param, @returns and @template; or break an existing docblock down into its description and a structured tag table—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/jsdoc-tsdoc-generator',
+    iconName: 'FileCode',
+    tags: ['JSDoc', 'TSDoc', '注释', '文档', 'TypeScript'],
+    tagsEn: ['JSDoc', 'TSDoc', 'Docblock', 'Documentation', 'TypeScript'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'JSDoc / TSDoc 注释块生成解析器面向 JavaScript / TypeScript 开发者的文档注释工作流。生成方向把常见函数或方法签名（含 TS 类型标注、可选参数 ?、默认值、剩余参数 ... 与泛型 <T>）解析为函数名、参数列表与返回类型，再据此产出带 @param、@returns、@template 标签的标准注释块骨架；解析方向则把已有的 /** ... */ 注释块剥离外壳与星号前缀，识别 @param/@arg、@returns/@return、@deprecated 等标签，输出主体描述与标签、参数名、类型、说明的结构化表格，便于核对与回填。',
+        coreFeatures: [
+          '签名解析：支持 function 声明、async 函数、箭头函数与对象 / 类方法简写，嵌套括号与泛型可正确拆分',
+          '参数识别：区分普通、可选（? 或默认值）与剩余（...）参数，保留类型标注原文',
+          '注释生成：自动输出 @param、@returns（void 时省略）与 @template 标签，描述留 TODO 占位',
+          '注释解析：把现有注释块拆解为描述与结构化标签，@param 进一步分离花括号类型与参数名',
+          '内置多组签名样例一键载入，结果一键复制，全程纯浏览器本地运算',
+        ],
+        howToUse: [
+          '在「签名 → 注释块」标签粘贴或选择函数签名，可选填写一句话函数描述',
+          '查看解析出的函数名、参数标签与返回类型，复制下方实时生成的注释块粘贴到源码',
+          '切换到「注释块 → 结构化解析」标签粘贴现有注释块，核对描述与标签表格',
+        ],
+        useCases: [
+          '为遗留或新写的 TS 函数快速补齐统一风格的 JSDoc / TSDoc 注释骨架',
+          '代码评审时把冗长注释块结构化，核对参数与返回值文档是否和签名一致',
+          '教学场景下演示函数签名各组成部分与文档标签之间的对应关系',
+        ],
+        privacyNote:
+          '签名与注释块文本只在浏览器内存中做确定性解析与生成，刷新即消失，不会上传或存储任何代码内容。',
+        faqs: [
+          {
+            question: '能解析任意复杂的 TypeScript 语法吗？',
+            answer:
+              '工具聚焦常见、可确定的签名形态，对嵌套泛型、联合类型、默认值与剩余参数做了括号深度感知拆分；但不追求完整编译器级语法覆盖，遇到无法识别的形态会给出诊断提示，并按匿名函数等方式尽量兜底。',
+          },
+          {
+            question: '生成的注释块里为什么有 TODO 字样？',
+            answer:
+              '工具只能从签名推断名称与类型，无法知道参数的业务含义，因此参数与返回值说明统一留 TODO 占位，提醒开发者补充真实语义；在描述框填写一句话后会替换主体描述占位。',
+          },
+          {
+            question: 'JSDoc 和 TSDoc 的输出有区别吗？',
+            answer:
+              '两者标签语法高度兼容，生成器默认输出两者通用的 @param、@returns、@template 形式；对带 TypeScript 类型标注的签名，类型会写入花括号中，既可作为 JSDoc 类型提示，也与 TSDoc 约定保持一致。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The JSDoc / TSDoc Docblock Generator & Parser supports the documentation-comment workflow of JavaScript / TypeScript developers. In generation mode it parses common function or method signatures (including TS type annotations, optional parameters via ? or defaults, rest parameters ... and generics <T>) into a name, parameter list and return type, then emits a standard docblock skeleton with @param, @returns and @template tags. In parsing mode it strips the /** ... */ wrapper and star prefixes from an existing block, recognizes tags such as @param/@arg, @returns/@return and @deprecated, and produces a structured table of the description, tag, parameter name, type and explanation for easy review and back-filling.',
+        coreFeatures: [
+          'Signature parsing: function declarations, async functions, arrow functions and object/class method shorthand, with nesting-aware splitting of parentheses and generics',
+          'Parameter awareness: distinguishes plain, optional (? or default value) and rest (...) parameters while preserving the raw type text',
+          'Docblock generation: emits @param, @returns (omitted for void) and @template tags with TODO placeholders for descriptions',
+          'Docblock parsing: breaks an existing block into description and structured tags, splitting @param brace types from parameter names',
+          'Built-in one-click signature samples, one-click copy of results, and fully local in-browser processing',
+        ],
+        howToUse: [
+          'In the "Signature to Docblock" tab, paste or pick a function signature and optionally enter a one-line description',
+          'Review the parsed name, parameter tags and return type, then copy the live-generated docblock into your source',
+          'Switch to the "Docblock to Structure" tab, paste an existing block, and inspect the description and tag table',
+        ],
+        useCases: [
+          'Quickly adding consistently styled JSDoc / TSDoc skeletons to new or legacy TypeScript functions',
+          'Structuring long comment blocks during code review to check whether parameter and return docs match the signature',
+          'Teaching how the parts of a function signature map to documentation tags',
+        ],
+        privacyNote:
+          'Signature and docblock text is parsed and generated deterministically in browser memory and vanishes on refresh; no code content is ever uploaded or stored.',
+        faqs: [
+          {
+            question: 'Can it parse arbitrarily complex TypeScript syntax?',
+            answer:
+            'The tool focuses on common, deterministic signature shapes and uses depth-aware splitting for nested generics, union types, defaults and rest parameters, but it does not aim for full compiler-level coverage; unrecognized shapes produce diagnostics and graceful fallbacks such as treating the function as anonymous.',
+          },
+          {
+            question: 'Why do generated blocks contain TODO text?',
+            answer:
+            'Only names and types can be inferred from a signature, not the business meaning of each parameter, so parameter and return descriptions are left as TODO placeholders reminding developers to add real semantics; entering a description replaces the main description placeholder.',
+          },
+          {
+            question: 'Is the output different between JSDoc and TSDoc?',
+            answer:
+            'Their tag syntax is highly compatible, so the generator emits @param, @returns and @template forms valid for both; for typed TypeScript signatures the types are written inside braces, serving both as JSDoc type hints and as TSDoc-conformant annotations.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'sdp-parser-generator',
+    name: 'SDP 会话描述解析与生成器',
+    nameEn: 'SDP Parser & Generator (RFC 8866)',
+    description:
+      '按 RFC 8866 解析 v=/o=/s=/t=/c=/m=/a= 行式会话描述，分层展示会话级与媒体级字段，校验必填行、固定行序、端口范围、传输协议及 rtpmap/fmtp 与 payload 的引用关系，并标注 ICE、DTLS 指纹、BUNDLE、rtcp-mux 等 WebRTC 兼容性问题；同时支持表单生成合规 SDP 与 offer/answer 协商比对，全部在浏览器本地完成。',
+    descriptionEn:
+      'Parse RFC 8866 line-oriented session descriptions (v=/o=/s=/t=/c=/m=/a=) into a session/media field tree, validate required lines, fixed ordering, port ranges, transport protocols and rtpmap/fmtp payload references, and flag WebRTC compatibility issues around ICE, DTLS fingerprints, BUNDLE and rtcp-mux; also build compliant SDP from a form and compare offer/answer negotiation—entirely locally in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sdp-parser-generator',
+    iconName: 'Wifi',
+    tags: ['SDP', 'RFC 8866', 'WebRTC', 'offer/answer', '协议解析'],
+    tagsEn: ['SDP', 'RFC 8866', 'WebRTC', 'Offer/Answer', 'Protocol Parser'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'SDP（Session Description Protocol，RFC 8866）是 SIP、WebRTC（RTCPeerConnection）、RTSP 等场景描述多媒体会话的标准文本协议，用 v=、o=、s=、t=、c=、m=、a= 等单行字段表达会话元数据、媒体端口、传输协议与 codec。本工具把容易出错的手写与排查过程结构化：解析模式按会话级 / 媒体级分层展示字段树并做规范校验与 WebRTC 兼容性提示；生成模式通过表单选择媒体、codec、传输模式与 ICE/DTLS 信息输出符合行序的 SDP；比对模式对 offer 与 answer 做媒体方向、codec 交集、端口协商与协议一致性分析。',
+        coreFeatures: [
+          '分层解析：自动按 m= 切分媒体段，提取端口、协议、payload、rtpmap、fmtp 与 candidate',
+          'RFC 8866 校验：必填行、v= 版本、t= 时间、固定行序、端口 0–65535、媒体类型与协议、c= 连接数据',
+          '引用一致性：检查动态 payload（96–127）是否缺少 rtpmap，rtpmap/fmtp 编号是否在 m= 列表内',
+          'WebRTC 提示：识别 ice-ufrag/ice-pwd/candidate、fingerprint、setup、BUNDLE、rtcp-mux、mid 缺失',
+          '表单生成与 offer/answer 比对：输出 CRLF 行序 SDP，并分析共同 codec、端口 0 拒绝与协议差异',
+        ],
+        howToUse: [
+          '在「解析与校验」标签粘贴 SDP，查看媒体段字段表、规范问题与 WebRTC 兼容性提示',
+          '在「生成 SDP」标签填写会话字段、添加音频 / 视频媒体与 codec，复制实时生成的文本',
+          '在「offer / answer 比对」标签分别粘贴两份 SDP，查看逐媒体的协商结果与拒绝标记',
+        ],
+        useCases: [
+          '排查 WebRTC RTCPeerConnection 协商失败、ICE/DTLS 属性缺失或 BUNDLE 配置问题',
+          '为 SIP / RTSP 设备手写或核对 m= 端口、payload type 与 rtpmap/fmtp 对应关系',
+          '教学与联调时理解 offer/answer 模型中 codec 交集、方向属性与端口拒绝语义',
+        ],
+        privacyNote:
+          '所有 SDP 文本仅在浏览器内存中做确定性解析、校验与生成，刷新即消失，不会上传或存储任何会话描述数据。',
+        faqs: [
+          {
+            question: '错误、警告与提示三个级别有什么区别？',
+            answer:
+              '错误（error）表示违反 RFC 8866 硬性规定，如缺少必填行、端口越界或行顺序错误，valid 会判定为不通过；警告（warning）表示可能影响互通的可疑写法，如动态 payload 缺少 rtpmap；提示（info）主要来自 WebRTC 兼容性检查，如缺少 rtcp-mux 或 candidate，不影响 SDP 本身的语法合法性。',
+          },
+          {
+            question: 'answer 里 m= 端口为 0 代表什么？',
+            answer:
+              'RFC 3264 的 offer/answer 模型规定，answer 中把某媒体段端口置为 0 表示明确拒绝该媒体流；工具的比对页会把该媒体标记为「拒绝」，并在备注中说明端口拒绝语义。',
+          },
+          {
+            question: '生成的 SDP 能直接用于生产 WebRTC 会话吗？',
+            answer:
+              '生成器输出结构与行序符合 RFC 8866、并可在解析页回验通过，但其中的 ICE 候选、DTLS 指纹、SSRC 等需要替换为真实协商值；它适合作为模板与教学样例，实际会话参数仍应由 RTCPeerConnection 等栈生成。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Session Description Protocol (RFC 8866) is the standard text protocol used by SIP, WebRTC (RTCPeerConnection) and RTSP to describe multimedia sessions with single-line fields such as v=, o=, s=, t=, c=, m= and a= covering session metadata, media ports, transport protocols and codecs. This tool structures the error-prone work of writing and debugging SDP: parse mode renders a session/media field tree with specification validation and WebRTC compatibility hints; generate mode builds ordering-compliant SDP from a form with media, codecs, transport mode and ICE/DTLS settings; compare mode analyzes offer/answer negotiation across media direction, codec intersection, ports and protocol consistency.',
+        coreFeatures: [
+          'Layered parsing: splits media sections by m= and extracts ports, protocols, payloads, rtpmap, fmtp and candidates',
+          'RFC 8866 validation: required lines, v= version, t= timing, fixed ordering, ports 0–65535, media types, protocols and c= connection data',
+          'Reference consistency: flags dynamic payloads (96–127) without rtpmap and rtpmap/fmtp IDs absent from the m= list',
+          'WebRTC hints: detects missing ice-ufrag/ice-pwd/candidate, fingerprint, setup, BUNDLE, rtcp-mux and mid',
+          'Form generation and offer/answer comparison: emits CRLF-ordered SDP and analyzes shared codecs, port-zero rejection and protocol differences',
+        ],
+        howToUse: [
+          'Paste SDP in the Parse & Validate tab to inspect per-media field tables, specification issues and WebRTC hints',
+          'In the Generate tab fill session fields, add audio/video media and codecs, then copy the live SDP output',
+          'In the Offer/Answer tab paste two SDP documents and review the per-media negotiation result and rejection flags',
+        ],
+        useCases: [
+          'Debugging failed WebRTC RTCPeerConnection negotiation, missing ICE/DTLS attributes or BUNDLE configuration',
+          'Writing or checking m= ports, payload types and rtpmap/fmtp mappings for SIP/RTSP devices',
+          'Teaching and integration work on the offer/answer model, codec intersection, direction attributes and port rejection',
+        ],
+        privacyNote:
+          'All SDP text is parsed, validated and generated deterministically in browser memory and vanishes on refresh; no session description data is uploaded or stored.',
+        faqs: [
+          {
+            question: 'What is the difference between error, warning and info?',
+            answer:
+            'An error breaks a hard RFC 8866 rule, such as a missing required line, an out-of-range port or wrong line ordering, and makes the document invalid; a warning marks a suspicious pattern that may hurt interop, such as a dynamic payload without rtpmap; info items come mainly from the WebRTC checks (for example missing rtcp-mux or candidates) and do not affect syntactic validity.',
+          },
+          {
+            question: 'What does an m= port of 0 mean in an answer?',
+            answer:
+            'Under the RFC 3264 offer/answer model, an answer sets a media section port to 0 to explicitly reject that media stream; the comparison tab marks the media as rejected and explains the port-rejection semantics in its notes.',
+          },
+          {
+            question: 'Can generated SDP be used directly in a production WebRTC session?',
+            answer:
+            'The generator produces RFC 8866-compliant structure and ordering that passes the parser, but ICE candidates, DTLS fingerprints and SSRC values must be replaced with real negotiated values; it is best used as a template and teaching sample while production parameters are produced by a stack such as RTCPeerConnection.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
