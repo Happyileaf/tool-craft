@@ -44101,6 +44101,96 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'multicast-ip-mac-mapper',
+    name: '组播 IP 与 MAC 映射器',
+    nameEn: 'Multicast IP to MAC Mapper',
+    description:
+      '按 RFC 1112 把 IPv4 D 类组播地址（224.0.0.0/4）的低 23 位映射到固定 OUI 01:00:5E 之后的以太网组播 MAC，并列出映射到同一 MAC 的全部 32 个重叠 IP；支持由组播 MAC 反选 32 个候选 IPv4 地址，以及按 RFC 2464 把 IPv6 solicited-node 组播地址（ff02::1:ff00:0/104）映射为 33:33 前缀的组播 MAC。',
+    descriptionEn:
+      'Map an IPv4 class-D multicast address (224.0.0.0/4) to its Ethernet multicast MAC under the fixed OUI 01:00:5E using the low 23 bits per RFC 1112, list all 32 overlapping IPs sharing that MAC, reverse a multicast MAC back to its 32 candidate IPv4 addresses, and map an IPv6 solicited-node multicast address (ff02::1:ff00:0/104) to its 33:33-prefixed MAC per RFC 2464.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/multicast-ip-mac-mapper',
+    iconName: 'Share2',
+    tags: ['组播', 'Multicast', 'MAC 映射', 'RFC 1112', 'solicited-node', 'IPv6'],
+    tagsEn: ['Multicast', 'MAC Mapping', 'RFC 1112', 'Solicited-Node', 'IPv6', 'Ethernet'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '224.0.0.1',
+    doc: {
+      zh: {
+        whatIsIt:
+          '组播 IP 与 MAC 映射器是一款浏览器本地的网络二层工具。它实现 IPv4 组播地址到以太网组播 MAC 的标准映射（RFC 1112 §6.4）、组播 MAC 到候选 IP 的反选，以及 IPv6 solicited-node 组播地址到 33:33 组播 MAC 的映射（RFC 2464），并直观展示 IPv4 中高 9 位被丢弃导致的 32:1 地址重叠。',
+        coreFeatures: [
+          'IPv4 正向映射：D 类地址低 23 位拼入固定 OUI 01:00:5E，第 4 字节最高位恒 0',
+          '32:1 重叠分析：列出映射到同一 MAC 的全部 32 个组播 IP，并标出被丢弃的高 9 位',
+          'MAC 反选：由 01:00:5E 组播 MAC 还原 32 个候选 IPv4，支持冒号、连字符与裸 hex 写法',
+          'IPv6 solicited-node：ff02::1:ff00:0/104 地址映射为 33:33 + 低 32 位的组播 MAC',
+          '非法地址、错误 OUI、越界字节等输入给出明确中文错误，不抛到页面',
+        ],
+        howToUse: [
+          '顶部单选切换三种模式：IPv4 正向、MAC 反向、IPv6 solicited-node',
+          'IPv4 模式输入 224–239 开头的组播地址，即时查看组播 MAC 与 32 个重叠 IP',
+          '反向模式输入 01:00:5E 开头的组播 MAC，查看 32 个候选 IPv4 地址区间',
+          'IPv6 模式输入 ff02::1:ff 开头的 solicited-node 地址，查看 33:33 组播 MAC',
+        ],
+        useCases: [
+          '二层交换机静态组播 / IGMP Snooping 配置时核对组播 MAC',
+          '抓包分析时在组播 IP 与目的 MAC 之间互相换算',
+          'IPv6 邻居发现（NDP）地址解析问题排查',
+        ],
+        privacyNote: '所有映射仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: '为什么 32 个 IPv4 组播地址会对应同一个 MAC？',
+            answer:
+              'RFC 1112 规定只把 IPv4 组播地址的低 23 位复制到 OUI 01:00:5E 之后，高 9 位（其中 4 位固定为 1110）被丢弃，2⁹=32 个不同地址因此共享同一组播 MAC，第 4 个 MAC 字节的最高位恒为 0。',
+          },
+          {
+            question: 'IPv6 的 solicited-node 组播 MAC 是怎么来的？',
+            answer:
+              '节点为每个单播地址生成 solicited-node 组播地址 ff02::1:ff00:0/104（低 24 位取单播地址低 24 位）。按 RFC 2464，其以太网帧目的 MAC 为固定前缀 33:33 拼接该组播地址的低 32 位，例如 ff02::1:ff00:1 映射到 33:33:FF:00:00:01。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The multicast IP-to-MAC mapper is a browser-local Layer-2 networking tool. It implements the standard IPv4 multicast-to-Ethernet-MAC mapping (RFC 1112 §6.4), reverse mapping from a multicast MAC to candidate IPs, and the IPv6 solicited-node multicast-to-33:33-MAC mapping (RFC 2464), while visualizing the 32:1 overlap caused by discarding the high 9 IPv4 bits.',
+        coreFeatures: [
+          'IPv4 forward mapping: low 23 bits of a class-D address appended to the fixed OUI 01:00:5E, with the 4th MAC byte top bit always zero',
+          '32:1 overlap analysis: lists all 32 multicast IPs sharing one MAC and shows the discarded high 9 bits',
+          'MAC reverse: recover 32 candidate IPv4 addresses from a 01:00:5E multicast MAC, accepting colon, hyphen or bare hex',
+          'IPv6 solicited-node: ff02::1:ff00:0/104 addresses map to a 33:33 + low-32-bits multicast MAC',
+          'Invalid addresses, wrong OUI or out-of-range bytes raise clear errors instead of crashing the page',
+        ],
+        howToUse: [
+          'Switch among the three modes with the top radio: IPv4 forward, MAC reverse, IPv6 solicited-node',
+          'In IPv4 mode enter a 224–239 multicast address to see its MAC and the 32 overlapping IPs instantly',
+          'In reverse mode enter a 01:00:5E multicast MAC to see the 32 candidate IPv4 addresses',
+          'In IPv6 mode enter an ff02::1:ff solicited-node address to see the 33:33 multicast MAC',
+        ],
+        useCases: [
+          'Verifying multicast MACs when configuring static multicast or IGMP snooping on Layer-2 switches',
+          'Translating between multicast IPs and destination MACs during packet capture analysis',
+          'Troubleshooting IPv6 Neighbor Discovery (NDP) address resolution',
+        ],
+        privacyNote: 'All mappings run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'Why do 32 IPv4 multicast addresses share the same MAC?',
+            answer:
+              'RFC 1112 copies only the low 23 bits of the IPv4 multicast address after the OUI 01:00:5E; the high 9 bits (four of which are fixed to 1110) are discarded, so 2⁹=32 addresses share one multicast MAC and the top bit of the fourth MAC byte is always zero.',
+          },
+          {
+            question: 'How is the IPv6 solicited-node multicast MAC derived?',
+            answer:
+              'Each unicast address gets a solicited-node multicast address ff02::1:ff00:0/104 (low 24 bits taken from the unicast address). Per RFC 2464 its Ethernet destination MAC is the fixed prefix 33:33 followed by the low 32 bits of that multicast address; e.g. ff02::1:ff00:1 maps to 33:33:FF:00:00:01.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -461,4 +461,5 @@ export const toolLoaders: Record<
   'nodal-analysis-solver': () => import('./nodal-analysis-solver'),
   'ph-buffer-calculator': () => import('./ph-buffer-calculator'),
   'rf-power-unit-converter': () => import('./rf-power-unit-converter'),
+  'multicast-ip-mac-mapper': () => import('./multicast-ip-mac-mapper'),
 };
