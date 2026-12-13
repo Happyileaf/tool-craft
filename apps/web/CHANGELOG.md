@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-14 ：【Agent自主迭代】新增射频功率换算、BGP AS Path 转换、组播 MAC 映射、EPC SEPA 转账负载与本地文件哈希校验 5 个通信协议/工程/编码工具
+
+- **新增**：射频功率单位换算器（rf-power-converter）— 以线性 mW 为枢纽在 dBm/dBW/mW/W 四量纲间实时互转（dBm=10·log₁₀(P/1mW)、dBW=dBm−30），支持以 dB 表示的级联增益/损耗链逐级明细表与净增益、末级输出，线性单位非正值与非有限输入给可读错误，固定锚点（0 dBm=1 mW、30 dBm=1 W）与 +10 dB 精确 ×10 工程向量，17 个 Vitest 用例，纯本地运算零依赖
+- **新增**：BGP AS Path 转换器（bgp-aspath-converter）— 按 RFC 5396/6793 在 asplain、asdot+（23456 过渡）、asdot 三种 ASN 记法间双向转换，支持 AS Path 序列解析/格式化、4 字节 ASN 的 16 位 encode（AS_TRANS=23456）与可读性描述，非法 ASN（>4294967295）、空路径与畸形记法明确报错，19 个 Vitest 用例，纯本地运算零依赖
+- **新增**：IPv4 组播地址→以太网组播 MAC 映射计算器（multicast-mac-mapper）— 按 RFC 1112 §6.4 以固定 OUI 01:00:5e 叠加 IP 低 23 位做正向映射并显式提示 32:1 地址重叠，反向枚举同一 MAC 对应的 32 个候选 IP，支持冒号/连字符/Cisco 点分/裸十六进制 MAC 解析，非 Class D、非法 OUI、第 4 字节高位为 1 等边界拦截，16 个 Vitest 用例，纯本地运算零依赖
+- **新增**：EPC QR Code 转账负载生成解析器（epc-qr-code）— 按 EPC069-19 生成/解析 12 字段 BCD/SCT 的 SEPA 信用转账负载（版本 001/002、UTF-8、LF 分隔），内置 IBAN ISO 7064 mod 97-10、BIC ISO 9362、金额 EUR 上界与字段长度/参考号互斥校验，生成-解析往返保留尾部空字段、兼容 CRLF/CR/LF，21 个 Vitest 用例，纯本地运算零依赖
+- **新增**：本地文件哈希校验工具（file-hash-checksum）— 拖拽/选择文件后在浏览器内一次计算 MD5/SHA-1/SHA-256/SHA-512 校验和（MD5 为本地 RFC 1321 字节版纯 TS 实现，SHA 走 Web Crypto subtle.digest），期望值比对自动忽略大小写与空白并逐算法给一致/不一致结论，文件仅本机读取零上传，含 200 MB 上限保护与 1024 进制体积展示，12 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-13 ：【Agent自主迭代】新增 W3C Trace Context 编解码、ENS Namehash、NTC 热敏电阻、惠斯通电桥与图片转 ASCII 字符画 5 个协议/工程/媒体工具；新增定积分数值、贝叶斯定理、节点电压法、水溶液 pH 与缓冲溶液 4 个数理/化学计算工具
 
 - **新增**：W3C Trace Context 编解码器（w3c-trace-context-codec）— 按 W3C Trace Context Level 2 在本地生成、解析与校验 traceparent（version 00、16 字节 trace-id、8 字节 parent-id、trace-flags，全零非法 ID 与保留版本 ff 拦截）与 tracestate（key=value 成员、32 成员上限、键值字符集与重复键校验、512 字符软上限告警），生成/解析/tracestate 编辑三 Tab，合法输入解析-拼装可逆，26 个 Vitest 用例，纯本地运算零依赖

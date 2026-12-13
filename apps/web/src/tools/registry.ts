@@ -44015,6 +44015,514 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'rf-power-converter',
+    name: '射频功率单位换算器',
+    nameEn: 'RF Power Unit Converter',
+    description:
+      '在 dBm / dBW / mW / W 四种绝对功率量纲之间本地互转（0 dBm = 1 mW、30 dBm = 1 W = 0 dBW），并支持以 dB 表示的增益 / 衰减级联加减与逐级明细表，对数 / 线性量纲输入边界均有校验，纯浏览器计算零依赖。',
+    descriptionEn:
+      'Convert locally between dBm, dBW, mW and W absolute power units (0 dBm = 1 mW, 30 dBm = 1 W = 0 dBW), with dB gain/loss cascade arithmetic and a per-stage breakdown table. Logarithmic/linear input boundaries are validated; everything runs in the browser with no dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/rf-power-converter',
+    iconName: 'Zap',
+    tags: ['dBm', 'dBW', '射频功率', '功率换算', '增益衰减', '级联'],
+    tagsEn: ['dBm', 'dBW', 'RF Power', 'Power Conversion', 'Gain Loss', 'Cascade'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '20',
+    doc: {
+      zh: {
+        whatIsIt:
+          '射频功率单位换算器把发射功率在 dBm、dBW（对数相对量纲）与 mW、W（线性绝对量纲）之间按 10·log₁₀ 关系精确互转，并提供射频链路里最常见的增益 / 衰减级联计算：每一级 dB 值直接代数相加，逐级展示累计 dBm 与对应线性毫瓦。全部运算在浏览器本地完成。',
+        coreFeatures: [
+          'dBm / dBW / mW / W 四量纲一次输入同时给出全部结果，锚点 0 dBm = 1 mW、30 dBm = 1 W = 0 dBW',
+          '对数单位接受任意有限正负值，线性单位严格要求大于 0 并给出可读报错',
+          '增益 / 衰减级联：输入起始 dBm 与各级 dB（正增益、负衰减），输出末级功率与净增益',
+          '逐级明细表展示每一级后的累计 dBm 与线性 mW，便于核对链路预算',
+          '内置 Wi-Fi、蓝牙、1 W 发射等常见功率预设与级联场景，一键填充',
+        ],
+        howToUse: [
+          '在「输入功率」框填入数值并选择当前单位，下方表格立即显示四种单位的换算结果',
+          '点击结果行的复制按钮可复制对应数值；可使用顶部预设快速载入典型功率',
+          '在「增益 / 衰减级联」卡片填入起始功率（dBm）与逗号分隔的各级 dB，如 10, -3',
+          '查看逐级明细表与末级输出、净增益，验证整链路预算',
+        ],
+        useCases: [
+          '射频 / 硬件工程师做链路预算，快速在 dBm 与毫瓦、瓦之间换算',
+          '核对放大器增益、馈线与滤波器衰减级联后的实际发射功率',
+          '阅读数据手册或仪表读数时统一不同功率量纲',
+        ],
+        privacyNote:
+          '所有功率换算与级联计算均在浏览器本地完成，不发起任何网络请求，输入数值不会被保存或上传。',
+        faqs: [
+          {
+            question: 'dBm 和 mW 是什么关系？',
+            answer:
+              'dBm 是以 1 mW 为参考的对数功率：dBm = 10·log₁₀(P / 1 mW)，反算 mW = 10^(dBm/10)。因此 0 dBm 恰好等于 1 mW，每增加 10 dB 线性功率扩大 10 倍，增加 3 dB 约扩大为 2 倍（1.9953）。',
+          },
+          {
+            question: '为什么 mW / W 输入不能填 0 或负数，而 dBm 可以是负数？',
+            answer:
+              'mW、W 是线性物理功率，真实功率恒为正，0 或负值没有物理意义；dBm、dBW 是对数量纲，负值只表示功率低于参考值（如 −10 dBm = 0.1 mW），仍是正的线性功率，因此允许为负。',
+          },
+          {
+            question: '级联时为什么 dB 可以直接相加？',
+            answer:
+              '增益与衰减用对数 dB 表示时，多级链路的总增益等于各级 dB 的代数和（对应线性功率的连乘 / 连除）。所以起始 dBm 加上每一级的 dB（增益为正、衰减为负）即得末级 dBm，工具会同时回算对应的线性毫瓦。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RF Power Unit Converter translates transmit power among dBm and dBW (logarithmic relative units) and mW and W (linear absolute units) using the 10·log₁₀ relationship, and adds the gain/loss cascade calculation common in RF links: each stage in dB is summed algebraically, showing cumulative dBm and the equivalent linear milliwatts per stage. All math runs locally in the browser.',
+        coreFeatures: [
+          'One input yields all four units at once, anchored on 0 dBm = 1 mW and 30 dBm = 1 W = 0 dBW',
+          'Logarithmic units accept any finite signed value; linear units strictly require a positive number with readable errors',
+          'Gain/loss cascade: enter a starting dBm plus per-stage dB (positive gain, negative loss) to get final power and net gain',
+          'A per-stage table shows cumulative dBm and linear mW after every stage for link-budget checks',
+          'Built-in presets for Wi-Fi, Bluetooth, 1 W transmit power and common cascade scenarios',
+        ],
+        howToUse: [
+          'Enter a value in the input box and choose its unit; the table below instantly shows all four converted units',
+          'Use the copy button on each row, or load typical power values from the top presets',
+          'In the cascade card, enter the starting power (dBm) and comma-separated stage dB values such as 10, -3',
+          'Review the per-stage table, final output and net gain to validate the whole link budget',
+        ],
+        useCases: [
+          'RF/hardware engineers building link budgets and switching quickly between dBm, milliwatts and watts',
+          'Verifying the actual transmit power after amplifier gain, feeder and filter loss cascades',
+          'Normalizing different power units when reading datasheets or instrument displays',
+        ],
+        privacyNote:
+          'All conversion and cascade math runs locally in the browser; no network requests are made and entered values are never stored or uploaded.',
+        faqs: [
+          {
+            question: 'How are dBm and mW related?',
+            answer:
+              'dBm is logarithmic power referenced to 1 mW: dBm = 10·log₁₀(P / 1 mW), so mW = 10^(dBm/10). Hence 0 dBm equals exactly 1 mW, every +10 dB multiplies linear power by 10, and +3 dB roughly doubles it (1.9953).',
+          },
+          {
+            question: 'Why can mW/W not be zero or negative while dBm can be negative?',
+            answer:
+              'mW and W are linear physical power, which is always positive, so zero or negative values are physically meaningless. dBm and dBW are logarithmic units; a negative value only means power below the reference (e.g. −10 dBm = 0.1 mW), which is still a positive linear power, so negatives are allowed.',
+          },
+          {
+            question: 'Why can dB stages simply be added in a cascade?',
+            answer:
+              'When gain and loss are expressed in logarithmic dB, the total gain of a multi-stage link equals the algebraic sum of the per-stage dB values (equivalent to multiplying/dividing linear power). Adding each stage (positive gain, negative loss) to the starting dBm gives the final dBm, and the tool recomputes the equivalent linear milliwatts.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'bgp-aspath-converter',
+    name: 'BGP AS 路径表示法转换器',
+    nameEn: 'BGP AS_PATH Notation Converter',
+    description:
+      '解析 BGP AS_PATH 文本（AS_SEQUENCE / AS_SET、ASPLAIN 与 ASDOT 混写），在 RFC 5396 两种 ASN 表示法之间互转，逐 ASN 给出 high16/low16，并展示 RFC 6793 的 2 字节过渡编码（4 字节 ASN 展开为 AS_TRANS 23456 + low16），含花括号与越界校验，纯浏览器本地计算零依赖。',
+    descriptionEn:
+      'Parse BGP AS_PATH text (AS_SEQUENCE / AS_SET, mixed ASPLAIN and ASDOT), convert between the two RFC 5396 ASN notations, show high16/low16 per ASN, and display the RFC 6793 two-octet transition encoding where a four-octet ASN expands to AS_TRANS 23456 + low16. Brace and range validation included; fully local with no dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/bgp-aspath-converter',
+    iconName: 'Network',
+    tags: ['BGP', 'AS_PATH', 'ASN', 'ASDOT', 'ASPLAIN', 'RFC 5396'],
+    tagsEn: ['BGP', 'AS_PATH', 'ASN', 'ASDOT', 'ASPLAIN', 'RFC 5396'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '65001 65002 {65003 65004} 1.10',
+    doc: {
+      zh: {
+        whatIsIt:
+          'BGP AS 路径表示法转换器把一条 AS_PATH 文本解析成结构化的有序序列（AS_SEQUENCE）与无序集合（AS_SET），在 RFC 5396 定义的 ASPLAIN（纯十进制）与 ASDOT（high16.low16）两种 4 字节 ASN 写法之间互转，逐个 ASN 展示高低 16 位，并按 RFC 6793 给出 2 字节 AS_PATH 的过渡编码：超过 65535 的 ASN 会展开为保留 AS 23456（AS_TRANS）加 low16。全程本地计算。',
+        coreFeatures: [
+          '解析空格分隔的 AS_PATH，支持花括号 AS_SET 与 ASPLAIN / ASDOT 混写输入',
+          '一键在 ASPLAIN 与 ASDOT 两种 RFC 5396 表示法间互转并保留 AS_SET 结构',
+          '逐 ASN 对照表展示 32 位数值、high16、low16 与 2/4 字节位宽',
+          'RFC 6793 过渡编码：4 字节 ASN → AS_TRANS(23456)+low16，含段类型码与十六进制转储',
+          '完整校验：未闭合 / 嵌套花括号、非法 ASN、超 32 位范围均给出可读错误',
+        ],
+        howToUse: [
+          '在输入框粘贴或填写 AS_PATH，如 65001 65002 {65003 65004} 1.10，可用顶部预设快速填充',
+          '用「输出表示法」切换 ASPLAIN / ASDOT，结果框可一键复制',
+          '在「逐 ASN 对照」表核对每个 ASN 的高低字与位宽',
+          '在「2 字节过渡编码」卡片查看 AS_TRANS 展开结果、类型码与十六进制',
+        ],
+        useCases: [
+          '网络工程师排障时在路由器不同厂商的 ASN 显示格式间转换',
+          '阅读 BGP UPDATE 抓包或配置时核对 4 字节 ASN 的过渡编码',
+          '教学场景讲解 RFC 5396 表示法与 RFC 6793 过渡机制',
+        ],
+        privacyNote:
+          '所有 AS_PATH 解析与编码均在浏览器本地完成，不发起任何网络请求，输入内容不会被保存或上传。',
+        faqs: [
+          {
+            question: 'ASPLAIN 和 ASDOT 有什么区别？',
+            answer:
+              '二者都是 4 字节 ASN 的文本写法（RFC 5396）。ASPLAIN 直接写完整十进制，如 65546；ASDOT 用高 16 位与低 16 位点分表示，如 1.10，对应 1×65536+10=65546。对 65535 以内的 2 字节 ASN，两种写法都是纯十进制。',
+          },
+          {
+            question: '为什么 4 字节 ASN 会被编码成 23456 加另一个数？',
+            answer:
+              'RFC 6793 规定，在只支持 2 字节 AS 的旧 AS_PATH 属性里，4 字节 ASN 用保留值 AS_TRANS=23456 占位，再附上其 low16；原始 32 位 ASN 另外通过 AS4_PATH 属性传递，保证新旧 speaker 互通。',
+          },
+          {
+            question: 'AS_SEQUENCE 和 AS_SET 有什么不同？',
+            answer:
+              'AS_SEQUENCE 是经过的 AS 有序列表，用于路径选择；AS_SET 用花括号 {} 表示路由聚合后丢失顺序的无序 AS 集合。转换器会保留这一结构，花括号内的 ASN 不参与顺序语义。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The BGP AS_PATH Notation Converter parses an AS_PATH string into structured ordered sequences (AS_SEQUENCE) and unordered sets (AS_SET), converts between the RFC 5396 ASPLAIN (plain decimal) and ASDOT (high16.low16) four-octet ASN notations, shows the high/low 16-bit halves per ASN, and renders the RFC 6793 two-octet transition encoding where ASNs above 65535 expand into the reserved AS_TRANS 23456 plus low16. Everything runs locally.',
+        coreFeatures: [
+          'Parse whitespace-separated AS_PATH with brace AS_SET blocks and mixed ASPLAIN/ASDOT input',
+          'Switch between RFC 5396 ASPLAIN and ASDOT while preserving AS_SET structure, with one-click copy',
+          'Per-ASN table with the 32-bit value, high16, low16 and 2/4-octet width',
+          'RFC 6793 transition encoding: four-octet ASN → AS_TRANS(23456)+low16 with segment type codes and a hex dump',
+          'Full validation for unclosed/nested braces, malformed ASNs and out-of-range values',
+        ],
+        howToUse: [
+          'Paste or type an AS_PATH such as 65001 65002 {65003 65004} 1.10, or use a top preset',
+          'Toggle the output notation between ASPLAIN and ASDOT and copy the result',
+          'Check each ASN high/low word and width in the per-ASN comparison table',
+          'Inspect the AS_TRANS expansion, type codes and hex in the two-octet encoding card',
+        ],
+        useCases: [
+          'Network engineers translating between vendor ASN display formats during troubleshooting',
+          'Verifying four-octet ASN transition encoding when reading BGP UPDATE captures or configs',
+          'Teaching the RFC 5396 notations and the RFC 6793 transition mechanism',
+        ],
+        privacyNote:
+          'All AS_PATH parsing and encoding runs locally in the browser; no network requests are made and input is never stored or uploaded.',
+        faqs: [
+          {
+            question: 'What is the difference between ASPLAIN and ASDOT?',
+            answer:
+              'Both are textual forms for four-octet ASNs defined in RFC 5396. ASPLAIN writes the full decimal value, e.g. 65546, while ASDOT writes the high and low 16-bit halves separated by a dot, e.g. 1.10, meaning 1×65536+10=65546. For two-octet ASNs up to 65535 the two forms are identical plain decimals.',
+          },
+          {
+            question: 'Why is a four-octet ASN encoded as 23456 plus another number?',
+            answer:
+              'RFC 6793 specifies that inside the legacy two-octet AS_PATH attribute a four-octet ASN is represented by the reserved AS_TRANS=23456 placeholder followed by its low16; the original 32-bit ASN travels separately in the AS4_PATH attribute so legacy and new speakers interwork.',
+          },
+          {
+            question: 'How do AS_SEQUENCE and AS_SET differ?',
+            answer:
+              'AS_SEQUENCE is the ordered list of traversed ASes used for path selection, while AS_SET in braces {} is the unordered set of ASes left after route aggregation loses ordering. The converter preserves this structure; ASNs inside braces carry no order semantics.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'multicast-mac-mapper',
+    name: 'IPv4 组播 MAC 映射计算器',
+    nameEn: 'IPv4 Multicast to Ethernet MAC Mapper',
+    description:
+      '按 RFC 1112 把 IPv4 Class D 组播地址（224.0.0.0/4）低 23 位映射到 01:00:5E 以太网组播 MAC，支持正向 IP→MAC、反向 MAC→32 个歧义 IP 集合、第 4 字节高位丢弃与本地网络控制块识别，多格式 MAC 解析与边界校验，纯浏览器本地计算零依赖。',
+    descriptionEn:
+      'Maps the low 23 bits of an IPv4 Class D multicast address (224.0.0.0/4) onto the 01:00:5E Ethernet multicast MAC per RFC 1112, with forward IP→MAC mapping, reverse MAC→32 ambiguous IP set, dropped high-bit handling and local-network-control recognition. Multi-format MAC parsing and boundary validation included; fully local with no dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/multicast-mac-mapper',
+    iconName: 'Global',
+    tags: ['组播', 'Multicast', 'MAC', 'RFC 1112', '以太网', '网络'],
+    tagsEn: ['Multicast', 'MAC', 'RFC 1112', 'Ethernet', 'Layer 2', 'Networking'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '224.0.0.1',
+    doc: {
+      zh: {
+        whatIsIt:
+          'IPv4 组播 MAC 映射计算器实现 RFC 1112 §6.4 的二层封装规则：把 D 类组播地址（224.0.0.0–239.255.255.255）的低 23 位放进固定 OUI 01-00-5E 之后，形成以太网组播 MAC。由于 28 位可变组播空间只映射到 23 位，每 32 个 IP 共享一个 MAC，工具同时提供反向映射展示完整歧义集合，帮助排查二层组播串流问题。全程本地计算。',
+        coreFeatures: [
+          '正向映射：输入组播 IP 立即得到 01:00:5e:xx:xx:xx MAC，并展示参与映射的低 23 位',
+          '反向映射：输入组播 MAC 列出共享它的全部 32 个 IPv4 组播地址与块起点',
+          '识别 224.0.0.0/24 本地网络控制块（链路局部、TTL=1）并给出标签',
+          'MAC 支持冒号、连字符、Cisco 点分、裸十六进制四种写法解析',
+          '完整边界校验：非 Class D 地址、错误 OUI、第 4 字节高位为 1 等均给可读错误',
+        ],
+        howToUse: [
+          '在「IP → MAC」标签输入组播地址，或点击顶部知名组播预设一键填充',
+          '查看映射得到的 MAC、低 23 位十六进制与本地网络控制块提示，可一键复制',
+          '切到「MAC → IP」标签粘贴组播 MAC，查看 32 个歧义 IP；点击任一 IP 可带回正向标签',
+        ],
+        useCases: [
+          '配置交换机 IGMP Snooping / 静态组播 MAC 时核对二层地址',
+          '排查多个组播组因 MAC 重叠（32:1 歧义）导致的串流问题',
+          '教学演示 RFC 1112 组播映射与第 4 字节高位丢弃机制',
+        ],
+        privacyNote:
+          '所有地址解析与映射均在浏览器本地完成，不发起任何网络请求，输入内容不会被保存或上传。',
+        faqs: [
+          {
+            question: '为什么 32 个组播 IP 会对应同一个 MAC？',
+            answer:
+              'IPv4 组播有 28 位可变地址，而以太网组播 MAC 在固定 OUI 之后只预留 23 位，映射时第 4 字节的最高位被直接丢弃。少了 5 位意味着 2^5=32 个不同 IP 映射到同一 MAC，这就是二层组播歧义的根源，需要 IGMP Snooping 等机制在三层区分。',
+          },
+          {
+            question: '为什么组播 MAC 都以 01:00:5e 开头？',
+            answer:
+              'IANA 为 IPv4 组播保留了 OUI 01-00-5E（其中首字节 01 的最低位置 1 表示以太网组播帧），且规定映射时第 4 字节最高位固定为 0，所以可用范围是 01:00:5e:00:00:00 到 01:00:5e:7f:ff:ff。',
+          },
+          {
+            question: '224.0.0.0/24 有什么特殊之处？',
+            answer:
+              '这是本地网络控制块，地址用于协议控制报文（如 224.0.0.1 所有主机、224.0.0.5 OSPF 路由器），报文 TTL 通常为 1，路由器不会转发，工具会对该块地址给出专门标签。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The IPv4 Multicast MAC Mapper implements the Layer-2 encapsulation rule of RFC 1112 §6.4: the low 23 bits of a Class D multicast address (224.0.0.0–239.255.255.255) are placed after the fixed OUI 01-00-5E to form the Ethernet multicast MAC. Because 28 variable multicast bits map into only 23, every MAC is shared by 32 IPs; the reverse view exposes the full ambiguity set to help diagnose Layer-2 multicast cross-talk. Everything runs locally.',
+        coreFeatures: [
+          'Forward mapping: a multicast IP instantly yields the 01:00:5e:xx:xx:xx MAC with the mapped low-23 bits shown',
+          'Reverse mapping: a multicast MAC lists all 32 sharing IPv4 multicast addresses and the block base',
+          'Recognizes the 224.0.0.0/24 local network control block (link-local, TTL=1) with a tag',
+          'Accepts MAC in colon, hyphen, Cisco dotted and bare-hexadecimal notations',
+          'Boundary validation for non-Class-D addresses, wrong OUI and a set high bit in byte 4',
+        ],
+        howToUse: [
+          'On the IP → MAC tab enter a multicast address or click a well-known preset',
+          'Review the resulting MAC, low-23 hex value and local-control hint; copy with one click',
+          'Switch to MAC → IP, paste a multicast MAC to see the 32 ambiguous IPs; click any IP to load it forward',
+        ],
+        useCases: [
+          'Verifying Layer-2 addresses when configuring IGMP snooping or static multicast MAC entries',
+          'Diagnosing stream cross-talk caused by the 32:1 multicast MAC overlap',
+          'Teaching the RFC 1112 mapping and the dropped high-bit behavior',
+        ],
+        privacyNote:
+          'All address parsing and mapping runs locally in the browser; no network requests are made and input is never stored or uploaded.',
+        faqs: [
+          {
+            question: 'Why do 32 multicast IPs share one MAC?',
+            answer:
+              'IPv4 multicast has 28 variable address bits while the Ethernet multicast MAC reserves only 23 after the fixed OUI, and the high bit of byte 4 is discarded during mapping. Losing 5 bits means 2^5=32 distinct IPs map to the same MAC — the source of Layer-2 multicast ambiguity, resolved at Layer 3 by mechanisms such as IGMP snooping.',
+          },
+          {
+            question: 'Why do multicast MACs start with 01:00:5e?',
+            answer:
+              'IANA reserved the OUI 01-00-5E for IPv4 multicast (the low bit of the first byte 01 marks an Ethernet multicast frame), and the high bit of byte 4 is fixed at zero, so the usable range is 01:00:5e:00:00:00 through 01:00:5e:7f:ff:ff.',
+          },
+          {
+            question: 'What is special about 224.0.0.0/24?',
+            answer:
+              'It is the local network control block for protocol control traffic (e.g. 224.0.0.1 all hosts, 224.0.0.5 OSPF routers). Packets typically use TTL 1 and are not forwarded by routers; the tool tags addresses in this block explicitly.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'epc-qr-code',
+    name: 'EPC QR Code 转账负载生成解析器',
+    nameEn: 'EPC QR Code (SEPA Transfer) Payload Builder & Parser',
+    description:
+      '按 EPC069-19 生成与解析 SEPA 信用转账 QR 负载（BCD/SCT 固定字段、版本 001/002、UTF-8），内置 IBAN ISO 7064 mod 97 与 BIC ISO 9362 校验、金额/用途/参考号规则校验、参考号与汇款文本互斥检查，支持生成-解析往返，纯浏览器本地计算零依赖。',
+    descriptionEn:
+      'Build and parse SEPA Credit Transfer QR payloads per EPC069-19 (fixed BCD/SCT fields, versions 001/002, UTF-8), with IBAN ISO 7064 mod 97 and BIC ISO 9362 validation, amount/purpose/reference rules, reference-vs-remittance mutual exclusion and generate-parse round-trips. Fully local with no dependencies.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/epc-qr-code',
+    iconName: 'Qrcode',
+    tags: ['EPC', 'SEPA', 'QR Code', 'IBAN', '转账', '支付'],
+    tagsEn: ['EPC', 'SEPA', 'QR Code', 'IBAN', 'Payment', 'SCT'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'BCD',
+    doc: {
+      zh: {
+        whatIsIt:
+          'EPC QR Code 转账负载生成解析器实现欧洲支付理事会 EPC069-19 指南定义的 SEPA 信用转账二维码数据格式：一个以 BCD 开头、换行分隔 12 个固定字段的纯文本负载，银行 App 扫码即可预填收款人、IBAN、金额与汇款信息。工具负责生成与反向解析，并在本地完成 IBAN、BIC、金额与字段规则校验。全程不上传数据。',
+        coreFeatures: [
+          '按版本 001（BIC 必填）/ 002（BIC 可省）生成 12 字段 BCD/SCT 负载，UTF-8 编码',
+          'IBAN 按 ISO 7064 mod 97-10 校验，BIC 按 ISO 9362 校验，金额强制 EUR 两位小数与上界',
+          '校验用途代码 4 位规则、收款人参考号与汇款文本互斥、各字段长度限制',
+          '反向解析任意 EPC 负载，结构化展示字段并对不规范数据给出警告',
+          '生成-解析往返幂等，支持 CRLF / LF 换行；负载可一键复制后粘贴到任意 QR 生成器',
+        ],
+        howToUse: [
+          '在「生成负载」标签填写收款人姓名、IBAN 与金额（金额填 0 表示由付款人补填）',
+          '按需填写 BIC（001 版本必填）、用途代码、参考号或汇款文本（二者只能填一个）',
+          '修正所有红色报错后，复制底部负载文本，粘贴到二维码生成器并选择错误纠正等级 M',
+          '在「解析负载」标签粘贴已有 BCD 文本，即可查看结构化字段与校验警告',
+        ],
+        useCases: [
+          '欧洲商户 / 个人生成可被银行 App 识别的 SEPA 转账二维码内容',
+          '核对账单上的 EPC QR 负载字段是否合法、IBAN 校验位是否正确',
+          '财务或集成场景中在系统间生成、校验与解析 SCT 支付指令文本',
+        ],
+        privacyNote:
+          '所有收款信息、IBAN 与金额均在浏览器本地参与计算，不发起任何网络请求，输入内容不会被保存或上传。',
+        faqs: [
+          {
+            question: '为什么工具只生成文本而不直接出二维码图片？',
+            answer:
+              'EPC 标准规定的是二维码承载的文本负载而非图片本身。本工具严格生成符合 EPC069-19 的负载，你可以把它粘贴到站内 qr-generator 或任意二维码生成器，并按规范选择 UTF-8 与错误纠正等级 M 即可得到可被银行 App 识别的二维码。',
+          },
+          {
+            question: '版本 001 和 002 怎么选？',
+            answer:
+              '版本 002 允许省略 BIC，银行可仅凭 IBAN 在 SEPA 区内路由，是当前推荐版本；版本 001 强制要求 8 或 11 位 BIC，主要用于兼容只认旧格式的 App。两者其余字段一致。',
+          },
+          {
+            question: '收款人参考号和汇款信息为什么不能同时填？',
+            answer:
+              'EPC069-19 规定第 10、11 个字段分别为结构化收款人参考号（Creditor Reference，最长 35）与自由文本汇款信息（最长 140），二者互斥，一条转账只能使用其中一种，工具会在同时填写时直接报错。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EPC QR Code builder and parser implements the SEPA Credit Transfer data format defined by the European Payments Council EPC069-19 guidelines: a plain-text payload starting with BCD and containing 12 fixed newline-separated fields that lets banking apps prefill beneficiary, IBAN, amount and remittance information after scanning. The tool builds and parses that payload and validates IBAN, BIC, amount and field rules locally. No data leaves the browser.',
+        coreFeatures: [
+          'Generates the 12-field BCD/SCT payload in UTF-8 for versions 001 (BIC required) and 002 (BIC optional)',
+          'IBAN checked with ISO 7064 mod 97-10, BIC with ISO 9362; amount forced to EUR with two decimals and an upper bound',
+          'Validates the 4-character purpose code, reference/remittance mutual exclusion and per-field length limits',
+          'Parses any EPC payload back into structured fields with warnings for non-conforming data',
+          'Idempotent generate-parse round-trip, CRLF/LF tolerant; payload copies into any QR generator',
+        ],
+        howToUse: [
+          'On the Generate tab fill the beneficiary name, IBAN and amount (zero means the payer fills it)',
+          'Optionally add BIC (required for v001), purpose code, reference or remittance text (only one of the last two)',
+          'After clearing red errors, copy the payload and paste it into a QR generator with error correction M',
+          'On the Parse tab paste an existing BCD payload to inspect structured fields and warnings',
+        ],
+        useCases: [
+          'European merchants or individuals producing SEPA transfer QR content recognized by banking apps',
+          'Verifying EPC QR payload fields and IBAN check digits on invoices',
+          'Building, validating and parsing SCT instruction text across systems in finance integrations',
+        ],
+        privacyNote:
+          'All beneficiary details, IBANs and amounts are processed locally in the browser; no network requests are made and input is never stored or uploaded.',
+        faqs: [
+          {
+            question: 'Why does it output text instead of a QR image directly?',
+            answer:
+              'The EPC standard defines the textual payload carried by the QR code, not the image itself. This tool produces a compliant EPC069-19 payload that you can paste into the on-site qr-generator or any QR generator, choosing UTF-8 and error correction level M as required, to obtain a code scannable by banking apps.',
+          },
+          {
+            question: 'Should I choose version 001 or 002?',
+            answer:
+              'Version 002 allows the BIC to be omitted because banks can route within SEPA using the IBAN alone, and it is the recommended version. Version 001 mandates an 8- or 11-character BIC mainly for legacy apps; all other fields are identical.',
+          },
+          {
+            question: 'Why cannot the creditor reference and remittance text both be filled?',
+            answer:
+              'EPC069-19 defines fields 10 and 11 as the structured Creditor Reference (max 35) and free-text remittance information (max 140), which are mutually exclusive: a single transfer uses only one of them, so the tool reports an error when both are present.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'file-hash-checksum',
+    name: '本地文件哈希校验工具',
+    nameEn: 'Local File Hash & Checksum Verifier',
+    description:
+      '拖拽或选择本地文件，在浏览器内基于 Web Crypto 与纯本地 MD5 实现计算 MD5/SHA-1/SHA-256/SHA-512 校验和，支持粘贴期望值做大小写与空白归一化的一致性比对，用于校验下载文件完整性，全程不上传文件。',
+    descriptionEn:
+      'Drag or pick a local file and compute MD5/SHA-1/SHA-256/SHA-512 checksums entirely in the browser via Web Crypto and a local MD5 implementation, then paste an expected value for case- and whitespace-insensitive integrity verification. Files are never uploaded.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/file-hash-checksum',
+    iconName: 'Fingerprint',
+    tags: ['哈希', '校验和', 'MD5', 'SHA-256', '文件完整性', '本地计算'],
+    tagsEn: ['Hash', 'Checksum', 'MD5', 'SHA-256', 'File Integrity', 'Local'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '选择或拖拽本地文件以计算校验和',
+    doc: {
+      zh: {
+        whatIsIt:
+          '本地文件哈希校验工具读取你选择的文件字节，在浏览器内直接计算 MD5、SHA-1、SHA-256、SHA-512 四种摘要，并允许粘贴官方提供的期望值逐算法比对，确认下载文件未被篡改或损坏。MD5 由本地纯 TypeScript 实现，SHA 系列走浏览器内置 Web Crypto，文件内容绝不会离开设备。',
+        coreFeatures: [
+          '一次计算 MD5/SHA-1/SHA-256/SHA-512 四种校验和并标注各自位长',
+          '拖拽或点击选择文件，File.arrayBuffer 在本机读取，零上传零网络请求',
+          '期望值比对自动忽略大小写与空白，逐算法给出一致 / 不一致结论',
+          '每条校验和可一键复制，文件大小按 1024 进制人性化展示',
+          'MD5 本地手写实现（WebCrypto 不支持 MD5），SHA 系列使用标准化 subtle.digest',
+        ],
+        howToUse: [
+          '点击上传区选择文件，或将文件直接拖拽到虚线框内',
+          '等待工具在本地完成四种算法的摘要计算并展示结果表',
+          '如有官方校验值，粘贴到期望值输入框，表格中各算法会实时显示比对结果',
+          '点击对应行的「复制」即可取走小写十六进制校验和',
+        ],
+        useCases: [
+          '校验从镜像站下载的操作系统 ISO、安装包与官方 SHA-256 是否一致',
+          '确认邮件附件或传输后的文件未损坏、未被中间人替换',
+          '为归档文件生成多种算法的指纹，便于后续审计与去重',
+        ],
+        privacyNote:
+          '文件通过浏览器本地 API 读取并在内存中计算摘要，整个过程不发起任何网络请求，文件及其哈希都不会被上传或持久化。',
+        faqs: [
+          {
+            question: '为什么 MD5 也能在浏览器里算，不是只有 SHA 吗？',
+            answer:
+              '浏览器的 Web Crypto subtle.digest 出于安全考虑不提供 MD5，因此本工具内置了一份纯 TypeScript 的 RFC 1321 MD5 实现直接对文件字节运算；SHA-1/256/512 则使用浏览器原生 Web Crypto，兼顾兼容性与性能。',
+          },
+          {
+            question: '比对时为什么大小写和空格不一样也能判一致？',
+            answer:
+              '工具在比对前会去除期望值中的所有空白并统一转成小写，再与计算结果比较。官方校验值常见大写、按字节分组或带换行，归一化后即可正确匹配，不影响十六进制内容本身的判断。',
+          },
+          {
+            question: '支持多大的文件？',
+            answer:
+              '工具设置了 200 MB 的读取上限以避免一次性载入大文件造成浏览器内存压力。超过上限的超大文件建议使用系统自带的 md5sum、sha256sum 等本地命令行工具校验，它们采用分块流式读取，更适合超大体积场景。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Local File Hash & Checksum Verifier reads the bytes of a file you choose and computes MD5, SHA-1, SHA-256 and SHA-512 digests directly in the browser, then lets you paste an official expected value to compare per algorithm, confirming a downloaded file is intact and untampered. MD5 runs on a local pure-TypeScript implementation while the SHA family uses the built-in Web Crypto API; file contents never leave your device.',
+        coreFeatures: [
+          'Computes MD5/SHA-1/SHA-256/SHA-512 checksums in one pass with bit length labels',
+          'Drag-and-drop or click to select; File.arrayBuffer reads locally with zero uploads and no network calls',
+          'Expected-value comparison ignores case and whitespace and shows match/mismatch per algorithm',
+          'One-click copy for each checksum plus humanized 1024-based file size formatting',
+          'MD5 implemented locally in TypeScript (WebCrypto lacks MD5); SHA family uses standardized subtle.digest',
+        ],
+        howToUse: [
+          'Click the upload area to choose a file, or drag it into the dashed drop zone',
+          'Wait while the four digests are computed locally and rendered in the result table',
+          'Paste an official checksum into the expected-value box to see live match status per algorithm',
+          'Click Copy on any row to grab the lowercase hexadecimal checksum',
+        ],
+        useCases: [
+          'Verifying an OS ISO or installer against the official SHA-256 from the mirror',
+          'Confirming email attachments or transferred files are not corrupted or swapped by a middleman',
+          'Generating multi-algorithm fingerprints for archived files for auditing and deduplication',
+        ],
+        privacyNote:
+          'Files are read through local browser APIs and digested in memory. The workflow makes no network requests, and neither the file nor its hashes are uploaded or persisted.',
+        faqs: [
+          {
+            question: 'How can MD5 run in the browser if only SHA is available?',
+            answer:
+              'The Web Crypto subtle.digest API intentionally omits MD5, so this tool embeds a pure-TypeScript RFC 1321 MD5 implementation that operates directly on file bytes, while SHA-1/256/512 use the native Web Crypto API for compatibility and performance.',
+          },
+          {
+            question: 'Why do different casing and spacing still count as a match?',
+            answer:
+              'Before comparing, the tool strips all whitespace from the expected value and lowercases it, then compares it against the computed digest. Official checksums are often uppercase, byte-grouped or wrapped across lines; normalization matches them correctly without altering the underlying hexadecimal content.',
+          },
+          {
+            question: 'How large a file is supported?',
+            answer:
+              'A 200 MB read cap prevents loading huge files entirely into browser memory. For larger files, prefer built-in local command-line tools such as md5sum and sha256sum, which use chunked streaming reads and are better suited to very large payloads.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

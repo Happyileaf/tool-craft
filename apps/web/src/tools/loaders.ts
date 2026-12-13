@@ -460,4 +460,9 @@ export const toolLoaders: Record<
   'bayes-theorem-calculator': () => import('./bayes-theorem-calculator'),
   'nodal-analysis-solver': () => import('./nodal-analysis-solver'),
   'ph-buffer-calculator': () => import('./ph-buffer-calculator'),
+  'rf-power-converter': () => import('./rf-power-converter'),
+  'bgp-aspath-converter': () => import('./bgp-aspath-converter'),
+  'multicast-mac-mapper': () => import('./multicast-mac-mapper'),
+  'epc-qr-code': () => import('./epc-qr-code'),
+  'file-hash-checksum': () => import('./file-hash-checksum'),
 };
