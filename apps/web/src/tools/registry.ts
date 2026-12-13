@@ -44369,6 +44369,94 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'evm-abi-selector',
+    name: 'EVM ABI 选择器与 Topic0 计算器',
+    nameEn: 'EVM ABI Selector & Event Topic0 Calculator',
+    description:
+      '在浏览器本地对以太坊智能合约签名做规范化并计算 keccak-256：函数与自定义 error 输出前 4 字节 selector（如 transfer(address,uint256) → 0xa9059cbb），事件输出完整 32 字节 Topic0；支持参数名/空格/storage 关键字剔除、tuple 递归展开、ABI JSON 批量生成与 selector 反查 canonical signature，内置零依赖 keccak-256。',
+    descriptionEn:
+      'Canonicalize Ethereum smart-contract signatures and compute keccak-256 locally: functions and custom errors get their 4-byte selector (e.g. transfer(address,uint256) → 0xa9059cbb), while events get the full 32-byte Topic0. It strips parameter names, whitespace and storage keywords, recursively expands tuples, generates results in bulk from ABI JSON and reverse-matches a selector to its canonical signature, with a zero-dependency keccak-256 built in.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/evm-abi-selector',
+    iconName: 'Binary',
+    tags: ['EVM', 'ABI', 'selector', 'Topic0', 'keccak256', '智能合约'],
+    tagsEn: ['EVM', 'ABI', 'Selector', 'Topic0', 'keccak256', 'Smart Contract'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'transfer(address,uint256)',
+    doc: {
+      zh: {
+        whatIsIt:
+          'EVM ABI 选择器与 Topic0 计算器是一款浏览器本地的智能合约开发工具。它把人类可读的函数/事件/error 签名规范化为 ABI canonical signature，再用 keccak-256 计算函数选择器或事件 Topic0，并支持直接粘贴 ABI JSON 批量产出以及由 selector 反查签名，帮助开发与链上数据解析。',
+        coreFeatures: [
+          '单签名计算：自动剔除参数名、空格与 calldata/memory/storage，输出 canonical 签名与哈希',
+          'tuple 递归规范化：(t1,t2,...) 展开并保留数组后缀，同签名哈希稳定可复现',
+          '函数/error selector：取 keccak-256 前 4 字节；事件 Topic0：取完整 32 字节',
+          'ABI JSON 批量：解析合约 ABI，自动排除 constructor/receive/fallback，逐行给出结果',
+          'selector 反查：在已解析 ABI 中按 0x 前缀或裸 8 位 hex 匹配 canonical signature',
+        ],
+        howToUse: [
+          '“单签名计算”选择函数/事件/error 类型，输入签名即时查看 selector 或 Topic0',
+          '“ABI JSON 批量”粘贴合约 ABI 数组，得到全部 function/event/error 的规范化签名与结果',
+          '“Selector 反查”输入 4 字节 selector，在当前 ABI 中定位对应签名',
+        ],
+        useCases: [
+          '开发时核对 Solidity 函数 selector 与 calldata 前 4 字节',
+          '解析链上日志时由 Topic0 反推事件签名、过滤目标事件',
+          '逆向或调试未知合约调用时把 selector 映射回可读签名',
+        ],
+        privacyNote: 'keccak-256 与 ABI 解析全部在浏览器本地运行，私钥、ABI 与签名均不上传。',
+        faqs: [
+          {
+            question: '函数 selector 和事件 Topic0 有什么区别？',
+            answer:
+              '两者都从 canonical signature 的 keccak-256 派生，但函数/自定义 error 只取摘要前 4 字节（8 个 hex 字符）作为 selector 拼在 calldata 开头；事件没有 selector，使用完整 32 字节摘要作为日志的 Topic0。',
+          },
+          {
+            question: '为什么要先规范化签名？',
+            answer:
+              'keccak 对输入逐字节敏感，参数名、空格或 storage 关键字的任何差异都会改变哈希。ABI 规范要求只保留“名称(类型1,类型2,...)”，tuple 要递归展开为 (t1,t2,...)，因此必须先规范化才能得到与 Solidity 编译器一致的结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EVM ABI selector and Topic0 calculator is a browser-local smart-contract developer tool. It canonicalizes human-readable function/event/error signatures into ABI canonical signatures and applies keccak-256 to produce function selectors or event Topic0 values, with bulk generation from pasted ABI JSON and reverse lookup from a selector, supporting development and on-chain data decoding.',
+        coreFeatures: [
+          'Single-signature mode: strips parameter names, whitespace and calldata/memory/storage, outputting the canonical signature and hash',
+          'Recursive tuple canonicalization: expands (t1,t2,...) while keeping array suffixes for stable, reproducible hashes',
+          'Function/error selector from the first 4 keccak-256 bytes; event Topic0 from the full 32-byte digest',
+          'Bulk ABI JSON: parse a contract ABI, excluding constructor/receive/fallback automatically, with per-row results',
+          'Reverse lookup: match an 0x-prefixed or bare 8-hex selector back to its canonical signature in the parsed ABI',
+        ],
+        howToUse: [
+          'In "single signature" pick function/event/error and enter a signature to see the selector or Topic0 instantly',
+          'In "ABI JSON" paste the contract ABI array to obtain canonical signatures and results for every function/event/error',
+          'In "selector lookup" enter a 4-byte selector to locate the matching signature in the current ABI',
+        ],
+        useCases: [
+          'Verifying Solidity function selectors and the first 4 calldata bytes during development',
+          'Deriving event signatures from Topic0 when decoding on-chain logs and filtering events',
+          'Mapping selectors back to readable signatures while reverse-engineering unknown contract calls',
+        ],
+        privacyNote: 'keccak-256 and ABI parsing run entirely in the browser; keys, ABIs and signatures are never uploaded.',
+        faqs: [
+          {
+            question: 'What is the difference between a function selector and an event Topic0?',
+            answer:
+              'Both derive from the keccak-256 of the canonical signature, but a function/custom error keeps only the first 4 digest bytes (8 hex chars) as the selector prepended to calldata, whereas an event has no selector and uses the full 32-byte digest as its log Topic0.',
+          },
+          {
+            question: 'Why must the signature be canonicalized first?',
+            answer:
+              'keccak is byte-sensitive: any difference in parameter names, whitespace or storage keywords changes the hash. The ABI spec keeps only "name(type1,type2,...)" and recursively expands tuples to (t1,t2,...), so canonicalization is required to match the Solidity compiler output.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

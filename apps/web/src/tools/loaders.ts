@@ -464,4 +464,5 @@ export const toolLoaders: Record<
   'multicast-ip-mac-mapper': () => import('./multicast-ip-mac-mapper'),
   'bgp-as-path-converter': () => import('./bgp-as-path-converter'),
   'vlan-tag-codec': () => import('./vlan-tag-codec'),
+  'evm-abi-selector': () => import('./evm-abi-selector'),
 };
