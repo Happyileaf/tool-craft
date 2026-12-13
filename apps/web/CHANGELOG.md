@@ -15,6 +15,11 @@
 - **新增**：贝叶斯定理概率更新计算器（bayes-theorem-calculator）— 单假设模式按全概率公式展开 P(E) 求后验 P(H|E) 与否定证据下 P(H|¬E)，多假设模式对互斥假设归一化输出全部后验并对比，内置概率区间 [0,1] 与先验归一化校验、P(E)=0 除零定位与似然比展示，13 个 Vitest 用例，纯本地运算零依赖
 - **新增**：节点电压法电路求解器（nodal-analysis-solver）— 表单描述任意线性电阻电路拓扑后按 KCL 自动组装导纳矩阵 G 与电流向量 I，部分主元高斯消元解 G·V=I 得各节点电压，回代支路电流、电阻功耗与功率平衡残差，附「列方程→矩阵填充→消元→回代」教学矩阵视图，奇异矩阵 / 悬空节点 / 零电阻明确报错，8 个 Vitest 用例，纯本地运算零依赖
 - **新增**：水溶液 pH 与缓冲溶液计算器（ph-buffer-calculator）— 25 ℃ 理想稀溶液下强酸强碱（极稀纳入水自电离 Kw=1e-14）、弱酸弱碱（解一元二次平衡方程并判定 c/Ka≥500 近似式）求 pH，缓冲溶液按 Henderson–Hasselbalch 求 pH 并反推目标 pH 投料比，等浓度滴定给出当量点体积与 pH，pKa/Ka 互转与常见 pKa 快捷填充，16 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Maidenhead 网格定位编解码器（maidenhead-locator-codec）— 按 IARU 规范在经纬度与 Maidenhead（QTH）网格 locator 间双向转换，支持 4/6/8 位精度与字段/方/副方格逐级边界解码，经纬度越界与非法字符明确报错，22 个 Vitest 用例，纯本地运算零依赖
+- **新增**：APCA 对比度计算器（apca-contrast-calculator）— 按 APCA W3 0.0.98G-4g 由文本色与背景色线性化亮度计算 Lc 感知对比度、明暗方向与 Lc 等级，antd 取色器实时联动并给出可读性提示，16 个 Vitest 用例（黑字白底 Lc≈106.04 对齐官方基准），纯本地运算零依赖
+- **新增**：Sqids 编解码器（sqids-codec）— 严格移植官方 sqids v0.3.x，支持整数数组与短 ID 双向编解码、自定义字母表、最小长度与 560 词默认黑名单过滤，含字母表多字节/长度校验，2000 组随机向量对官方包零偏差交叉验证，17 个 Vitest 用例，纯本地运算零依赖
+- **新增**：SHA-3 / Keccak 哈希计算器（sha3-keccak-hash）— 零依赖 BigInt 实现 Keccak-f[1600]，本地计算 FIPS 202 SHA3-224/256/384/512（0x06 填充）与以太坊原始 Keccak-256/512（0x01 填充），支持文本/Hex/Base64 输入，与 Node crypto 及 EIP-55 keccak256 交叉验证零偏差，22 个 Vitest 用例，纯本地运算零依赖
+- **新增**：EVM CREATE2 合约地址预测器（evm-create2-address）— 按 EIP-1014 由 deployer、salt、initcode 计算 keccak256(0xff‖deployer‖salt‖keccak256(initcode)) 末 20 字节得确定性地址，salt 支持 hex/十进制并右侧对齐 32 字节，输出 EIP-55 地址、initcode/preimage hash 与规范化 salt，复现官方案例向量，17 个 Vitest 用例，纯本地运算零依赖
 
 ## 2026-12-12 ：【Agent自主迭代】新增 RFC 7807 问题详情、JSDoc/TSDoc 注释块、Erlang C 坐席测算、LEI 校验与 SDP 解析生成 5 个协议/工程工具
 
