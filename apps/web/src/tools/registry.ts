@@ -44219,6 +44219,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'ipv4-multicast-mac-mapper',
+    name: 'IPv4 组播 MAC 映射计算器',
+    nameEn: 'IPv4 Multicast to Ethernet MAC Mapper',
+    description:
+      '基于 RFC 1112 的 IPv4 组播地址与以太网组播 MAC 互转工具：正向把 224.0.0.0/4 组播 IP 低 23 位映射到 01:00:5E:00:00:00 前缀，输出冒号/连字符/Cisco 三种 MAC 写法并识别组播范围；反向给出同一 MAC 对应的全部 32 个候选组播 IP，并对映射窗口边界做严格校验。',
+    descriptionEn:
+      'An RFC 1112 mapper between IPv4 multicast addresses and Ethernet multicast MACs. Forward mapping places the low 23 bits of a 224.0.0.0/4 address onto the 01:00:5E:00:00:00 prefix, emitting colon, dash and Cisco MAC notations with multicast-scope classification. Reverse mapping lists all 32 candidate multicast IPs sharing one MAC, with strict mapping-window boundary validation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ipv4-multicast-mac-mapper',
+    iconName: 'Globe',
+    tags: ['IPv4', '组播', 'MAC', 'RFC 1112', '以太网', '网络'],
+    tagsEn: ['IPv4', 'Multicast', 'MAC', 'RFC 1112', 'Ethernet', 'Network'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'IPv4 组播 MAC 映射计算器实现 RFC 1112 第 6.4 节规定的组播 IP 到二层组播 MAC 的映射：IANA 保留 OUI 01-00-5E，组播 IP 的低 23 位直接复制到 MAC 的低 23 位。由于 28 位组播组标识只承载了 23 位，高 9 位被丢弃，导致 32 个三层组播地址在二层共享同一 MAC，本工具同时提供正向映射与反向候选枚举。',
+        coreFeatures: [
+          '正向映射：组播 IP → MAC，输出冒号、连字符与 Cisco 点分三种写法',
+          '反向映射：组播 MAC → 32 个候选组播 IP，直观展示二层地址歧义',
+          'RFC 5771 范围识别：本地网络控制、SST、管理限定等段自动标注',
+          '严格输入校验：非组播 IP、越界 MAC（超出 01:00:5E:7F:FF:FF）均明确报错',
+          '支持 MAC 多写法解析（xx:xx:..、xx-xx-..、xxxx.xxxx.xxxx、裸 12 位 hex）',
+        ],
+        howToUse: [
+          '在「组播 IP → MAC」标签输入 224.0.0.0 – 239.255.255.255 内的地址，或点击预设一键填充',
+          '查看三种 MAC 写法与组播范围标签，点击复制按钮取用',
+          '切换到「MAC → 组播 IP」标签粘贴组播 MAC，查看全部 32 个候选三层地址',
+          '输入非法地址或非组播 MAC 时，界面给出具体错误原因',
+        ],
+        useCases: [
+          '配置交换机 IGMP Snooping、静态组播 MAC 表项时核对二层地址',
+          '抓包分析组播流量时，从目的 MAC 反查可能的三层组播组',
+          '网络教学中演示 32:1 的组播 IP 到 MAC 映射歧义及其影响',
+        ],
+        privacyNote:
+          '所有地址解析与位运算均在浏览器本地完成，不发起任何网络请求，也不记录输入内容。',
+        faqs: [
+          {
+            question: '为什么一个 MAC 会对应 32 个 IP？',
+            answer:
+              'IPv4 组播地址有 28 位组标识，而以太网组播 MAC 只保留低 23 位，高 9 位（5 位固定 1110 前缀外的 4 位加首字节低 5 位中的部分）在映射时丢失，2^(28−23)=32 个不同组播组因此共享同一 MAC，部署时需避免在同一二层域使用冲突组。',
+          },
+          {
+            question: '合法组播 MAC 的范围是什么？',
+            answer:
+              '固定前缀为 01:00:5E，第 4 字节最高位必须为 0，因此地址窗口为 01:00:5E:00:00:00 – 01:00:5E:7F:FF:FF，共 2^23 个 MAC；超出该窗口（如 01:00:5E:80:..）无法由 IPv4 组播映射产生。',
+          },
+          {
+            question: '224.0.0.0/24 有什么特殊之处？',
+            answer:
+              '该段为本地网络控制块，协议规定 TTL 恒为 1 且路由器不转发，常见地址包括 224.0.0.1 全主机、224.0.0.2 全路由器、224.0.0.5 OSPF 路由器等，它们映射到 01:00:5E:00:00:xx 段。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'This mapper implements the IPv4 multicast IP to Layer-2 multicast MAC mapping defined in RFC 1112 section 6.4: IANA reserves the OUI 01-00-5E and the low 23 bits of a multicast IP are copied into the low 23 bits of the MAC. Because only 23 of the 28 group-id bits survive, the top 9 bits are discarded and 32 Layer-3 groups share one Layer-2 address. The tool offers both forward mapping and reverse candidate enumeration.',
+        coreFeatures: [
+          'Forward mapping from multicast IP to MAC in colon, dash and Cisco dotted notations',
+          'Reverse mapping from a multicast MAC to all 32 candidate multicast IPs, exposing Layer-2 ambiguity',
+          'RFC 5771 scope classification: local network control, SST, administratively scoped and more',
+          'Strict validation with explicit errors for non-multicast IPs and MACs beyond 01:00:5E:7F:FF:FF',
+          'Accepts multiple MAC syntaxes: colon, dash, Cisco xxxx.xxxx.xxxx and bare 12-digit hex',
+        ],
+        howToUse: [
+          'On the IP → MAC tab, enter an address in 224.0.0.0 – 239.255.255.255 or use a preset',
+          'Review the three MAC notations and scope tag, then copy any value with one click',
+          'Switch to MAC → IP and paste a multicast MAC to list all 32 candidate Layer-3 addresses',
+          'Invalid inputs produce concrete error messages explaining why they are rejected',
+        ],
+        useCases: [
+          'Verifying Layer-2 addresses when configuring IGMP snooping or static multicast MAC entries',
+          'Reverse-looking-up possible Layer-3 groups from a destination MAC during packet analysis',
+          'Teaching the 32-to-1 multicast IP-to-MAC ambiguity and its operational consequences',
+        ],
+        privacyNote:
+          'All address parsing and bitwise math run locally in the browser with no network requests and no input logging.',
+        faqs: [
+          {
+            question: 'Why does one MAC map to 32 IPs?',
+            answer:
+              'An IPv4 multicast address carries 28 group-id bits while the Ethernet MAC keeps only the low 23; the top 9 bits are lost, so 2^(28−23)=32 distinct groups share a MAC. Avoid colliding groups on the same Layer-2 domain.',
+          },
+          {
+            question: 'What is the valid multicast MAC range?',
+            answer:
+              'The fixed prefix is 01:00:5E and the most significant bit of byte four must be zero, giving the window 01:00:5E:00:00:00 – 01:00:5E:7F:FF:FF (2^23 MACs). Addresses outside it, such as 01:00:5E:80:.., cannot originate from IPv4 multicast mapping.',
+          },
+          {
+            question: 'What is special about 224.0.0.0/24?',
+            answer:
+              'It is the local network control block: TTL is always 1 and routers must not forward it. Well-known members include 224.0.0.1 all hosts, 224.0.0.2 all routers and 224.0.0.5 OSPF routers, mapping into the 01:00:5E:00:00:xx range.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
