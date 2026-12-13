@@ -463,4 +463,5 @@ export const toolLoaders: Record<
   'rf-power-unit-converter': () => import('./rf-power-unit-converter'),
   'scrypt-password-hash': () => import('./scrypt-password-hash'),
   'ipv4-multicast-mac-mapper': () => import('./ipv4-multicast-mac-mapper'),
+  'bgp-as-path-converter': () => import('./bgp-as-path-converter'),
 };

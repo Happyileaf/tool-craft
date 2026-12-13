@@ -44320,6 +44320,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'bgp-as-path-converter',
+    name: 'BGP AS 路径表示法转换器',
+    nameEn: 'BGP AS Path Notation Converter',
+    description:
+      '基于 RFC 5396 / RFC 6793 的 BGP AS 路径工具：在 ASPLAIN 与 ASDOT 两种 ASN 写法间互转，解析 AS_SEQUENCE 有序段与 AS_SET 花括号集合，逐 ASN 标注 2/4 字节编码能力与 AS_TRANS（23456）保留值，并给出路径长度、去重与四字节需求统计。',
+    descriptionEn:
+      'A BGP AS path utility built on RFC 5396 / RFC 6793 that converts ASN notation between ASPLAIN and ASDOT, parses ordered AS_SEQUENCE segments and braced AS_SET groups, flags per-ASN 2/4-octet encoding capability and the reserved AS_TRANS (23456) value, and reports path length, uniqueness and 4-octet requirements.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/bgp-as-path-converter',
+    iconName: 'Shuffle',
+    tags: ['BGP', 'ASN', 'ASDOT', 'ASPLAIN', 'AS_PATH', '网络'],
+    tagsEn: ['BGP', 'ASN', 'ASDOT', 'ASPLAIN', 'AS Path', 'Network'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'BGP UPDATE 报文中的 AS_PATH 属性记录路由经过的自治系统，ASN 从 2 字节扩展到 4 字节后出现 ASPLAIN 与 ASDOT 两种文本表示。本工具按 RFC 5396 解析两种写法及 AS_SEQUENCE/AS_SET 段结构，完成规范化互转，并结合 RFC 6793 标注每个 ASN 的编码宽度与过渡保留值。',
+        coreFeatures: [
+          'ASPLAIN（65546）与 ASDOT（1.10）单 ASN 及整路径双向转换',
+          '识别花括号 { } 包裹的 AS_SET 无序集合，保持 AS_SEQUENCE 段顺序',
+          '逐 ASN 标注 2 字节可编码或需 4 字节能力，红色标记 AS_TRANS 65535',
+          '路径统计：总数、去重、段数、四字节需求数量',
+          '严格词法校验：括号嵌套、未闭合、非法记号均给出明确错误',
+        ],
+        howToUse: [
+          '在文本框粘贴或输入 AS_PATH，ASN 之间用空格分隔，集合用 { } 包裹',
+          '可混合 ASPLAIN 与 ASDOT 写法，工具自动统一解析',
+          '查看规范化的 ASPLAIN / ASDOT 输出并一键复制',
+          '通过统计卡与详情表确认 4 字节 ASN 与 AS_TRANS 使用情况',
+        ],
+        useCases: [
+          '排查多厂商设备 BGP 配置中 ASDOT/ASPLAIN 显示差异',
+          '分析路由反射器、联盟与聚合场景下的 AS_SET 路径',
+          '网络割接时核对 4 字节 ASN 与 AS_TRANS 过渡兼容性',
+        ],
+        privacyNote:
+          '所有解析与转换均在浏览器本地完成，不发起任何网络请求，也不记录输入的 AS_PATH 内容。',
+        faqs: [
+          {
+            question: 'ASPLAIN 和 ASDOT 的区别是什么？',
+            answer:
+              'ASPLAIN 把 32 位 ASN 视为一个完整十进制整数（如 65546）；ASDOT 用 high.low 两个 16 位数表示（65546 = 1.10），2 字节范围内的 ASN（0–65535）两种写法相同、不加点。两者数值完全等价，只是文本风格不同。',
+          },
+          {
+            question: 'AS_SEQUENCE 与 AS_SET 有何不同？',
+            answer:
+              'AS_SEQUENCE 是有序列表，按路由经过顺序记录 ASN，用于 AS_PATH 长度选路；AS_SET 用花括号表示聚合路由时经过的无序 AS 集合，成员顺序不参与选路，但仍用于环路检测。本工具保留两者的段结构。',
+          },
+          {
+            question: '65535（AS23456）为什么特殊？',
+            answer:
+              'RFC 6793 保留 65535 作为 AS_TRANS，在仅支持 2 字节 ASN 的旧设备与 4 字节 AS 网络互通时临时承载过渡信息，真实业务 AS 不应使用该编号，工具会以红色标签醒目提示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The AS_PATH attribute of a BGP UPDATE records the autonomous systems a route traverses. After ASNs expanded from two to four octets, two textual representations emerged: ASPLAIN and ASDOT. Following RFC 5396 this tool parses both notations plus AS_SEQUENCE/AS_SET segment structures, normalizes them bidirectionally, and applies RFC 6793 to flag encoding width and the transitional reserved value per ASN.',
+        coreFeatures: [
+          'Bidirectional conversion of single ASNs and full paths between ASPLAIN (65546) and ASDOT (1.10)',
+          'Recognizes braced { } AS_SET unordered groups while preserving AS_SEQUENCE ordering',
+          'Per-ASN tags for 2-octet support or 4-octet requirement, with red AS_TRANS 65535 marker',
+          'Path statistics: total count, unique count, segment counts, 4-octet demand',
+          'Strict lexical validation with explicit errors for nested braces, unclosed sets and bad tokens',
+        ],
+        howToUse: [
+          'Paste or type an AS_PATH in the text area; separate ASNs with spaces and wrap sets in { }',
+          'Mix ASPLAIN and ASDOT freely—the parser normalizes both',
+          'Review the canonical ASPLAIN / ASDOT outputs and copy either with one click',
+          'Use the stat cards and detail table to confirm 4-octet ASNs and AS_TRANS usage',
+        ],
+        useCases: [
+          'Reconciling ASDOT/ASPLAIN display differences across multi-vendor BGP configurations',
+          'Analyzing AS_SET paths in route reflection, confederation and aggregation scenarios',
+          'Verifying 4-octet ASN and AS_TRANS compatibility during network migration cutovers',
+        ],
+        privacyNote:
+          'All parsing and conversion run locally in the browser with no network requests and no logging of the AS_PATH input.',
+        faqs: [
+          {
+            question: 'What is the difference between ASPLAIN and ASDOT?',
+            answer:
+              'ASPLAIN treats the 32-bit ASN as one decimal integer (e.g. 65546); ASDOT expresses it as two 16-bit values high.low (65546 = 1.10). ASNs in the two-octet range (0–65535) look identical in both styles with no dot. The numeric values are fully equivalent; only the textual style differs.',
+          },
+          {
+            question: 'How do AS_SEQUENCE and AS_SET differ?',
+            answer:
+              'AS_SEQUENCE is an ordered list recording ASNs in traversal order and drives AS_PATH length-based route selection; AS_SET is a braced, unordered collection of ASes behind an aggregated route whose member order does not affect selection but still supports loop detection. The tool preserves both segment structures.',
+          },
+          {
+            question: 'Why is 65535 (AS23456) special?',
+            answer:
+              'RFC 6793 reserves 65535 as AS_TRANS, used temporarily when four-octet AS networks interwork with legacy two-octet-only devices. Real production ASes must not use this number, so the tool highlights it with a red tag.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
