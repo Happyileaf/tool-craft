@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-14 ：【Agent自主迭代】新增射频功率换算、scrypt 密码哈希、IPv4 组播 MAC 映射、BGP AS 路径转换与 EPC SEPA 负载 5 个通信/密码/支付工具
+
+- **新增**：射频功率单位换算器（rf-power-unit-converter）— dBm/dBW/W/mW 四单位严格双向换算与增益（dB）级联计算，支持科学计数法与 dBm 负数输入、预设常用功率点与多级放大器级联表，非法量纲与单位明确报错，17 个 Vitest 用例，纯本地运算零依赖
+- **新增**：scrypt 密码哈希生成与校验器（scrypt-password-hash）— 零依赖纯 TS 实现 RFC 7914 scrypt（PBKDF2-HMAC-SHA256 + Salsa20/8 + BlockMix/ROMix）与 PHC `$scrypt$` 封装解析，N/r/p/输出长度可调、恒定时间比较防时序侧信道，派生优先放入 Web Worker 并带主线程回退，RFC 7914 §12 全部三个官方向量及 FIPS SHA-256/RFC 4231 HMAC/PBKDF2 向量复核，18 个 Vitest 用例
+- **新增**：IPv4 组播 MAC 映射计算器（ipv4-multicast-mac-mapper）— 按 RFC 1112 把 224.0.0.0/4 组播 IP 低 23 位映射到 01:00:5E:00:00:00 OUI，输出冒号/连字符/Cisco 点分三种 MAC 写法并按 RFC 5771 标注组播范围，反向枚举同一 MAC 对应的全部 32 个候选组播 IP，映射窗口 01:00:5E:7F:FF:FF 边界与多写法 MAC 解析校验，20 个 Vitest 用例，纯本地运算零依赖
+- **新增**：BGP AS 路径表示法转换器（bgp-as-path-converter）— 按 RFC 5396/6793 在 ASPLAIN 与 ASDOT 间双向转换，解析 AS_SEQUENCE 有序段与花括号 AS_SET 集合（支持混合写法），逐 ASN 标注 2/4 字节编码能力与 AS_TRANS（23456）保留值，输出路径长度、去重、段数与四字节需求统计，括号嵌套/未闭合/非法记号明确报错，15 个 Vitest 用例，纯本地运算零依赖
+- **新增**：EPC QR Code SEPA 负载生成解析器（epc-qr-code-generator）— 按 EPC069-12 生成版本 001（12 行）/002（13 行，含 INST 即时标志）BCD 负载并反向解析，覆盖 BIC/IBAN、EUR 金额、字段长度上限与结构化参考/非结构化文本互斥校验，兼容 LF/CRLF，只产出可交给任意 QR 编码器的纯文本、不引入图像依赖，14 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-13 ：【Agent自主迭代】新增 W3C Trace Context 编解码、ENS Namehash、NTC 热敏电阻、惠斯通电桥与图片转 ASCII 字符画 5 个协议/工程/媒体工具；新增定积分数值、贝叶斯定理、节点电压法、水溶液 pH 与缓冲溶液 4 个数理/化学计算工具
 
 - **新增**：W3C Trace Context 编解码器（w3c-trace-context-codec）— 按 W3C Trace Context Level 2 在本地生成、解析与校验 traceparent（version 00、16 字节 trace-id、8 字节 parent-id、trace-flags，全零非法 ID 与保留版本 ff 拦截）与 tracestate（key=value 成员、32 成员上限、键值字符集与重复键校验、512 字符软上限告警），生成/解析/tracestate 编辑三 Tab，合法输入解析-拼装可逆，26 个 Vitest 用例，纯本地运算零依赖
