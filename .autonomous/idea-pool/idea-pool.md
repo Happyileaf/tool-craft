@@ -395,4 +395,6 @@
 | 20261213020360 | 线性电阻电路节点电压法求解器（导纳矩阵 G·V=I 自动列方程，含多节点教学视图） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020360.md) |
 | 20261213020361 | WebP（RIFF/VP8/VP8L）文件结构只读解析器（chunk 树、帧参数与元数据字节布局查看） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213020361.md) |
 | 20261213020362 | 水溶液 pH 与缓冲溶液计算器（强酸强碱 / 弱酸弱碱 / Henderson–Hasselbalch，含稀释与滴定节点） | Web Tool | Exploration | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020362.md) |
+| 20261213080157 | 字体文件（TTF/OTF/WOFF/WOFF2）结构只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213080157.md) |
+| 20261213080158 | USB 描述符（Device/Configuration/Interface/Endpoint/HID）只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213080158.md) |
 
