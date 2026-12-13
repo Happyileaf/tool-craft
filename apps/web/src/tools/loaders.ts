@@ -464,4 +464,5 @@ export const toolLoaders: Record<
   'scrypt-password-hash': () => import('./scrypt-password-hash'),
   'ipv4-multicast-mac-mapper': () => import('./ipv4-multicast-mac-mapper'),
   'bgp-as-path-converter': () => import('./bgp-as-path-converter'),
+  'epc-qr-code-generator': () => import('./epc-qr-code-generator'),
 };

@@ -44421,6 +44421,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'epc-qr-code-generator',
+    name: 'EPC QR Code SEPA 负载生成解析器',
+    nameEn: 'EPC QR Code SEPA Payload Generator & Parser',
+    description:
+      '依据 EPC069-12 规范生成与解析 SEPA 信用转账 QR 负载：按 12/13 行定序组装 BCD 文本，覆盖版本 001/002、字符集、INST 即时转账、BIC/IBAN、EUR 金额与两类汇款说明，内置字段长度、IBAN/BIC、金额格式与互斥规则校验，并支持负载文本反向解析回读。',
+    descriptionEn:
+      'Generate and parse SEPA Credit Transfer QR payloads per the EPC069-12 specification: assemble the ordered 12/13-line BCD text covering versions 001/002, character sets, INST instant payments, BIC/IBAN, EUR amounts and both remittance styles, with built-in length, IBAN/BIC, amount format and mutual-exclusion validation, plus reverse parsing back into structured fields.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/epc-qr-code-generator',
+    iconName: 'QrCode',
+    tags: ['EPC', 'SEPA', 'QR Code', 'IBAN', 'BIC', '支付'],
+    tagsEn: ['EPC', 'SEPA', 'QR Code', 'IBAN', 'BIC', 'Payment'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'EPC QR Code 是欧洲支付理事会（EPC）在 EPC069-12 中定义的 SEPA 信用转账二维码数据格式，付款人扫码即可预填收款信息。本工具实现其纯文本负载的生成与解析：负载以 BCD 服务标签开头，按固定顺序排列版本、字符集、识别码 SCT、BIC、收款人、IBAN、金额与汇款说明等字段，行分隔符为 LF。',
+        coreFeatures: [
+          '按规范生成版本 001（12 行）与 002（13 行，含即时转账标志）负载',
+          '完整字段校验：长度上限、IBAN/BIC 格式、EUR 金额、两类汇款说明互斥',
+          '结构化参考与非结构化汇款信息二选一校验，避免生成不合规负载',
+          '反向解析：粘贴负载逐行回读全部字段，兼容 LF 与 CRLF',
+          '只产出可交给任意二维码编码器的纯文本，不绑定图像库、不新增依赖',
+        ],
+        howToUse: [
+          '在「生成 EPC 负载」标签填写收款人名称、IBAN（必填）与 BIC、金额等字段',
+          '查看错误与警告提示，修正后复制生成的负载文本',
+          '将文本粘贴到任意 QR 编码器（字节模式、M 级纠错）即可得到 EPC 二维码',
+          '在「解析 EPC 负载」标签粘贴现有负载，逐字段回读并定位格式错误',
+        ],
+        useCases: [
+          '欧洲商户在发票或账单上印制 SEPA 转账二维码，减少手工录入错误',
+          '财务系统对接时离线校验 EPC 负载字符串的合规性',
+          '移动银行或支付应用开发中调试 SCT 二维码数据',
+        ],
+        privacyNote:
+          '所有收款信息只存在于浏览器本地，表单与负载均不发送到任何服务器，关闭页面即清除。',
+        faqs: [
+          {
+            question: '为什么工具不直接显示二维码图片？',
+            answer:
+              'EPC069-12 规范只约束负载文本，二维码图像编码有多种独立实现。本工具聚焦合规负载的生成与校验，输出标准文本后可交给任意 QR 库或在线编码器，避免引入额外依赖，也方便嵌入已有系统流水线。',
+          },
+          {
+            question: '版本 001 和 002 有什么区别？',
+            answer:
+              '版本 001 为 12 行结构且 BIC 必填；版本 002 增加第 4 行即时转账标志（INST 或空），允许 BIC 留空（由 IBAN 推导银行），是当前推荐版本。两者识别码均固定为 SCT。',
+          },
+          {
+            question: '结构化汇款参考和汇款信息为什么不能同时填？',
+            answer:
+              '规范规定第 11、12 行分别承载结构化参考（如 RF 开头的 Creditor Reference）与非结构化汇款文本，但二者互斥，同时出现会使收款方对账歧义，因此工具在生成与解析两侧都强制该校验。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EPC QR Code is the SEPA Credit Transfer QR data format defined by the European Payments Council in EPC069-12, letting payers prefill beneficiary data by scanning. This tool generates and parses its plain-text payload: it starts with the BCD service tag and lays out version, character set, the SCT identification, BIC, beneficiary, IBAN, amount and remittance fields in a fixed LF-separated order.',
+        coreFeatures: [
+          'Generates version 001 (12 lines) and 002 (13 lines with instant flag) payloads',
+          'Full field validation: length limits, IBAN/BIC format, EUR amount and remittance mutual exclusion',
+          'Enforces either structured reference or unstructured text to prevent non-compliant payloads',
+          'Reverse parsing pastes a payload back into every field, accepting both LF and CRLF',
+          'Emits plain text usable by any QR encoder without bundling an image library or new dependency',
+        ],
+        howToUse: [
+          'On the generate tab, fill beneficiary name and IBAN (required) plus BIC, amount and other fields',
+          'Review errors and warnings, then copy the resulting payload text once valid',
+          'Feed the text into any QR encoder (byte mode, level-M error correction) to obtain the EPC image',
+          'On the parse tab, paste an existing payload to read back fields and locate formatting errors',
+        ],
+        useCases: [
+          'Printing SEPA transfer QR codes on European invoices to cut manual entry errors',
+          'Offline validation of EPC payload strings when integrating finance systems',
+          'Debugging SCT QR data while building mobile banking or payment apps',
+        ],
+        privacyNote:
+          'All beneficiary data stays in the local browser; neither forms nor payloads are sent to any server and everything is cleared when the page closes.',
+        faqs: [
+          {
+            question: 'Why does the tool not render a QR image directly?',
+            answer:
+              'EPC069-12 governs only the payload text, while QR image encoding has many independent implementations. The tool focuses on compliant payload generation and validation; the standard text can then feed any QR library or online encoder, avoiding extra dependencies and fitting existing pipelines.',
+          },
+          {
+            question: 'What differs between versions 001 and 002?',
+            answer:
+              'Version 001 is a 12-line structure with a mandatory BIC; version 002 adds a fourth line for the instant flag (INST or empty) and allows the BIC to be omitted because the bank can be derived from the IBAN. Version 002 is currently recommended, and both keep the fixed SCT identification code.',
+          },
+          {
+            question: 'Why cannot structured reference and remittance text both be filled?',
+            answer:
+              'The spec places a structured reference (such as an RF-prefixed Creditor Reference) and unstructured remittance text on lines 11 and 12 respectively, but they are mutually exclusive: populating both creates reconciliation ambiguity for the creditor, so the tool enforces this rule on both generation and parsing.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
