@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121314055301 | 射频功率单位换算器（dBm / dBW / W / mW 互转，含级联增益与衰减加减） | Web Tool | Existing Gap | `rf-power-converter` / [PR #295](https://github.com/Happyileaf/tool-craft/pull/295) | 2026-12-14 | [详情](./idea-details/2026121314055301.md) |
+| 2026121314055305 | BGP AS 路径表示法转换器（ASN 2 字节/4 字节、AS_SEQUENCE/AS_SET、ASDOT/ASPLAIN 互转） | Web Tool | Exploration | `bgp-aspath-converter` / [PR #295](https://github.com/Happyileaf/tool-craft/pull/295) | 2026-12-14 | [详情](./idea-details/2026121314055305.md) |
+| 2026121314055304 | IPv4 组播地址 → 以太网组播 MAC 映射计算器（RFC 1112，含反向与边界校验） | Web Tool | Existing Gap | `multicast-mac-mapper` / [PR #295](https://github.com/Happyileaf/tool-craft/pull/295) | 2026-12-14 | [详情](./idea-details/2026121314055304.md) |
+| 20261104081014 | EPC QR Code（SEPA 转账）负载生成与解析器 | Web Tool | Existing Gap | `epc-qr-code` / [PR #295](https://github.com/Happyileaf/tool-craft/pull/295) | 2026-12-14 | [详情](./idea-details/20261104081014.md) |
+| 20261021221301 | 本地文件哈希校验（拖拽文件计算 MD5/SHA 校验和） | Web Tool | Existing Gap | `file-hash-checksum` / [PR #295](https://github.com/Happyileaf/tool-craft/pull/295) | 2026-12-14 | [详情](./idea-details/20261021221301.md) |
 | 20261118080938 | Erlang B 中继线话务量计算器（阻塞概率、所需中继线数与负载反算，含查表与灵敏度对照） | Web Tool | Exploration | `erlang-b-calculator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080938.md) |
 | 20261118080937 | MTA-STS 策略与 TLS-RPT 记录生成器（RFC 8461 / RFC 8460，含策略文件与 DNS TXT 记录拼装校验） | Web Tool | Existing Gap | `mta-sts-tls-rpt-generator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080937.md) |
 | 20261118080936 | I2C 地址换算器（7-bit 地址 / 8-bit 读写地址 / 十六进制与十进制互转及保留地址校验） | Web Tool | Existing Gap | `i2c-address-converter` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080936.md) |
