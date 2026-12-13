@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261118140710 | RFC 7807 Problem Details 错误响应生成与解析器（application/problem+json） | Web Tool | Existing Gap | `problem-details-generator` / [PR #280](https://github.com/Happyileaf/tool-craft/pull/280) | 2026-12-12 | [详情](./idea-details/20261118140710.md) |
+| 20261118140711 | JSDoc / TSDoc 文档注释块生成与解析器（函数签名 ↔ 标准注释块双向转换） | Web Tool | Existing Gap | `jsdoc-tsdoc-generator` / [PR #280](https://github.com/Happyileaf/tool-craft/pull/280) | 2026-12-12 | [详情](./idea-details/20261118140711.md) |
+| 20261119020118 | Erlang C 呼叫中心坐席与服务水平计算器（来话量 / AHT / 服务水平 ↔ 坐席数，含等待概率与占用率） | Web Tool | Existing Gap | `erlang-c-calculator` / [PR #280](https://github.com/Happyileaf/tool-craft/pull/280) | 2026-12-12 | [详情](./idea-details/20261119020118.md) |
+| 20261119020120 | SDP 会话描述协议解析与生成器（RFC 8866，含 offer/answer 字段校验与 WebRTC 兼容性提示） | Web Tool | Existing Gap | `sdp-parser-generator` / [PR #280](https://github.com/Happyileaf/tool-craft/pull/280) | 2026-12-12 | [详情](./idea-details/20261119020120.md) |
+| 20261119020121 | LEI 全球法人识别编码校验与解析器（ISO 17442，20 位结构拆解与 Luhn mod-25 校验位验证） | Web Tool | External Reference | `lei-validator` / [PR #280](https://github.com/Happyileaf/tool-craft/pull/280) | 2026-12-12 | [详情](./idea-details/20261119020121.md) |
 | 20261118080938 | Erlang B 中继线话务量计算器（阻塞概率、所需中继线数与负载反算，含查表与灵敏度对照） | Web Tool | Exploration | `erlang-b-calculator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080938.md) |
 | 20261118080937 | MTA-STS 策略与 TLS-RPT 记录生成器（RFC 8461 / RFC 8460，含策略文件与 DNS TXT 记录拼装校验） | Web Tool | Existing Gap | `mta-sts-tls-rpt-generator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080937.md) |
 | 20261118080936 | I2C 地址换算器（7-bit 地址 / 8-bit 读写地址 / 十六进制与十进制互转及保留地址校验） | Web Tool | Existing Gap | `i2c-address-converter` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080936.md) |
