@@ -44116,6 +44116,109 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'scrypt-password-hash',
+    name: 'scrypt 密码哈希生成与校验器',
+    nameEn: 'scrypt Password Hash Generator & Verifier',
+    description:
+      '基于 RFC 7914 的 scrypt 密码哈希工具：零依赖纯 TS 实现 PBKDF2-HMAC-SHA256、Salsa20/8 与 ROMix，支持自定义 N/r/p 参数、随机盐与 PHC（$scrypt$ln=..,r=..,p=..$salt$hash）格式封装与校验，含恒定时间比较防计时侧信道。派生计算在 Web Worker 中执行，密码与盐完全不离开浏览器，RFC §12 官方向量单测全通过。',
+    descriptionEn:
+      'An RFC 7914 scrypt password hashing tool with a dependency-free pure-TypeScript implementation of PBKDF2-HMAC-SHA256, Salsa20/8 and ROMix. Customize N/r/p, generate random salts, and produce or verify PHC strings ($scrypt$ln=..,r=..,p=..$salt$hash) with constant-time comparison against timing side channels. Key derivation runs in a Web Worker; passwords and salts never leave the browser, and all RFC §12 official vectors pass in unit tests.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/scrypt-password-hash',
+    iconName: 'Lock',
+    tags: ['scrypt', '密码哈希', 'RFC 7914', 'KDF', 'PHC', 'Web Worker'],
+    tagsEn: ['scrypt', 'Password Hash', 'RFC 7914', 'KDF', 'PHC', 'Web Worker'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    doc: {
+      zh: {
+        whatIsIt:
+          'scrypt 是 Colin Percival 设计的内存硬密码派生函数（RFC 7914），通过可调的 N/r/p 参数同时消耗 CPU 与大量内存，显著抬高 GPU/ASIC 暴力破解成本。本工具在浏览器内完整实现 scrypt 全流程（PBKDF2-HMAC-SHA256 → Salsa20/8 BlockMix → ROMix → 再次 PBKDF2），支持生成与校验 PHC 格式哈希，无需任何第三方加密库。',
+        coreFeatures: [
+          '零依赖纯 TS 实现 SHA-256、HMAC、PBKDF2、Salsa20/8、BlockMix 与 ROMix，可审计',
+          'N/r/p/keyLength 全参数可调，含 2 的幂、RFC 上下限与 128·r·p 内存约束校验',
+          'PHC 格式 `$scrypt$ln=..,r=..,p=..$salt$hash` 的生成、解析与密码校验',
+          '恒定时间字节比较，避免哈希校验的计时侧信道',
+          '派生在 Web Worker 执行不阻塞界面，Worker 不可用时自动回退主线程',
+          'RFC 7914 §12 三个官方测试向量与 FIPS/RFC 原语向量全部纳入单测',
+        ],
+        howToUse: [
+          '在「生成哈希」标签输入密码，盐可留空自动生成或填写十六进制盐',
+          '选择 N/r/p 与输出长度（交互场景默认 N=2^14、r=8、p=1、32 字节）',
+          '点击生成，复制 PHC 字符串用于存储；界面会提示估算内存占用与执行方式',
+          '在「校验密码」标签粘贴 PHC 并输入待验密码，得到匹配或不匹配结论',
+        ],
+        useCases: [
+          '在纯前端演示或本地工具中理解 scrypt 参数对安全性与耗时的影响',
+          '生成符合 PHC 规范的 scrypt 哈希，用于原型系统的密码存储方案验证',
+          '对照后端 scrypt 输出做跨实现一致性检查（RFC 向量保证互操作）',
+        ],
+        privacyNote:
+          '密码、盐与派生全过程均在浏览器本地（Web Worker）完成，不发起任何网络请求；请通过 HTTPS 等可信渠道交付产品页面，并自行评估生产环境的参数档位。',
+        faqs: [
+          {
+            question: 'N、r、p 分别控制什么？',
+            answer:
+              'N 是迭代次数（必须为大于 1 的 2 的幂），决定内存与 CPU 开销，ROMix 需要约 128·r·N 字节内存；r 调节单块大小并影响内存访问模式；p 控制并行度，受 128·r·p ≤ 2^30−1 约束。提高 N 是最常见的加强方式。',
+          },
+          {
+            question: '为什么输出使用 PHC 字符串而不是裸哈希？',
+            answer:
+              'PHC（Password Hashing Competition）字符串格式把算法标识、参数（ln=log2(N)、r、p）、盐与哈希编码在同一字符串中，校验时无需额外保存参数，且 Base64 URL 无填充编码便于存储与传输，是当前密码哈希的主流封装方式。',
+          },
+          {
+            question: '为什么校验时要使用恒定时间比较？',
+            answer:
+              '普通逐字节比较在遇到第一个不同字节时即返回，攻击者可通过测量响应耗时逐字节推断正确哈希，形成计时侧信道。恒定时间比较会遍历全部字节并累积差异位，使耗时与匹配程度无关。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'scrypt is the memory-hard password-based key derivation function designed by Colin Percival and standardized in RFC 7914. Its tunable N/r/p parameters consume both CPU and substantial memory, raising the cost of GPU/ASIC brute-force attacks. This tool implements the full pipeline in-browser (PBKDF2-HMAC-SHA256 → Salsa20/8 BlockMix → ROMix → PBKDF2 again) and produces or verifies PHC-format hashes without any third-party crypto library.',
+        coreFeatures: [
+          'Dependency-free pure TypeScript: SHA-256, HMAC, PBKDF2, Salsa20/8, BlockMix and ROMix, fully auditable',
+          'Fully adjustable N/r/p/keyLength with power-of-two, RFC bound and 128·r·p memory checks',
+          'Generate, parse and verify PHC strings `$scrypt$ln=..,r=..,p=..$salt$hash`',
+          'Constant-time byte comparison to prevent timing side channels during verification',
+          'Derivation runs in a Web Worker so the UI stays responsive, with main-thread fallback',
+          'All three RFC 7914 §12 official vectors plus FIPS/RFC primitive vectors covered by tests',
+        ],
+        howToUse: [
+          'On the Generate tab, enter a password; leave the salt empty for random generation or enter hexadecimal salt',
+          'Choose N/r/p and output length (interactive default N=2^14, r=8, p=1, 32 bytes)',
+          'Click generate and copy the PHC string for storage; memory estimate and execution mode are shown',
+          'On the Verify tab, paste the PHC and enter a candidate password to see match or mismatch',
+        ],
+        useCases: [
+          'Explore how scrypt parameters affect security and latency in a purely local demo or utility',
+          'Generate PHC-compliant scrypt hashes to validate password-storage designs in prototypes',
+          'Cross-check backend scrypt outputs across implementations, with RFC vectors guaranteeing interoperability',
+        ],
+        privacyNote:
+          'Passwords, salts and all derivation happen locally in the browser (Web Worker) with no network requests. Serve the page over a trusted channel such as HTTPS and choose production parameter tiers based on your own risk assessment.',
+        faqs: [
+          {
+            question: 'What do N, r and p control?',
+            answer:
+              'N is the iteration count (a power of two greater than one) and drives memory/CPU cost; ROMix needs roughly 128·r·N bytes. r adjusts block size and memory-access patterns, while p controls parallelism under the constraint 128·r·p ≤ 2^30−1. Raising N is the most common strengthening lever.',
+          },
+          {
+            question: 'Why use a PHC string instead of a raw hash?',
+            answer:
+              'The Password Hashing Competition string format packs the algorithm id, parameters (ln=log2(N), r, p), salt and hash into one string, so verification needs no separately stored parameters. Its unpadded Base64 URL encoding is easy to store and transport, making it the dominant convention for password hashes.',
+          },
+          {
+            question: 'Why compare hashes in constant time?',
+            answer:
+              'A naive comparison returns at the first differing byte, letting an attacker infer the correct hash byte by byte from response timing—a timing side channel. Constant-time comparison always walks every byte and accumulates difference bits so runtime is independent of how closely the values match.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
