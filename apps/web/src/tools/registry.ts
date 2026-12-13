@@ -20,6 +20,7 @@ import { DEFAULT_TEXT as CIPHER_SAMPLE } from './classical-cipher-collection/con
 import { DEFAULT_DISTRIBUTION as PROBABILITY_SAMPLE } from './probability-distribution-calculator/constants';
 import { DEFAULT_BBCODE as BBCODE_SAMPLE } from './bbcode-html-converter/constants';
 import { DEFAULT_CONFIG as CSS_SHAPE_SAMPLE } from './css-shape-generator/constants';
+import { DEFAULT_TEXT as SHA3_KECCAK_SAMPLE } from './sha3-keccak-hash/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -43831,6 +43832,94 @@ sqrt(area) + 2 * r`,
             question: 'How does it differ from UUID / Nano ID?',
             answer:
               'UUID and Nano ID generate random or unpredictable identifiers with no mapping to existing numeric keys. Sqids deterministically maps existing non-negative integers to short strings and decodes them back, which suits short links that must resolve to original numbers.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'sha3-keccak-hash',
+    name: 'SHA-3 / Keccak 哈希计算器（FIPS 202）',
+    nameEn: 'SHA-3 / Keccak Hash Calculator (FIPS 202)',
+    description:
+      '本地计算 SHA3-224/256/384/512 与以太坊原始 Keccak-256/512 摘要，支持文本/Hex/Base64 输入，零依赖纯 TS 实现 Keccak-f[1600]。',
+    descriptionEn:
+      'Compute SHA3-224/256/384/512 and Ethereum-style raw Keccak-256/512 digests locally from text, Hex or Base64 input, with a zero-dependency TypeScript Keccak-f[1600] implementation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sha3-keccak-hash',
+    iconName: 'SafetyOutlined',
+    tags: ['SHA-3', 'Keccak', '哈希', 'FIPS 202', '以太坊'],
+    tagsEn: ['SHA-3', 'Keccak', 'Hash', 'FIPS 202', 'Ethereum'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: SHA3_KECCAK_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'SHA-3 / Keccak 哈希计算器在浏览器本地一次性给出 FIPS 202 标准化的 SHA3-224/256/384/512 与以太坊使用的原始 Keccak-256/512 摘要。核心 Keccak-f[1600] 置换为零依赖纯 TypeScript 实现，输出与 Node 内置 crypto 及 EIP-55 工具的 keccak256 完全一致。',
+        coreFeatures: [
+          '一次计算 6 种摘要：SHA3-224/256/384/512 与原始 Keccak-256/512',
+          '支持文本（UTF-8）、Hex（可含 0x 与空白）、Base64 三种输入编码',
+          '严格区分 0x06（SHA-3）与 0x01（原始 Keccak）域分隔填充，避免混用',
+          '零依赖纯函数、全程本地计算，输入字节数与全部摘要即时展示',
+        ],
+        howToUse: [
+          '选择输入编码（默认文本 UTF-8），在文本框粘贴待计算内容',
+          '表格即时列出六种算法的小写十六进制摘要',
+          '点击对应行的「复制」按钮取用单条摘要',
+        ],
+        useCases: [
+          '区块链 / 智能合约调试时核对以太坊 keccak256 摘要',
+          '新协议设计中验证 SHA-3 各档输出',
+          '对 Hex 或 Base64 表示的原始字节直接求摘要，无需先手工转码',
+        ],
+        privacyNote:
+          '所有输入与摘要均在浏览器本地通过自研 Keccak-f[1600] 计算，不经过任何服务器。',
+        faqs: [
+          {
+            question: 'SHA-3 和 Keccak 是同一个东西吗？',
+            answer:
+              '二者共用 Keccak-f[1600] 置换，但填充域分隔符不同：NIST 标准化的 SHA-3 使用 0x06，以太坊采用的原始 Keccak 使用 0x01。因此同一位宽下两者摘要不同，不能混用。',
+          },
+          {
+            question: '为什么不用浏览器原生 Web Crypto？',
+            answer:
+              'Web Crypto 在多数浏览器中不提供 SHA-3 家族，也不提供以太坊所需的原始 Keccak（0x01 填充）。本工具以纯 TS 自实现置换，离线可用且结果可与 Node crypto、EIP-55 工具交叉验证。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The SHA-3 / Keccak hash calculator produces FIPS 202 SHA3-224/256/384/512 and Ethereum-style raw Keccak-256/512 digests entirely in the browser. The core Keccak-f[1600] permutation is a zero-dependency TypeScript implementation whose output matches the Node built-in crypto and the EIP-55 tool keccak256 exactly.',
+        coreFeatures: [
+          'Six digests at once: SHA3-224/256/384/512 and raw Keccak-256/512',
+          'Text (UTF-8), Hex (with optional 0x and whitespace) and Base64 input encodings',
+          'Strictly separates the 0x06 (SHA-3) and 0x01 (raw Keccak) domain suffixes',
+          'Zero-dependency pure functions, fully local, with input byte count and all digests shown live',
+        ],
+        howToUse: [
+          'Pick an input encoding (UTF-8 text by default) and paste the content',
+          'The table instantly lists lowercase hexadecimal digests for all six algorithms',
+          'Click "Copy" on a row to grab a single digest',
+        ],
+        useCases: [
+          'Verifying Ethereum keccak256 digests during blockchain or smart-contract debugging',
+          'Checking SHA-3 outputs at every strength when designing new protocols',
+          'Hashing raw bytes represented as Hex or Base64 without manual conversion',
+        ],
+        privacyNote:
+          'All inputs and digests are computed locally in the browser with a self-contained Keccak-f[1600]; nothing is sent to a server.',
+        faqs: [
+          {
+            question: 'Are SHA-3 and Keccak the same thing?',
+            answer:
+              'They share the Keccak-f[1600] permutation but use different padding domain suffixes: NIST SHA-3 uses 0x06 while Ethereum-style raw Keccak uses 0x01. So digests differ even at the same output length and must not be mixed.',
+          },
+          {
+            question: 'Why not use native Web Crypto?',
+            answer:
+              'Web Crypto generally exposes neither the SHA-3 family nor Ethereum-style raw Keccak (0x01 padding) in browsers. This pure-TS permutation works offline and is cross-checked against Node crypto and the EIP-55 tool.',
           },
         ],
       },

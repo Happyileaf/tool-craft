@@ -382,6 +382,7 @@ export const toolLoaders: Record<
   'maidenhead-locator-codec': () => import('./maidenhead-locator-codec'),
   'apca-contrast-calculator': () => import('./apca-contrast-calculator'),
   'sqids-codec': () => import('./sqids-codec'),
+  'sha3-keccak-hash': () => import('./sha3-keccak-hash'),
   'pcb-trace-width-calculator': () => import('./pcb-trace-width-calculator'),
   'line-numberer': () => import('./line-numberer'),
   'rss-atom-generator': () => import('./rss-atom-generator'),
