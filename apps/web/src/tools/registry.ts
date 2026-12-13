@@ -44015,6 +44015,448 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'rf-power-unit-converter',
+    name: '射频功率单位换算器',
+    nameEn: 'RF Power Unit Converter',
+    description:
+      '在 dBm、dBW、W、mW、μW 五种绝对功率单位间实时互转（内部统一归一到毫瓦，dBm = 10·log₁₀(P/1mW)、dBW = dBm−30），支持以 dB 表示的级联增益/损耗链逐级输出，并由回波损耗计算反射系数 Γ、VSWR 与反射功率比例。',
+    descriptionEn:
+      'Convert between five absolute power units — dBm, dBW, W, mW and μW — in real time (normalized via milliwatts, dBm = 10·log10(P/1mW), dBW = dBm−30), walk a cascaded gain/loss chain expressed in dB, and derive reflection coefficient Γ, VSWR and reflected power ratio from return loss.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/rf-power-unit-converter',
+    iconName: 'Zap',
+    tags: ['射频', 'dBm', 'dBW', '功率换算', 'VSWR', '级联增益'],
+    tagsEn: ['RF', 'dBm', 'dBW', 'Power Conversion', 'VSWR', 'Cascade Gain'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '0',
+    doc: {
+      zh: {
+        whatIsIt:
+          '射频功率单位换算器是一款浏览器本地的无线通信量纲工具。它在 dBm、dBW、W、mW、μW 之间做严格闭环互转，把级联的增益与损耗按分贝加减逐级展开，并由回波损耗推导反射系数、驻波比与反射功率比例，适合链路预算、功放与天线调试场景。',
+        coreFeatures: [
+          '五单位实时互转：dBm / dBW / W / mW / μW，内部统一归一到毫瓦保证闭环',
+          '级联增益链：起始 dBm 功率叠加各级 dB（损耗填负数），逐级给出输出 dBm、mW 与累计增益',
+          '反射换算：由回波损耗 RL 计算 Γ=10^(−RL/20)、VSWR=(1+Γ)/(1−Γ) 与反射比例 Γ²',
+          '零/负线性功率、负回波损耗等非法输入给出明确中文错误，不抛到页面',
+        ],
+        howToUse: [
+          '在第一张卡片输入功率数值并选择单位，下方立即显示五种单位的换算结果',
+          '在级联卡片填写起始 dBm 与各级增益/损耗，可增删级别，表格实时逐级更新',
+          '在反射卡片输入回波损耗 RL（dB），查看反射系数、VSWR 与反射功率百分比',
+        ],
+        useCases: [
+          '射频链路预算中把模块手册的 dBm、W、mW 指标统一量纲',
+          '计算功放、馈线、衰减器级联后的输出功率',
+          '由天线/设备回波损耗评估驻波比与反射功率占比',
+        ],
+        privacyNote: '所有换算仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'dBm 和 dBW 有什么区别？',
+            answer:
+              '两者都是绝对功率的分贝表示，参考点不同：dBm 以 1 mW 为参考，dBW 以 1 W 为参考，因此数值上严格相差 30，即 dBW = dBm − 30（0 dBW = 30 dBm = 1 W）。',
+          },
+          {
+            question: '为什么级联时分贝可以直接相加？',
+            answer:
+              '分贝是对数尺度，多级链路的总倍数等于各级倍数相乘，取对数后乘法变为加法，因此输出功率（dBm）= 输入（dBm）+ 各级增益（dB）之和，损耗用负 dB 表示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RF power unit converter is a browser-local wireless-engineering tool. It converts strictly and round-trip among dBm, dBW, W, mW and μW, expands a cascaded gain/loss chain by adding decibels stage by stage, and derives reflection coefficient, VSWR and reflected power ratio from return loss for link budgets, amplifier and antenna work.',
+        coreFeatures: [
+          'Live five-unit conversion: dBm / dBW / W / mW / μW, normalized through milliwatts for exact round trips',
+          'Cascade chain: a starting dBm level plus per-stage dB values (losses as negatives), with per-stage output dBm, mW and cumulative gain',
+          'Reflection math: from return loss RL compute Γ=10^(−RL/20), VSWR=(1+Γ)/(1−Γ) and reflected ratio Γ²',
+          'Invalid inputs such as non-positive linear power or negative return loss raise clear errors instead of crashing the page',
+        ],
+        howToUse: [
+          'Enter a power value and pick its unit in the first card; the five-unit results update instantly',
+          'Fill the starting dBm level and each gain/loss stage in the cascade card, adding or removing stages as needed',
+          'Enter return loss RL in dB in the reflection card to read Γ, VSWR and reflected power percentage',
+        ],
+        useCases: [
+          'Unifying dBm, W and mW specifications from datasheets during RF link budgeting',
+          'Finding output power after cascaded amplifiers, feed lines and attenuators',
+          'Estimating VSWR and reflected power from antenna or device return loss',
+        ],
+        privacyNote: 'All conversions run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'What is the difference between dBm and dBW?',
+            answer:
+              'Both are decibel expressions of absolute power with different references: dBm references 1 mW while dBW references 1 W, so they always differ by exactly 30 — dBW = dBm − 30 (0 dBW = 30 dBm = 1 W).',
+          },
+          {
+            question: 'Why can decibels be added directly in a cascade?',
+            answer:
+              'Decibels are logarithmic: the overall linear factor is the product of per-stage factors, which becomes a sum after taking the logarithm, so output (dBm) = input (dBm) + the sum of stage gains (dB), with losses entered as negative dB.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'multicast-ip-mac-mapper',
+    name: '组播 IP 与 MAC 映射器',
+    nameEn: 'Multicast IP to MAC Mapper',
+    description:
+      '按 RFC 1112 把 IPv4 D 类组播地址（224.0.0.0/4）的低 23 位映射到固定 OUI 01:00:5E 之后的以太网组播 MAC，并列出映射到同一 MAC 的全部 32 个重叠 IP；支持由组播 MAC 反选 32 个候选 IPv4 地址，以及按 RFC 2464 把 IPv6 solicited-node 组播地址（ff02::1:ff00:0/104）映射为 33:33 前缀的组播 MAC。',
+    descriptionEn:
+      'Map an IPv4 class-D multicast address (224.0.0.0/4) to its Ethernet multicast MAC under the fixed OUI 01:00:5E using the low 23 bits per RFC 1112, list all 32 overlapping IPs sharing that MAC, reverse a multicast MAC back to its 32 candidate IPv4 addresses, and map an IPv6 solicited-node multicast address (ff02::1:ff00:0/104) to its 33:33-prefixed MAC per RFC 2464.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/multicast-ip-mac-mapper',
+    iconName: 'Share2',
+    tags: ['组播', 'Multicast', 'MAC 映射', 'RFC 1112', 'solicited-node', 'IPv6'],
+    tagsEn: ['Multicast', 'MAC Mapping', 'RFC 1112', 'Solicited-Node', 'IPv6', 'Ethernet'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '224.0.0.1',
+    doc: {
+      zh: {
+        whatIsIt:
+          '组播 IP 与 MAC 映射器是一款浏览器本地的网络二层工具。它实现 IPv4 组播地址到以太网组播 MAC 的标准映射（RFC 1112 §6.4）、组播 MAC 到候选 IP 的反选，以及 IPv6 solicited-node 组播地址到 33:33 组播 MAC 的映射（RFC 2464），并直观展示 IPv4 中高 9 位被丢弃导致的 32:1 地址重叠。',
+        coreFeatures: [
+          'IPv4 正向映射：D 类地址低 23 位拼入固定 OUI 01:00:5E，第 4 字节最高位恒 0',
+          '32:1 重叠分析：列出映射到同一 MAC 的全部 32 个组播 IP，并标出被丢弃的高 9 位',
+          'MAC 反选：由 01:00:5E 组播 MAC 还原 32 个候选 IPv4，支持冒号、连字符与裸 hex 写法',
+          'IPv6 solicited-node：ff02::1:ff00:0/104 地址映射为 33:33 + 低 32 位的组播 MAC',
+          '非法地址、错误 OUI、越界字节等输入给出明确中文错误，不抛到页面',
+        ],
+        howToUse: [
+          '顶部单选切换三种模式：IPv4 正向、MAC 反向、IPv6 solicited-node',
+          'IPv4 模式输入 224–239 开头的组播地址，即时查看组播 MAC 与 32 个重叠 IP',
+          '反向模式输入 01:00:5E 开头的组播 MAC，查看 32 个候选 IPv4 地址区间',
+          'IPv6 模式输入 ff02::1:ff 开头的 solicited-node 地址，查看 33:33 组播 MAC',
+        ],
+        useCases: [
+          '二层交换机静态组播 / IGMP Snooping 配置时核对组播 MAC',
+          '抓包分析时在组播 IP 与目的 MAC 之间互相换算',
+          'IPv6 邻居发现（NDP）地址解析问题排查',
+        ],
+        privacyNote: '所有映射仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: '为什么 32 个 IPv4 组播地址会对应同一个 MAC？',
+            answer:
+              'RFC 1112 规定只把 IPv4 组播地址的低 23 位复制到 OUI 01:00:5E 之后，高 9 位（其中 4 位固定为 1110）被丢弃，2⁹=32 个不同地址因此共享同一组播 MAC，第 4 个 MAC 字节的最高位恒为 0。',
+          },
+          {
+            question: 'IPv6 的 solicited-node 组播 MAC 是怎么来的？',
+            answer:
+              '节点为每个单播地址生成 solicited-node 组播地址 ff02::1:ff00:0/104（低 24 位取单播地址低 24 位）。按 RFC 2464，其以太网帧目的 MAC 为固定前缀 33:33 拼接该组播地址的低 32 位，例如 ff02::1:ff00:1 映射到 33:33:FF:00:00:01。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The multicast IP-to-MAC mapper is a browser-local Layer-2 networking tool. It implements the standard IPv4 multicast-to-Ethernet-MAC mapping (RFC 1112 §6.4), reverse mapping from a multicast MAC to candidate IPs, and the IPv6 solicited-node multicast-to-33:33-MAC mapping (RFC 2464), while visualizing the 32:1 overlap caused by discarding the high 9 IPv4 bits.',
+        coreFeatures: [
+          'IPv4 forward mapping: low 23 bits of a class-D address appended to the fixed OUI 01:00:5E, with the 4th MAC byte top bit always zero',
+          '32:1 overlap analysis: lists all 32 multicast IPs sharing one MAC and shows the discarded high 9 bits',
+          'MAC reverse: recover 32 candidate IPv4 addresses from a 01:00:5E multicast MAC, accepting colon, hyphen or bare hex',
+          'IPv6 solicited-node: ff02::1:ff00:0/104 addresses map to a 33:33 + low-32-bits multicast MAC',
+          'Invalid addresses, wrong OUI or out-of-range bytes raise clear errors instead of crashing the page',
+        ],
+        howToUse: [
+          'Switch among the three modes with the top radio: IPv4 forward, MAC reverse, IPv6 solicited-node',
+          'In IPv4 mode enter a 224–239 multicast address to see its MAC and the 32 overlapping IPs instantly',
+          'In reverse mode enter a 01:00:5E multicast MAC to see the 32 candidate IPv4 addresses',
+          'In IPv6 mode enter an ff02::1:ff solicited-node address to see the 33:33 multicast MAC',
+        ],
+        useCases: [
+          'Verifying multicast MACs when configuring static multicast or IGMP snooping on Layer-2 switches',
+          'Translating between multicast IPs and destination MACs during packet capture analysis',
+          'Troubleshooting IPv6 Neighbor Discovery (NDP) address resolution',
+        ],
+        privacyNote: 'All mappings run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'Why do 32 IPv4 multicast addresses share the same MAC?',
+            answer:
+              'RFC 1112 copies only the low 23 bits of the IPv4 multicast address after the OUI 01:00:5E; the high 9 bits (four of which are fixed to 1110) are discarded, so 2⁹=32 addresses share one multicast MAC and the top bit of the fourth MAC byte is always zero.',
+          },
+          {
+            question: 'How is the IPv6 solicited-node multicast MAC derived?',
+            answer:
+              'Each unicast address gets a solicited-node multicast address ff02::1:ff00:0/104 (low 24 bits taken from the unicast address). Per RFC 2464 its Ethernet destination MAC is the fixed prefix 33:33 followed by the low 32 bits of that multicast address; e.g. ff02::1:ff00:1 maps to 33:33:FF:00:00:01.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'bgp-as-path-converter',
+    name: 'BGP AS 路径表示法转换器',
+    nameEn: 'BGP AS Path & ASN Notation Converter',
+    description:
+      '在 BGP 自治系统号的 ASPLAIN（纯十进制）与 ASDOT/ASDOT+（高 16 位.低 16 位）表示之间按 RFC 5396/6793 双向互转（asplain = 高字×65536 + 低字），并解析含 AS_SEQUENCE 与花括号 AS_SET 的 AS_PATH 文本，逐跳给出双写法、2/4 字节宽度与保留/AS_TRANS/文档私用区间标注。',
+    descriptionEn:
+      'Convert BGP autonomous system numbers between ASPLAIN (plain decimal) and ASDOT/ASDOT+ (high-16.low-16) notation per RFC 5396/6793 (asplain = high×65536 + low), and parse an AS_PATH string containing AS_SEQUENCE and braced AS_SET segments, showing per-hop dual notation, 2/4-byte width and reserved/AS_TRANS/documentation-private range tags.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/bgp-as-path-converter',
+    iconName: 'GitBranch',
+    tags: ['BGP', 'ASN', 'AS_PATH', 'ASDOT', 'ASPLAIN', '路由'],
+    tagsEn: ['BGP', 'ASN', 'AS_PATH', 'ASDOT', 'ASPLAIN', 'Routing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '123.4567',
+    doc: {
+      zh: {
+        whatIsIt:
+          'BGP AS 路径表示法转换器是一款浏览器本地的网络路由工具。它在 AS 号的 ASPLAIN 与 ASDOT/ASDOT+ 文本表示之间做严格双向互转，并解析路由表里的 AS_PATH 属性（有序 AS_SEQUENCE 与花括号无序 AS_SET），逐跳标注 2/4 字节宽度以及保留、AS_TRANS、文档/私用等区间，帮助工程师核对 BGP 配置与排障。',
+        coreFeatures: [
+          '单 ASN 互转：ASPLAIN ↔ ASDOT/ASDOT+，公式 asplain = 高字×65536 + 低字，双向闭环',
+          'AS_PATH 解析：识别 AS_SEQUENCE 与 { } 包裹的 AS_SET，规范化空白并逐跳输出',
+          '逐跳标注：每个 ASN 的双写法、2/4 字节宽度与段类型（sequence/set）',
+          '区间校验：标注 AS 0、4294967295 保留，23456 AS_TRANS，RFC 5398/6996 文档私用区间',
+          '越界 ASN、高低字 >65535、括号不匹配、空集合等给出明确中文错误',
+        ],
+        howToUse: [
+          '选择“单 ASN 表示互转”，输入十进制或点分 ASN，即时查看三种写法与区间分类',
+          '选择“AS_PATH 解析”，粘贴路由表 as-path 行，查看逐跳表格与规范化文本',
+          '表格中可复制单个 ASPLAIN 或整段规范化 AS_PATH，错误输入会以 Alert 提示',
+        ],
+        useCases: [
+          '在不同厂商路由器的 ASDOT / ASPLAIN 配置风格之间换算 ASN',
+          '核对 4 字节 ASN 过渡场景下的 AS_TRANS（23456）与私用/文档 ASN',
+          '解析抓包或路由表里的 AS_PATH，判断路由经过的自治系统与方向',
+        ],
+        privacyNote: '所有解析与换算仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'ASDOT 和 ASDOT+ 有什么区别？',
+            answer:
+              'ASDOT+ 对所有 ASN 都用“高字.低字”形式（如 65526 写成 0.65526）；ASDOT 则对小于 65536 的 ASN 直接用十进制（65526 仍写 65526），仅对 ≥65536 的 ASN 用点分形式（65546 写 1.10）。两者数值换算公式相同：asplain = 高字×65536 + 低字。',
+          },
+          {
+            question: 'AS_PATH 里花括号 {} 代表什么？',
+            answer:
+              '花括号包裹的是 AS_SET，表示路由聚合时一组无序的 ASN，不反映经过顺序；花括号外的普通 ASN 属于 AS_SEQUENCE，按从邻居到本地的顺序排列。阅读时最左侧是起源方向最远的 AS，最右侧是直接相邻 AS。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The BGP AS path converter is a browser-local routing tool. It converts strictly and round-trip between ASPLAIN and ASDOT/ASDOT+ AS number notation and parses AS_PATH attributes from routing tables (ordered AS_SEQUENCE and braced unordered AS_SET), tagging each hop with 2/4-byte width and reserved, AS_TRANS or documentation/private ranges to verify BGP configurations and troubleshoot.',
+        coreFeatures: [
+          'Single-ASN conversion: ASPLAIN ↔ ASDOT/ASDOT+ via asplain = high×65536 + low, exact round trips',
+          'AS_PATH parsing: recognizes AS_SEQUENCE and braced AS_SET, normalizes whitespace and expands hop by hop',
+          'Per-hop annotations: dual notation, 2/4-byte width and segment type (sequence/set)',
+          'Range validation: flags reserved AS 0 and 4294967295, AS_TRANS 23456, and RFC 5398/6996 documentation/private ranges',
+          'Clear Chinese errors for out-of-range ASNs, fields >65535, mismatched braces and empty sets',
+        ],
+        howToUse: [
+          'Pick "single ASN" mode, enter a decimal or dotted ASN to see all three notations and range classification',
+          'Pick "AS_PATH" mode, paste a routing-table as-path line to see the per-hop table and canonical text',
+          'Copy an individual ASPLAIN value or the whole canonical AS_PATH; invalid input raises an Alert',
+        ],
+        useCases: [
+          'Translating ASNs between vendor ASDOT and ASPLAIN configuration styles',
+          'Checking AS_TRANS (23456) and private/documentation ASNs in 4-byte ASN transition scenarios',
+          'Parsing AS_PATH from packet captures or routing tables to trace autonomous systems and direction',
+        ],
+        privacyNote: 'All parsing and conversion run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'What is the difference between ASDOT and ASDOT+?',
+            answer:
+              'ASDOT+ always uses the high.low form (e.g. 65526 becomes 0.65526); ASDOT uses plain decimal for ASNs below 65536 (65526 stays 65526) and dotted form only for ASNs ≥65536 (65546 becomes 1.10). Both share the same formula: asplain = high×65536 + low.',
+          },
+          {
+            question: 'What do the braces {} mean in an AS_PATH?',
+            answer:
+              'Braces denote an AS_SET: an unordered group of ASNs from route aggregation that does not reflect traversal order. Plain ASNs outside braces belong to the AS_SEQUENCE, ordered from the neighbor toward the local router; the leftmost AS is farthest toward the origin and the rightmost is the directly adjacent AS.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'vlan-tag-codec',
+    name: '802.1Q VLAN 标签编解码器',
+    nameEn: '802.1Q VLAN Tag Codec (with QinQ)',
+    description:
+      '在浏览器本地对 802.1Q VLAN 标签做字段级编解码：由 TPID、PCP、DEI、VID 构建 4 字节大端标签（如 81 00 A0 64）并反向解析，支持 0x88A8 外层 + 0x8100 内层的 QinQ 双标签拼装，以及在以太网帧 hex 中定位单/双层标签、给出偏移与标签后 EtherType，附带 802.1p PCP 等级语义。',
+    descriptionEn:
+      'Encode and decode 802.1Q VLAN tags field-by-field in the browser: build a 4-byte big-endian tag from TPID, PCP, DEI and VID (e.g. 81 00 A0 64) and parse it back, assemble QinQ double tags with an outer 0x88A8 S-TAG and inner 0x8100 C-TAG, and locate single/double tags inside an Ethernet frame hex with offsets and the post-tag EtherType, plus 802.1p PCP semantics.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlan-tag-codec',
+    iconName: 'Layers',
+    tags: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', '二层网络'],
+    tagsEn: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', 'Layer 2'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '81 00 a0 64',
+    doc: {
+      zh: {
+        whatIsIt:
+          '802.1Q VLAN 标签编解码器是一款浏览器本地的二层网络工具。它把 VLAN 标签的字段（TPID、PCP、DEI、VID）与 4 字节大端 hex 双向对照，支持运营商 QinQ 双层标签的拼装与解析，并能直接在以太网帧十六进制转储中扫描定位标签、计算偏移与标签后 EtherType，适用于交换机排障与协议教学。',
+        coreFeatures: [
+          '单层构建：TPID 可选 0x8100/0x88A8/0x9100，输入 PCP/DEI/VID 输出 4 字节标签与 TCI 位域',
+          '反向解析：粘贴标签 hex 拆出 TPID、PCP、DEI、VID，并标注 802.1p 服务等级名称',
+          'QinQ 双层：外层 S-TAG（0x88A8）+ 内层 C-TAG（0x8100）拼装 8 字节并解析回两层',
+          '帧内定位：扫描源 MAC 后的 TPID，识别单/双层标签，给出起始偏移与标签后 EtherType',
+          '保留 VID（0/4095）、PCP 越界、DEI 非法、奇数位或非 hex、截断帧均给出明确中文错误',
+        ],
+        howToUse: [
+          '“单层构建”中选择 TPID 并填写 PCP、DEI、VID，即时得到 4 字节标签 hex',
+          '“单层解析”中粘贴 4 字节标签 hex（自动归一 0x、空格、冒号），查看字段分解',
+          '“QinQ 双层”中填写外层与内层字段，得到 8 字节标签及往返解析结果',
+          '“帧内定位”中粘贴以太网帧 hex，查看标签偏移、层数与标签后 EtherType',
+        ],
+        useCases: [
+          '交换机端口 VLAN 配置与抓包结果对照核对',
+          '运营商 QinQ / 802.1ad 双标签场景的手工构造与排障',
+          '网络教学中演示 TCI 内 PCP/DEI/VID 的位级布局',
+        ],
+        privacyNote: '所有编解码仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'TCI 的 16 位是如何组成的？',
+            answer:
+              'TCI 高 3 位为 PCP（优先级），第 4 位为 DEI（丢弃资格），低 12 位为 VID。即 TCI = PCP≪13 | DEI≪12 | VID。例如 PCP=5、DEI=0、VID=100 时 TCI = 5×8192 + 100 = 0xA064，配合 TPID 0x8100 得到标签 81 00 A0 64。',
+          },
+          {
+            question: '为什么 VID 不能填 0 或 4095？',
+            answer:
+              '12 位 VID 共 4096 个取值，其中 0 保留为 null VID（不标识具体用户 VLAN），4095（0xFFF）保留为通配/全 VLAN，普通业务 VLAN 只能使用 1–4094。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The 802.1Q VLAN tag codec is a browser-local Layer-2 networking tool. It maps VLAN tag fields (TPID, PCP, DEI, VID) to and from 4-byte big-endian hex, assembles and parses carrier QinQ double tags, and scans Ethernet frame hex dumps to locate tags with offsets and the post-tag EtherType — useful for switch troubleshooting and protocol teaching.',
+        coreFeatures: [
+          'Single-tag build: pick TPID 0x8100/0x88A8/0x9100 and enter PCP/DEI/VID to get a 4-byte tag and its TCI bitfield',
+          'Reverse parse: paste tag hex to extract TPID, PCP, DEI and VID with the 802.1p class name',
+          'QinQ double tags: outer S-TAG (0x88A8) plus inner C-TAG (0x8100) assembled into 8 bytes and parsed back',
+          'Frame location: scan the TPID after the source MAC to detect one/two tag layers with offsets and post-tag EtherType',
+          'Clear Chinese errors for reserved VID (0/4095), out-of-range PCP, invalid DEI, odd/non-hex input and truncated frames',
+        ],
+        howToUse: [
+          'In "single build" choose TPID and enter PCP, DEI and VID to obtain the 4-byte tag hex instantly',
+          'In "single decode" paste a 4-byte tag hex (0x, spaces and colons normalized) to see the field breakdown',
+          'In "QinQ" fill the outer and inner fields to get the 8-byte tag and round-trip parse',
+          'In "frame locate" paste an Ethernet frame hex to see tag offset, layer count and the post-tag EtherType',
+        ],
+        useCases: [
+          'Cross-checking switch-port VLAN configuration against packet captures',
+          'Manual construction and troubleshooting of carrier QinQ / 802.1ad double tagging',
+          'Teaching the bit-level layout of PCP/DEI/VID inside the TCI',
+        ],
+        privacyNote: 'All encoding and decoding run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'How are the 16 TCI bits composed?',
+            answer:
+              'The top 3 bits are PCP (priority), the next bit is DEI (drop eligible), and the low 12 bits are VID: TCI = PCP<<13 | DEI<<12 | VID. With PCP=5, DEI=0, VID=100, TCI = 5×8192 + 100 = 0xA064, so with TPID 0x8100 the tag is 81 00 A0 64.',
+          },
+          {
+            question: 'Why can VID not be 0 or 4095?',
+            answer:
+              'Of the 4096 values of the 12-bit VID, 0 is reserved as the null VID (no concrete user VLAN) and 4095 (0xFFF) is reserved as the wildcard/all-VLANs value, so ordinary service VLANs may only use 1–4094.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'evm-abi-selector',
+    name: 'EVM ABI 选择器与 Topic0 计算器',
+    nameEn: 'EVM ABI Selector & Event Topic0 Calculator',
+    description:
+      '在浏览器本地对以太坊智能合约签名做规范化并计算 keccak-256：函数与自定义 error 输出前 4 字节 selector（如 transfer(address,uint256) → 0xa9059cbb），事件输出完整 32 字节 Topic0；支持参数名/空格/storage 关键字剔除、tuple 递归展开、ABI JSON 批量生成与 selector 反查 canonical signature，内置零依赖 keccak-256。',
+    descriptionEn:
+      'Canonicalize Ethereum smart-contract signatures and compute keccak-256 locally: functions and custom errors get their 4-byte selector (e.g. transfer(address,uint256) → 0xa9059cbb), while events get the full 32-byte Topic0. It strips parameter names, whitespace and storage keywords, recursively expands tuples, generates results in bulk from ABI JSON and reverse-matches a selector to its canonical signature, with a zero-dependency keccak-256 built in.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/evm-abi-selector',
+    iconName: 'Binary',
+    tags: ['EVM', 'ABI', 'selector', 'Topic0', 'keccak256', '智能合约'],
+    tagsEn: ['EVM', 'ABI', 'Selector', 'Topic0', 'keccak256', 'Smart Contract'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'transfer(address,uint256)',
+    doc: {
+      zh: {
+        whatIsIt:
+          'EVM ABI 选择器与 Topic0 计算器是一款浏览器本地的智能合约开发工具。它把人类可读的函数/事件/error 签名规范化为 ABI canonical signature，再用 keccak-256 计算函数选择器或事件 Topic0，并支持直接粘贴 ABI JSON 批量产出以及由 selector 反查签名，帮助开发与链上数据解析。',
+        coreFeatures: [
+          '单签名计算：自动剔除参数名、空格与 calldata/memory/storage，输出 canonical 签名与哈希',
+          'tuple 递归规范化：(t1,t2,...) 展开并保留数组后缀，同签名哈希稳定可复现',
+          '函数/error selector：取 keccak-256 前 4 字节；事件 Topic0：取完整 32 字节',
+          'ABI JSON 批量：解析合约 ABI，自动排除 constructor/receive/fallback，逐行给出结果',
+          'selector 反查：在已解析 ABI 中按 0x 前缀或裸 8 位 hex 匹配 canonical signature',
+        ],
+        howToUse: [
+          '“单签名计算”选择函数/事件/error 类型，输入签名即时查看 selector 或 Topic0',
+          '“ABI JSON 批量”粘贴合约 ABI 数组，得到全部 function/event/error 的规范化签名与结果',
+          '“Selector 反查”输入 4 字节 selector，在当前 ABI 中定位对应签名',
+        ],
+        useCases: [
+          '开发时核对 Solidity 函数 selector 与 calldata 前 4 字节',
+          '解析链上日志时由 Topic0 反推事件签名、过滤目标事件',
+          '逆向或调试未知合约调用时把 selector 映射回可读签名',
+        ],
+        privacyNote: 'keccak-256 与 ABI 解析全部在浏览器本地运行，私钥、ABI 与签名均不上传。',
+        faqs: [
+          {
+            question: '函数 selector 和事件 Topic0 有什么区别？',
+            answer:
+              '两者都从 canonical signature 的 keccak-256 派生，但函数/自定义 error 只取摘要前 4 字节（8 个 hex 字符）作为 selector 拼在 calldata 开头；事件没有 selector，使用完整 32 字节摘要作为日志的 Topic0。',
+          },
+          {
+            question: '为什么要先规范化签名？',
+            answer:
+              'keccak 对输入逐字节敏感，参数名、空格或 storage 关键字的任何差异都会改变哈希。ABI 规范要求只保留“名称(类型1,类型2,...)”，tuple 要递归展开为 (t1,t2,...)，因此必须先规范化才能得到与 Solidity 编译器一致的结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EVM ABI selector and Topic0 calculator is a browser-local smart-contract developer tool. It canonicalizes human-readable function/event/error signatures into ABI canonical signatures and applies keccak-256 to produce function selectors or event Topic0 values, with bulk generation from pasted ABI JSON and reverse lookup from a selector, supporting development and on-chain data decoding.',
+        coreFeatures: [
+          'Single-signature mode: strips parameter names, whitespace and calldata/memory/storage, outputting the canonical signature and hash',
+          'Recursive tuple canonicalization: expands (t1,t2,...) while keeping array suffixes for stable, reproducible hashes',
+          'Function/error selector from the first 4 keccak-256 bytes; event Topic0 from the full 32-byte digest',
+          'Bulk ABI JSON: parse a contract ABI, excluding constructor/receive/fallback automatically, with per-row results',
+          'Reverse lookup: match an 0x-prefixed or bare 8-hex selector back to its canonical signature in the parsed ABI',
+        ],
+        howToUse: [
+          'In "single signature" pick function/event/error and enter a signature to see the selector or Topic0 instantly',
+          'In "ABI JSON" paste the contract ABI array to obtain canonical signatures and results for every function/event/error',
+          'In "selector lookup" enter a 4-byte selector to locate the matching signature in the current ABI',
+        ],
+        useCases: [
+          'Verifying Solidity function selectors and the first 4 calldata bytes during development',
+          'Deriving event signatures from Topic0 when decoding on-chain logs and filtering events',
+          'Mapping selectors back to readable signatures while reverse-engineering unknown contract calls',
+        ],
+        privacyNote: 'keccak-256 and ABI parsing run entirely in the browser; keys, ABIs and signatures are never uploaded.',
+        faqs: [
+          {
+            question: 'What is the difference between a function selector and an event Topic0?',
+            answer:
+              'Both derive from the keccak-256 of the canonical signature, but a function/custom error keeps only the first 4 digest bytes (8 hex chars) as the selector prepended to calldata, whereas an event has no selector and uses the full 32-byte digest as its log Topic0.',
+          },
+          {
+            question: 'Why must the signature be canonicalized first?',
+            answer:
+              'keccak is byte-sensitive: any difference in parameter names, whitespace or storage keywords changes the hash. The ABI spec keeps only "name(type1,type2,...)" and recursively expands tuples to (t1,t2,...), so canonicalization is required to match the Solidity compiler output.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

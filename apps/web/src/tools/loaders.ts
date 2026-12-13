@@ -460,4 +460,9 @@ export const toolLoaders: Record<
   'bayes-theorem-calculator': () => import('./bayes-theorem-calculator'),
   'nodal-analysis-solver': () => import('./nodal-analysis-solver'),
   'ph-buffer-calculator': () => import('./ph-buffer-calculator'),
+  'rf-power-unit-converter': () => import('./rf-power-unit-converter'),
+  'multicast-ip-mac-mapper': () => import('./multicast-ip-mac-mapper'),
+  'bgp-as-path-converter': () => import('./bgp-as-path-converter'),
+  'vlan-tag-codec': () => import('./vlan-tag-codec'),
+  'evm-abi-selector': () => import('./evm-abi-selector'),
 };

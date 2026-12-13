@@ -355,7 +355,6 @@
 | 20261116141424 | RTP 报文头字段解析与构造器（RFC 3550，含 CSRC / 扩展头） | Web Tool | Exploration | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116141424.md) |
 | 20261116141425 | 曼彻斯特 / 差分曼彻斯特线路编解码器（IEEE 802.3 与 Thomas 约定） | Web Tool | External Reference | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116141425.md) |
 | 20261116200511 | ACME dns-01 挑战 TXT 记录与 Key Authorization 生成器（RFC 8555） | Web Tool | Existing Gap | Done | 2026-11-16 | trae-agent | [详情](./idea-details/20261116200511.md) |
-| 20261116200512 | 802.1Q VLAN 标签（含 QinQ 双层）编解码与字段解析器 | Web Tool | Existing Gap | Pending | 2026-11-16 | | [详情](./idea-details/20261116200512.md) |
 | 20261116200513 | CAN 2.0 总线帧字段与位时序 / 波特率计算器（含 CRC-15 与位填充计数） | Web Tool | External Reference | Pending | 2026-11-16 | | [详情](./idea-details/20261116200513.md) |
 | 20261116200514 | JavaScript 错误堆栈（Error Stack）解析与结构化查看器（V8 / Firefox / Safari 多方言） | Web Tool | Existing Gap | Done | 2026-11-16 | trae-agent | [详情](./idea-details/20261116200514.md) |
 | 20261116200515 | APNG 动画 PNG 块（chunk）结构解析与帧信息查看器 | Web Tool | Existing Gap | Pending | 2026-11-16 | | [详情](./idea-details/20261116200515.md) |
@@ -370,7 +369,6 @@
 | 20261117140209 | 室内平均照度计算器（利用系数法/流明法） | Web Tool | Exploration | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117140209.md) |
 | 20261117140210 | 年金现值 / 终值计算器（普通、预付、递延、永续年金） | Web Tool | Existing Gap | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117140210.md) |
 | 20261117200504 | BIC / SWIFT 银行代码校验与解析器（ISO 9362 结构校验） | Web Tool | Existing Gap | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200504.md) |
-| 20261117200505 | 以太坊 ABI 函数选择器与事件 Topic0 计算器（keccak-256 签名摘要） | Web Tool | Existing Gap | Pending | 2026-11-17 | - | [详情](./idea-details/20261117200505.md) |
 | 20261117200506 | 离散傅里叶变换（DFT/FFT）计算器（幅度谱 / 相位谱与逆变换） | Web Tool | Exploration | Pending | 2026-11-17 | - | [详情](./idea-details/20261117200506.md) |
 | 20261117200507 | 理想气体状态方程（PV=nRT）计算器（四量求一 + 单位换算） | Web Tool | Exploration | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200507.md) |
 | 20261118040100 | 一致性哈希（Consistent Hashing）环模拟器（含虚拟节点与增删节点迁移量可视化） | Web Tool | Existing Gap | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040100.md) |
@@ -399,9 +397,6 @@
 | 20261213080158 | USB 描述符（Device/Configuration/Interface/Endpoint/HID）只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213080158.md) |
 | 2026121310030601 | Argon2 密码哈希生成与校验器（RFC 9106） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121310030601.md) |
 | 2026121310030602 | 地理空间数据格式互转器（GPX / KML / WKT / GeoJSON） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121310030602.md) |
-| 2026121314055301 | 射频功率单位换算器（dBm / dBW / W / mW 互转，含级联增益与衰减加减） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055301.md) |
 | 2026121314055302 | IPv6 数据报（含扩展首部链）只读解析与构造预览器（RFC 8200） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055302.md) |
 | 2026121314055303 | scrypt 密码哈希生成与校验器（RFC 7914，N/r/p 参数与盐完全本地计算） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055303.md) |
-| 2026121314055304 | IPv4 组播地址 → 以太网组播 MAC 映射计算器（RFC 1112，含反向与边界校验） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055304.md) |
-| 2026121314055305 | BGP AS 路径表示法转换器（ASN 2 字节/4 字节、AS_SEQUENCE/AS_SET、ASDOT/ASPLAIN 互转） | Web Tool | Exploration | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055305.md) |
 

@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-13 ：【Agent自主迭代】新增射频功率单位换算、组播 IP/MAC 映射、BGP AS 路径转换、802.1Q VLAN 标签编解码与 EVM ABI 选择器 5 个网络协议/工程工具
+
+- **新增**：射频功率单位换算器（rf-power-unit-converter）— 在 dBm/dBW/W/mW/μW 五单位间按 P(dBm)=10·log₁₀(P/1mW) 互转，自动核算多级级联（输出=输入+各级 dB 增益之和，损耗记负值）与由回波损耗 RL 推导反射系数 Γ、电压驻波比 VSWR 及反射功率比，固定向量 0 dBm=1 mW=−30 dBW，线性功率≤0、RL<0 明确报错，12 个 Vitest 用例，纯本地运算零依赖
+- **新增**：组播 IP 与 MAC 映射器（multicast-ip-mac-mapper）— 按 RFC 1112 把 IPv4 D 类地址低 23 位拼入固定 OUI 01:00:5E（第 4 字节最高位恒 0）得到组播 MAC 并列出 32:1 重叠的全部 32 个组播 IP，支持组播 MAC 反选 32 个候选 IPv4，以及按 RFC 2464 把 IPv6 solicited-node（ff02::1:ff00:0/104）映射为 33:33 前缀 MAC，224.0.0.1→01:00:5E:00:00:01、ff02::1:ff00:1→33:33:FF:00:00:01 固定向量，16 个 Vitest 用例，纯本地运算零依赖
+- **新增**：BGP AS 路径表示法转换器（bgp-as-path-converter）— 按 RFC 5396/6793 在 AS 号 ASPLAIN 与 ASDOT/ASDOT+ 间以 asplain=高字×65536+低字双向闭环互转（65536↔1.0、4294967295↔65535.65535），解析含 AS_SEQUENCE 与花括号 AS_SET 的 AS_PATH 并逐跳给出双写法、2/4 字节宽度，标注 AS 0/4294967295 保留、23456 AS_TRANS 与 RFC 5398/6996 文档私用区间，括号不匹配/空集合/越界明确报错，20 个 Vitest 用例，纯本地运算零依赖
+- **新增**：802.1Q VLAN 标签编解码器（vlan-tag-codec）— 由 TPID/PCP/DEI/VID 按 TCI=PCP≪13|DEI≪12|VID 构建 4 字节大端标签并反向解析（TPID 0x8100、PCP=5、DEI=0、VID=100→81 00 A0 64 固定向量），标注 802.1p 服务等级，支持 0x88A8 外层+0x8100 内层的 QinQ 双标签拼装与以太网帧 hex 内单/双层标签定位（偏移与标签后 EtherType），保留 VID 0/4095 与位域越界明确报错，16 个 Vitest 用例，纯本地运算零依赖
+- **新增**：EVM ABI 选择器与 Topic0 计算器（evm-abi-selector）— 把函数/事件/error 签名规范化（剔除参数名、空格与 calldata/memory/storage，tuple 递归展开并保留数组后缀）后做内置零依赖 keccak-256，函数/error 取前 4 字节 selector、事件取完整 32 字节 Topic0，支持 ABI JSON 批量生成（自动排除 constructor/receive/fallback）与 selector 反查 canonical signature，transfer(address,uint256)→0xa9059cbb、Transfer→0xddf252ad…b3ef 固定向量，16 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-13 ：【Agent自主迭代】新增 W3C Trace Context 编解码、ENS Namehash、NTC 热敏电阻、惠斯通电桥与图片转 ASCII 字符画 5 个协议/工程/媒体工具；新增定积分数值、贝叶斯定理、节点电压法、水溶液 pH 与缓冲溶液 4 个数理/化学计算工具
 
 - **新增**：W3C Trace Context 编解码器（w3c-trace-context-codec）— 按 W3C Trace Context Level 2 在本地生成、解析与校验 traceparent（version 00、16 字节 trace-id、8 字节 parent-id、trace-flags，全零非法 ID 与保留版本 ff 拦截）与 tracestate（key=value 成员、32 成员上限、键值字符集与重复键校验、512 字符软上限告警），生成/解析/tracestate 编辑三 Tab，合法输入解析-拼装可逆，26 个 Vitest 用例，纯本地运算零依赖
