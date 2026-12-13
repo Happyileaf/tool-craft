@@ -44319,6 +44319,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'epc-qr-code',
+    name: 'EPC QR Code 转账负载生成解析器',
+    nameEn: 'EPC QR Code (SEPA Transfer) Payload Builder & Parser',
+    description:
+      '按 EPC069-19 生成与解析 SEPA 信用转账 QR 负载（BCD/SCT 固定字段、版本 001/002、UTF-8），内置 IBAN ISO 7064 mod 97 与 BIC ISO 9362 校验、金额/用途/参考号规则校验、参考号与汇款文本互斥检查，支持生成-解析往返，纯浏览器本地计算零依赖。',
+    descriptionEn:
+      'Build and parse SEPA Credit Transfer QR payloads per EPC069-19 (fixed BCD/SCT fields, versions 001/002, UTF-8), with IBAN ISO 7064 mod 97 and BIC ISO 9362 validation, amount/purpose/reference rules, reference-vs-remittance mutual exclusion and generate-parse round-trips. Fully local with no dependencies.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/epc-qr-code',
+    iconName: 'Qrcode',
+    tags: ['EPC', 'SEPA', 'QR Code', 'IBAN', '转账', '支付'],
+    tagsEn: ['EPC', 'SEPA', 'QR Code', 'IBAN', 'Payment', 'SCT'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'BCD',
+    doc: {
+      zh: {
+        whatIsIt:
+          'EPC QR Code 转账负载生成解析器实现欧洲支付理事会 EPC069-19 指南定义的 SEPA 信用转账二维码数据格式：一个以 BCD 开头、换行分隔 12 个固定字段的纯文本负载，银行 App 扫码即可预填收款人、IBAN、金额与汇款信息。工具负责生成与反向解析，并在本地完成 IBAN、BIC、金额与字段规则校验。全程不上传数据。',
+        coreFeatures: [
+          '按版本 001（BIC 必填）/ 002（BIC 可省）生成 12 字段 BCD/SCT 负载，UTF-8 编码',
+          'IBAN 按 ISO 7064 mod 97-10 校验，BIC 按 ISO 9362 校验，金额强制 EUR 两位小数与上界',
+          '校验用途代码 4 位规则、收款人参考号与汇款文本互斥、各字段长度限制',
+          '反向解析任意 EPC 负载，结构化展示字段并对不规范数据给出警告',
+          '生成-解析往返幂等，支持 CRLF / LF 换行；负载可一键复制后粘贴到任意 QR 生成器',
+        ],
+        howToUse: [
+          '在「生成负载」标签填写收款人姓名、IBAN 与金额（金额填 0 表示由付款人补填）',
+          '按需填写 BIC（001 版本必填）、用途代码、参考号或汇款文本（二者只能填一个）',
+          '修正所有红色报错后，复制底部负载文本，粘贴到二维码生成器并选择错误纠正等级 M',
+          '在「解析负载」标签粘贴已有 BCD 文本，即可查看结构化字段与校验警告',
+        ],
+        useCases: [
+          '欧洲商户 / 个人生成可被银行 App 识别的 SEPA 转账二维码内容',
+          '核对账单上的 EPC QR 负载字段是否合法、IBAN 校验位是否正确',
+          '财务或集成场景中在系统间生成、校验与解析 SCT 支付指令文本',
+        ],
+        privacyNote:
+          '所有收款信息、IBAN 与金额均在浏览器本地参与计算，不发起任何网络请求，输入内容不会被保存或上传。',
+        faqs: [
+          {
+            question: '为什么工具只生成文本而不直接出二维码图片？',
+            answer:
+              'EPC 标准规定的是二维码承载的文本负载而非图片本身。本工具严格生成符合 EPC069-19 的负载，你可以把它粘贴到站内 qr-generator 或任意二维码生成器，并按规范选择 UTF-8 与错误纠正等级 M 即可得到可被银行 App 识别的二维码。',
+          },
+          {
+            question: '版本 001 和 002 怎么选？',
+            answer:
+              '版本 002 允许省略 BIC，银行可仅凭 IBAN 在 SEPA 区内路由，是当前推荐版本；版本 001 强制要求 8 或 11 位 BIC，主要用于兼容只认旧格式的 App。两者其余字段一致。',
+          },
+          {
+            question: '收款人参考号和汇款信息为什么不能同时填？',
+            answer:
+              'EPC069-19 规定第 10、11 个字段分别为结构化收款人参考号（Creditor Reference，最长 35）与自由文本汇款信息（最长 140），二者互斥，一条转账只能使用其中一种，工具会在同时填写时直接报错。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EPC QR Code builder and parser implements the SEPA Credit Transfer data format defined by the European Payments Council EPC069-19 guidelines: a plain-text payload starting with BCD and containing 12 fixed newline-separated fields that lets banking apps prefill beneficiary, IBAN, amount and remittance information after scanning. The tool builds and parses that payload and validates IBAN, BIC, amount and field rules locally. No data leaves the browser.',
+        coreFeatures: [
+          'Generates the 12-field BCD/SCT payload in UTF-8 for versions 001 (BIC required) and 002 (BIC optional)',
+          'IBAN checked with ISO 7064 mod 97-10, BIC with ISO 9362; amount forced to EUR with two decimals and an upper bound',
+          'Validates the 4-character purpose code, reference/remittance mutual exclusion and per-field length limits',
+          'Parses any EPC payload back into structured fields with warnings for non-conforming data',
+          'Idempotent generate-parse round-trip, CRLF/LF tolerant; payload copies into any QR generator',
+        ],
+        howToUse: [
+          'On the Generate tab fill the beneficiary name, IBAN and amount (zero means the payer fills it)',
+          'Optionally add BIC (required for v001), purpose code, reference or remittance text (only one of the last two)',
+          'After clearing red errors, copy the payload and paste it into a QR generator with error correction M',
+          'On the Parse tab paste an existing BCD payload to inspect structured fields and warnings',
+        ],
+        useCases: [
+          'European merchants or individuals producing SEPA transfer QR content recognized by banking apps',
+          'Verifying EPC QR payload fields and IBAN check digits on invoices',
+          'Building, validating and parsing SCT instruction text across systems in finance integrations',
+        ],
+        privacyNote:
+          'All beneficiary details, IBANs and amounts are processed locally in the browser; no network requests are made and input is never stored or uploaded.',
+        faqs: [
+          {
+            question: 'Why does it output text instead of a QR image directly?',
+            answer:
+              'The EPC standard defines the textual payload carried by the QR code, not the image itself. This tool produces a compliant EPC069-19 payload that you can paste into the on-site qr-generator or any QR generator, choosing UTF-8 and error correction level M as required, to obtain a code scannable by banking apps.',
+          },
+          {
+            question: 'Should I choose version 001 or 002?',
+            answer:
+              'Version 002 allows the BIC to be omitted because banks can route within SEPA using the IBAN alone, and it is the recommended version. Version 001 mandates an 8- or 11-character BIC mainly for legacy apps; all other fields are identical.',
+          },
+          {
+            question: 'Why cannot the creditor reference and remittance text both be filled?',
+            answer:
+              'EPC069-19 defines fields 10 and 11 as the structured Creditor Reference (max 35) and free-text remittance information (max 140), which are mutually exclusive: a single transfer uses only one of them, so the tool reports an error when both are present.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
