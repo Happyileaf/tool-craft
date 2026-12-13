@@ -118,7 +118,6 @@
 | 20261027201026 | ASCII 码表查询器（字符 / 十进制 / 十六进制 / 二进制对照） | Web Tool | External Reference | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027201026.md) |
 | 20261027201028 | 概率分布计算器（正态 / 二项 / 泊松 PMF、PDF、CDF 与分位） | Web Tool | Exploration | Claimed | 2026-10-27 | trae-agent | [详情](./idea-details/20261027201028.md) |
 | 20261027201029 | 欧姆定律与功率计算器（V / I / R / P 知二求二） | Web Tool | Exploration | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027201029.md) |
-| 20261028020202 | Sqids / Hashids 短 ID 编解码器 | Web Tool | External Reference | In Progress | 2026-10-28 | trae-agent | [详情](./idea-details/20261028020202.md) |
 | 20261028020204 | BIP-39 助记词生成与校验器 | Web Tool | External Reference | Pending | 2026-10-28 | | [详情](./idea-details/20261028020204.md) |
 | 20261028020206 | Java .properties 配置与 JSON 双向转换器 | Web Tool | Existing Gap | In Progress | 2026-10-28 | trae-agent | [详情](./idea-details/20261028020206.md) |
 | 20261028081033 | 以太坊地址 EIP-55 校验和编码与校验器 | Web Tool | Existing Gap | Claimed | 2026-10-28 | trae-agent | [详情](./idea-details/20261028081033.md) |
@@ -149,12 +148,10 @@
 | 20261030021004 | AWS SigV4 请求签名生成器 | Web Tool | Exploration | Pending | 2026-10-30 | | [详情](./idea-details/20261030021004.md) |
 | 20261030021006 | JSON 转 Zod schema 生成器 | Web Tool | Existing Gap | Claimed | 2026-10-30 | trae-agent | [详情](./idea-details/20261030021006.md) |
 | 20261030021007 | multipart/form-data 请求体构造器 | Web Tool | Existing Gap | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030021007.md) |
-| 20261030021008 | SHA-3 / Keccak 哈希计算器（FIPS 202） | Web Tool | Existing Gap | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030021008.md) |
 | 20261030080719 | Intel HEX 解析与校验和工具 | Web Tool | Existing Gap | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030080719.md) |
 | 20261030080720 | UTM ↔ WGS84 经纬度坐标互转器 | Web Tool | Existing Gap | Pending | 2026-10-30 | | [详情](./idea-details/20261030080720.md) |
 | 20261030080721 | ISIN 证券识别码校验器 | Web Tool | External Reference | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030080721.md) |
 | 20261030140201 | JSON 转 Go struct 生成器 | Web Tool | Existing Gap | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030140201.md) |
-| 20261030140202 | Maidenhead 网格定位（QTH Locator）编解码器 | Web Tool | External Reference | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030140202.md) |
 | 20261030140203 | EUI-64 / SLAAC IPv6 链路本地地址计算器 | Web Tool | Existing Gap | In Progress | 2026-10-31 | trae-agent | [详情](./idea-details/20261030140203.md) |
 | 20261030140204 | Verhoeff / Damm 校验位计算器 | Web Tool | Exploration | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030140204.md) |
 | 20261030140205 | BMR 基础代谢与 TDEE 每日热量消耗计算器 | Web Tool | Exploration | In Progress | 2026-10-30 | trae-agent | [详情](./idea-details/20261030140205.md) |
@@ -218,7 +215,6 @@
 | 20261104020114 | CUSIP / SEDOL 证券识别码校验器（模 10 加权校验位与模 10 双倍加权） | Web Tool | Exploration | Claimed | 2026-11-04 | trae-agent | [详情](./idea-details/20261104020114.md) |
 | 20261104020115 | ABA 银行路由号码（RTN / Routing Number）校验器 | Web Tool | Exploration | Claimed | 2026-11-04 | trae-agent | [详情](./idea-details/20261104020115.md) |
 | 20261104020116 | IPFS CID 解析器与格式转换器（CIDv0/CIDv1、multibase 与 multihash 拆解） | Web Tool | Existing Gap | Pending | 2026-11-04 | | [详情](./idea-details/20261104020116.md) |
-| 20261104081012 | APCA（WCAG 3）感知对比度计算器 | Web Tool | Existing Gap | In Progress | 2026-11-04 | trae-agent | [详情](./idea-details/20261104081012.md) |
 | 20261104081013 | 555 定时器（Astable / Monostable）参数计算器 | Web Tool | Exploration | In Progress | 2026-11-04 | trae-agent | [详情](./idea-details/20261104081013.md) |
 | 20261104081014 | EPC QR Code（SEPA 转账）负载生成与解析器 | Web Tool | Existing Gap | Pending | 2026-11-04 | | [详情](./idea-details/20261104081014.md) |
 | 20261104081015 | BMP / DIB 位图文件头结构只读解析器 | Web Tool | Existing Gap | Pending | 2026-11-04 | | [详情](./idea-details/20261104081015.md) |
@@ -386,7 +382,6 @@
 | 20261119020121 | LEI 全球法人识别编码校验与解析器（ISO 17442，20 位结构拆解与 Luhn mod-25 校验位验证） | Web Tool | External Reference | Claimed | 2026-11-19 | trae-agent | [详情](./idea-details/20261119020121.md) |
 | 20261119020122 | 附息债券到期收益率（YTM）与定价计算器（净价/全价/应计利息/久期，含票息频率与计息惯例） | Web Tool | Existing Gap | Pending | 2026-11-19 | - | [详情](./idea-details/20261119020122.md) |
 | 20261212200248 | W3C Trace Context 编解码器（traceparent / tracestate 请求头生成、解析与校验） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200248.md) |
-| 20261212200249 | EVM CREATE2 合约地址预测器（deployer + salt + initcode → 确定性合约地址） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200249.md) |
 | 20261212200250 | ENS Namehash 计算器（域名 → EIP-137 node 哈希，支持逐级展开与校验） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200250.md) |
 | 20261212200251 | NTC 热敏电阻阻值-温度计算器（Steinhart-Hart 方程与 B 参数模型双向换算） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200251.md) |
 | 20261212200252 | 惠斯通电桥计算器（桥臂电阻平衡条件、未知电阻求解与桥路输出电压） | Web Tool | Existing Gap | In Progress | 2026-12-12 | trae-agent | [详情](./idea-details/20261212200252.md) |

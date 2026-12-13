@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261030140202 | Maidenhead 网格定位（QTH Locator）编解码器 | Web Tool | External Reference | `maidenhead-locator-codec` / [PR #290](https://github.com/Happyileaf/tool-craft/pull/290) | 2026-12-13 | [详情](./idea-details/20261030140202.md) |
+| 20261104081012 | APCA（WCAG 3）感知对比度计算器 | Web Tool | Existing Gap | `apca-contrast-calculator` / [PR #290](https://github.com/Happyileaf/tool-craft/pull/290) | 2026-12-13 | [详情](./idea-details/20261104081012.md) |
+| 20261028020202 | Sqids / Hashids 短 ID 编解码器 | Web Tool | External Reference | `sqids-codec` / [PR #290](https://github.com/Happyileaf/tool-craft/pull/290) | 2026-12-13 | [详情](./idea-details/20261028020202.md) |
+| 20261030021008 | SHA-3 / Keccak 哈希计算器（FIPS 202） | Web Tool | Existing Gap | `sha3-keccak-hash` / [PR #290](https://github.com/Happyileaf/tool-craft/pull/290) | 2026-12-13 | [详情](./idea-details/20261030021008.md) |
+| 20261212200249 | EVM CREATE2 合约地址预测器（deployer + salt + initcode → 确定性合约地址） | Web Tool | Existing Gap | `evm-create2-address` / [PR #290](https://github.com/Happyileaf/tool-craft/pull/290) | 2026-12-13 | [详情](./idea-details/20261212200249.md) |
 | 20261118080938 | Erlang B 中继线话务量计算器（阻塞概率、所需中继线数与负载反算，含查表与灵敏度对照） | Web Tool | Exploration | `erlang-b-calculator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080938.md) |
 | 20261118080937 | MTA-STS 策略与 TLS-RPT 记录生成器（RFC 8461 / RFC 8460，含策略文件与 DNS TXT 记录拼装校验） | Web Tool | Existing Gap | `mta-sts-tls-rpt-generator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080937.md) |
 | 20261118080936 | I2C 地址换算器（7-bit 地址 / 8-bit 读写地址 / 十六进制与十进制互转及保留地址校验） | Web Tool | Existing Gap | `i2c-address-converter` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080936.md) |
