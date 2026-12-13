@@ -44421,6 +44421,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'file-hash-checksum',
+    name: '本地文件哈希校验工具',
+    nameEn: 'Local File Hash & Checksum Verifier',
+    description:
+      '拖拽或选择本地文件，在浏览器内基于 Web Crypto 与纯本地 MD5 实现计算 MD5/SHA-1/SHA-256/SHA-512 校验和，支持粘贴期望值做大小写与空白归一化的一致性比对，用于校验下载文件完整性，全程不上传文件。',
+    descriptionEn:
+      'Drag or pick a local file and compute MD5/SHA-1/SHA-256/SHA-512 checksums entirely in the browser via Web Crypto and a local MD5 implementation, then paste an expected value for case- and whitespace-insensitive integrity verification. Files are never uploaded.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/file-hash-checksum',
+    iconName: 'Fingerprint',
+    tags: ['哈希', '校验和', 'MD5', 'SHA-256', '文件完整性', '本地计算'],
+    tagsEn: ['Hash', 'Checksum', 'MD5', 'SHA-256', 'File Integrity', 'Local'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '选择或拖拽本地文件以计算校验和',
+    doc: {
+      zh: {
+        whatIsIt:
+          '本地文件哈希校验工具读取你选择的文件字节，在浏览器内直接计算 MD5、SHA-1、SHA-256、SHA-512 四种摘要，并允许粘贴官方提供的期望值逐算法比对，确认下载文件未被篡改或损坏。MD5 由本地纯 TypeScript 实现，SHA 系列走浏览器内置 Web Crypto，文件内容绝不会离开设备。',
+        coreFeatures: [
+          '一次计算 MD5/SHA-1/SHA-256/SHA-512 四种校验和并标注各自位长',
+          '拖拽或点击选择文件，File.arrayBuffer 在本机读取，零上传零网络请求',
+          '期望值比对自动忽略大小写与空白，逐算法给出一致 / 不一致结论',
+          '每条校验和可一键复制，文件大小按 1024 进制人性化展示',
+          'MD5 本地手写实现（WebCrypto 不支持 MD5），SHA 系列使用标准化 subtle.digest',
+        ],
+        howToUse: [
+          '点击上传区选择文件，或将文件直接拖拽到虚线框内',
+          '等待工具在本地完成四种算法的摘要计算并展示结果表',
+          '如有官方校验值，粘贴到期望值输入框，表格中各算法会实时显示比对结果',
+          '点击对应行的「复制」即可取走小写十六进制校验和',
+        ],
+        useCases: [
+          '校验从镜像站下载的操作系统 ISO、安装包与官方 SHA-256 是否一致',
+          '确认邮件附件或传输后的文件未损坏、未被中间人替换',
+          '为归档文件生成多种算法的指纹，便于后续审计与去重',
+        ],
+        privacyNote:
+          '文件通过浏览器本地 API 读取并在内存中计算摘要，整个过程不发起任何网络请求，文件及其哈希都不会被上传或持久化。',
+        faqs: [
+          {
+            question: '为什么 MD5 也能在浏览器里算，不是只有 SHA 吗？',
+            answer:
+              '浏览器的 Web Crypto subtle.digest 出于安全考虑不提供 MD5，因此本工具内置了一份纯 TypeScript 的 RFC 1321 MD5 实现直接对文件字节运算；SHA-1/256/512 则使用浏览器原生 Web Crypto，兼顾兼容性与性能。',
+          },
+          {
+            question: '比对时为什么大小写和空格不一样也能判一致？',
+            answer:
+              '工具在比对前会去除期望值中的所有空白并统一转成小写，再与计算结果比较。官方校验值常见大写、按字节分组或带换行，归一化后即可正确匹配，不影响十六进制内容本身的判断。',
+          },
+          {
+            question: '支持多大的文件？',
+            answer:
+              '工具设置了 200 MB 的读取上限以避免一次性载入大文件造成浏览器内存压力。超过上限的超大文件建议使用系统自带的 md5sum、sha256sum 等本地命令行工具校验，它们采用分块流式读取，更适合超大体积场景。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Local File Hash & Checksum Verifier reads the bytes of a file you choose and computes MD5, SHA-1, SHA-256 and SHA-512 digests directly in the browser, then lets you paste an official expected value to compare per algorithm, confirming a downloaded file is intact and untampered. MD5 runs on a local pure-TypeScript implementation while the SHA family uses the built-in Web Crypto API; file contents never leave your device.',
+        coreFeatures: [
+          'Computes MD5/SHA-1/SHA-256/SHA-512 checksums in one pass with bit length labels',
+          'Drag-and-drop or click to select; File.arrayBuffer reads locally with zero uploads and no network calls',
+          'Expected-value comparison ignores case and whitespace and shows match/mismatch per algorithm',
+          'One-click copy for each checksum plus humanized 1024-based file size formatting',
+          'MD5 implemented locally in TypeScript (WebCrypto lacks MD5); SHA family uses standardized subtle.digest',
+        ],
+        howToUse: [
+          'Click the upload area to choose a file, or drag it into the dashed drop zone',
+          'Wait while the four digests are computed locally and rendered in the result table',
+          'Paste an official checksum into the expected-value box to see live match status per algorithm',
+          'Click Copy on any row to grab the lowercase hexadecimal checksum',
+        ],
+        useCases: [
+          'Verifying an OS ISO or installer against the official SHA-256 from the mirror',
+          'Confirming email attachments or transferred files are not corrupted or swapped by a middleman',
+          'Generating multi-algorithm fingerprints for archived files for auditing and deduplication',
+        ],
+        privacyNote:
+          'Files are read through local browser APIs and digested in memory. The workflow makes no network requests, and neither the file nor its hashes are uploaded or persisted.',
+        faqs: [
+          {
+            question: 'How can MD5 run in the browser if only SHA is available?',
+            answer:
+              'The Web Crypto subtle.digest API intentionally omits MD5, so this tool embeds a pure-TypeScript RFC 1321 MD5 implementation that operates directly on file bytes, while SHA-1/256/512 use the native Web Crypto API for compatibility and performance.',
+          },
+          {
+            question: 'Why do different casing and spacing still count as a match?',
+            answer:
+              'Before comparing, the tool strips all whitespace from the expected value and lowercases it, then compares it against the computed digest. Official checksums are often uppercase, byte-grouped or wrapped across lines; normalization matches them correctly without altering the underlying hexadecimal content.',
+          },
+          {
+            question: 'How large a file is supported?',
+            answer:
+              'A 200 MB read cap prevents loading huge files entirely into browser memory. For larger files, prefer built-in local command-line tools such as md5sum and sha256sum, which use chunked streaming reads and are better suited to very large payloads.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

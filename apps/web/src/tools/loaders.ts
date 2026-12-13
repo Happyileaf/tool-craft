@@ -464,4 +464,5 @@ export const toolLoaders: Record<
   'bgp-aspath-converter': () => import('./bgp-aspath-converter'),
   'multicast-mac-mapper': () => import('./multicast-mac-mapper'),
   'epc-qr-code': () => import('./epc-qr-code'),
+  'file-hash-checksum': () => import('./file-hash-checksum'),
 };

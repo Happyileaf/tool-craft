@@ -1,0 +1,80 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
+}
+
+.card {
+  width: 100%;
+}
+
+.mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+}
+
+.muted {
+  color: rgb(0 0 0 / 45%);
+  font-size: 13px;
+}
+
+.algName {
+  font-weight: 600;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+}
+
+.dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 36px 16px;
+  border: 1px dashed rgb(0 0 0 / 25%);
+  border-radius: 10px;
+  background: rgb(0 0 0 / 2%);
+  color: rgb(0 0 0 / 65%);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.dropzone:hover {
+  border-color: #1677ff;
+  color: #1677ff;
+}
+
+.dropzoneActive {
+  composes: dropzone;
+  border-color: #1677ff;
+  background: rgb(22 119 255 / 8%);
+  color: #1677ff;
+}
+
+.dropIcon {
+  font-size: 20px;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.matchOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #389e0d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.matchBad {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #cf1322;
+  font-size: 13px;
+  font-weight: 600;
+}
