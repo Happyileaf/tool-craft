@@ -399,7 +399,7 @@
 | 20261213080158 | USB 描述符（Device/Configuration/Interface/Endpoint/HID）只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213080158.md) |
 | 2026121310030601 | Argon2 密码哈希生成与校验器（RFC 9106） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121310030601.md) |
 | 2026121310030602 | 地理空间数据格式互转器（GPX / KML / WKT / GeoJSON） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121310030602.md) |
-| 2026121314055301 | 射频功率单位换算器（dBm / dBW / W / mW 互转，含级联增益与衰减加减） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055301.md) |
+| 2026121314055301 | 射频功率单位换算器（dBm / dBW / W / mW 互转，含级联增益与衰减加减） | Web Tool | Existing Gap | In Progress | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055301.md) |
 | 2026121314055302 | IPv6 数据报（含扩展首部链）只读解析与构造预览器（RFC 8200） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055302.md) |
 | 2026121314055303 | scrypt 密码哈希生成与校验器（RFC 7914，N/r/p 参数与盐完全本地计算） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055303.md) |
 | 2026121314055304 | IPv4 组播地址 → 以太网组播 MAC 映射计算器（RFC 1112，含反向与边界校验） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055304.md) |

@@ -44015,6 +44015,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'rf-power-unit-converter',
+    name: '射频功率单位换算器',
+    nameEn: 'RF Power Unit Converter',
+    description:
+      '在 dBm、dBW、W、mW 四种射频功率单位间实时互转：dBm = 10·log₁₀(P/1mW)、dBW = dBm − 30，线性单位 W/mW 强制正数校验；支持多级增益与衰减（dB 代数和）级联预算，逐级展示累计增益与输出功率，内置蓝牙、Wi-Fi、基站等常见功率预设。纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Convert RF power live across dBm, dBW, watt and milliwatt using dBm = 10·log10(P/1mW) and dBW = dBm − 30, with positive-value validation for linear W/mW units. Build a multi-stage gain/attenuation cascade (dB values are summed algebraically) with per-stage cumulative gain and output power, plus presets for Bluetooth, Wi-Fi and base-station power levels. Runs entirely in the browser with zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/rf-power-unit-converter',
+    iconName: 'Zap',
+    tags: ['射频', '功率换算', 'dBm', 'dBW', '级联增益', '链路预算'],
+    tagsEn: ['RF', 'Power Conversion', 'dBm', 'dBW', 'Cascade Gain', 'Link Budget'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '射频功率单位换算器面向无线通信、射频硬件与链路预算场景，把同一功率在对数单位（dBm、dBW）与线性单位（W、mW）之间精确互转，并支持把功放、馈线损耗、天线增益等多级网络按 dB 代数和级联，快速得到系统总增益与最终输出功率。全部计算在浏览器本地完成，不涉及任何网络请求。',
+        coreFeatures: [
+          '四单位实时互转：输入任一单位的功率，同步给出 dBm、dBW、W、mW 结果',
+          '严格换算基准：dBm = 10·log₁₀(P/1mW)，dBW 与 dBm 固定相差 30，线性单位强制正数校验',
+          '级联预算：多级增益（正值）与衰减（负值）按顺序累加，逐级展示累计增益与级后 dBm',
+          '常见预设：蓝牙 0 dBm、Wi-Fi 15 dBm、手持电台 5 W、基站 43 dBm 等一键填充',
+          '纯函数实现：换算与级联零依赖、确定性输出，固定向量单测覆盖（含 0 dBm=1mW、30 dBm=1W）',
+        ],
+        howToUse: [
+          '在功率输入卡片填写数值并选择单位，也可点击预设按钮快速填充',
+          '查看四单位换算结果卡片，点击复制按钮获取对应数值',
+          '在级联预算表格中新增或删除各级，直接填写每级增益 dB（衰减填负值）',
+          '读取总增益与输出功率（dBm/W/mW），逐级核对累计增益定位瓶颈',
+        ],
+        useCases: [
+          '把模块手册给出的 dBm 发射功率换算为 W/mW，评估功放选型',
+          '计算功放增益、馈线/接头损耗与天线增益级联后的 EIRP 输出',
+          '把频谱仪读数（dBm）与线性功率指标对照，撰写测试报告',
+        ],
+        privacyNote:
+          '所有功率换算与级联计算均在浏览器本地完成，不发起任何网络请求，输入内容不会离开设备。',
+        faqs: [
+          {
+            question: 'dBm 和 dBW 有什么区别？',
+            answer:
+              '二者都是对数功率单位，参考点不同：dBm 以 1 mW 为参考（0 dBm = 1 mW），dBW 以 1 W 为参考（0 dBW = 1 W = 30 dBm）。同一功率的 dBW 数值恒比 dBm 小 30。',
+          },
+          {
+            question: '为什么 W/mW 输入负数或零会报错？',
+            answer:
+              'W 与 mW 是线性物理功率单位，实际功率必须为正数；零和负值没有物理意义，也无法取对数。对数单位 dBm/dBW 则允许任意实数，负值仅表示功率低于参考功率（如 −10 dBm = 0.1 mW）。',
+          },
+          {
+            question: '级联增益为什么直接相加？',
+            answer:
+              'dB 是对数尺度，多级网络串联时总功率倍率是各级倍率之积，取对数后乘积变为求和，因此总增益 dB 等于各级增益 dB 的代数和。例如 +20 dB 功放、−3 dB 馈线、+12 dB 天线的总增益为 +29 dB。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RF Power Unit Converter serves wireless, RF-hardware and link-budget work by converting one power value precisely between logarithmic units (dBm, dBW) and linear units (W, mW), and by cascading multiple stages such as amplifiers, cable losses and antenna gains whose dB values are summed algebraically to derive total gain and final output power. Everything runs locally in the browser with no network requests.',
+        coreFeatures: [
+          'Live four-way conversion: enter power in any unit and instantly see dBm, dBW, W and mW',
+          'Strict formulas: dBm = 10·log10(P/1mW), dBW always 30 below dBm, with positive-value checks for linear units',
+          'Cascade budget: sum multi-stage gains (positive) and attenuation (negative) in order, showing cumulative gain and post-stage dBm per row',
+          'Common presets: Bluetooth 0 dBm, Wi-Fi 15 dBm, handheld radio 5 W, base station 43 dBm and more, one click to fill',
+          'Pure functions: dependency-free and deterministic, covered by fixed-vector tests including 0 dBm = 1 mW and 30 dBm = 1 W',
+        ],
+        howToUse: [
+          'Enter a value and pick its unit in the power input card, or click a preset button',
+          'Read the four-unit result card and copy any value with the copy button',
+          'Add or remove stages in the cascade table, entering each gain in dB (negative for attenuation)',
+          'Check total gain and output power (dBm/W/mW), using per-stage cumulative gain to locate bottlenecks',
+        ],
+        useCases: [
+          'Convert a module datasheet dBm transmit power into W/mW for amplifier selection',
+          'Compute EIRP after cascading amplifier gain, feeder/connector loss and antenna gain',
+          'Cross-check spectrum-analyzer dBm readings against linear power figures in test reports',
+        ],
+        privacyNote:
+          'All conversion and cascade calculations run locally in the browser with no network requests; your input never leaves the device.',
+        faqs: [
+          {
+            question: 'What is the difference between dBm and dBW?',
+            answer:
+              'Both are logarithmic power units with different reference points: dBm references 1 mW (0 dBm = 1 mW) while dBW references 1 W (0 dBW = 1 W = 30 dBm). The dBW value of the same power is always exactly 30 below its dBm value.',
+          },
+          {
+            question: 'Why do zero or negative W/mW inputs raise an error?',
+            answer:
+              'W and mW are linear physical power units; real power must be positive because zero and negative values have no physical meaning and cannot be logged. Logarithmic dBm/dBW accept any real number, where a negative value simply means power below the reference (e.g. −10 dBm = 0.1 mW).',
+          },
+          {
+            question: 'Why are cascade gains simply added?',
+            answer:
+              'Because dB is a logarithmic scale: when stages are cascaded, overall power multiplication is the product of the stage factors, and taking the logarithm turns multiplication into addition. Total gain in dB is therefore the algebraic sum of stage gains, e.g. +20 dB amplifier, −3 dB feeder and +12 dB antenna give +29 dB total.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
