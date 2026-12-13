@@ -43660,6 +43660,94 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'apca-contrast-calculator',
+    name: 'APCA（WCAG 3）感知对比度计算器',
+    nameEn: 'APCA (WCAG 3) Perceptual Contrast Calculator',
+    description:
+      '按 APCA W3 算法计算文字色与背景色的 Lc 感知对比度，输出带符号明度对比、文字极性与可读用途等级，并实时预览配色。',
+    descriptionEn:
+      'Compute the APCA W3 Lc perceptual contrast between text and background colors, with signed lightness contrast, polarity, readability grade and a live color preview.',
+    category: ToolCategoryEnum.DESIGN_COLOR,
+    path: '/tools/apca-contrast-calculator',
+    iconName: 'BgColorsOutlined',
+    tags: ['APCA', 'WCAG 3', '对比度', '无障碍', '可访问性'],
+    tagsEn: ['APCA', 'WCAG 3', 'Contrast', 'Accessibility', 'A11y'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '#1a1a1a on #ffffff',
+    doc: {
+      zh: {
+        whatIsIt:
+          'APCA（Accessible Perceptual Contrast Algorithm）是 WCAG 3 的候选对比度标准。本工具严格实现 W3 公开的 APCA W3（0.0.98G-4g）算法，把文字色与背景色转换为带符号的 Lc 明度对比值，并给出可读用途等级。',
+        coreFeatures: [
+          '严格遵循 APCA W3 常量与软黑钳制、sRGB 传输特性，黑字白底基准 Lc=106.04',
+          '输出带符号 Lc（正=浅底深字，负=深底浅字）与文字极性',
+          '按 Lc 绝对值映射 Lc90/Lc75/Lc60 等可读用途等级',
+          '支持 #hex、rgb()/rgba() 颜色解析与真实配色实时预览，全程本地计算',
+        ],
+        howToUse: [
+          '通过取色器或十六进制输入分别设置文字色与背景色',
+          '即时查看 Lc 值、文字极性与可读等级',
+          '参考底部实时预览判断当前配色在正文 / 标题场景的可读性',
+        ],
+        useCases: [
+          '设计系统配色的无障碍可读性评估',
+          '替代仅靠 WCAG 2.1 线性比值的对比度判断',
+          '为不同字号、字重选择满足感知对比的前景 / 背景组合',
+        ],
+        privacyNote:
+          '颜色值仅在浏览器本地参与运算，不上传任何数据。',
+        faqs: [
+          {
+            question: 'APCA 的 Lc 值和 WCAG 2.1 的对比度比值有什么区别？',
+            answer:
+              'WCAG 2.1 输出 1:1 到 21:1 的线性亮度比，阈值固定（如 4.5:1）；APCA 基于人眼感知的非线性幂函数，输出约 -108 到 +108 的带符号 Lc 值，并结合字号、字重给出可读用途等级，对深色模式与亮色模式分别建模，更贴近主观可读性。',
+          },
+          {
+            question: '为什么 Lc 有正负号？',
+            answer:
+              'Lc 为正表示背景比文字亮（浅底深字，Black on White）；为负表示文字比背景亮（深底浅字，White on Black）。两种极性分别套用不同的感知指数，因此黑字白底约为 +106，而白字黑底约为 -108，并非严格对称。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'APCA (Accessible Perceptual Contrast Algorithm) is the candidate contrast metric for WCAG 3. This tool implements the published W3 APCA W3 (0.0.98G-4g) algorithm, converting text and background colors into a signed Lc lightness-contrast value with a readability grade.',
+        coreFeatures: [
+          'Faithful APCA W3 constants with soft-black clamp and sRGB transfer curve; black-on-white baseline Lc=106.04',
+          'Signed Lc (positive for dark text on light background, negative otherwise) with text polarity',
+          'Readability grades such as Lc90 / Lc75 / Lc60 mapped from absolute Lc',
+          'Accepts #hex and rgb()/rgba() colors with a live preview, fully computed locally',
+        ],
+        howToUse: [
+          'Pick the text and background colors via the color pickers or hex inputs',
+          'Read the instant Lc value, polarity and readability grade',
+          'Use the live preview to judge readability for body and heading text',
+        ],
+        useCases: [
+          'Accessibility readability evaluation of design-system color tokens',
+          'Replacing WCAG 2.1 linear-ratio-only contrast decisions',
+          'Choosing foreground/background pairs that meet perceptual contrast at various font sizes and weights',
+        ],
+        privacyNote:
+          'Colors are processed entirely in the browser; no data is uploaded.',
+        faqs: [
+          {
+            question: 'How does APCA Lc differ from the WCAG 2.1 contrast ratio?',
+            answer:
+              'WCAG 2.1 yields a linear luminance ratio from 1:1 to 21:1 with fixed thresholds (e.g. 4.5:1). APCA uses a nonlinear perceptual power function producing a signed Lc from roughly -108 to +108 and grades readability together with font size and weight, modeling dark and light modes separately to better match subjective legibility.',
+          },
+          {
+            question: 'Why is Lc signed?',
+            answer:
+              'A positive Lc means the background is lighter than the text (dark text on light background); a negative Lc means the text is lighter (light text on dark background). Each polarity applies different perceptual exponents, so black-on-white is about +106 while white-on-black is about -108 rather than perfectly symmetric.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

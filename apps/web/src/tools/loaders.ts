@@ -380,6 +380,7 @@ export const toolLoaders: Record<
   'pcap-parser': () => import('./pcap-parser'),
   'modbus-frame-codec': () => import('./modbus-frame-codec'),
   'maidenhead-locator-codec': () => import('./maidenhead-locator-codec'),
+  'apca-contrast-calculator': () => import('./apca-contrast-calculator'),
   'pcb-trace-width-calculator': () => import('./pcb-trace-width-calculator'),
   'line-numberer': () => import('./line-numberer'),
   'rss-atom-generator': () => import('./rss-atom-generator'),
