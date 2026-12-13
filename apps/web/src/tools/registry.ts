@@ -43583,7 +43583,7 @@ sqrt(area) + 2 * r`,
       'Convert between WGS-84 latitude/longitude and amateur-radio Maidenhead grid locators (e.g. IO91wm), with grid bounds and center coordinates.',
     category: ToolCategoryEnum.DEV_CODE,
     path: '/tools/maidenhead-locator-codec',
-    iconName: 'GlobalOutlined',
+    iconName: 'Globe',
     tags: ['Maidenhead', 'QTH', '网格定位', '经纬度', '业余无线电'],
     tagsEn: ['Maidenhead', 'QTH Locator', 'Grid', 'Coordinates', 'Ham Radio'],
     isPopular: false,
@@ -43671,7 +43671,7 @@ sqrt(area) + 2 * r`,
       'Compute the APCA W3 Lc perceptual contrast between text and background colors, with signed lightness contrast, polarity, readability grade and a live color preview.',
     category: ToolCategoryEnum.DESIGN_COLOR,
     path: '/tools/apca-contrast-calculator',
-    iconName: 'BgColorsOutlined',
+    iconName: 'Pipette',
     tags: ['APCA', 'WCAG 3', '对比度', '无障碍', '可访问性'],
     tagsEn: ['APCA', 'WCAG 3', 'Contrast', 'Accessibility', 'A11y'],
     isPopular: false,
@@ -43759,7 +43759,7 @@ sqrt(area) + 2 * r`,
       'Encode multiple non-negative integers into short reversible strings and decode them back using the official Sqids algorithm, with custom alphabet, min length and blocklist support.',
     category: ToolCategoryEnum.DEV_CODE,
     path: '/tools/sqids-codec',
-    iconName: 'BarcodeOutlined',
+    iconName: 'Barcode',
     tags: ['Sqids', 'Hashids', '短 ID', '编解码', 'URL ID'],
     tagsEn: ['Sqids', 'Hashids', 'Short ID', 'Codec', 'URL ID'],
     isPopular: false,
@@ -43847,7 +43847,7 @@ sqrt(area) + 2 * r`,
       'Compute SHA3-224/256/384/512 and Ethereum-style raw Keccak-256/512 digests locally from text, Hex or Base64 input, with a zero-dependency TypeScript Keccak-f[1600] implementation.',
     category: ToolCategoryEnum.DEV_CODE,
     path: '/tools/sha3-keccak-hash',
-    iconName: 'SafetyOutlined',
+    iconName: 'ShieldCheck',
     tags: ['SHA-3', 'Keccak', '哈希', 'FIPS 202', '以太坊'],
     tagsEn: ['SHA-3', 'Keccak', 'Hash', 'FIPS 202', 'Ethereum'],
     isPopular: false,
@@ -43920,6 +43920,96 @@ sqrt(area) + 2 * r`,
             question: 'Why not use native Web Crypto?',
             answer:
               'Web Crypto generally exposes neither the SHA-3 family nor Ethereum-style raw Keccak (0x01 padding) in browsers. This pure-TS permutation works offline and is cross-checked against Node crypto and the EIP-55 tool.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'evm-create2-address',
+    name: 'EVM CREATE2 合约地址预测器',
+    nameEn: 'EVM CREATE2 Contract Address Predictor',
+    description:
+      '依据 EIP-1014 由 deployer、salt 与 initcode 在部署前确定性推导合约地址，展示 initcode hash 与完整 preimage hash，含长度与十六进制边界校验。',
+    descriptionEn:
+      'Predict a contract address deterministically before deployment per EIP-1014 from deployer, salt and initcode, with initcode hash, full preimage hash and length/hex validation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/evm-create2-address',
+    iconName: 'Coins',
+    tags: ['CREATE2', 'EIP-1014', '以太坊', '智能合约', '确定性部署'],
+    tagsEn: ['CREATE2', 'EIP-1014', 'Ethereum', 'Smart Contract', 'Deterministic Deployment'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '0x' + '0'.repeat(40),
+    doc: {
+      zh: {
+        whatIsIt:
+          'EVM CREATE2 地址预测器在浏览器本地按 EIP-1014 公式 keccak256(0xff ‖ deployer ‖ salt ‖ keccak256(initcode)) 取末 20 字节，于合约部署前算出确定性地址。内置零依赖 Keccak-256 实现，并以 EIP-1014 官方案例向量验证。',
+        coreFeatures: [
+          '严格实现 EIP-1014：0xff 前缀、20 字节 deployer、32 字节 salt 与 initcode hash 拼接',
+          'salt 支持十六进制与十进制，自动按 uint256 右侧对齐补齐到 32 字节',
+          '同时输出 EIP-55 校验和地址、全小写地址、initcode hash、preimage hash 与规范化 salt',
+          '对地址/salt/字节码长度与十六进制合法性做边界校验并给出可定位的中文报错',
+        ],
+        howToUse: [
+          '填入部署者地址（20 字节 hex，可含或省略 0x 前缀）',
+          '填入 salt（0x 十六进制或十进制数字，自动补齐为 32 字节）',
+          '粘贴 initcode 初始化字节码（可包含 constructor 参数）',
+          '即时查看预测的合约地址与各中间哈希，点击按钮复制',
+        ],
+        useCases: [
+          '确定性部署与跨链相同地址部署',
+          '反事实钱包（counterfactual wallet）与智能账户工厂',
+          '离线工厂在签名前预计算合约地址并核对链上结果',
+        ],
+        privacyNote:
+          '地址推导与 Keccak-256 全部在浏览器本地完成，deployer、salt、initcode 不会上传服务器。',
+        faqs: [
+          {
+            question: 'CREATE2 地址由哪些因素决定？',
+            answer:
+              '仅取决于部署者地址 deployer、salt 以及 initcode 的 keccak256。只要这三者不变，无论何时在哪个网络部署，得到的合约地址都相同，与部署时刻、账户 nonce 无关。',
+          },
+          {
+            question: 'constructor 参数会影响地址吗？',
+            answer:
+              '会。CREATE2 哈希的是完整 initcode，而 initcode 通常包含创建字节码与 ABI 编码的 constructor 参数；参数变化会改变 keccak256(initcode)，从而改变预测地址，因此输入应粘贴含参数的完整初始化代码。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EVM CREATE2 predictor computes the deterministic contract address locally per EIP-1014 — keccak256(0xff ‖ deployer ‖ salt ‖ keccak256(initcode)), taking the last 20 bytes — before deployment. It ships a zero-dependency Keccak-256 and is verified against official EIP-1014 example vectors.',
+        coreFeatures: [
+          'Faithful EIP-1014: 0xff prefix, 20-byte deployer, 32-byte salt and initcode hash concatenation',
+          'Salt accepts hex or decimal and is right-aligned to 32 bytes as a uint256',
+          'Outputs EIP-55 checksum address, lowercase address, initcode hash, preimage hash and normalized salt',
+          'Validates address/salt/bytecode length and hex legality with actionable Chinese error messages',
+        ],
+        howToUse: [
+          'Enter the deployer address (20-byte hex, with or without the 0x prefix)',
+          'Enter the salt (0x hex or a decimal number, padded to 32 bytes automatically)',
+          'Paste the initcode (it may include constructor arguments)',
+          'Instantly inspect the predicted address and intermediate hashes, then copy with one click',
+        ],
+        useCases: [
+          'Deterministic and cross-chain deployments to the same address',
+          'Counterfactual wallets and smart-account factories',
+          'Offline factories pre-computing addresses before signing and verifying on-chain results',
+        ],
+        privacyNote:
+          'Address derivation and Keccak-256 run entirely in the browser; deployer, salt and initcode are never uploaded.',
+        faqs: [
+          {
+            question: 'What determines a CREATE2 address?',
+            answer:
+              'Only the deployer address, the salt and keccak256(initcode). With these fixed, the address is identical on any network at any time, independent of deployment time or account nonce.',
+          },
+          {
+            question: 'Do constructor arguments affect the address?',
+            answer:
+              'Yes. CREATE2 hashes the full initcode, which normally contains the creation code plus ABI-encoded constructor arguments. Changing arguments changes keccak256(initcode) and therefore the predicted address, so paste the complete initialization code including arguments.',
           },
         ],
       },
