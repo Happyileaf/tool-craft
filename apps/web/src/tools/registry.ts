@@ -43572,6 +43572,94 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'maidenhead-locator-codec',
+    name: 'Maidenhead 网格定位（QTH Locator）编解码器',
+    nameEn: 'Maidenhead Grid Locator (QTH) Encoder & Decoder',
+    description:
+      '在 WGS-84 经纬度与业余无线电 Maidenhead 网格串（如 IO91wm）之间双向转换，输出网格边界与中心坐标。',
+    descriptionEn:
+      'Convert between WGS-84 latitude/longitude and amateur-radio Maidenhead grid locators (e.g. IO91wm), with grid bounds and center coordinates.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/maidenhead-locator-codec',
+    iconName: 'GlobalOutlined',
+    tags: ['Maidenhead', 'QTH', '网格定位', '经纬度', '业余无线电'],
+    tagsEn: ['Maidenhead', 'QTH Locator', 'Grid', 'Coordinates', 'Ham Radio'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'IO91wm',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Maidenhead Grid Locator（又称 QTH Locator）是业余无线电通联、竞赛与天线对准中通用的地球表面压缩编码。本工具在 WGS-84 经纬度与网格串之间双向转换，支持 4 / 6 / 8 位精度。',
+        coreFeatures: [
+          '经纬度编码为 4 / 6 / 8 位网格串，字段-方格-子方格奇偶层规则完整实现',
+          '网格串解析出西南角、东北角边界与矩形中心经纬度',
+          '大小写不敏感、自动规范化为小写，输入容错',
+          '零依赖确定性数学，全程本地计算，不发起任何网络请求',
+        ],
+        howToUse: [
+          '选择转换方向：经纬度→网格串 或 网格串→经纬度',
+          '编码模式填入经度、纬度并选择输出精度，即时得到网格串',
+          '解码模式粘贴 4 / 6 / 8 位网格串，查看其覆盖矩形边界与中心',
+        ],
+        useCases: [
+          '整理业余无线电通联日志与竞赛 QSO 记录',
+          '根据网格定位快速估算电台间方位与距离',
+          '天线对准、野外作业与地图标注的坐标压缩',
+        ],
+        privacyNote:
+          '所有坐标与网格串仅在浏览器本地参与运算，不上传任何数据。',
+        faqs: [
+          {
+            question: '4 / 6 / 8 位网格精度有什么区别？',
+            answer:
+              '4 位（字段+方格）覆盖约 2°×1° 的矩形；6 位增加子方格，缩小到约 5′×2.5′，是业余无线电最常用精度；8 位再增加扩展方格，缩小到约 30″×15″。',
+          },
+          {
+            question: '和 Geohash、Plus Codes 是一回事吗？',
+            answer:
+              '不是。三者是不同的坐标编码体系：Maidenhead 面向业余无线电，采用字母与数字交替的固定层级；Geohash 使用 base32；Plus Codes（Open Location Code）使用独立的字母数字方案，编码算法与网格划分均不相同。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Maidenhead Grid Locator (QTH Locator) is a compact encoding of the Earth’s surface widely used in amateur-radio contacts, contests and antenna aiming. This tool converts both ways between WGS-84 coordinates and locator strings at 4 / 6 / 8-character precision.',
+        coreFeatures: [
+          'Encode latitude/longitude into 4 / 6 / 8-character locators with the full field-square-subsquare layering',
+          'Decode a locator into its south-west / north-east bounds and rectangle center',
+          'Case-insensitive input normalized to lowercase with tolerant parsing',
+          'Zero-dependency deterministic math, fully local with no network requests',
+        ],
+        howToUse: [
+          'Pick a direction: coordinates→locator or locator→coordinates',
+          'In encode mode enter longitude, latitude and choose the output precision for an instant locator',
+          'In decode mode paste a 4 / 6 / 8-character locator to inspect its bounds and center',
+        ],
+        useCases: [
+          'Organizing amateur-radio contact logs and contest QSO records',
+          'Quickly estimating bearing and distance between stations',
+          'Compact coordinates for antenna aiming, field work and map annotation',
+        ],
+        privacyNote:
+          'All coordinates and locators are computed locally in the browser; no data is uploaded.',
+        faqs: [
+          {
+            question: 'What is the difference between 4 / 6 / 8-character precision?',
+            answer:
+              'A 4-character locator (field + square) covers about 2°×1°; 6 characters add a subsquare shrinking it to roughly 5′×2.5′, the common ham-radio precision; 8 characters add an extended square down to about 30″×15″.',
+          },
+          {
+            question: 'Is this the same as Geohash or Plus Codes?',
+            answer:
+              'No. They are distinct coordinate-encoding systems: Maidenhead targets amateur radio with alternating letter/digit fixed layers, Geohash uses base32, and Plus Codes (Open Location Code) use a separate alphanumeric scheme with different grid subdivision.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
