@@ -1,0 +1,55 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: rgb(107 114 128);
+}
+
+.mono {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.resultCard {
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: rgb(249 250 251);
+}
+
+.resultUnit {
+  color: rgb(107 114 128);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.resultValue {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  font-size: 18px;
+  color: rgb(37 99 235);
+  word-break: break-all;
+}
+
+.hint {
+  color: rgb(107 114 128);
+  font-size: 13px;
+  line-height: 1.6;
+}

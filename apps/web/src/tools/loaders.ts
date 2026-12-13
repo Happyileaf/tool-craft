@@ -460,4 +460,5 @@ export const toolLoaders: Record<
   'bayes-theorem-calculator': () => import('./bayes-theorem-calculator'),
   'nodal-analysis-solver': () => import('./nodal-analysis-solver'),
   'ph-buffer-calculator': () => import('./ph-buffer-calculator'),
+  'rf-power-unit-converter': () => import('./rf-power-unit-converter'),
 };

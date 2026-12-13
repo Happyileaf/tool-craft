@@ -44015,6 +44015,92 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'rf-power-unit-converter',
+    name: '射频功率单位换算器',
+    nameEn: 'RF Power Unit Converter',
+    description:
+      '在 dBm、dBW、W、mW、μW 五种绝对功率单位间实时互转（内部统一归一到毫瓦，dBm = 10·log₁₀(P/1mW)、dBW = dBm−30），支持以 dB 表示的级联增益/损耗链逐级输出，并由回波损耗计算反射系数 Γ、VSWR 与反射功率比例。',
+    descriptionEn:
+      'Convert between five absolute power units — dBm, dBW, W, mW and μW — in real time (normalized via milliwatts, dBm = 10·log10(P/1mW), dBW = dBm−30), walk a cascaded gain/loss chain expressed in dB, and derive reflection coefficient Γ, VSWR and reflected power ratio from return loss.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/rf-power-unit-converter',
+    iconName: 'Zap',
+    tags: ['射频', 'dBm', 'dBW', '功率换算', 'VSWR', '级联增益'],
+    tagsEn: ['RF', 'dBm', 'dBW', 'Power Conversion', 'VSWR', 'Cascade Gain'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '0',
+    doc: {
+      zh: {
+        whatIsIt:
+          '射频功率单位换算器是一款浏览器本地的无线通信量纲工具。它在 dBm、dBW、W、mW、μW 之间做严格闭环互转，把级联的增益与损耗按分贝加减逐级展开，并由回波损耗推导反射系数、驻波比与反射功率比例，适合链路预算、功放与天线调试场景。',
+        coreFeatures: [
+          '五单位实时互转：dBm / dBW / W / mW / μW，内部统一归一到毫瓦保证闭环',
+          '级联增益链：起始 dBm 功率叠加各级 dB（损耗填负数），逐级给出输出 dBm、mW 与累计增益',
+          '反射换算：由回波损耗 RL 计算 Γ=10^(−RL/20)、VSWR=(1+Γ)/(1−Γ) 与反射比例 Γ²',
+          '零/负线性功率、负回波损耗等非法输入给出明确中文错误，不抛到页面',
+        ],
+        howToUse: [
+          '在第一张卡片输入功率数值并选择单位，下方立即显示五种单位的换算结果',
+          '在级联卡片填写起始 dBm 与各级增益/损耗，可增删级别，表格实时逐级更新',
+          '在反射卡片输入回波损耗 RL（dB），查看反射系数、VSWR 与反射功率百分比',
+        ],
+        useCases: [
+          '射频链路预算中把模块手册的 dBm、W、mW 指标统一量纲',
+          '计算功放、馈线、衰减器级联后的输出功率',
+          '由天线/设备回波损耗评估驻波比与反射功率占比',
+        ],
+        privacyNote: '所有换算仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'dBm 和 dBW 有什么区别？',
+            answer:
+              '两者都是绝对功率的分贝表示，参考点不同：dBm 以 1 mW 为参考，dBW 以 1 W 为参考，因此数值上严格相差 30，即 dBW = dBm − 30（0 dBW = 30 dBm = 1 W）。',
+          },
+          {
+            question: '为什么级联时分贝可以直接相加？',
+            answer:
+              '分贝是对数尺度，多级链路的总倍数等于各级倍数相乘，取对数后乘法变为加法，因此输出功率（dBm）= 输入（dBm）+ 各级增益（dB）之和，损耗用负 dB 表示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RF power unit converter is a browser-local wireless-engineering tool. It converts strictly and round-trip among dBm, dBW, W, mW and μW, expands a cascaded gain/loss chain by adding decibels stage by stage, and derives reflection coefficient, VSWR and reflected power ratio from return loss for link budgets, amplifier and antenna work.',
+        coreFeatures: [
+          'Live five-unit conversion: dBm / dBW / W / mW / μW, normalized through milliwatts for exact round trips',
+          'Cascade chain: a starting dBm level plus per-stage dB values (losses as negatives), with per-stage output dBm, mW and cumulative gain',
+          'Reflection math: from return loss RL compute Γ=10^(−RL/20), VSWR=(1+Γ)/(1−Γ) and reflected ratio Γ²',
+          'Invalid inputs such as non-positive linear power or negative return loss raise clear errors instead of crashing the page',
+        ],
+        howToUse: [
+          'Enter a power value and pick its unit in the first card; the five-unit results update instantly',
+          'Fill the starting dBm level and each gain/loss stage in the cascade card, adding or removing stages as needed',
+          'Enter return loss RL in dB in the reflection card to read Γ, VSWR and reflected power percentage',
+        ],
+        useCases: [
+          'Unifying dBm, W and mW specifications from datasheets during RF link budgeting',
+          'Finding output power after cascaded amplifiers, feed lines and attenuators',
+          'Estimating VSWR and reflected power from antenna or device return loss',
+        ],
+        privacyNote: 'All conversions run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'What is the difference between dBm and dBW?',
+            answer:
+              'Both are decibel expressions of absolute power with different references: dBm references 1 mW while dBW references 1 W, so they always differ by exactly 30 — dBW = dBm − 30 (0 dBW = 30 dBm = 1 W).',
+          },
+          {
+            question: 'Why can decibels be added directly in a cascade?',
+            answer:
+              'Decibels are logarithmic: the overall linear factor is the product of per-stage factors, which becomes a sum after taking the logarithm, so output (dBm) = input (dBm) + the sum of stage gains (dB), with losses entered as negative dB.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
