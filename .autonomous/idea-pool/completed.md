@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121314055305 | BGP AS 路径表示法转换器（ASN 2 字节/4 字节、AS_SEQUENCE/AS_SET、ASDOT/ASPLAIN 互转） | Web Tool | Exploration | `bgp-as-path-converter` / [PR #294](https://github.com/Happyileaf/tool-craft/pull/294) | 2026-12-14 | [详情](./idea-details/2026121314055305.md) |
+| 2026121314055304 | IPv4 组播地址 → 以太网组播 MAC 映射计算器（RFC 1112，含反向与边界校验） | Web Tool | Existing Gap | `ipv4-multicast-mac-mapper` / [PR #294](https://github.com/Happyileaf/tool-craft/pull/294) | 2026-12-14 | [详情](./idea-details/2026121314055304.md) |
+| 2026121314055303 | scrypt 密码哈希生成与校验器（RFC 7914，N/r/p 参数与盐完全本地计算） | Web Tool | Existing Gap | `scrypt-password-hash` / [PR #294](https://github.com/Happyileaf/tool-craft/pull/294) | 2026-12-14 | [详情](./idea-details/2026121314055303.md) |
+| 2026121314055301 | 射频功率单位换算器（dBm / dBW / W / mW 互转，含级联增益与衰减加减） | Web Tool | Existing Gap | `rf-power-unit-converter` / [PR #294](https://github.com/Happyileaf/tool-craft/pull/294) | 2026-12-14 | [详情](./idea-details/2026121314055301.md) |
+| 20261104081014 | EPC QR Code（SEPA 转账）负载生成与解析器 | Web Tool | Existing Gap | `epc-qr-code-generator` / [PR #294](https://github.com/Happyileaf/tool-craft/pull/294) | 2026-12-14 | [详情](./idea-details/20261104081014.md) |
 | 20261118080938 | Erlang B 中继线话务量计算器（阻塞概率、所需中继线数与负载反算，含查表与灵敏度对照） | Web Tool | Exploration | `erlang-b-calculator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080938.md) |
 | 20261118080937 | MTA-STS 策略与 TLS-RPT 记录生成器（RFC 8461 / RFC 8460，含策略文件与 DNS TXT 记录拼装校验） | Web Tool | Existing Gap | `mta-sts-tls-rpt-generator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080937.md) |
 | 20261118080936 | I2C 地址换算器（7-bit 地址 / 8-bit 读写地址 / 十六进制与十进制互转及保留地址校验） | Web Tool | Existing Gap | `i2c-address-converter` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080936.md) |

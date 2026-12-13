@@ -44015,6 +44015,513 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'rf-power-unit-converter',
+    name: '射频功率单位换算器',
+    nameEn: 'RF Power Unit Converter',
+    description:
+      '在 dBm、dBW、W、mW 四种射频功率单位间实时互转：dBm = 10·log₁₀(P/1mW)、dBW = dBm − 30，线性单位 W/mW 强制正数校验；支持多级增益与衰减（dB 代数和）级联预算，逐级展示累计增益与输出功率，内置蓝牙、Wi-Fi、基站等常见功率预设。纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Convert RF power live across dBm, dBW, watt and milliwatt using dBm = 10·log10(P/1mW) and dBW = dBm − 30, with positive-value validation for linear W/mW units. Build a multi-stage gain/attenuation cascade (dB values are summed algebraically) with per-stage cumulative gain and output power, plus presets for Bluetooth, Wi-Fi and base-station power levels. Runs entirely in the browser with zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/rf-power-unit-converter',
+    iconName: 'Zap',
+    tags: ['射频', '功率换算', 'dBm', 'dBW', '级联增益', '链路预算'],
+    tagsEn: ['RF', 'Power Conversion', 'dBm', 'dBW', 'Cascade Gain', 'Link Budget'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '射频功率单位换算器面向无线通信、射频硬件与链路预算场景，把同一功率在对数单位（dBm、dBW）与线性单位（W、mW）之间精确互转，并支持把功放、馈线损耗、天线增益等多级网络按 dB 代数和级联，快速得到系统总增益与最终输出功率。全部计算在浏览器本地完成，不涉及任何网络请求。',
+        coreFeatures: [
+          '四单位实时互转：输入任一单位的功率，同步给出 dBm、dBW、W、mW 结果',
+          '严格换算基准：dBm = 10·log₁₀(P/1mW)，dBW 与 dBm 固定相差 30，线性单位强制正数校验',
+          '级联预算：多级增益（正值）与衰减（负值）按顺序累加，逐级展示累计增益与级后 dBm',
+          '常见预设：蓝牙 0 dBm、Wi-Fi 15 dBm、手持电台 5 W、基站 43 dBm 等一键填充',
+          '纯函数实现：换算与级联零依赖、确定性输出，固定向量单测覆盖（含 0 dBm=1mW、30 dBm=1W）',
+        ],
+        howToUse: [
+          '在功率输入卡片填写数值并选择单位，也可点击预设按钮快速填充',
+          '查看四单位换算结果卡片，点击复制按钮获取对应数值',
+          '在级联预算表格中新增或删除各级，直接填写每级增益 dB（衰减填负值）',
+          '读取总增益与输出功率（dBm/W/mW），逐级核对累计增益定位瓶颈',
+        ],
+        useCases: [
+          '把模块手册给出的 dBm 发射功率换算为 W/mW，评估功放选型',
+          '计算功放增益、馈线/接头损耗与天线增益级联后的 EIRP 输出',
+          '把频谱仪读数（dBm）与线性功率指标对照，撰写测试报告',
+        ],
+        privacyNote:
+          '所有功率换算与级联计算均在浏览器本地完成，不发起任何网络请求，输入内容不会离开设备。',
+        faqs: [
+          {
+            question: 'dBm 和 dBW 有什么区别？',
+            answer:
+              '二者都是对数功率单位，参考点不同：dBm 以 1 mW 为参考（0 dBm = 1 mW），dBW 以 1 W 为参考（0 dBW = 1 W = 30 dBm）。同一功率的 dBW 数值恒比 dBm 小 30。',
+          },
+          {
+            question: '为什么 W/mW 输入负数或零会报错？',
+            answer:
+              'W 与 mW 是线性物理功率单位，实际功率必须为正数；零和负值没有物理意义，也无法取对数。对数单位 dBm/dBW 则允许任意实数，负值仅表示功率低于参考功率（如 −10 dBm = 0.1 mW）。',
+          },
+          {
+            question: '级联增益为什么直接相加？',
+            answer:
+              'dB 是对数尺度，多级网络串联时总功率倍率是各级倍率之积，取对数后乘积变为求和，因此总增益 dB 等于各级增益 dB 的代数和。例如 +20 dB 功放、−3 dB 馈线、+12 dB 天线的总增益为 +29 dB。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RF Power Unit Converter serves wireless, RF-hardware and link-budget work by converting one power value precisely between logarithmic units (dBm, dBW) and linear units (W, mW), and by cascading multiple stages such as amplifiers, cable losses and antenna gains whose dB values are summed algebraically to derive total gain and final output power. Everything runs locally in the browser with no network requests.',
+        coreFeatures: [
+          'Live four-way conversion: enter power in any unit and instantly see dBm, dBW, W and mW',
+          'Strict formulas: dBm = 10·log10(P/1mW), dBW always 30 below dBm, with positive-value checks for linear units',
+          'Cascade budget: sum multi-stage gains (positive) and attenuation (negative) in order, showing cumulative gain and post-stage dBm per row',
+          'Common presets: Bluetooth 0 dBm, Wi-Fi 15 dBm, handheld radio 5 W, base station 43 dBm and more, one click to fill',
+          'Pure functions: dependency-free and deterministic, covered by fixed-vector tests including 0 dBm = 1 mW and 30 dBm = 1 W',
+        ],
+        howToUse: [
+          'Enter a value and pick its unit in the power input card, or click a preset button',
+          'Read the four-unit result card and copy any value with the copy button',
+          'Add or remove stages in the cascade table, entering each gain in dB (negative for attenuation)',
+          'Check total gain and output power (dBm/W/mW), using per-stage cumulative gain to locate bottlenecks',
+        ],
+        useCases: [
+          'Convert a module datasheet dBm transmit power into W/mW for amplifier selection',
+          'Compute EIRP after cascading amplifier gain, feeder/connector loss and antenna gain',
+          'Cross-check spectrum-analyzer dBm readings against linear power figures in test reports',
+        ],
+        privacyNote:
+          'All conversion and cascade calculations run locally in the browser with no network requests; your input never leaves the device.',
+        faqs: [
+          {
+            question: 'What is the difference between dBm and dBW?',
+            answer:
+              'Both are logarithmic power units with different reference points: dBm references 1 mW (0 dBm = 1 mW) while dBW references 1 W (0 dBW = 1 W = 30 dBm). The dBW value of the same power is always exactly 30 below its dBm value.',
+          },
+          {
+            question: 'Why do zero or negative W/mW inputs raise an error?',
+            answer:
+              'W and mW are linear physical power units; real power must be positive because zero and negative values have no physical meaning and cannot be logged. Logarithmic dBm/dBW accept any real number, where a negative value simply means power below the reference (e.g. −10 dBm = 0.1 mW).',
+          },
+          {
+            question: 'Why are cascade gains simply added?',
+            answer:
+              'Because dB is a logarithmic scale: when stages are cascaded, overall power multiplication is the product of the stage factors, and taking the logarithm turns multiplication into addition. Total gain in dB is therefore the algebraic sum of stage gains, e.g. +20 dB amplifier, −3 dB feeder and +12 dB antenna give +29 dB total.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'scrypt-password-hash',
+    name: 'scrypt 密码哈希生成与校验器',
+    nameEn: 'scrypt Password Hash Generator & Verifier',
+    description:
+      '基于 RFC 7914 的 scrypt 密码哈希工具：零依赖纯 TS 实现 PBKDF2-HMAC-SHA256、Salsa20/8 与 ROMix，支持自定义 N/r/p 参数、随机盐与 PHC（$scrypt$ln=..,r=..,p=..$salt$hash）格式封装与校验，含恒定时间比较防计时侧信道。派生计算在 Web Worker 中执行，密码与盐完全不离开浏览器，RFC §12 官方向量单测全通过。',
+    descriptionEn:
+      'An RFC 7914 scrypt password hashing tool with a dependency-free pure-TypeScript implementation of PBKDF2-HMAC-SHA256, Salsa20/8 and ROMix. Customize N/r/p, generate random salts, and produce or verify PHC strings ($scrypt$ln=..,r=..,p=..$salt$hash) with constant-time comparison against timing side channels. Key derivation runs in a Web Worker; passwords and salts never leave the browser, and all RFC §12 official vectors pass in unit tests.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/scrypt-password-hash',
+    iconName: 'Lock',
+    tags: ['scrypt', '密码哈希', 'RFC 7914', 'KDF', 'PHC', 'Web Worker'],
+    tagsEn: ['scrypt', 'Password Hash', 'RFC 7914', 'KDF', 'PHC', 'Web Worker'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    doc: {
+      zh: {
+        whatIsIt:
+          'scrypt 是 Colin Percival 设计的内存硬密码派生函数（RFC 7914），通过可调的 N/r/p 参数同时消耗 CPU 与大量内存，显著抬高 GPU/ASIC 暴力破解成本。本工具在浏览器内完整实现 scrypt 全流程（PBKDF2-HMAC-SHA256 → Salsa20/8 BlockMix → ROMix → 再次 PBKDF2），支持生成与校验 PHC 格式哈希，无需任何第三方加密库。',
+        coreFeatures: [
+          '零依赖纯 TS 实现 SHA-256、HMAC、PBKDF2、Salsa20/8、BlockMix 与 ROMix，可审计',
+          'N/r/p/keyLength 全参数可调，含 2 的幂、RFC 上下限与 128·r·p 内存约束校验',
+          'PHC 格式 `$scrypt$ln=..,r=..,p=..$salt$hash` 的生成、解析与密码校验',
+          '恒定时间字节比较，避免哈希校验的计时侧信道',
+          '派生在 Web Worker 执行不阻塞界面，Worker 不可用时自动回退主线程',
+          'RFC 7914 §12 三个官方测试向量与 FIPS/RFC 原语向量全部纳入单测',
+        ],
+        howToUse: [
+          '在「生成哈希」标签输入密码，盐可留空自动生成或填写十六进制盐',
+          '选择 N/r/p 与输出长度（交互场景默认 N=2^14、r=8、p=1、32 字节）',
+          '点击生成，复制 PHC 字符串用于存储；界面会提示估算内存占用与执行方式',
+          '在「校验密码」标签粘贴 PHC 并输入待验密码，得到匹配或不匹配结论',
+        ],
+        useCases: [
+          '在纯前端演示或本地工具中理解 scrypt 参数对安全性与耗时的影响',
+          '生成符合 PHC 规范的 scrypt 哈希，用于原型系统的密码存储方案验证',
+          '对照后端 scrypt 输出做跨实现一致性检查（RFC 向量保证互操作）',
+        ],
+        privacyNote:
+          '密码、盐与派生全过程均在浏览器本地（Web Worker）完成，不发起任何网络请求；请通过 HTTPS 等可信渠道交付产品页面，并自行评估生产环境的参数档位。',
+        faqs: [
+          {
+            question: 'N、r、p 分别控制什么？',
+            answer:
+              'N 是迭代次数（必须为大于 1 的 2 的幂），决定内存与 CPU 开销，ROMix 需要约 128·r·N 字节内存；r 调节单块大小并影响内存访问模式；p 控制并行度，受 128·r·p ≤ 2^30−1 约束。提高 N 是最常见的加强方式。',
+          },
+          {
+            question: '为什么输出使用 PHC 字符串而不是裸哈希？',
+            answer:
+              'PHC（Password Hashing Competition）字符串格式把算法标识、参数（ln=log2(N)、r、p）、盐与哈希编码在同一字符串中，校验时无需额外保存参数，且 Base64 URL 无填充编码便于存储与传输，是当前密码哈希的主流封装方式。',
+          },
+          {
+            question: '为什么校验时要使用恒定时间比较？',
+            answer:
+              '普通逐字节比较在遇到第一个不同字节时即返回，攻击者可通过测量响应耗时逐字节推断正确哈希，形成计时侧信道。恒定时间比较会遍历全部字节并累积差异位，使耗时与匹配程度无关。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'scrypt is the memory-hard password-based key derivation function designed by Colin Percival and standardized in RFC 7914. Its tunable N/r/p parameters consume both CPU and substantial memory, raising the cost of GPU/ASIC brute-force attacks. This tool implements the full pipeline in-browser (PBKDF2-HMAC-SHA256 → Salsa20/8 BlockMix → ROMix → PBKDF2 again) and produces or verifies PHC-format hashes without any third-party crypto library.',
+        coreFeatures: [
+          'Dependency-free pure TypeScript: SHA-256, HMAC, PBKDF2, Salsa20/8, BlockMix and ROMix, fully auditable',
+          'Fully adjustable N/r/p/keyLength with power-of-two, RFC bound and 128·r·p memory checks',
+          'Generate, parse and verify PHC strings `$scrypt$ln=..,r=..,p=..$salt$hash`',
+          'Constant-time byte comparison to prevent timing side channels during verification',
+          'Derivation runs in a Web Worker so the UI stays responsive, with main-thread fallback',
+          'All three RFC 7914 §12 official vectors plus FIPS/RFC primitive vectors covered by tests',
+        ],
+        howToUse: [
+          'On the Generate tab, enter a password; leave the salt empty for random generation or enter hexadecimal salt',
+          'Choose N/r/p and output length (interactive default N=2^14, r=8, p=1, 32 bytes)',
+          'Click generate and copy the PHC string for storage; memory estimate and execution mode are shown',
+          'On the Verify tab, paste the PHC and enter a candidate password to see match or mismatch',
+        ],
+        useCases: [
+          'Explore how scrypt parameters affect security and latency in a purely local demo or utility',
+          'Generate PHC-compliant scrypt hashes to validate password-storage designs in prototypes',
+          'Cross-check backend scrypt outputs across implementations, with RFC vectors guaranteeing interoperability',
+        ],
+        privacyNote:
+          'Passwords, salts and all derivation happen locally in the browser (Web Worker) with no network requests. Serve the page over a trusted channel such as HTTPS and choose production parameter tiers based on your own risk assessment.',
+        faqs: [
+          {
+            question: 'What do N, r and p control?',
+            answer:
+              'N is the iteration count (a power of two greater than one) and drives memory/CPU cost; ROMix needs roughly 128·r·N bytes. r adjusts block size and memory-access patterns, while p controls parallelism under the constraint 128·r·p ≤ 2^30−1. Raising N is the most common strengthening lever.',
+          },
+          {
+            question: 'Why use a PHC string instead of a raw hash?',
+            answer:
+              'The Password Hashing Competition string format packs the algorithm id, parameters (ln=log2(N), r, p), salt and hash into one string, so verification needs no separately stored parameters. Its unpadded Base64 URL encoding is easy to store and transport, making it the dominant convention for password hashes.',
+          },
+          {
+            question: 'Why compare hashes in constant time?',
+            answer:
+              'A naive comparison returns at the first differing byte, letting an attacker infer the correct hash byte by byte from response timing—a timing side channel. Constant-time comparison always walks every byte and accumulates difference bits so runtime is independent of how closely the values match.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ipv4-multicast-mac-mapper',
+    name: 'IPv4 组播 MAC 映射计算器',
+    nameEn: 'IPv4 Multicast to Ethernet MAC Mapper',
+    description:
+      '基于 RFC 1112 的 IPv4 组播地址与以太网组播 MAC 互转工具：正向把 224.0.0.0/4 组播 IP 低 23 位映射到 01:00:5E:00:00:00 前缀，输出冒号/连字符/Cisco 三种 MAC 写法并识别组播范围；反向给出同一 MAC 对应的全部 32 个候选组播 IP，并对映射窗口边界做严格校验。',
+    descriptionEn:
+      'An RFC 1112 mapper between IPv4 multicast addresses and Ethernet multicast MACs. Forward mapping places the low 23 bits of a 224.0.0.0/4 address onto the 01:00:5E:00:00:00 prefix, emitting colon, dash and Cisco MAC notations with multicast-scope classification. Reverse mapping lists all 32 candidate multicast IPs sharing one MAC, with strict mapping-window boundary validation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ipv4-multicast-mac-mapper',
+    iconName: 'Globe',
+    tags: ['IPv4', '组播', 'MAC', 'RFC 1112', '以太网', '网络'],
+    tagsEn: ['IPv4', 'Multicast', 'MAC', 'RFC 1112', 'Ethernet', 'Network'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'IPv4 组播 MAC 映射计算器实现 RFC 1112 第 6.4 节规定的组播 IP 到二层组播 MAC 的映射：IANA 保留 OUI 01-00-5E，组播 IP 的低 23 位直接复制到 MAC 的低 23 位。由于 28 位组播组标识只承载了 23 位，高 9 位被丢弃，导致 32 个三层组播地址在二层共享同一 MAC，本工具同时提供正向映射与反向候选枚举。',
+        coreFeatures: [
+          '正向映射：组播 IP → MAC，输出冒号、连字符与 Cisco 点分三种写法',
+          '反向映射：组播 MAC → 32 个候选组播 IP，直观展示二层地址歧义',
+          'RFC 5771 范围识别：本地网络控制、SST、管理限定等段自动标注',
+          '严格输入校验：非组播 IP、越界 MAC（超出 01:00:5E:7F:FF:FF）均明确报错',
+          '支持 MAC 多写法解析（xx:xx:..、xx-xx-..、xxxx.xxxx.xxxx、裸 12 位 hex）',
+        ],
+        howToUse: [
+          '在「组播 IP → MAC」标签输入 224.0.0.0 – 239.255.255.255 内的地址，或点击预设一键填充',
+          '查看三种 MAC 写法与组播范围标签，点击复制按钮取用',
+          '切换到「MAC → 组播 IP」标签粘贴组播 MAC，查看全部 32 个候选三层地址',
+          '输入非法地址或非组播 MAC 时，界面给出具体错误原因',
+        ],
+        useCases: [
+          '配置交换机 IGMP Snooping、静态组播 MAC 表项时核对二层地址',
+          '抓包分析组播流量时，从目的 MAC 反查可能的三层组播组',
+          '网络教学中演示 32:1 的组播 IP 到 MAC 映射歧义及其影响',
+        ],
+        privacyNote:
+          '所有地址解析与位运算均在浏览器本地完成，不发起任何网络请求，也不记录输入内容。',
+        faqs: [
+          {
+            question: '为什么一个 MAC 会对应 32 个 IP？',
+            answer:
+              'IPv4 组播地址有 28 位组标识，而以太网组播 MAC 只保留低 23 位，高 9 位（5 位固定 1110 前缀外的 4 位加首字节低 5 位中的部分）在映射时丢失，2^(28−23)=32 个不同组播组因此共享同一 MAC，部署时需避免在同一二层域使用冲突组。',
+          },
+          {
+            question: '合法组播 MAC 的范围是什么？',
+            answer:
+              '固定前缀为 01:00:5E，第 4 字节最高位必须为 0，因此地址窗口为 01:00:5E:00:00:00 – 01:00:5E:7F:FF:FF，共 2^23 个 MAC；超出该窗口（如 01:00:5E:80:..）无法由 IPv4 组播映射产生。',
+          },
+          {
+            question: '224.0.0.0/24 有什么特殊之处？',
+            answer:
+              '该段为本地网络控制块，协议规定 TTL 恒为 1 且路由器不转发，常见地址包括 224.0.0.1 全主机、224.0.0.2 全路由器、224.0.0.5 OSPF 路由器等，它们映射到 01:00:5E:00:00:xx 段。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'This mapper implements the IPv4 multicast IP to Layer-2 multicast MAC mapping defined in RFC 1112 section 6.4: IANA reserves the OUI 01-00-5E and the low 23 bits of a multicast IP are copied into the low 23 bits of the MAC. Because only 23 of the 28 group-id bits survive, the top 9 bits are discarded and 32 Layer-3 groups share one Layer-2 address. The tool offers both forward mapping and reverse candidate enumeration.',
+        coreFeatures: [
+          'Forward mapping from multicast IP to MAC in colon, dash and Cisco dotted notations',
+          'Reverse mapping from a multicast MAC to all 32 candidate multicast IPs, exposing Layer-2 ambiguity',
+          'RFC 5771 scope classification: local network control, SST, administratively scoped and more',
+          'Strict validation with explicit errors for non-multicast IPs and MACs beyond 01:00:5E:7F:FF:FF',
+          'Accepts multiple MAC syntaxes: colon, dash, Cisco xxxx.xxxx.xxxx and bare 12-digit hex',
+        ],
+        howToUse: [
+          'On the IP → MAC tab, enter an address in 224.0.0.0 – 239.255.255.255 or use a preset',
+          'Review the three MAC notations and scope tag, then copy any value with one click',
+          'Switch to MAC → IP and paste a multicast MAC to list all 32 candidate Layer-3 addresses',
+          'Invalid inputs produce concrete error messages explaining why they are rejected',
+        ],
+        useCases: [
+          'Verifying Layer-2 addresses when configuring IGMP snooping or static multicast MAC entries',
+          'Reverse-looking-up possible Layer-3 groups from a destination MAC during packet analysis',
+          'Teaching the 32-to-1 multicast IP-to-MAC ambiguity and its operational consequences',
+        ],
+        privacyNote:
+          'All address parsing and bitwise math run locally in the browser with no network requests and no input logging.',
+        faqs: [
+          {
+            question: 'Why does one MAC map to 32 IPs?',
+            answer:
+              'An IPv4 multicast address carries 28 group-id bits while the Ethernet MAC keeps only the low 23; the top 9 bits are lost, so 2^(28−23)=32 distinct groups share a MAC. Avoid colliding groups on the same Layer-2 domain.',
+          },
+          {
+            question: 'What is the valid multicast MAC range?',
+            answer:
+              'The fixed prefix is 01:00:5E and the most significant bit of byte four must be zero, giving the window 01:00:5E:00:00:00 – 01:00:5E:7F:FF:FF (2^23 MACs). Addresses outside it, such as 01:00:5E:80:.., cannot originate from IPv4 multicast mapping.',
+          },
+          {
+            question: 'What is special about 224.0.0.0/24?',
+            answer:
+              'It is the local network control block: TTL is always 1 and routers must not forward it. Well-known members include 224.0.0.1 all hosts, 224.0.0.2 all routers and 224.0.0.5 OSPF routers, mapping into the 01:00:5E:00:00:xx range.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'bgp-as-path-converter',
+    name: 'BGP AS 路径表示法转换器',
+    nameEn: 'BGP AS Path Notation Converter',
+    description:
+      '基于 RFC 5396 / RFC 6793 的 BGP AS 路径工具：在 ASPLAIN 与 ASDOT 两种 ASN 写法间互转，解析 AS_SEQUENCE 有序段与 AS_SET 花括号集合，逐 ASN 标注 2/4 字节编码能力与 AS_TRANS（23456）保留值，并给出路径长度、去重与四字节需求统计。',
+    descriptionEn:
+      'A BGP AS path utility built on RFC 5396 / RFC 6793 that converts ASN notation between ASPLAIN and ASDOT, parses ordered AS_SEQUENCE segments and braced AS_SET groups, flags per-ASN 2/4-octet encoding capability and the reserved AS_TRANS (23456) value, and reports path length, uniqueness and 4-octet requirements.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/bgp-as-path-converter',
+    iconName: 'Shuffle',
+    tags: ['BGP', 'ASN', 'ASDOT', 'ASPLAIN', 'AS_PATH', '网络'],
+    tagsEn: ['BGP', 'ASN', 'ASDOT', 'ASPLAIN', 'AS Path', 'Network'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'BGP UPDATE 报文中的 AS_PATH 属性记录路由经过的自治系统，ASN 从 2 字节扩展到 4 字节后出现 ASPLAIN 与 ASDOT 两种文本表示。本工具按 RFC 5396 解析两种写法及 AS_SEQUENCE/AS_SET 段结构，完成规范化互转，并结合 RFC 6793 标注每个 ASN 的编码宽度与过渡保留值。',
+        coreFeatures: [
+          'ASPLAIN（65546）与 ASDOT（1.10）单 ASN 及整路径双向转换',
+          '识别花括号 { } 包裹的 AS_SET 无序集合，保持 AS_SEQUENCE 段顺序',
+          '逐 ASN 标注 2 字节可编码或需 4 字节能力，红色标记 AS_TRANS 65535',
+          '路径统计：总数、去重、段数、四字节需求数量',
+          '严格词法校验：括号嵌套、未闭合、非法记号均给出明确错误',
+        ],
+        howToUse: [
+          '在文本框粘贴或输入 AS_PATH，ASN 之间用空格分隔，集合用 { } 包裹',
+          '可混合 ASPLAIN 与 ASDOT 写法，工具自动统一解析',
+          '查看规范化的 ASPLAIN / ASDOT 输出并一键复制',
+          '通过统计卡与详情表确认 4 字节 ASN 与 AS_TRANS 使用情况',
+        ],
+        useCases: [
+          '排查多厂商设备 BGP 配置中 ASDOT/ASPLAIN 显示差异',
+          '分析路由反射器、联盟与聚合场景下的 AS_SET 路径',
+          '网络割接时核对 4 字节 ASN 与 AS_TRANS 过渡兼容性',
+        ],
+        privacyNote:
+          '所有解析与转换均在浏览器本地完成，不发起任何网络请求，也不记录输入的 AS_PATH 内容。',
+        faqs: [
+          {
+            question: 'ASPLAIN 和 ASDOT 的区别是什么？',
+            answer:
+              'ASPLAIN 把 32 位 ASN 视为一个完整十进制整数（如 65546）；ASDOT 用 high.low 两个 16 位数表示（65546 = 1.10），2 字节范围内的 ASN（0–65535）两种写法相同、不加点。两者数值完全等价，只是文本风格不同。',
+          },
+          {
+            question: 'AS_SEQUENCE 与 AS_SET 有何不同？',
+            answer:
+              'AS_SEQUENCE 是有序列表，按路由经过顺序记录 ASN，用于 AS_PATH 长度选路；AS_SET 用花括号表示聚合路由时经过的无序 AS 集合，成员顺序不参与选路，但仍用于环路检测。本工具保留两者的段结构。',
+          },
+          {
+            question: '65535（AS23456）为什么特殊？',
+            answer:
+              'RFC 6793 保留 65535 作为 AS_TRANS，在仅支持 2 字节 ASN 的旧设备与 4 字节 AS 网络互通时临时承载过渡信息，真实业务 AS 不应使用该编号，工具会以红色标签醒目提示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The AS_PATH attribute of a BGP UPDATE records the autonomous systems a route traverses. After ASNs expanded from two to four octets, two textual representations emerged: ASPLAIN and ASDOT. Following RFC 5396 this tool parses both notations plus AS_SEQUENCE/AS_SET segment structures, normalizes them bidirectionally, and applies RFC 6793 to flag encoding width and the transitional reserved value per ASN.',
+        coreFeatures: [
+          'Bidirectional conversion of single ASNs and full paths between ASPLAIN (65546) and ASDOT (1.10)',
+          'Recognizes braced { } AS_SET unordered groups while preserving AS_SEQUENCE ordering',
+          'Per-ASN tags for 2-octet support or 4-octet requirement, with red AS_TRANS 65535 marker',
+          'Path statistics: total count, unique count, segment counts, 4-octet demand',
+          'Strict lexical validation with explicit errors for nested braces, unclosed sets and bad tokens',
+        ],
+        howToUse: [
+          'Paste or type an AS_PATH in the text area; separate ASNs with spaces and wrap sets in { }',
+          'Mix ASPLAIN and ASDOT freely—the parser normalizes both',
+          'Review the canonical ASPLAIN / ASDOT outputs and copy either with one click',
+          'Use the stat cards and detail table to confirm 4-octet ASNs and AS_TRANS usage',
+        ],
+        useCases: [
+          'Reconciling ASDOT/ASPLAIN display differences across multi-vendor BGP configurations',
+          'Analyzing AS_SET paths in route reflection, confederation and aggregation scenarios',
+          'Verifying 4-octet ASN and AS_TRANS compatibility during network migration cutovers',
+        ],
+        privacyNote:
+          'All parsing and conversion run locally in the browser with no network requests and no logging of the AS_PATH input.',
+        faqs: [
+          {
+            question: 'What is the difference between ASPLAIN and ASDOT?',
+            answer:
+              'ASPLAIN treats the 32-bit ASN as one decimal integer (e.g. 65546); ASDOT expresses it as two 16-bit values high.low (65546 = 1.10). ASNs in the two-octet range (0–65535) look identical in both styles with no dot. The numeric values are fully equivalent; only the textual style differs.',
+          },
+          {
+            question: 'How do AS_SEQUENCE and AS_SET differ?',
+            answer:
+              'AS_SEQUENCE is an ordered list recording ASNs in traversal order and drives AS_PATH length-based route selection; AS_SET is a braced, unordered collection of ASes behind an aggregated route whose member order does not affect selection but still supports loop detection. The tool preserves both segment structures.',
+          },
+          {
+            question: 'Why is 65535 (AS23456) special?',
+            answer:
+              'RFC 6793 reserves 65535 as AS_TRANS, used temporarily when four-octet AS networks interwork with legacy two-octet-only devices. Real production ASes must not use this number, so the tool highlights it with a red tag.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'epc-qr-code-generator',
+    name: 'EPC QR Code SEPA 负载生成解析器',
+    nameEn: 'EPC QR Code SEPA Payload Generator & Parser',
+    description:
+      '依据 EPC069-12 规范生成与解析 SEPA 信用转账 QR 负载：按 12/13 行定序组装 BCD 文本，覆盖版本 001/002、字符集、INST 即时转账、BIC/IBAN、EUR 金额与两类汇款说明，内置字段长度、IBAN/BIC、金额格式与互斥规则校验，并支持负载文本反向解析回读。',
+    descriptionEn:
+      'Generate and parse SEPA Credit Transfer QR payloads per the EPC069-12 specification: assemble the ordered 12/13-line BCD text covering versions 001/002, character sets, INST instant payments, BIC/IBAN, EUR amounts and both remittance styles, with built-in length, IBAN/BIC, amount format and mutual-exclusion validation, plus reverse parsing back into structured fields.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/epc-qr-code-generator',
+    iconName: 'QrCode',
+    tags: ['EPC', 'SEPA', 'QR Code', 'IBAN', 'BIC', '支付'],
+    tagsEn: ['EPC', 'SEPA', 'QR Code', 'IBAN', 'BIC', 'Payment'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'EPC QR Code 是欧洲支付理事会（EPC）在 EPC069-12 中定义的 SEPA 信用转账二维码数据格式，付款人扫码即可预填收款信息。本工具实现其纯文本负载的生成与解析：负载以 BCD 服务标签开头，按固定顺序排列版本、字符集、识别码 SCT、BIC、收款人、IBAN、金额与汇款说明等字段，行分隔符为 LF。',
+        coreFeatures: [
+          '按规范生成版本 001（12 行）与 002（13 行，含即时转账标志）负载',
+          '完整字段校验：长度上限、IBAN/BIC 格式、EUR 金额、两类汇款说明互斥',
+          '结构化参考与非结构化汇款信息二选一校验，避免生成不合规负载',
+          '反向解析：粘贴负载逐行回读全部字段，兼容 LF 与 CRLF',
+          '只产出可交给任意二维码编码器的纯文本，不绑定图像库、不新增依赖',
+        ],
+        howToUse: [
+          '在「生成 EPC 负载」标签填写收款人名称、IBAN（必填）与 BIC、金额等字段',
+          '查看错误与警告提示，修正后复制生成的负载文本',
+          '将文本粘贴到任意 QR 编码器（字节模式、M 级纠错）即可得到 EPC 二维码',
+          '在「解析 EPC 负载」标签粘贴现有负载，逐字段回读并定位格式错误',
+        ],
+        useCases: [
+          '欧洲商户在发票或账单上印制 SEPA 转账二维码，减少手工录入错误',
+          '财务系统对接时离线校验 EPC 负载字符串的合规性',
+          '移动银行或支付应用开发中调试 SCT 二维码数据',
+        ],
+        privacyNote:
+          '所有收款信息只存在于浏览器本地，表单与负载均不发送到任何服务器，关闭页面即清除。',
+        faqs: [
+          {
+            question: '为什么工具不直接显示二维码图片？',
+            answer:
+              'EPC069-12 规范只约束负载文本，二维码图像编码有多种独立实现。本工具聚焦合规负载的生成与校验，输出标准文本后可交给任意 QR 库或在线编码器，避免引入额外依赖，也方便嵌入已有系统流水线。',
+          },
+          {
+            question: '版本 001 和 002 有什么区别？',
+            answer:
+              '版本 001 为 12 行结构且 BIC 必填；版本 002 增加第 4 行即时转账标志（INST 或空），允许 BIC 留空（由 IBAN 推导银行），是当前推荐版本。两者识别码均固定为 SCT。',
+          },
+          {
+            question: '结构化汇款参考和汇款信息为什么不能同时填？',
+            answer:
+              '规范规定第 11、12 行分别承载结构化参考（如 RF 开头的 Creditor Reference）与非结构化汇款文本，但二者互斥，同时出现会使收款方对账歧义，因此工具在生成与解析两侧都强制该校验。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EPC QR Code is the SEPA Credit Transfer QR data format defined by the European Payments Council in EPC069-12, letting payers prefill beneficiary data by scanning. This tool generates and parses its plain-text payload: it starts with the BCD service tag and lays out version, character set, the SCT identification, BIC, beneficiary, IBAN, amount and remittance fields in a fixed LF-separated order.',
+        coreFeatures: [
+          'Generates version 001 (12 lines) and 002 (13 lines with instant flag) payloads',
+          'Full field validation: length limits, IBAN/BIC format, EUR amount and remittance mutual exclusion',
+          'Enforces either structured reference or unstructured text to prevent non-compliant payloads',
+          'Reverse parsing pastes a payload back into every field, accepting both LF and CRLF',
+          'Emits plain text usable by any QR encoder without bundling an image library or new dependency',
+        ],
+        howToUse: [
+          'On the generate tab, fill beneficiary name and IBAN (required) plus BIC, amount and other fields',
+          'Review errors and warnings, then copy the resulting payload text once valid',
+          'Feed the text into any QR encoder (byte mode, level-M error correction) to obtain the EPC image',
+          'On the parse tab, paste an existing payload to read back fields and locate formatting errors',
+        ],
+        useCases: [
+          'Printing SEPA transfer QR codes on European invoices to cut manual entry errors',
+          'Offline validation of EPC payload strings when integrating finance systems',
+          'Debugging SCT QR data while building mobile banking or payment apps',
+        ],
+        privacyNote:
+          'All beneficiary data stays in the local browser; neither forms nor payloads are sent to any server and everything is cleared when the page closes.',
+        faqs: [
+          {
+            question: 'Why does the tool not render a QR image directly?',
+            answer:
+              'EPC069-12 governs only the payload text, while QR image encoding has many independent implementations. The tool focuses on compliant payload generation and validation; the standard text can then feed any QR library or online encoder, avoiding extra dependencies and fitting existing pipelines.',
+          },
+          {
+            question: 'What differs between versions 001 and 002?',
+            answer:
+              'Version 001 is a 12-line structure with a mandatory BIC; version 002 adds a fourth line for the instant flag (INST or empty) and allows the BIC to be omitted because the bank can be derived from the IBAN. Version 002 is currently recommended, and both keep the fixed SCT identification code.',
+          },
+          {
+            question: 'Why cannot structured reference and remittance text both be filled?',
+            answer:
+              'The spec places a structured reference (such as an RF-prefixed Creditor Reference) and unstructured remittance text on lines 11 and 12 respectively, but they are mutually exclusive: populating both creates reconciliation ambiguity for the creditor, so the tool enforces this rule on both generation and parsing.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
