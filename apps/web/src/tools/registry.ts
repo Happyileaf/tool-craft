@@ -44279,6 +44279,96 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'vlan-tag-codec',
+    name: '802.1Q VLAN 标签编解码器',
+    nameEn: '802.1Q VLAN Tag Codec (with QinQ)',
+    description:
+      '在浏览器本地对 802.1Q VLAN 标签做字段级编解码：由 TPID、PCP、DEI、VID 构建 4 字节大端标签（如 81 00 A0 64）并反向解析，支持 0x88A8 外层 + 0x8100 内层的 QinQ 双标签拼装，以及在以太网帧 hex 中定位单/双层标签、给出偏移与标签后 EtherType，附带 802.1p PCP 等级语义。',
+    descriptionEn:
+      'Encode and decode 802.1Q VLAN tags field-by-field in the browser: build a 4-byte big-endian tag from TPID, PCP, DEI and VID (e.g. 81 00 A0 64) and parse it back, assemble QinQ double tags with an outer 0x88A8 S-TAG and inner 0x8100 C-TAG, and locate single/double tags inside an Ethernet frame hex with offsets and the post-tag EtherType, plus 802.1p PCP semantics.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlan-tag-codec',
+    iconName: 'Layers',
+    tags: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', '二层网络'],
+    tagsEn: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', 'Layer 2'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '81 00 a0 64',
+    doc: {
+      zh: {
+        whatIsIt:
+          '802.1Q VLAN 标签编解码器是一款浏览器本地的二层网络工具。它把 VLAN 标签的字段（TPID、PCP、DEI、VID）与 4 字节大端 hex 双向对照，支持运营商 QinQ 双层标签的拼装与解析，并能直接在以太网帧十六进制转储中扫描定位标签、计算偏移与标签后 EtherType，适用于交换机排障与协议教学。',
+        coreFeatures: [
+          '单层构建：TPID 可选 0x8100/0x88A8/0x9100，输入 PCP/DEI/VID 输出 4 字节标签与 TCI 位域',
+          '反向解析：粘贴标签 hex 拆出 TPID、PCP、DEI、VID，并标注 802.1p 服务等级名称',
+          'QinQ 双层：外层 S-TAG（0x88A8）+ 内层 C-TAG（0x8100）拼装 8 字节并解析回两层',
+          '帧内定位：扫描源 MAC 后的 TPID，识别单/双层标签，给出起始偏移与标签后 EtherType',
+          '保留 VID（0/4095）、PCP 越界、DEI 非法、奇数位或非 hex、截断帧均给出明确中文错误',
+        ],
+        howToUse: [
+          '“单层构建”中选择 TPID 并填写 PCP、DEI、VID，即时得到 4 字节标签 hex',
+          '“单层解析”中粘贴 4 字节标签 hex（自动归一 0x、空格、冒号），查看字段分解',
+          '“QinQ 双层”中填写外层与内层字段，得到 8 字节标签及往返解析结果',
+          '“帧内定位”中粘贴以太网帧 hex，查看标签偏移、层数与标签后 EtherType',
+        ],
+        useCases: [
+          '交换机端口 VLAN 配置与抓包结果对照核对',
+          '运营商 QinQ / 802.1ad 双标签场景的手工构造与排障',
+          '网络教学中演示 TCI 内 PCP/DEI/VID 的位级布局',
+        ],
+        privacyNote: '所有编解码仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'TCI 的 16 位是如何组成的？',
+            answer:
+              'TCI 高 3 位为 PCP（优先级），第 4 位为 DEI（丢弃资格），低 12 位为 VID。即 TCI = PCP≪13 | DEI≪12 | VID。例如 PCP=5、DEI=0、VID=100 时 TCI = 5×8192 + 100 = 0xA064，配合 TPID 0x8100 得到标签 81 00 A0 64。',
+          },
+          {
+            question: '为什么 VID 不能填 0 或 4095？',
+            answer:
+              '12 位 VID 共 4096 个取值，其中 0 保留为 null VID（不标识具体用户 VLAN），4095（0xFFF）保留为通配/全 VLAN，普通业务 VLAN 只能使用 1–4094。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The 802.1Q VLAN tag codec is a browser-local Layer-2 networking tool. It maps VLAN tag fields (TPID, PCP, DEI, VID) to and from 4-byte big-endian hex, assembles and parses carrier QinQ double tags, and scans Ethernet frame hex dumps to locate tags with offsets and the post-tag EtherType — useful for switch troubleshooting and protocol teaching.',
+        coreFeatures: [
+          'Single-tag build: pick TPID 0x8100/0x88A8/0x9100 and enter PCP/DEI/VID to get a 4-byte tag and its TCI bitfield',
+          'Reverse parse: paste tag hex to extract TPID, PCP, DEI and VID with the 802.1p class name',
+          'QinQ double tags: outer S-TAG (0x88A8) plus inner C-TAG (0x8100) assembled into 8 bytes and parsed back',
+          'Frame location: scan the TPID after the source MAC to detect one/two tag layers with offsets and post-tag EtherType',
+          'Clear Chinese errors for reserved VID (0/4095), out-of-range PCP, invalid DEI, odd/non-hex input and truncated frames',
+        ],
+        howToUse: [
+          'In "single build" choose TPID and enter PCP, DEI and VID to obtain the 4-byte tag hex instantly',
+          'In "single decode" paste a 4-byte tag hex (0x, spaces and colons normalized) to see the field breakdown',
+          'In "QinQ" fill the outer and inner fields to get the 8-byte tag and round-trip parse',
+          'In "frame locate" paste an Ethernet frame hex to see tag offset, layer count and the post-tag EtherType',
+        ],
+        useCases: [
+          'Cross-checking switch-port VLAN configuration against packet captures',
+          'Manual construction and troubleshooting of carrier QinQ / 802.1ad double tagging',
+          'Teaching the bit-level layout of PCP/DEI/VID inside the TCI',
+        ],
+        privacyNote: 'All encoding and decoding run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'How are the 16 TCI bits composed?',
+            answer:
+              'The top 3 bits are PCP (priority), the next bit is DEI (drop eligible), and the low 12 bits are VID: TCI = PCP<<13 | DEI<<12 | VID. With PCP=5, DEI=0, VID=100, TCI = 5×8192 + 100 = 0xA064, so with TPID 0x8100 the tag is 81 00 A0 64.',
+          },
+          {
+            question: 'Why can VID not be 0 or 4095?',
+            answer:
+              'Of the 4096 values of the 12-bit VID, 0 is reserved as the null VID (no concrete user VLAN) and 4095 (0xFFF) is reserved as the wildcard/all-VLANs value, so ordinary service VLANs may only use 1–4094.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
