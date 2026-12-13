@@ -44191,6 +44191,94 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'bgp-as-path-converter',
+    name: 'BGP AS 路径表示法转换器',
+    nameEn: 'BGP AS Path & ASN Notation Converter',
+    description:
+      '在 BGP 自治系统号的 ASPLAIN（纯十进制）与 ASDOT/ASDOT+（高 16 位.低 16 位）表示之间按 RFC 5396/6793 双向互转（asplain = 高字×65536 + 低字），并解析含 AS_SEQUENCE 与花括号 AS_SET 的 AS_PATH 文本，逐跳给出双写法、2/4 字节宽度与保留/AS_TRANS/文档私用区间标注。',
+    descriptionEn:
+      'Convert BGP autonomous system numbers between ASPLAIN (plain decimal) and ASDOT/ASDOT+ (high-16.low-16) notation per RFC 5396/6793 (asplain = high×65536 + low), and parse an AS_PATH string containing AS_SEQUENCE and braced AS_SET segments, showing per-hop dual notation, 2/4-byte width and reserved/AS_TRANS/documentation-private range tags.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/bgp-as-path-converter',
+    iconName: 'GitBranch',
+    tags: ['BGP', 'ASN', 'AS_PATH', 'ASDOT', 'ASPLAIN', '路由'],
+    tagsEn: ['BGP', 'ASN', 'AS_PATH', 'ASDOT', 'ASPLAIN', 'Routing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '123.4567',
+    doc: {
+      zh: {
+        whatIsIt:
+          'BGP AS 路径表示法转换器是一款浏览器本地的网络路由工具。它在 AS 号的 ASPLAIN 与 ASDOT/ASDOT+ 文本表示之间做严格双向互转，并解析路由表里的 AS_PATH 属性（有序 AS_SEQUENCE 与花括号无序 AS_SET），逐跳标注 2/4 字节宽度以及保留、AS_TRANS、文档/私用等区间，帮助工程师核对 BGP 配置与排障。',
+        coreFeatures: [
+          '单 ASN 互转：ASPLAIN ↔ ASDOT/ASDOT+，公式 asplain = 高字×65536 + 低字，双向闭环',
+          'AS_PATH 解析：识别 AS_SEQUENCE 与 { } 包裹的 AS_SET，规范化空白并逐跳输出',
+          '逐跳标注：每个 ASN 的双写法、2/4 字节宽度与段类型（sequence/set）',
+          '区间校验：标注 AS 0、4294967295 保留，23456 AS_TRANS，RFC 5398/6996 文档私用区间',
+          '越界 ASN、高低字 >65535、括号不匹配、空集合等给出明确中文错误',
+        ],
+        howToUse: [
+          '选择“单 ASN 表示互转”，输入十进制或点分 ASN，即时查看三种写法与区间分类',
+          '选择“AS_PATH 解析”，粘贴路由表 as-path 行，查看逐跳表格与规范化文本',
+          '表格中可复制单个 ASPLAIN 或整段规范化 AS_PATH，错误输入会以 Alert 提示',
+        ],
+        useCases: [
+          '在不同厂商路由器的 ASDOT / ASPLAIN 配置风格之间换算 ASN',
+          '核对 4 字节 ASN 过渡场景下的 AS_TRANS（23456）与私用/文档 ASN',
+          '解析抓包或路由表里的 AS_PATH，判断路由经过的自治系统与方向',
+        ],
+        privacyNote: '所有解析与换算仅在浏览器本地进行，不涉及网络请求或数据上传。',
+        faqs: [
+          {
+            question: 'ASDOT 和 ASDOT+ 有什么区别？',
+            answer:
+              'ASDOT+ 对所有 ASN 都用“高字.低字”形式（如 65526 写成 0.65526）；ASDOT 则对小于 65536 的 ASN 直接用十进制（65526 仍写 65526），仅对 ≥65536 的 ASN 用点分形式（65546 写 1.10）。两者数值换算公式相同：asplain = 高字×65536 + 低字。',
+          },
+          {
+            question: 'AS_PATH 里花括号 {} 代表什么？',
+            answer:
+              '花括号包裹的是 AS_SET，表示路由聚合时一组无序的 ASN，不反映经过顺序；花括号外的普通 ASN 属于 AS_SEQUENCE，按从邻居到本地的顺序排列。阅读时最左侧是起源方向最远的 AS，最右侧是直接相邻 AS。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The BGP AS path converter is a browser-local routing tool. It converts strictly and round-trip between ASPLAIN and ASDOT/ASDOT+ AS number notation and parses AS_PATH attributes from routing tables (ordered AS_SEQUENCE and braced unordered AS_SET), tagging each hop with 2/4-byte width and reserved, AS_TRANS or documentation/private ranges to verify BGP configurations and troubleshoot.',
+        coreFeatures: [
+          'Single-ASN conversion: ASPLAIN ↔ ASDOT/ASDOT+ via asplain = high×65536 + low, exact round trips',
+          'AS_PATH parsing: recognizes AS_SEQUENCE and braced AS_SET, normalizes whitespace and expands hop by hop',
+          'Per-hop annotations: dual notation, 2/4-byte width and segment type (sequence/set)',
+          'Range validation: flags reserved AS 0 and 4294967295, AS_TRANS 23456, and RFC 5398/6996 documentation/private ranges',
+          'Clear Chinese errors for out-of-range ASNs, fields >65535, mismatched braces and empty sets',
+        ],
+        howToUse: [
+          'Pick "single ASN" mode, enter a decimal or dotted ASN to see all three notations and range classification',
+          'Pick "AS_PATH" mode, paste a routing-table as-path line to see the per-hop table and canonical text',
+          'Copy an individual ASPLAIN value or the whole canonical AS_PATH; invalid input raises an Alert',
+        ],
+        useCases: [
+          'Translating ASNs between vendor ASDOT and ASPLAIN configuration styles',
+          'Checking AS_TRANS (23456) and private/documentation ASNs in 4-byte ASN transition scenarios',
+          'Parsing AS_PATH from packet captures or routing tables to trace autonomous systems and direction',
+        ],
+        privacyNote: 'All parsing and conversion run locally in the browser with no network requests or uploads.',
+        faqs: [
+          {
+            question: 'What is the difference between ASDOT and ASDOT+?',
+            answer:
+              'ASDOT+ always uses the high.low form (e.g. 65526 becomes 0.65526); ASDOT uses plain decimal for ASNs below 65536 (65526 stays 65526) and dotted form only for ASNs ≥65536 (65546 becomes 1.10). Both share the same formula: asplain = high×65536 + low.',
+          },
+          {
+            question: 'What do the braces {} mean in an AS_PATH?',
+            answer:
+              'Braces denote an AS_SET: an unordered group of ASNs from route aggregation that does not reflect traversal order. Plain ASNs outside braces belong to the AS_SEQUENCE, ordered from the neighbor toward the local router; the leftmost AS is farthest toward the origin and the rightmost is the directly adjacent AS.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

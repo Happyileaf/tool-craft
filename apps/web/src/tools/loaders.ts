@@ -462,4 +462,5 @@ export const toolLoaders: Record<
   'ph-buffer-calculator': () => import('./ph-buffer-calculator'),
   'rf-power-unit-converter': () => import('./rf-power-unit-converter'),
   'multicast-ip-mac-mapper': () => import('./multicast-ip-mac-mapper'),
+  'bgp-as-path-converter': () => import('./bgp-as-path-converter'),
 };
