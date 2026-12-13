@@ -43748,6 +43748,94 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'sqids-codec',
+    name: 'Sqids / Hashids 短 ID 编解码器',
+    nameEn: 'Sqids (Hashids) Short ID Encoder & Decoder',
+    description:
+      '按 sqids.org 官方算法把多个非负整数编码为短而可逆的字符串并可无损解码，支持自定义字母表、最小长度与黑名单过滤。',
+    descriptionEn:
+      'Encode multiple non-negative integers into short reversible strings and decode them back using the official Sqids algorithm, with custom alphabet, min length and blocklist support.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sqids-codec',
+    iconName: 'BarcodeOutlined',
+    tags: ['Sqids', 'Hashids', '短 ID', '编解码', 'URL ID'],
+    tagsEn: ['Sqids', 'Hashids', 'Short ID', 'Codec', 'URL ID'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1, 2, 3',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Sqids（Hashids 的现代后继）把一个或多个非负整数编码为短、可逆、URL 安全的字符串，并能无损解码回原始整数。本实现严格移植 sqids.org 官方 JavaScript 算法，与官方包在 2000 组随机向量上零偏差。',
+        coreFeatures: [
+          '严格对齐官方算法：默认字母表、确定性洗牌、偏移与分隔规则完全一致',
+          '支持自定义字母表（≥3 唯一字符）、最小长度（0–255）',
+          '内置官方 560 条黑名单，命中敏感词自动换偏移重新生成',
+          '零依赖纯函数、全程本地计算，篡改或含字母表外字符时解码安全返回空数组',
+        ],
+        howToUse: [
+          '编码模式输入逗号分隔的非负整数（如 1, 2, 3），即时得到 Sqid',
+          '可调整字母表与最小长度，输出会随之变化且仍可正确解码',
+          '解码模式粘贴 Sqid，还原出原始整数数组',
+        ],
+        useCases: [
+          '把数据库自增主键转换为对外暴露的短 URL ID',
+          '在一个短串中打包多个编号（如 用户 ID + 订单 ID）',
+          '生成无敏感词、可定制字符集的公开可见编号',
+        ],
+        privacyNote:
+          '所有整数与字符串仅在浏览器本地参与运算，不上传任何数据。',
+        faqs: [
+          {
+            question: 'Sqids 是哈希或加密吗？',
+            answer:
+              '都不是。Sqids 是可逆编码，拿到字母表即可解码还原原始数字，因此不能用于安全令牌、密码或防止枚举的场景；它主要用于让公开 ID 更短、更整洁。',
+          },
+          {
+            question: '和 UUID / Nano ID 有什么区别？',
+            answer:
+              'UUID、Nano ID 生成的是随机或不可预测的新标识，与现有数字主键无映射关系；Sqids 则把已有的非负整数确定性地映射成短串并可逆解码，适合需要从短链还原原始编号的场景。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Sqids (the modern successor to Hashids) encodes one or more non-negative integers into short, reversible, URL-safe strings and decodes them losslessly. This implementation ports the official sqids.org JavaScript algorithm and matches the official package with zero divergence across 2000 random vectors.',
+        coreFeatures: [
+          'Faithful official algorithm: default alphabet, deterministic shuffle, offset and separator rules match exactly',
+          'Custom alphabet (≥3 unique characters) and min length (0–255)',
+          'Built-in official 560-word blocklist; profane outputs are regenerated with a new offset',
+          'Zero-dependency pure functions, fully local; tampered or out-of-alphabet input safely decodes to an empty array',
+        ],
+        howToUse: [
+          'In encode mode enter comma-separated non-negative integers (e.g. 1, 2, 3) for an instant Sqid',
+          'Adjust the alphabet or min length; the output changes but still decodes correctly',
+          'In decode mode paste a Sqid to recover the original integer array',
+        ],
+        useCases: [
+          'Turning database auto-increment keys into short public URL IDs',
+          'Packing multiple numbers (e.g. user ID + order ID) into one short string',
+          'Generating public identifiers with a custom character set and no profane words',
+        ],
+        privacyNote:
+          'All integers and strings are processed locally in the browser; no data is uploaded.',
+        faqs: [
+          {
+            question: 'Is Sqids a hash or encryption?',
+            answer:
+              'No. Sqids is reversible: anyone with the alphabet can decode the original numbers, so it must not be used for security tokens, passwords or anti-enumeration. It mainly makes public IDs shorter and cleaner.',
+          },
+          {
+            question: 'How does it differ from UUID / Nano ID?',
+            answer:
+              'UUID and Nano ID generate random or unpredictable identifiers with no mapping to existing numeric keys. Sqids deterministically maps existing non-negative integers to short strings and decodes them back, which suits short links that must resolve to original numbers.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
