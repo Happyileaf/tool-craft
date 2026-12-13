@@ -44015,6 +44015,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'rf-power-converter',
+    name: '射频功率单位换算器',
+    nameEn: 'RF Power Unit Converter',
+    description:
+      '在 dBm / dBW / mW / W 四种绝对功率量纲之间本地互转（0 dBm = 1 mW、30 dBm = 1 W = 0 dBW），并支持以 dB 表示的增益 / 衰减级联加减与逐级明细表，对数 / 线性量纲输入边界均有校验，纯浏览器计算零依赖。',
+    descriptionEn:
+      'Convert locally between dBm, dBW, mW and W absolute power units (0 dBm = 1 mW, 30 dBm = 1 W = 0 dBW), with dB gain/loss cascade arithmetic and a per-stage breakdown table. Logarithmic/linear input boundaries are validated; everything runs in the browser with no dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/rf-power-converter',
+    iconName: 'Zap',
+    tags: ['dBm', 'dBW', '射频功率', '功率换算', '增益衰减', '级联'],
+    tagsEn: ['dBm', 'dBW', 'RF Power', 'Power Conversion', 'Gain Loss', 'Cascade'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '20',
+    doc: {
+      zh: {
+        whatIsIt:
+          '射频功率单位换算器把发射功率在 dBm、dBW（对数相对量纲）与 mW、W（线性绝对量纲）之间按 10·log₁₀ 关系精确互转，并提供射频链路里最常见的增益 / 衰减级联计算：每一级 dB 值直接代数相加，逐级展示累计 dBm 与对应线性毫瓦。全部运算在浏览器本地完成。',
+        coreFeatures: [
+          'dBm / dBW / mW / W 四量纲一次输入同时给出全部结果，锚点 0 dBm = 1 mW、30 dBm = 1 W = 0 dBW',
+          '对数单位接受任意有限正负值，线性单位严格要求大于 0 并给出可读报错',
+          '增益 / 衰减级联：输入起始 dBm 与各级 dB（正增益、负衰减），输出末级功率与净增益',
+          '逐级明细表展示每一级后的累计 dBm 与线性 mW，便于核对链路预算',
+          '内置 Wi-Fi、蓝牙、1 W 发射等常见功率预设与级联场景，一键填充',
+        ],
+        howToUse: [
+          '在「输入功率」框填入数值并选择当前单位，下方表格立即显示四种单位的换算结果',
+          '点击结果行的复制按钮可复制对应数值；可使用顶部预设快速载入典型功率',
+          '在「增益 / 衰减级联」卡片填入起始功率（dBm）与逗号分隔的各级 dB，如 10, -3',
+          '查看逐级明细表与末级输出、净增益，验证整链路预算',
+        ],
+        useCases: [
+          '射频 / 硬件工程师做链路预算，快速在 dBm 与毫瓦、瓦之间换算',
+          '核对放大器增益、馈线与滤波器衰减级联后的实际发射功率',
+          '阅读数据手册或仪表读数时统一不同功率量纲',
+        ],
+        privacyNote:
+          '所有功率换算与级联计算均在浏览器本地完成，不发起任何网络请求，输入数值不会被保存或上传。',
+        faqs: [
+          {
+            question: 'dBm 和 mW 是什么关系？',
+            answer:
+              'dBm 是以 1 mW 为参考的对数功率：dBm = 10·log₁₀(P / 1 mW)，反算 mW = 10^(dBm/10)。因此 0 dBm 恰好等于 1 mW，每增加 10 dB 线性功率扩大 10 倍，增加 3 dB 约扩大为 2 倍（1.9953）。',
+          },
+          {
+            question: '为什么 mW / W 输入不能填 0 或负数，而 dBm 可以是负数？',
+            answer:
+              'mW、W 是线性物理功率，真实功率恒为正，0 或负值没有物理意义；dBm、dBW 是对数量纲，负值只表示功率低于参考值（如 −10 dBm = 0.1 mW），仍是正的线性功率，因此允许为负。',
+          },
+          {
+            question: '级联时为什么 dB 可以直接相加？',
+            answer:
+              '增益与衰减用对数 dB 表示时，多级链路的总增益等于各级 dB 的代数和（对应线性功率的连乘 / 连除）。所以起始 dBm 加上每一级的 dB（增益为正、衰减为负）即得末级 dBm，工具会同时回算对应的线性毫瓦。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The RF Power Unit Converter translates transmit power among dBm and dBW (logarithmic relative units) and mW and W (linear absolute units) using the 10·log₁₀ relationship, and adds the gain/loss cascade calculation common in RF links: each stage in dB is summed algebraically, showing cumulative dBm and the equivalent linear milliwatts per stage. All math runs locally in the browser.',
+        coreFeatures: [
+          'One input yields all four units at once, anchored on 0 dBm = 1 mW and 30 dBm = 1 W = 0 dBW',
+          'Logarithmic units accept any finite signed value; linear units strictly require a positive number with readable errors',
+          'Gain/loss cascade: enter a starting dBm plus per-stage dB (positive gain, negative loss) to get final power and net gain',
+          'A per-stage table shows cumulative dBm and linear mW after every stage for link-budget checks',
+          'Built-in presets for Wi-Fi, Bluetooth, 1 W transmit power and common cascade scenarios',
+        ],
+        howToUse: [
+          'Enter a value in the input box and choose its unit; the table below instantly shows all four converted units',
+          'Use the copy button on each row, or load typical power values from the top presets',
+          'In the cascade card, enter the starting power (dBm) and comma-separated stage dB values such as 10, -3',
+          'Review the per-stage table, final output and net gain to validate the whole link budget',
+        ],
+        useCases: [
+          'RF/hardware engineers building link budgets and switching quickly between dBm, milliwatts and watts',
+          'Verifying the actual transmit power after amplifier gain, feeder and filter loss cascades',
+          'Normalizing different power units when reading datasheets or instrument displays',
+        ],
+        privacyNote:
+          'All conversion and cascade math runs locally in the browser; no network requests are made and entered values are never stored or uploaded.',
+        faqs: [
+          {
+            question: 'How are dBm and mW related?',
+            answer:
+              'dBm is logarithmic power referenced to 1 mW: dBm = 10·log₁₀(P / 1 mW), so mW = 10^(dBm/10). Hence 0 dBm equals exactly 1 mW, every +10 dB multiplies linear power by 10, and +3 dB roughly doubles it (1.9953).',
+          },
+          {
+            question: 'Why can mW/W not be zero or negative while dBm can be negative?',
+            answer:
+              'mW and W are linear physical power, which is always positive, so zero or negative values are physically meaningless. dBm and dBW are logarithmic units; a negative value only means power below the reference (e.g. −10 dBm = 0.1 mW), which is still a positive linear power, so negatives are allowed.',
+          },
+          {
+            question: 'Why can dB stages simply be added in a cascade?',
+            answer:
+              'When gain and loss are expressed in logarithmic dB, the total gain of a multi-stage link equals the algebraic sum of the per-stage dB values (equivalent to multiplying/dividing linear power). Adding each stage (positive gain, negative loss) to the starting dBm gives the final dBm, and the tool recomputes the equivalent linear milliwatts.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
