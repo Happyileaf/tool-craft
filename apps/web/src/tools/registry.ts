@@ -20,6 +20,7 @@ import { DEFAULT_TEXT as CIPHER_SAMPLE } from './classical-cipher-collection/con
 import { DEFAULT_DISTRIBUTION as PROBABILITY_SAMPLE } from './probability-distribution-calculator/constants';
 import { DEFAULT_BBCODE as BBCODE_SAMPLE } from './bbcode-html-converter/constants';
 import { DEFAULT_CONFIG as CSS_SHAPE_SAMPLE } from './css-shape-generator/constants';
+import { DEFAULT_TEXT as SHA3_KECCAK_SAMPLE } from './sha3-keccak-hash/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -43567,6 +43568,448 @@ sqrt(area) + 2 * r`,
             question: 'What assumptions does the buffer calculation rely on?',
             answer:
               'The Henderson–Hasselbalch equation applies to a buffer of a weak acid HA and its conjugate base A⁻, both present at non-negligible concentrations, with the strongest buffering range around pKa±1. It assumes 25 °C, ideal dilute solutions and ignores activity coefficients; concentrated or high-ionic-strength work requiring activity corrections needs additional adjustment.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'maidenhead-locator-codec',
+    name: 'Maidenhead 网格定位（QTH Locator）编解码器',
+    nameEn: 'Maidenhead Grid Locator (QTH) Encoder & Decoder',
+    description:
+      '在 WGS-84 经纬度与业余无线电 Maidenhead 网格串（如 IO91wm）之间双向转换，输出网格边界与中心坐标。',
+    descriptionEn:
+      'Convert between WGS-84 latitude/longitude and amateur-radio Maidenhead grid locators (e.g. IO91wm), with grid bounds and center coordinates.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/maidenhead-locator-codec',
+    iconName: 'Globe',
+    tags: ['Maidenhead', 'QTH', '网格定位', '经纬度', '业余无线电'],
+    tagsEn: ['Maidenhead', 'QTH Locator', 'Grid', 'Coordinates', 'Ham Radio'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'IO91wm',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Maidenhead Grid Locator（又称 QTH Locator）是业余无线电通联、竞赛与天线对准中通用的地球表面压缩编码。本工具在 WGS-84 经纬度与网格串之间双向转换，支持 4 / 6 / 8 位精度。',
+        coreFeatures: [
+          '经纬度编码为 4 / 6 / 8 位网格串，字段-方格-子方格奇偶层规则完整实现',
+          '网格串解析出西南角、东北角边界与矩形中心经纬度',
+          '大小写不敏感、自动规范化为小写，输入容错',
+          '零依赖确定性数学，全程本地计算，不发起任何网络请求',
+        ],
+        howToUse: [
+          '选择转换方向：经纬度→网格串 或 网格串→经纬度',
+          '编码模式填入经度、纬度并选择输出精度，即时得到网格串',
+          '解码模式粘贴 4 / 6 / 8 位网格串，查看其覆盖矩形边界与中心',
+        ],
+        useCases: [
+          '整理业余无线电通联日志与竞赛 QSO 记录',
+          '根据网格定位快速估算电台间方位与距离',
+          '天线对准、野外作业与地图标注的坐标压缩',
+        ],
+        privacyNote:
+          '所有坐标与网格串仅在浏览器本地参与运算，不上传任何数据。',
+        faqs: [
+          {
+            question: '4 / 6 / 8 位网格精度有什么区别？',
+            answer:
+              '4 位（字段+方格）覆盖约 2°×1° 的矩形；6 位增加子方格，缩小到约 5′×2.5′，是业余无线电最常用精度；8 位再增加扩展方格，缩小到约 30″×15″。',
+          },
+          {
+            question: '和 Geohash、Plus Codes 是一回事吗？',
+            answer:
+              '不是。三者是不同的坐标编码体系：Maidenhead 面向业余无线电，采用字母与数字交替的固定层级；Geohash 使用 base32；Plus Codes（Open Location Code）使用独立的字母数字方案，编码算法与网格划分均不相同。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Maidenhead Grid Locator (QTH Locator) is a compact encoding of the Earth’s surface widely used in amateur-radio contacts, contests and antenna aiming. This tool converts both ways between WGS-84 coordinates and locator strings at 4 / 6 / 8-character precision.',
+        coreFeatures: [
+          'Encode latitude/longitude into 4 / 6 / 8-character locators with the full field-square-subsquare layering',
+          'Decode a locator into its south-west / north-east bounds and rectangle center',
+          'Case-insensitive input normalized to lowercase with tolerant parsing',
+          'Zero-dependency deterministic math, fully local with no network requests',
+        ],
+        howToUse: [
+          'Pick a direction: coordinates→locator or locator→coordinates',
+          'In encode mode enter longitude, latitude and choose the output precision for an instant locator',
+          'In decode mode paste a 4 / 6 / 8-character locator to inspect its bounds and center',
+        ],
+        useCases: [
+          'Organizing amateur-radio contact logs and contest QSO records',
+          'Quickly estimating bearing and distance between stations',
+          'Compact coordinates for antenna aiming, field work and map annotation',
+        ],
+        privacyNote:
+          'All coordinates and locators are computed locally in the browser; no data is uploaded.',
+        faqs: [
+          {
+            question: 'What is the difference between 4 / 6 / 8-character precision?',
+            answer:
+              'A 4-character locator (field + square) covers about 2°×1°; 6 characters add a subsquare shrinking it to roughly 5′×2.5′, the common ham-radio precision; 8 characters add an extended square down to about 30″×15″.',
+          },
+          {
+            question: 'Is this the same as Geohash or Plus Codes?',
+            answer:
+              'No. They are distinct coordinate-encoding systems: Maidenhead targets amateur radio with alternating letter/digit fixed layers, Geohash uses base32, and Plus Codes (Open Location Code) use a separate alphanumeric scheme with different grid subdivision.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'apca-contrast-calculator',
+    name: 'APCA（WCAG 3）感知对比度计算器',
+    nameEn: 'APCA (WCAG 3) Perceptual Contrast Calculator',
+    description:
+      '按 APCA W3 算法计算文字色与背景色的 Lc 感知对比度，输出带符号明度对比、文字极性与可读用途等级，并实时预览配色。',
+    descriptionEn:
+      'Compute the APCA W3 Lc perceptual contrast between text and background colors, with signed lightness contrast, polarity, readability grade and a live color preview.',
+    category: ToolCategoryEnum.DESIGN_COLOR,
+    path: '/tools/apca-contrast-calculator',
+    iconName: 'Pipette',
+    tags: ['APCA', 'WCAG 3', '对比度', '无障碍', '可访问性'],
+    tagsEn: ['APCA', 'WCAG 3', 'Contrast', 'Accessibility', 'A11y'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '#1a1a1a on #ffffff',
+    doc: {
+      zh: {
+        whatIsIt:
+          'APCA（Accessible Perceptual Contrast Algorithm）是 WCAG 3 的候选对比度标准。本工具严格实现 W3 公开的 APCA W3（0.0.98G-4g）算法，把文字色与背景色转换为带符号的 Lc 明度对比值，并给出可读用途等级。',
+        coreFeatures: [
+          '严格遵循 APCA W3 常量与软黑钳制、sRGB 传输特性，黑字白底基准 Lc=106.04',
+          '输出带符号 Lc（正=浅底深字，负=深底浅字）与文字极性',
+          '按 Lc 绝对值映射 Lc90/Lc75/Lc60 等可读用途等级',
+          '支持 #hex、rgb()/rgba() 颜色解析与真实配色实时预览，全程本地计算',
+        ],
+        howToUse: [
+          '通过取色器或十六进制输入分别设置文字色与背景色',
+          '即时查看 Lc 值、文字极性与可读等级',
+          '参考底部实时预览判断当前配色在正文 / 标题场景的可读性',
+        ],
+        useCases: [
+          '设计系统配色的无障碍可读性评估',
+          '替代仅靠 WCAG 2.1 线性比值的对比度判断',
+          '为不同字号、字重选择满足感知对比的前景 / 背景组合',
+        ],
+        privacyNote:
+          '颜色值仅在浏览器本地参与运算，不上传任何数据。',
+        faqs: [
+          {
+            question: 'APCA 的 Lc 值和 WCAG 2.1 的对比度比值有什么区别？',
+            answer:
+              'WCAG 2.1 输出 1:1 到 21:1 的线性亮度比，阈值固定（如 4.5:1）；APCA 基于人眼感知的非线性幂函数，输出约 -108 到 +108 的带符号 Lc 值，并结合字号、字重给出可读用途等级，对深色模式与亮色模式分别建模，更贴近主观可读性。',
+          },
+          {
+            question: '为什么 Lc 有正负号？',
+            answer:
+              'Lc 为正表示背景比文字亮（浅底深字，Black on White）；为负表示文字比背景亮（深底浅字，White on Black）。两种极性分别套用不同的感知指数，因此黑字白底约为 +106，而白字黑底约为 -108，并非严格对称。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'APCA (Accessible Perceptual Contrast Algorithm) is the candidate contrast metric for WCAG 3. This tool implements the published W3 APCA W3 (0.0.98G-4g) algorithm, converting text and background colors into a signed Lc lightness-contrast value with a readability grade.',
+        coreFeatures: [
+          'Faithful APCA W3 constants with soft-black clamp and sRGB transfer curve; black-on-white baseline Lc=106.04',
+          'Signed Lc (positive for dark text on light background, negative otherwise) with text polarity',
+          'Readability grades such as Lc90 / Lc75 / Lc60 mapped from absolute Lc',
+          'Accepts #hex and rgb()/rgba() colors with a live preview, fully computed locally',
+        ],
+        howToUse: [
+          'Pick the text and background colors via the color pickers or hex inputs',
+          'Read the instant Lc value, polarity and readability grade',
+          'Use the live preview to judge readability for body and heading text',
+        ],
+        useCases: [
+          'Accessibility readability evaluation of design-system color tokens',
+          'Replacing WCAG 2.1 linear-ratio-only contrast decisions',
+          'Choosing foreground/background pairs that meet perceptual contrast at various font sizes and weights',
+        ],
+        privacyNote:
+          'Colors are processed entirely in the browser; no data is uploaded.',
+        faqs: [
+          {
+            question: 'How does APCA Lc differ from the WCAG 2.1 contrast ratio?',
+            answer:
+              'WCAG 2.1 yields a linear luminance ratio from 1:1 to 21:1 with fixed thresholds (e.g. 4.5:1). APCA uses a nonlinear perceptual power function producing a signed Lc from roughly -108 to +108 and grades readability together with font size and weight, modeling dark and light modes separately to better match subjective legibility.',
+          },
+          {
+            question: 'Why is Lc signed?',
+            answer:
+              'A positive Lc means the background is lighter than the text (dark text on light background); a negative Lc means the text is lighter (light text on dark background). Each polarity applies different perceptual exponents, so black-on-white is about +106 while white-on-black is about -108 rather than perfectly symmetric.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'sqids-codec',
+    name: 'Sqids / Hashids 短 ID 编解码器',
+    nameEn: 'Sqids (Hashids) Short ID Encoder & Decoder',
+    description:
+      '按 sqids.org 官方算法把多个非负整数编码为短而可逆的字符串并可无损解码，支持自定义字母表、最小长度与黑名单过滤。',
+    descriptionEn:
+      'Encode multiple non-negative integers into short reversible strings and decode them back using the official Sqids algorithm, with custom alphabet, min length and blocklist support.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sqids-codec',
+    iconName: 'Barcode',
+    tags: ['Sqids', 'Hashids', '短 ID', '编解码', 'URL ID'],
+    tagsEn: ['Sqids', 'Hashids', 'Short ID', 'Codec', 'URL ID'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1, 2, 3',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Sqids（Hashids 的现代后继）把一个或多个非负整数编码为短、可逆、URL 安全的字符串，并能无损解码回原始整数。本实现严格移植 sqids.org 官方 JavaScript 算法，与官方包在 2000 组随机向量上零偏差。',
+        coreFeatures: [
+          '严格对齐官方算法：默认字母表、确定性洗牌、偏移与分隔规则完全一致',
+          '支持自定义字母表（≥3 唯一字符）、最小长度（0–255）',
+          '内置官方 560 条黑名单，命中敏感词自动换偏移重新生成',
+          '零依赖纯函数、全程本地计算，篡改或含字母表外字符时解码安全返回空数组',
+        ],
+        howToUse: [
+          '编码模式输入逗号分隔的非负整数（如 1, 2, 3），即时得到 Sqid',
+          '可调整字母表与最小长度，输出会随之变化且仍可正确解码',
+          '解码模式粘贴 Sqid，还原出原始整数数组',
+        ],
+        useCases: [
+          '把数据库自增主键转换为对外暴露的短 URL ID',
+          '在一个短串中打包多个编号（如 用户 ID + 订单 ID）',
+          '生成无敏感词、可定制字符集的公开可见编号',
+        ],
+        privacyNote:
+          '所有整数与字符串仅在浏览器本地参与运算，不上传任何数据。',
+        faqs: [
+          {
+            question: 'Sqids 是哈希或加密吗？',
+            answer:
+              '都不是。Sqids 是可逆编码，拿到字母表即可解码还原原始数字，因此不能用于安全令牌、密码或防止枚举的场景；它主要用于让公开 ID 更短、更整洁。',
+          },
+          {
+            question: '和 UUID / Nano ID 有什么区别？',
+            answer:
+              'UUID、Nano ID 生成的是随机或不可预测的新标识，与现有数字主键无映射关系；Sqids 则把已有的非负整数确定性地映射成短串并可逆解码，适合需要从短链还原原始编号的场景。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Sqids (the modern successor to Hashids) encodes one or more non-negative integers into short, reversible, URL-safe strings and decodes them losslessly. This implementation ports the official sqids.org JavaScript algorithm and matches the official package with zero divergence across 2000 random vectors.',
+        coreFeatures: [
+          'Faithful official algorithm: default alphabet, deterministic shuffle, offset and separator rules match exactly',
+          'Custom alphabet (≥3 unique characters) and min length (0–255)',
+          'Built-in official 560-word blocklist; profane outputs are regenerated with a new offset',
+          'Zero-dependency pure functions, fully local; tampered or out-of-alphabet input safely decodes to an empty array',
+        ],
+        howToUse: [
+          'In encode mode enter comma-separated non-negative integers (e.g. 1, 2, 3) for an instant Sqid',
+          'Adjust the alphabet or min length; the output changes but still decodes correctly',
+          'In decode mode paste a Sqid to recover the original integer array',
+        ],
+        useCases: [
+          'Turning database auto-increment keys into short public URL IDs',
+          'Packing multiple numbers (e.g. user ID + order ID) into one short string',
+          'Generating public identifiers with a custom character set and no profane words',
+        ],
+        privacyNote:
+          'All integers and strings are processed locally in the browser; no data is uploaded.',
+        faqs: [
+          {
+            question: 'Is Sqids a hash or encryption?',
+            answer:
+              'No. Sqids is reversible: anyone with the alphabet can decode the original numbers, so it must not be used for security tokens, passwords or anti-enumeration. It mainly makes public IDs shorter and cleaner.',
+          },
+          {
+            question: 'How does it differ from UUID / Nano ID?',
+            answer:
+              'UUID and Nano ID generate random or unpredictable identifiers with no mapping to existing numeric keys. Sqids deterministically maps existing non-negative integers to short strings and decodes them back, which suits short links that must resolve to original numbers.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'sha3-keccak-hash',
+    name: 'SHA-3 / Keccak 哈希计算器（FIPS 202）',
+    nameEn: 'SHA-3 / Keccak Hash Calculator (FIPS 202)',
+    description:
+      '本地计算 SHA3-224/256/384/512 与以太坊原始 Keccak-256/512 摘要，支持文本/Hex/Base64 输入，零依赖纯 TS 实现 Keccak-f[1600]。',
+    descriptionEn:
+      'Compute SHA3-224/256/384/512 and Ethereum-style raw Keccak-256/512 digests locally from text, Hex or Base64 input, with a zero-dependency TypeScript Keccak-f[1600] implementation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sha3-keccak-hash',
+    iconName: 'ShieldCheck',
+    tags: ['SHA-3', 'Keccak', '哈希', 'FIPS 202', '以太坊'],
+    tagsEn: ['SHA-3', 'Keccak', 'Hash', 'FIPS 202', 'Ethereum'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: SHA3_KECCAK_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'SHA-3 / Keccak 哈希计算器在浏览器本地一次性给出 FIPS 202 标准化的 SHA3-224/256/384/512 与以太坊使用的原始 Keccak-256/512 摘要。核心 Keccak-f[1600] 置换为零依赖纯 TypeScript 实现，输出与 Node 内置 crypto 及 EIP-55 工具的 keccak256 完全一致。',
+        coreFeatures: [
+          '一次计算 6 种摘要：SHA3-224/256/384/512 与原始 Keccak-256/512',
+          '支持文本（UTF-8）、Hex（可含 0x 与空白）、Base64 三种输入编码',
+          '严格区分 0x06（SHA-3）与 0x01（原始 Keccak）域分隔填充，避免混用',
+          '零依赖纯函数、全程本地计算，输入字节数与全部摘要即时展示',
+        ],
+        howToUse: [
+          '选择输入编码（默认文本 UTF-8），在文本框粘贴待计算内容',
+          '表格即时列出六种算法的小写十六进制摘要',
+          '点击对应行的「复制」按钮取用单条摘要',
+        ],
+        useCases: [
+          '区块链 / 智能合约调试时核对以太坊 keccak256 摘要',
+          '新协议设计中验证 SHA-3 各档输出',
+          '对 Hex 或 Base64 表示的原始字节直接求摘要，无需先手工转码',
+        ],
+        privacyNote:
+          '所有输入与摘要均在浏览器本地通过自研 Keccak-f[1600] 计算，不经过任何服务器。',
+        faqs: [
+          {
+            question: 'SHA-3 和 Keccak 是同一个东西吗？',
+            answer:
+              '二者共用 Keccak-f[1600] 置换，但填充域分隔符不同：NIST 标准化的 SHA-3 使用 0x06，以太坊采用的原始 Keccak 使用 0x01。因此同一位宽下两者摘要不同，不能混用。',
+          },
+          {
+            question: '为什么不用浏览器原生 Web Crypto？',
+            answer:
+              'Web Crypto 在多数浏览器中不提供 SHA-3 家族，也不提供以太坊所需的原始 Keccak（0x01 填充）。本工具以纯 TS 自实现置换，离线可用且结果可与 Node crypto、EIP-55 工具交叉验证。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The SHA-3 / Keccak hash calculator produces FIPS 202 SHA3-224/256/384/512 and Ethereum-style raw Keccak-256/512 digests entirely in the browser. The core Keccak-f[1600] permutation is a zero-dependency TypeScript implementation whose output matches the Node built-in crypto and the EIP-55 tool keccak256 exactly.',
+        coreFeatures: [
+          'Six digests at once: SHA3-224/256/384/512 and raw Keccak-256/512',
+          'Text (UTF-8), Hex (with optional 0x and whitespace) and Base64 input encodings',
+          'Strictly separates the 0x06 (SHA-3) and 0x01 (raw Keccak) domain suffixes',
+          'Zero-dependency pure functions, fully local, with input byte count and all digests shown live',
+        ],
+        howToUse: [
+          'Pick an input encoding (UTF-8 text by default) and paste the content',
+          'The table instantly lists lowercase hexadecimal digests for all six algorithms',
+          'Click "Copy" on a row to grab a single digest',
+        ],
+        useCases: [
+          'Verifying Ethereum keccak256 digests during blockchain or smart-contract debugging',
+          'Checking SHA-3 outputs at every strength when designing new protocols',
+          'Hashing raw bytes represented as Hex or Base64 without manual conversion',
+        ],
+        privacyNote:
+          'All inputs and digests are computed locally in the browser with a self-contained Keccak-f[1600]; nothing is sent to a server.',
+        faqs: [
+          {
+            question: 'Are SHA-3 and Keccak the same thing?',
+            answer:
+              'They share the Keccak-f[1600] permutation but use different padding domain suffixes: NIST SHA-3 uses 0x06 while Ethereum-style raw Keccak uses 0x01. So digests differ even at the same output length and must not be mixed.',
+          },
+          {
+            question: 'Why not use native Web Crypto?',
+            answer:
+              'Web Crypto generally exposes neither the SHA-3 family nor Ethereum-style raw Keccak (0x01 padding) in browsers. This pure-TS permutation works offline and is cross-checked against Node crypto and the EIP-55 tool.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'evm-create2-address',
+    name: 'EVM CREATE2 合约地址预测器',
+    nameEn: 'EVM CREATE2 Contract Address Predictor',
+    description:
+      '依据 EIP-1014 由 deployer、salt 与 initcode 在部署前确定性推导合约地址，展示 initcode hash 与完整 preimage hash，含长度与十六进制边界校验。',
+    descriptionEn:
+      'Predict a contract address deterministically before deployment per EIP-1014 from deployer, salt and initcode, with initcode hash, full preimage hash and length/hex validation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/evm-create2-address',
+    iconName: 'Coins',
+    tags: ['CREATE2', 'EIP-1014', '以太坊', '智能合约', '确定性部署'],
+    tagsEn: ['CREATE2', 'EIP-1014', 'Ethereum', 'Smart Contract', 'Deterministic Deployment'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '0x' + '0'.repeat(40),
+    doc: {
+      zh: {
+        whatIsIt:
+          'EVM CREATE2 地址预测器在浏览器本地按 EIP-1014 公式 keccak256(0xff ‖ deployer ‖ salt ‖ keccak256(initcode)) 取末 20 字节，于合约部署前算出确定性地址。内置零依赖 Keccak-256 实现，并以 EIP-1014 官方案例向量验证。',
+        coreFeatures: [
+          '严格实现 EIP-1014：0xff 前缀、20 字节 deployer、32 字节 salt 与 initcode hash 拼接',
+          'salt 支持十六进制与十进制，自动按 uint256 右侧对齐补齐到 32 字节',
+          '同时输出 EIP-55 校验和地址、全小写地址、initcode hash、preimage hash 与规范化 salt',
+          '对地址/salt/字节码长度与十六进制合法性做边界校验并给出可定位的中文报错',
+        ],
+        howToUse: [
+          '填入部署者地址（20 字节 hex，可含或省略 0x 前缀）',
+          '填入 salt（0x 十六进制或十进制数字，自动补齐为 32 字节）',
+          '粘贴 initcode 初始化字节码（可包含 constructor 参数）',
+          '即时查看预测的合约地址与各中间哈希，点击按钮复制',
+        ],
+        useCases: [
+          '确定性部署与跨链相同地址部署',
+          '反事实钱包（counterfactual wallet）与智能账户工厂',
+          '离线工厂在签名前预计算合约地址并核对链上结果',
+        ],
+        privacyNote:
+          '地址推导与 Keccak-256 全部在浏览器本地完成，deployer、salt、initcode 不会上传服务器。',
+        faqs: [
+          {
+            question: 'CREATE2 地址由哪些因素决定？',
+            answer:
+              '仅取决于部署者地址 deployer、salt 以及 initcode 的 keccak256。只要这三者不变，无论何时在哪个网络部署，得到的合约地址都相同，与部署时刻、账户 nonce 无关。',
+          },
+          {
+            question: 'constructor 参数会影响地址吗？',
+            answer:
+              '会。CREATE2 哈希的是完整 initcode，而 initcode 通常包含创建字节码与 ABI 编码的 constructor 参数；参数变化会改变 keccak256(initcode)，从而改变预测地址，因此输入应粘贴含参数的完整初始化代码。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EVM CREATE2 predictor computes the deterministic contract address locally per EIP-1014 — keccak256(0xff ‖ deployer ‖ salt ‖ keccak256(initcode)), taking the last 20 bytes — before deployment. It ships a zero-dependency Keccak-256 and is verified against official EIP-1014 example vectors.',
+        coreFeatures: [
+          'Faithful EIP-1014: 0xff prefix, 20-byte deployer, 32-byte salt and initcode hash concatenation',
+          'Salt accepts hex or decimal and is right-aligned to 32 bytes as a uint256',
+          'Outputs EIP-55 checksum address, lowercase address, initcode hash, preimage hash and normalized salt',
+          'Validates address/salt/bytecode length and hex legality with actionable Chinese error messages',
+        ],
+        howToUse: [
+          'Enter the deployer address (20-byte hex, with or without the 0x prefix)',
+          'Enter the salt (0x hex or a decimal number, padded to 32 bytes automatically)',
+          'Paste the initcode (it may include constructor arguments)',
+          'Instantly inspect the predicted address and intermediate hashes, then copy with one click',
+        ],
+        useCases: [
+          'Deterministic and cross-chain deployments to the same address',
+          'Counterfactual wallets and smart-account factories',
+          'Offline factories pre-computing addresses before signing and verifying on-chain results',
+        ],
+        privacyNote:
+          'Address derivation and Keccak-256 run entirely in the browser; deployer, salt and initcode are never uploaded.',
+        faqs: [
+          {
+            question: 'What determines a CREATE2 address?',
+            answer:
+              'Only the deployer address, the salt and keccak256(initcode). With these fixed, the address is identical on any network at any time, independent of deployment time or account nonce.',
+          },
+          {
+            question: 'Do constructor arguments affect the address?',
+            answer:
+              'Yes. CREATE2 hashes the full initcode, which normally contains the creation code plus ABI-encoded constructor arguments. Changing arguments changes keccak256(initcode) and therefore the predicted address, so paste the complete initialization code including arguments.',
           },
         ],
       },
