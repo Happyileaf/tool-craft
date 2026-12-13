@@ -1,0 +1,58 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
+}
+
+.card {
+  width: 100%;
+}
+
+.mono {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+}
+
+.outputBox {
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: rgb(0 0 0 / 2%);
+}
+
+.outputHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.outputLabel {
+  font-size: 12px;
+  color: rgb(0 0 0 / 45%);
+}
+
+.outputCode {
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.hexDump {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  background: rgb(0 0 0 / 4%);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.hint {
+  color: rgb(0 0 0 / 45%);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}

@@ -461,4 +461,5 @@ export const toolLoaders: Record<
   'nodal-analysis-solver': () => import('./nodal-analysis-solver'),
   'ph-buffer-calculator': () => import('./ph-buffer-calculator'),
   'rf-power-converter': () => import('./rf-power-converter'),
+  'bgp-aspath-converter': () => import('./bgp-aspath-converter'),
 };

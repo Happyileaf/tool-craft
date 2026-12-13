@@ -44117,6 +44117,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'bgp-aspath-converter',
+    name: 'BGP AS 路径表示法转换器',
+    nameEn: 'BGP AS_PATH Notation Converter',
+    description:
+      '解析 BGP AS_PATH 文本（AS_SEQUENCE / AS_SET、ASPLAIN 与 ASDOT 混写），在 RFC 5396 两种 ASN 表示法之间互转，逐 ASN 给出 high16/low16，并展示 RFC 6793 的 2 字节过渡编码（4 字节 ASN 展开为 AS_TRANS 23456 + low16），含花括号与越界校验，纯浏览器本地计算零依赖。',
+    descriptionEn:
+      'Parse BGP AS_PATH text (AS_SEQUENCE / AS_SET, mixed ASPLAIN and ASDOT), convert between the two RFC 5396 ASN notations, show high16/low16 per ASN, and display the RFC 6793 two-octet transition encoding where a four-octet ASN expands to AS_TRANS 23456 + low16. Brace and range validation included; fully local with no dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/bgp-aspath-converter',
+    iconName: 'Network',
+    tags: ['BGP', 'AS_PATH', 'ASN', 'ASDOT', 'ASPLAIN', 'RFC 5396'],
+    tagsEn: ['BGP', 'AS_PATH', 'ASN', 'ASDOT', 'ASPLAIN', 'RFC 5396'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '65001 65002 {65003 65004} 1.10',
+    doc: {
+      zh: {
+        whatIsIt:
+          'BGP AS 路径表示法转换器把一条 AS_PATH 文本解析成结构化的有序序列（AS_SEQUENCE）与无序集合（AS_SET），在 RFC 5396 定义的 ASPLAIN（纯十进制）与 ASDOT（high16.low16）两种 4 字节 ASN 写法之间互转，逐个 ASN 展示高低 16 位，并按 RFC 6793 给出 2 字节 AS_PATH 的过渡编码：超过 65535 的 ASN 会展开为保留 AS 23456（AS_TRANS）加 low16。全程本地计算。',
+        coreFeatures: [
+          '解析空格分隔的 AS_PATH，支持花括号 AS_SET 与 ASPLAIN / ASDOT 混写输入',
+          '一键在 ASPLAIN 与 ASDOT 两种 RFC 5396 表示法间互转并保留 AS_SET 结构',
+          '逐 ASN 对照表展示 32 位数值、high16、low16 与 2/4 字节位宽',
+          'RFC 6793 过渡编码：4 字节 ASN → AS_TRANS(23456)+low16，含段类型码与十六进制转储',
+          '完整校验：未闭合 / 嵌套花括号、非法 ASN、超 32 位范围均给出可读错误',
+        ],
+        howToUse: [
+          '在输入框粘贴或填写 AS_PATH，如 65001 65002 {65003 65004} 1.10，可用顶部预设快速填充',
+          '用「输出表示法」切换 ASPLAIN / ASDOT，结果框可一键复制',
+          '在「逐 ASN 对照」表核对每个 ASN 的高低字与位宽',
+          '在「2 字节过渡编码」卡片查看 AS_TRANS 展开结果、类型码与十六进制',
+        ],
+        useCases: [
+          '网络工程师排障时在路由器不同厂商的 ASN 显示格式间转换',
+          '阅读 BGP UPDATE 抓包或配置时核对 4 字节 ASN 的过渡编码',
+          '教学场景讲解 RFC 5396 表示法与 RFC 6793 过渡机制',
+        ],
+        privacyNote:
+          '所有 AS_PATH 解析与编码均在浏览器本地完成，不发起任何网络请求，输入内容不会被保存或上传。',
+        faqs: [
+          {
+            question: 'ASPLAIN 和 ASDOT 有什么区别？',
+            answer:
+              '二者都是 4 字节 ASN 的文本写法（RFC 5396）。ASPLAIN 直接写完整十进制，如 65546；ASDOT 用高 16 位与低 16 位点分表示，如 1.10，对应 1×65536+10=65546。对 65535 以内的 2 字节 ASN，两种写法都是纯十进制。',
+          },
+          {
+            question: '为什么 4 字节 ASN 会被编码成 23456 加另一个数？',
+            answer:
+              'RFC 6793 规定，在只支持 2 字节 AS 的旧 AS_PATH 属性里，4 字节 ASN 用保留值 AS_TRANS=23456 占位，再附上其 low16；原始 32 位 ASN 另外通过 AS4_PATH 属性传递，保证新旧 speaker 互通。',
+          },
+          {
+            question: 'AS_SEQUENCE 和 AS_SET 有什么不同？',
+            answer:
+              'AS_SEQUENCE 是经过的 AS 有序列表，用于路径选择；AS_SET 用花括号 {} 表示路由聚合后丢失顺序的无序 AS 集合。转换器会保留这一结构，花括号内的 ASN 不参与顺序语义。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The BGP AS_PATH Notation Converter parses an AS_PATH string into structured ordered sequences (AS_SEQUENCE) and unordered sets (AS_SET), converts between the RFC 5396 ASPLAIN (plain decimal) and ASDOT (high16.low16) four-octet ASN notations, shows the high/low 16-bit halves per ASN, and renders the RFC 6793 two-octet transition encoding where ASNs above 65535 expand into the reserved AS_TRANS 23456 plus low16. Everything runs locally.',
+        coreFeatures: [
+          'Parse whitespace-separated AS_PATH with brace AS_SET blocks and mixed ASPLAIN/ASDOT input',
+          'Switch between RFC 5396 ASPLAIN and ASDOT while preserving AS_SET structure, with one-click copy',
+          'Per-ASN table with the 32-bit value, high16, low16 and 2/4-octet width',
+          'RFC 6793 transition encoding: four-octet ASN → AS_TRANS(23456)+low16 with segment type codes and a hex dump',
+          'Full validation for unclosed/nested braces, malformed ASNs and out-of-range values',
+        ],
+        howToUse: [
+          'Paste or type an AS_PATH such as 65001 65002 {65003 65004} 1.10, or use a top preset',
+          'Toggle the output notation between ASPLAIN and ASDOT and copy the result',
+          'Check each ASN high/low word and width in the per-ASN comparison table',
+          'Inspect the AS_TRANS expansion, type codes and hex in the two-octet encoding card',
+        ],
+        useCases: [
+          'Network engineers translating between vendor ASN display formats during troubleshooting',
+          'Verifying four-octet ASN transition encoding when reading BGP UPDATE captures or configs',
+          'Teaching the RFC 5396 notations and the RFC 6793 transition mechanism',
+        ],
+        privacyNote:
+          'All AS_PATH parsing and encoding runs locally in the browser; no network requests are made and input is never stored or uploaded.',
+        faqs: [
+          {
+            question: 'What is the difference between ASPLAIN and ASDOT?',
+            answer:
+              'Both are textual forms for four-octet ASNs defined in RFC 5396. ASPLAIN writes the full decimal value, e.g. 65546, while ASDOT writes the high and low 16-bit halves separated by a dot, e.g. 1.10, meaning 1×65536+10=65546. For two-octet ASNs up to 65535 the two forms are identical plain decimals.',
+          },
+          {
+            question: 'Why is a four-octet ASN encoded as 23456 plus another number?',
+            answer:
+              'RFC 6793 specifies that inside the legacy two-octet AS_PATH attribute a four-octet ASN is represented by the reserved AS_TRANS=23456 placeholder followed by its low16; the original 32-bit ASN travels separately in the AS4_PATH attribute so legacy and new speakers interwork.',
+          },
+          {
+            question: 'How do AS_SEQUENCE and AS_SET differ?',
+            answer:
+              'AS_SEQUENCE is the ordered list of traversed ASes used for path selection, while AS_SET in braces {} is the unordered set of ASes left after route aggregation loses ordering. The converter preserves this structure; ASNs inside braces carry no order semantics.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
