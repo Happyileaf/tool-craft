@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261102200314 | Source Map（.map）查看器与 VLQ mappings 解码器 | Web Tool | Existing Gap | `source-map-viewer` / [PR #303](https://github.com/Happyileaf/tool-craft/pull/303) | 2026-12-15 | [详情](./idea-details/20261102200314.md) |
+| 20261118040103 | UART 串行帧编解码与波特率时序计算器（起始/数据/校验/停止位，含位时序波形） | Web Tool | Existing Gap | `uart-frame-codec` / [PR #303](https://github.com/Happyileaf/tool-craft/pull/303) | 2026-12-15 | [详情](./idea-details/20261118040103.md) |
+| 20261103140201 | 假设检验计算器（t 检验 / 卡方检验） | Web Tool | External Reference | `hypothesis-test-calculator` / [PR #303](https://github.com/Happyileaf/tool-craft/pull/303) | 2026-12-15 | [详情](./idea-details/20261103140201.md) |
+| 20261117200506 | 离散傅里叶变换（DFT/FFT）计算器（幅度谱 / 相位谱与逆变换） | Web Tool | Exploration | `dft-fft-calculator` / [PR #303](https://github.com/Happyileaf/tool-craft/pull/303) | 2026-12-15 | [详情](./idea-details/20261117200506.md) |
+| 20261116200512 | 802.1Q VLAN 标签（含 QinQ 双层）编解码与字段解析器 | Web Tool | Existing Gap | `vlan-tag-codec` / [PR #303](https://github.com/Happyileaf/tool-craft/pull/303) | 2026-12-15 | [详情](./idea-details/20261116200512.md) |
 | 2026121408142405 | 巴西 CPF / CNPJ 税务号码校验与格式化器（模 11 校验位、掩码与批量校验） | Web Tool | Exploration | `cpf-cnpj-validator` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/2026121408142405.md) |
 | 2026121408142401 | .dockerignore 文件生成器（按技术栈与场景拼装排除规则，含语法预览与体积收益估算） | Web Tool | Existing Gap | `dockerignore-generator` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/2026121408142401.md) |
 | 20261103140203 | VLSM 可变长子网划分规划器 | Web Tool | External Reference | `vlsm-subnet-planner` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/20261103140203.md) |
