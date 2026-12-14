@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-14 ：【Agent自主迭代】新增 .dockerignore 生成、802.1Q VLAN 编解码、EVM ABI 选择器、UART 帧编解码与 Markdown 表格多向转换 5 个开发/协议/文本工具
+
+- **新增**：.dockerignore 生成器（dockerignore-generator）— 按语言/框架预设分组勾选并叠加自定义规则生成 Docker glob 忽略清单，支持路径命中模拟表与冗余规则告警（`**` 零/多层目录、前导斜杠锚定等语义），14 个 Vitest 用例，纯本地运算零依赖
+- **新增**：802.1Q VLAN 标签编解码器（vlan-8021q-codec）— 按 TPID 0x8100/0x88A8/0x9100 构建与解析单标签及 QinQ 双层标签（TCI = PCP 3b/DEI 1b/VID 12b，大端 4/8 字节），支持以太网帧 hex 内标签偏移定位与后续 EtherType 读取，保留 VID 0/4095 拦截，14 个 Vitest 用例，纯本地运算零依赖
+- **新增**：以太坊 ABI 函数选择器与事件 Topic0 计算器（evm-abi-selector）— 签名模式按 canonical 签名（tuple 递归展开、剔除参数名与空格）计算零依赖本地 Keccak-256，函数取前 4 字节 selector、事件取全 32 字节 Topic0；ABI JSON 模式批量处理 function/event/error 并排除 constructor、标注 receive/fallback，支持 selector 反向匹配，17 个 Vitest 用例（含 transfer 0xa9059cbb、Transfer topic0 与空输入向量），纯本地运算零依赖
+- **新增**：UART 串行帧编解码与波特率时序计算器（uart-frame-codec）— 支持 5–9 数据位、none/even/odd/mark/space 校验、1/1.5/2 停止位与 300–921600 波特率，文本（UTF-8）/十六进制成帧输出带语义标注的 LSB-first 位流，反向解析位流并诊断 parity/framing 错误与截断帧，计算位时长、整帧时长、帧率与有效吞吐，附内联 SVG 位时序波形，26 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Markdown 表格多向转换器（markdown-table-converter）— 以统一中间表模型（表头 + 等宽行 + 列对齐）承接 GFM Markdown、CSV、TSV、JSON 对象数组、HTML `<table>`、LaTeX tabular 六来源并互转，完整处理 RFC 4180 引号/内嵌换行、Markdown `\|` 转义、HTML 实体与 LaTeX 特殊字符，对齐在 Markdown/HTML/LaTeX 间保留，支持来源目标一键交换与规范化预览，20 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-14 ：【Agent自主迭代】新增射频功率换算、BGP AS Path 转换、组播 MAC 映射、EPC SEPA 转账负载与本地文件哈希校验 5 个通信协议/工程/编码工具
 
 - **新增**：射频功率单位换算器（rf-power-converter）— 以线性 mW 为枢纽在 dBm/dBW/mW/W 四量纲间实时互转（dBm=10·log₁₀(P/1mW)、dBW=dBm−30），支持以 dB 表示的级联增益/损耗链逐级明细表与净增益、末级输出，线性单位非正值与非有限输入给可读错误，固定锚点（0 dBm=1 mW、30 dBm=1 W）与 +10 dB 精确 ×10 工程向量，17 个 Vitest 用例，纯本地运算零依赖
