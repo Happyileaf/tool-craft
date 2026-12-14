@@ -469,4 +469,5 @@ export const toolLoaders: Record<
   'vlan-8021q-codec': () => import('./vlan-8021q-codec'),
   'evm-abi-selector': () => import('./evm-abi-selector'),
   'uart-frame-codec': () => import('./uart-frame-codec'),
+  'markdown-table-converter': () => import('./markdown-table-converter'),
 };

@@ -1,0 +1,67 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: rgb(107 114 128);
+}
+
+.monoArea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resultCard {
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.previewWrap {
+  overflow: auto;
+  max-height: 360px;
+}
+
+.previewTable {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.previewTable th,
+.previewTable td {
+  border: 1px solid rgb(209 213 219);
+  padding: 6px 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.previewTable th {
+  background: rgb(243 244 246);
+  font-weight: 600;
+}
+
+.hint {
+  color: rgb(107 114 128);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hint p {
+  margin: 0 0 6px;
+}
+
+.hint p:last-child {
+  margin-bottom: 0;
+}

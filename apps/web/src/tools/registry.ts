@@ -44930,6 +44930,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'markdown-table-converter',
+    name: 'Markdown 表格多向转换器',
+    nameEn: 'Markdown Table Multi-Format Converter',
+    description:
+      '在 GFM Markdown、CSV、TSV、JSON 对象数组、HTML <table> 与 LaTeX tabular 之间互转表格：统一解析为「表头 + 数据行 + 列对齐」中间模型后双向渲染，完整处理引号转义（RFC 4180）、管道符转义、HTML 实体与 LaTeX 特殊字符，保留 left/center/right 对齐，内置规范化预览。零依赖纯本地解析，不上传数据。',
+    descriptionEn:
+      'Convert tables between GFM Markdown, CSV, TSV, JSON object arrays, HTML <table> and LaTeX tabular: every source is parsed into a shared "headers + rows + column alignment" model and rendered to any target, with full RFC 4180 quoting, pipe escaping, HTML entities and LaTeX special-character handling, preserved left/center/right alignment and a normalized preview. Zero-dependency, fully local parsing with no uploads.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/markdown-table-converter',
+    iconName: 'Table2',
+    tags: ['Markdown', '表格', 'CSV', 'JSON', 'HTML', 'LaTeX', '转换'],
+    tagsEn: ['Markdown', 'table', 'CSV', 'JSON', 'HTML', 'LaTeX', 'converter'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '| name | qty |\n|:---|---:|\n| apple | 12 |',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Markdown 表格多向转换器是一款纯浏览器本地运行的结构化文本工具，支持 GFM Markdown、CSV、TSV、JSON 对象数组、HTML <table> 与 LaTeX tabular 六种表格形态。任意来源先被解析为统一的中间模型（表头、等宽数据行、每列对齐），再渲染为任意目标格式，因此六者之间可两两互转。',
+        coreFeatures: [
+          '六格式枢纽：Markdown / CSV / TSV / JSON / HTML / LaTeX 任意来源到任意目标，一键交换来源与目标',
+          '规范转义：CSV/TSV 遵循 RFC 4180 双引号与内嵌换行规则，Markdown 支持 \\| 转义管道符，HTML 实体与 LaTeX 特殊字符自动转义反转义',
+          '对齐保留：Markdown 的 :---、:---:、---: 对齐在 HTML text-align 与 LaTeX l/c/r 列说明符之间传递',
+          '健壮解析：容忍无外框管道符、缺列自动补空、JSON 缺失键补空字符串、无 thead 的 HTML 以首行作表头',
+          '规范化预览：转换同时渲染等宽表格预览，便于在复制前核对行列与对齐',
+        ],
+        howToUse: [
+          '选择来源格式并粘贴对应文本，或点击「载入示例」查看 GFM 样例',
+          '选择目标格式，结果区即时给出可复制的目标文本',
+          '点击「交换（输出变输入）」可把当前结果作为新输入，实现链式多跳转换',
+          '在规范化预览卡片核对行列数、空单元格与对齐效果',
+        ],
+        useCases: [
+          '把接口返回的 JSON 对象数组快速转成 Markdown 表格写入文档或 PR 描述',
+          '在 Excel 导出的 CSV 与 LaTeX 论文表格、HTML 邮件表格之间互相搬运',
+          '清洗粘贴自 Wiki 的 Markdown 表格，统一转义与对齐写法',
+        ],
+        privacyNote:
+          '全部解析、转义与渲染均在浏览器本地完成，不发起任何网络请求，也不记录或暂存表格内容。',
+        faqs: [
+          {
+            question: '为什么 CSV 里的管道符 | 没有被加引号？',
+            answer:
+              'CSV 的字段分隔符是逗号而非管道符，| 在 RFC 4180 中属于普通字符，无需引号包裹；只有包含逗号、双引号或换行的字段才会被双引号包裹，内部引号双写。管道符需要转义的场景是 Markdown 表格，工具会写成 \\|。',
+          },
+          {
+            question: '列对齐信息会在所有格式间保留吗？',
+            answer:
+              '对齐只在具备对齐表达能力的格式间保留：GFM Markdown（:--- 等）、HTML（text-align style）与 LaTeX（l/c/r 列说明符）。CSV、TSV 与 JSON 规范本身不携带列对齐，经过这些格式中转后对齐会回落为默认值。',
+          },
+          {
+            question: 'JSON 对象数组的列顺序如何确定？',
+            answer:
+              '列顺序取数组首个对象的键顺序，后续对象出现的新键追加到末尾；某个对象缺失的键在对应单元格补空字符串，null/undefined 同样留空，对象类型的值以 JSON 字符串呈现，保证每行等宽。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Markdown Table Multi-Format Converter is a fully browser-local structured-text tool supporting six table representations: GFM Markdown, CSV, TSV, JSON object arrays, HTML <table> and LaTeX tabular. Every source is first parsed into a shared intermediate model (headers, equal-width rows, per-column alignment) and then rendered to any target, so any pair of the six formats can convert into each other.',
+        coreFeatures: [
+          'Six-format hub: any source to any target among Markdown / CSV / TSV / JSON / HTML / LaTeX, with one-click source/target swap',
+          'Spec-compliant escaping: RFC 4180 quoting and embedded newlines for CSV/TSV, \\| pipe escaping in Markdown, HTML entities and LaTeX special characters handled both ways',
+          'Alignment preserved: Markdown :---/:---:/---: maps onto HTML text-align and LaTeX l/c/r column specifiers',
+          'Robust parsing: tolerates borderless pipes, pads missing cells, fills missing JSON keys with empty strings and treats the first HTML row as header when thead is absent',
+          'Normalized preview: an equal-width table preview renders alongside the output for checking rows, columns and alignment before copying',
+        ],
+        howToUse: [
+          'Pick a source format and paste the text, or click "Load sample" for a GFM example',
+          'Pick a target format and the result area instantly shows copyable output',
+          'Click "Swap (output becomes input)" to feed the current result back in for chained conversions',
+          'Verify row/column counts, empty cells and alignment in the normalized preview card',
+        ],
+        useCases: [
+          'Turning JSON object arrays from APIs into Markdown tables for docs or PR descriptions',
+          'Moving Excel-exported CSV into LaTeX paper tables or HTML email tables and back',
+          'Cleaning Markdown tables pasted from wikis with consistent escaping and alignment',
+        ],
+        privacyNote:
+          'All parsing, escaping and rendering happens locally in the browser with no network requests and no logging or storage of table content.',
+        faqs: [
+          {
+            question: 'Why is the pipe character | not quoted in CSV output?',
+            answer:
+              'The CSV field delimiter is the comma, not the pipe; | is an ordinary character under RFC 4180 and needs no quoting. Only fields containing commas, double quotes or line breaks are wrapped in quotes with inner quotes doubled. Pipes require escaping in Markdown tables, where the tool writes \\|.',
+          },
+          {
+            question: 'Is column alignment kept across every format?',
+            answer:
+              'Alignment is only preserved among formats that can express it: GFM Markdown (:--- etc.), HTML (text-align style) and LaTeX (l/c/r specifiers). CSV, TSV and JSON carry no column alignment by specification, so routing through them resets alignment to the default.',
+          },
+          {
+            question: 'How is the column order decided for JSON object arrays?',
+            answer:
+              'Columns follow the key order of the first object; new keys in later objects are appended at the end. Missing keys, null and undefined become empty cells, object-typed values are rendered as JSON strings, and every row is padded to equal width.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
