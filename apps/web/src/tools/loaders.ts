@@ -472,4 +472,5 @@ export const toolLoaders: Record<
   'dft-fft-calculator': () => import('./dft-fft-calculator'),
   'hypothesis-test-calculator': () => import('./hypothesis-test-calculator'),
   'uart-frame-codec': () => import('./uart-frame-codec'),
+  'source-map-viewer': () => import('./source-map-viewer'),
 };

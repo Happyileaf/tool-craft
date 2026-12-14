@@ -45203,6 +45203,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'source-map-viewer',
+    name: 'Source Map（.map）查看器与 VLQ mappings 解码器',
+    nameEn: 'Source Map (.map) Viewer & VLQ Mappings Decoder',
+    description:
+      '浏览器本地解析 Source Map JSON，展示 version/file/sources/sourcesContent/names 等元信息，将 Base64 VLQ mappings 逐行解码为生成位置到原始位置的映射表，支持按生成行列查询原始源码位置并预览 sourcesContent。',
+    descriptionEn:
+      'Parse Source Map JSON locally in the browser, inspect version/file/sources/sourcesContent/names metadata, decode Base64 VLQ mappings into a generated-to-original position table, query original locations by generated line/column, and preview sourcesContent.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/source-map-viewer',
+    iconName: 'Map',
+    tags: ['Source Map', 'VLQ', 'mappings', '源码映射', '前端调试'],
+    tagsEn: ['Source Map', 'VLQ', 'mappings', 'Source Mapping', 'Frontend Debug'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSON.stringify(
+      {
+        version: 3,
+        file: 'bundle.min.js',
+        sources: ['src/add.js'],
+        names: ['add', 'a', 'b'],
+        mappings: 'AAAA,SAASA,IAAI',
+      },
+      null,
+      2,
+    ),
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 Source Map 查看工具，把构建产物附带的 .map 文件（JavaScript/CSS 通用）解析为可读的元信息与映射表。核心是对 mappings 字段的 Base64 VLQ 解码与五累计量状态机还原，全程不联网、不上传源码。',
+        coreFeatures: [
+          '解析 version、file、sourceRoot、sources、sourcesContent、names 等字段并统计数量',
+          'Base64 VLQ 解码：按分号分行、逗号分段，维护生成列/source/原始行/原始列/name 五个累计量',
+          '映射表展示生成位置（1-based）→ source、原始行列、name，支持分页与限量渲染保护',
+          '按生成行列查询实际生效的原始源码位置，并可查看对应 sourcesContent 片段',
+          '对非 JSON、缺字段、非法 VLQ 字符、越界索引与空输入给出定位明确的错误提示',
+        ],
+        howToUse: [
+          '把 .map 文件内容粘贴到顶部输入框（内置示例可直接体验）',
+          '左侧查看基本信息与 sources 列表，点击 source 可预览其 sourcesContent',
+          '右侧查看解码后的映射表，或在查询框输入生成行/列定位原始位置',
+          '出现红色错误时按提示检查 JSON 合法性、字段完整性与 VLQ 字符',
+        ],
+        useCases: [
+          '前端线上报错堆栈通过 source map 还原为源码行列',
+          '分析构建产物的压缩/合并关系与源码来源',
+          '学习 Source Map 规范与 Base64 VLQ 编码原理',
+        ],
+        privacyNote:
+          'Source Map 与源码内容仅在浏览器内存中解析，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么映射表的行列有时显示为 “—”？',
+            answer:
+              'mappings 中存在只含 1 个字段（生成列）的段，这类段仅标记生成位置而不携带原始 source/行列信息，因此原始位置与 name 显示为 “—”。',
+          },
+          {
+            question: 'Base64 VLQ 与普通 Base64 有什么区别？',
+            answer:
+              '它复用 Base64 字符集但语义不同：每个字符只用低 5 位承载数值、最高位作为 continuation bit 表示是否还有后续字符，最低位为符号位，是 Source Map 专用的变长整数编码，与 varint/LEB128 也不相同。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Source Map viewer that turns .map files (shared by JavaScript and CSS builds) into readable metadata and a mapping table. At its core it decodes the Base64 VLQ mappings field with a five-accumulator state machine, entirely offline with no source uploads.',
+        coreFeatures: [
+          'Parses version, file, sourceRoot, sources, sourcesContent, and names with counts',
+          'Base64 VLQ decoding: splits lines by semicolons and segments by commas, tracking five accumulators (generated column, source, original line, original column, name)',
+          'Mapping table from generated position (1-based) to source, original line/column, and name, with pagination and bounded rendering',
+          'Query the effective original source location by generated line/column and preview the matching sourcesContent',
+          'Clear, located error messages for non-JSON input, missing fields, illegal VLQ characters, out-of-range indices, and empty input',
+        ],
+        howToUse: [
+          'Paste the .map content into the top input (a built-in example is ready to use)',
+          'Inspect metadata and the sources list on the left; click a source to preview its sourcesContent',
+          'Read the decoded mapping table on the right, or enter a generated line/column to locate the original position',
+          'On red errors, follow the message to check JSON validity, required fields, and VLQ characters',
+        ],
+        useCases: [
+          'Restoring minified production stack traces back to source line/column',
+          'Analyzing how bundled output relates to original sources',
+          'Learning the Source Map specification and Base64 VLQ encoding',
+        ],
+        privacyNote:
+          'Source maps and source contents are parsed only in browser memory and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Why do some mapping rows show “—” for line/column?',
+            answer:
+              'Some mappings segments contain only one field (the generated column); they mark a generated position without carrying original source/line information, so the original location and name render as “—”.',
+          },
+          {
+            question: 'How does Base64 VLQ differ from regular Base64?',
+            answer:
+              'It reuses the Base64 alphabet but with different semantics: each character uses only the low 5 bits for the value, the top bit is a continuation bit indicating more characters follow, and the lowest bit is the sign. It is a Source Map specific variable-length integer encoding, also distinct from varint/LEB128.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
