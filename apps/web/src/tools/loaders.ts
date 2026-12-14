@@ -470,4 +470,5 @@ export const toolLoaders: Record<
   'vlsm-subnet-planner': () => import('./vlsm-subnet-planner'),
   'vlan-tag-codec': () => import('./vlan-tag-codec'),
   'dft-fft-calculator': () => import('./dft-fft-calculator'),
+  'hypothesis-test-calculator': () => import('./hypothesis-test-calculator'),
 };

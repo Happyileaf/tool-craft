@@ -44935,9 +44935,9 @@ sqrt(area) + 2 * r`,
       '在浏览器本地对时域复数序列做 DFT/FFT 正变换，输出幅度谱、相位谱与主频（含采样率频率换算），提供逆变换往返校验与 FFT/朴素 DFT 双算法数值对照，非 2 的幂长度自动回退。',
     descriptionEn:
       'Run DFT/FFT locally on complex time-domain series, yielding magnitude/phase spectra and dominant frequency (with sample-rate conversion), inverse round-trip checks, and FFT-vs-naive-DFT comparison with automatic fallback for non-power-of-two lengths.',
-    category: ToolCategoryEnum.SCIENCE_EDUCATION,
+    category: ToolCategoryEnum.TIME_MATH,
     path: '/tools/dft-fft-calculator',
-    iconName: 'LineChart',
+    iconName: 'Sigma',
     tags: ['DFT', 'FFT', '傅里叶', '频谱', '信号处理', '复数'],
     tagsEn: ['DFT', 'FFT', 'Fourier', 'Spectrum', 'Signal Processing', 'Complex'],
     isPopular: false,
@@ -45014,6 +45014,98 @@ sqrt(area) + 2 * r`,
             question: 'What does an "unreliable" phase mean?',
             answer:
               'When a bin magnitude is near zero (below 1e-12 of the peak), its phase is the ratio of two nearly-zero numbers and has no stable numerical meaning, so it is flagged unreliable and set to zero.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'hypothesis-test-calculator',
+    name: '假设检验计算器（t 检验 / 卡方检验）',
+    nameEn: 'Hypothesis Test Calculator (t-test / Chi-square)',
+    description:
+      '浏览器本地完成单样本 t、独立双样本 t（Welch / 合并方差）、卡方拟合优度与 2×2 独立性检验，零依赖数值算法实时求统计量、自由度与 p 值，并给出 α=0.05/0.01 结论与数据告警。',
+    descriptionEn:
+      'Run one-sample t, independent two-sample t (Welch/pooled), chi-square goodness-of-fit, and 2×2 independence tests locally in the browser, with zero-dependency numerical routines producing the statistic, degrees of freedom, p-value, alpha decisions, and data warnings.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/hypothesis-test-calculator',
+    iconName: 'FlaskConical',
+    tags: ['假设检验', 't检验', '卡方', 'p值', '统计学', 'Welch'],
+    tagsEn: ['Hypothesis Test', 't-test', 'Chi-square', 'p-value', 'Statistics', 'Welch'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '4, 5, 6, 7',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的假设检验工具，覆盖常用的 t 检验与卡方检验四类场景。它依据原始观测值实时计算检验统计量、自由度与 p 值，p 值由零依赖的 regularized incomplete beta / gamma 数值算法求出，与主流统计软件结果一致，全程不联网、不上传数据。',
+        coreFeatures: [
+          '单样本 t 检验：给定样本与假设均值 μ₀，输出 t、df=n−1 与双侧 p 值',
+          '独立双样本 t 检验：支持 Welch（不等方差，Satterthwaite 自由度）与合并方差两种模式',
+          '卡方拟合优度：期望计数可留空按均匀分布自动生成，期望计数 <5 自动告警',
+          '2×2 卡方独立性：支持 Yates 连续性校正开关，输出列联表 χ² 与右尾 p 值',
+          '统一给出 α=0.05 / 0.01 是否拒绝 H₀，并展开均值、方差、标准误等关键中间量',
+        ],
+        howToUse: [
+          '在顶部选择检验类型对应的标签页',
+          '按提示输入观测值或列联表单元格（逗号、空白或分号分隔）',
+          '双样本检验可切换 Welch / 合并方差；2×2 检验可开关 Yates 校正',
+          '查看统计量、自由度、p 值与显著性结论卡片，留意黄色数据告警',
+        ],
+        useCases: [
+          '统计学教学中演示 t 检验、卡方检验的完整计算流程与判读',
+          '在不泄露原始数据的前提下快速核对论文或作业中的 p 值',
+          'A/B 试验、问卷列联表等小规模数据的初步显著性判断',
+        ],
+        privacyNote:
+          '所有观测值仅在浏览器内存中参与浮点运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: 'Welch t 检验与合并方差 t 检验如何选择？',
+            answer:
+              '两组方差未知且可能不相等时默认使用 Welch 检验（更稳健，自由度由 Satterthwaite 公式估算，可能为小数）；只有在有理由认为两总体方差相等时才使用合并方差模式，其自由度为 n1+n2−2。',
+          },
+          {
+            question: '什么是 Yates 连续性校正？',
+            answer:
+              '2×2 列联表样本量较小（尤其期望计数低于 5）时，离散的卡方分布对连续 χ² 分布的近似偏差较大；Yates 校正在 |ad−bc| 上减去 N/2 再平方，使检验更保守，降低假阳性。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local hypothesis testing tool covering four common t-test and chi-square scenarios. It computes the test statistic, degrees of freedom, and p-value directly from raw observations; p-values come from zero-dependency regularized incomplete beta/gamma numerical routines matching mainstream statistical software, entirely offline with no uploads.',
+        coreFeatures: [
+          'One-sample t-test: from a sample and hypothesized mean μ₀, emits t, df=n−1, and two-sided p-value',
+          'Independent two-sample t-test: Welch (unequal variance, Satterthwaite df) and pooled-variance modes',
+          'Chi-square goodness-of-fit: expected counts default to uniform when blank, with warnings for expected counts below 5',
+          '2×2 chi-square independence: optional Yates continuity correction, emitting contingency χ² and right-tail p-value',
+          'Unified α=0.05/0.01 reject-or-retain decisions plus expanded intermediates (mean, variance, standard error)',
+        ],
+        howToUse: [
+          'Pick the tab for the desired test type',
+          'Enter observations or contingency cells as prompted (comma/whitespace/semicolon separated)',
+          'Switch Welch vs pooled variance for two-sample tests, or toggle Yates correction for 2×2 tables',
+          'Read the statistic, degrees of freedom, p-value, and significance cards, noting any yellow data warnings',
+        ],
+        useCases: [
+          'Teaching the full workflow and interpretation of t-tests and chi-square tests',
+          'Cross-checking p-values in papers or homework without exposing raw data',
+          'Preliminary significance checks for small A/B experiments and survey contingency tables',
+        ],
+        privacyNote:
+          'Observations only participate in floating-point math inside browser memory and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Welch t-test vs pooled-variance t-test?',
+            answer:
+              'Use Welch by default when group variances are unknown and possibly unequal (more robust; degrees of freedom from the Satterthwaite formula and may be fractional). Use the pooled mode only when the population variances can be assumed equal, giving df = n1+n2−2.',
+          },
+          {
+            question: 'What is Yates continuity correction?',
+            answer:
+              'For small 2×2 tables (notably expected counts under 5), the discrete data approximate the continuous chi-square distribution poorly. Yates correction subtracts N/2 from |ad−bc| before squaring, making the test more conservative and reducing false positives.',
           },
         ],
       },
