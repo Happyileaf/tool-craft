@@ -408,4 +408,5 @@
 | 2026121408142404 | BIP-32 扩展公钥/私钥（xpub/xprv）解析与派生校验器（序列化字段拆解与校验和验证） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142404.md) |
 | 2026121420023701 | HTTP ETag 生成与条件请求判定器（强/弱验证器、If-Match/If-None-Match 匹配与 S3 分段 ETag） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121420023701.md) |
 | 20261214220627 | JVM 字节码操作码速查与助记符/十六进制双向查询工具（指令分组、栈影响与片段批量解码） | Web Tool | Exploration | Pending | 2026-12-14 | - | [详情](./idea-details/20261214220627.md) |
+| 20261214220628 | GraphQL 操作美化 / 压缩与静态摘要工具（词法级，零依赖；选择集树、变量与嵌套深度） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/20261214220628.md) |
 
