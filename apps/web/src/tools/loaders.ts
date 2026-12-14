@@ -467,4 +467,5 @@ export const toolLoaders: Record<
   'file-hash-checksum': () => import('./file-hash-checksum'),
   'cpf-cnpj-validator': () => import('./cpf-cnpj-validator'),
   'dockerignore-generator': () => import('./dockerignore-generator'),
+  'vlsm-subnet-planner': () => import('./vlsm-subnet-planner'),
 };

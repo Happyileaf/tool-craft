@@ -44731,6 +44731,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'vlsm-subnet-planner',
+    name: 'VLSM 可变长子网划分规划器',
+    nameEn: 'VLSM Subnet Planner',
+    description:
+      '输入根 CIDR 与各网段主机需求，在浏览器本地按主机数降序贪心分配最小可容纳子网，输出每条子网的 CIDR、掩码、网络/广播地址、可用主机范围与剩余空闲地址，容量不足时给出明确错误。',
+    descriptionEn:
+      'Enter a root CIDR and per-segment host requirements to greedily allocate the smallest fitting subnets in descending host count locally, with CIDR, mask, network/broadcast, usable range, and free space, plus clear errors on insufficient capacity.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlsm-subnet-planner',
+    iconName: 'Globe',
+    tags: ['VLSM', '子网划分', 'CIDR', 'IPv4', '网络规划'],
+    tagsEn: ['VLSM', 'Subnetting', 'CIDR', 'IPv4', 'Network Planning'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '办公区, 50\n服务区, 20\nDMZ, 10\n管理网段, 10',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的可变长子网掩码（VLSM）规划工具。给定一个根 CIDR 和多条主机需求，它把需求按主机数从大到小排序，依次为每条需求选择能容纳主机数的最小子网并自上而下顺序切分，最终输出每个子网的 CIDR、子网掩码、网络地址、广播地址、可用主机范围、可用主机数以及整体剩余空闲地址，帮助网络工程师高效、无重叠地划分子网。',
+        coreFeatures: [
+          '贪心最优：按主机数降序分配最小前缀，减少地址浪费；同主机数保持输入顺序，结果稳定可复现',
+          '完整字段：每条子网给出 CIDR、掩码、网络/广播地址与剔除两端后的可用主机范围和数量',
+          '容量校验：需求超出根网段或单条需求超过总容量时返回明确错误，不产生残缺规划',
+          '严格输入：校验 CIDR 前缀范围、八位组取值与主机位是否为零，错误以提示而非异常呈现',
+          '无符号安全：基于 BigInt 处理 32 位地址运算，避免位移溢出',
+          '纯本地运行：所有规划只在浏览器内完成，不发起任何网络请求',
+        ],
+        howToUse: [
+          '在根网段框输入起始 CIDR，例如 192.168.1.0/24',
+          '在需求框每行填写「名称, 主机数」或仅主机数，工具会实时重新规划',
+          '在右侧表格查看各子网的 CIDR、掩码与可用范围，并核对剩余空闲地址',
+          '若出现红色错误，按提示缩小主机需求或扩大根网段前缀容量',
+        ],
+        useCases: [
+          '为企业内网按部门规模划分不同大小的子网，提升地址利用率',
+          '教学或实验中演示 VLSM 与固定长度（FLSM）划分的差异',
+          '配置路由器、防火墙或云 VPC 网段前，先离线验证切分方案无重叠且容量足够',
+        ],
+        privacyNote:
+          '输入的网段与需求仅在浏览器内存中参与数值运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: 'VLSM 和普通子网划分（FLSM）有什么区别？',
+            answer:
+              'FLSM 让所有子网大小相同，容易在小网段上浪费地址；VLSM 允许每条子网使用不同前缀，工具按需求大小贪心选择最小可容纳子网，从而显著减少浪费。',
+          },
+          {
+            question: '为什么可用主机数比子网地址数少 2？',
+            answer:
+              '每个子网的首个地址是网络地址、末个地址是广播地址，均不能分配给主机，因此前缀为 /p 的常规子网可用主机数为 2^(32-p) − 2。',
+          },
+          {
+            question: '主机数为 1 时如何处理？支持 /31、/32 吗？',
+            answer:
+              '常规规划最小按 /30 分配（含 2 个可用地址）。RFC 3021 允许点对点链路使用 /31，但它没有独立广播地址，语义特殊，因此本工具统一按 /30 处理以保持通用，需要 /31 时请按设备厂商文档另行规划。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Variable Length Subnet Mask (VLSM) planner. Given a root CIDR and multiple host requirements, it sorts requirements largest-first, allocates the smallest fitting subnet for each in sequence, and reports each subnet CIDR, mask, network and broadcast addresses, usable host range and count, plus overall free space, helping engineers partition networks without overlap.',
+        coreFeatures: [
+          'Greedy allocation: smallest fitting prefix in descending host order; equal sizes keep input order for reproducible results',
+          'Complete fields: CIDR, mask, network/broadcast, usable range excluding both ends, and usable host count per subnet',
+          'Capacity checks: clear structured errors when requirements exceed the root instead of partial plans',
+          'Strict validation: CIDR prefix range, octet values, and zero host bits are validated and reported as messages',
+          'Unsigned-safe: BigInt-based 32-bit arithmetic avoids shift overflow',
+          'Runs fully locally with no network requests',
+        ],
+        howToUse: [
+          'Enter the starting CIDR such as 192.168.1.0/24 in the root field',
+          'Add one requirement per line as "name, hosts" or just a host count; planning updates live',
+          'Review each subnet CIDR, mask, and usable range in the table and check remaining free addresses',
+          'On a red error, reduce host requirements or enlarge the root prefix capacity as directed',
+        ],
+        useCases: [
+          'Partition an enterprise intranet into differently sized subnets by department to improve utilization',
+          'Demonstrate VLSM versus fixed-length (FLSM) subnetting in teaching or labs',
+          'Verify an offline, non-overlapping scheme with enough capacity before configuring routers, firewalls, or cloud VPCs',
+        ],
+        privacyNote:
+          'Network and requirement inputs only participate in numeric calculations in browser memory and are never uploaded, logged, or sent anywhere.',
+        faqs: [
+          {
+            question: 'How does VLSM differ from fixed-length subnetting (FLSM)?',
+            answer:
+              'FLSM makes every subnet the same size and wastes addresses on small segments, while VLSM allows different prefixes per subnet. This tool greedily picks the smallest fitting prefix for each requirement to minimize waste.',
+          },
+          {
+            question: 'Why are there two fewer usable hosts than subnet addresses?',
+            answer:
+              'The first address is the network address and the last is the broadcast address, neither assignable to hosts, so a normal /p subnet offers 2^(32-p) − 2 usable hosts.',
+          },
+          {
+            question: 'How is a single host handled, and are /31 and /32 supported?',
+            answer:
+              'General planning allocates at least a /30 (two usable hosts). RFC 3021 permits /31 on point-to-point links but removes the separate broadcast semantics, so this tool consistently uses /30 for generality; plan /31 separately per your vendor documentation when needed.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
