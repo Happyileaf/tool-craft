@@ -465,4 +465,7 @@ export const toolLoaders: Record<
   'multicast-mac-mapper': () => import('./multicast-mac-mapper'),
   'epc-qr-code': () => import('./epc-qr-code'),
   'file-hash-checksum': () => import('./file-hash-checksum'),
+  'cpf-cnpj-validator': () => import('./cpf-cnpj-validator'),
+  'dockerignore-generator': () => import('./dockerignore-generator'),
+  'vlsm-subnet-planner': () => import('./vlsm-subnet-planner'),
 };

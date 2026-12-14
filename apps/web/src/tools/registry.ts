@@ -44523,6 +44523,318 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'cpf-cnpj-validator',
+    name: '巴西 CPF/CNPJ 税务号码校验器',
+    nameEn: 'Brazil CPF/CNPJ Validator',
+    description:
+      '在浏览器本地按模 11 加权规则校验巴西 CPF（11 位）与 CNPJ（14 位）税号，自动识别类型、掩码格式化、拆解 CNPJ 基座与分支机构号，并支持粘贴批量校验与逐条失败原因。',
+    descriptionEn:
+      'Validate Brazilian CPF (11-digit) and CNPJ (14-digit) tax IDs locally using the modulo-11 check-digit rules, with auto type detection, mask formatting, CNPJ base/branch breakdown, paste-in batch validation, and per-line failure reasons.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/cpf-cnpj-validator',
+    iconName: 'Fingerprint',
+    tags: ['CPF', 'CNPJ', '巴西税号', '校验位', '批量校验'],
+    tagsEn: ['CPF', 'CNPJ', 'Brazil Tax ID', 'Check Digit', 'Batch Validation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '529.982.247-25\n11.222.333/0001-81\n11111111111',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的巴西税务号码校验工具，支持个人税号 CPF 与企业税号 CNPJ。它按官方模 11 加权算法重新计算末两位校验位，自动识别输入类型，处理带掩码或纯数字写法，并对粘贴的多行税号逐条给出合法/非法结论与具体失败原因，全程不联网。',
+        coreFeatures: [
+          '自动识别：按清洗后长度判定 CPF（11 位）或 CNPJ（14 位），无需手动切换',
+          '标准算法：两轮模 11 加权重算校验位，正确处理余数小于 2 时校验位为 0 的规则',
+          '掩码处理：自动清洗点、斜杠、连字符与空白，并按 000.000.000-00、00.000.000/0001-00 重新格式化',
+          'CNPJ 拆解：展示基座号（前 8 位）、分支机构号（第 9–12 位）与校验位（末 2 位）',
+          '批量校验：每行一个税号，逐条标注行号、合法性与原因，并拒绝全同数字等明显非法序列',
+          '纯本地运行：税号不离开浏览器，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '把单个或多个税号粘贴到左侧文本框，每行一个，可带掩码也可纯数字',
+          '右侧实时显示每条结果，包括识别类型、合法性、格式化串与失败原因',
+          '点击单条或顶部「复制」按钮取用合法的格式化结果',
+          '使用「填充示例」查看合法与非法税号的对照效果',
+        ],
+        useCases: [
+          '对接巴西本地支付、开户或电商流程时，在前端先过滤明显无效的税号',
+          '清洗含掩码的历史税号数据，统一格式并标记异常记录',
+          '教学或自测模 11 校验位算法，理解 CPF/CNPJ 的结构差异',
+        ],
+        privacyNote:
+          '所有税号仅在浏览器内存中参与字符串运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '校验通过是否代表这个税号真实存在或归属某人？',
+            answer:
+              '不是。本工具只验证校验位算法是否合法，无法确认税号是否已被政府发放、是否注销或归属于特定个人/企业；真实归属需调用巴西联邦税务局的官方服务。',
+          },
+          {
+            question: '为什么 111.111.111-11 这类全同数字会被判非法？',
+            answer:
+              '全同数字序列虽然能通过加权公式，但属于官方明确禁止的明显非法占位写法，工具在校验位之外额外拒绝此类序列。',
+          },
+          {
+            question: 'CPF 和 CNPJ 的权重规则一样吗？',
+            answer:
+              '两者都基于模 11，但位数与权重不同：CPF 对前 9 位用 10..2、再纳入首位校验位用 11..2；CNPJ 对前 12 位用 5..2 循环、第二轮用 6..2 循环，工具已分别实现。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local validator for Brazilian tax identifiers: the individual CPF and corporate CNPJ. It recomputes the two trailing check digits using the official modulo-11 weighted rules, auto-detects the type, accepts masked or bare digits, and reports per-line validity with explicit failure reasons for pasted batches, all offline.',
+        coreFeatures: [
+          'Auto-detection: identifies CPF (11 digits) or CNPJ (14 digits) from the sanitized length',
+          'Standard algorithm: two modulo-11 weighted passes, correctly mapping remainders below 2 to check digit 0',
+          'Mask handling: strips dots, slashes, hyphens and whitespace, then reformats to canonical masks',
+          'CNPJ breakdown: shows the base number (first 8 digits), branch number (digits 9-12), and check digits (last 2)',
+          'Batch validation: one ID per line with line numbers, validity, and reasons; repeated-digit sequences are rejected',
+          'Runs fully locally with no network requests',
+        ],
+        howToUse: [
+          'Paste one or many tax IDs into the left box, one per line, masked or bare',
+          'Review each live result on the right, including type, validity, formatted value, and failure reason',
+          'Use the copy button on a row or at the top to grab valid formatted values',
+          'Click "fill sample" to compare valid and invalid examples',
+        ],
+        useCases: [
+          'Pre-filter obviously invalid tax IDs in the frontend before Brazilian payment, onboarding, or checkout flows',
+          'Clean historical masked tax ID data, normalize formatting, and flag anomalous records',
+          'Learn or self-test the modulo-11 check-digit algorithm and CPF/CNPJ structure',
+        ],
+        privacyNote:
+          'Tax IDs are processed only in browser memory through string operations and are never uploaded, logged, or sent anywhere.',
+        faqs: [
+          {
+            question: 'Does a passing check mean the ID really exists or belongs to someone?',
+            answer:
+              'No. The tool only verifies the check-digit math; it cannot confirm the ID was issued, is active, or belongs to a specific person or company. Real ownership requires the Brazilian Federal Revenue official services.',
+          },
+          {
+            question: 'Why are repeated digits like 111.111.111-11 rejected?',
+            answer:
+              'Although repeated-digit sequences can satisfy the weighted formula, they are explicitly prohibited placeholder values, so the tool rejects them in addition to the check-digit rule.',
+          },
+          {
+            question: 'Do CPF and CNPJ share the same weights?',
+            answer:
+              'Both use modulo 11, but with different lengths and weights: CPF applies 10..2 over the first 9 digits then 11..2 including the first check digit, while CNPJ cycles 5..2 over 12 digits and 6..2 on the second pass. Both are implemented separately.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'dockerignore-generator',
+    name: '.dockerignore 文件生成器',
+    nameEn: '.dockerignore Generator',
+    description:
+      '按技术栈与场景勾选预设，在浏览器本地拼装去重的 .dockerignore 规则，实时预览文件内容，并对示例路径做 glob 命中测试，支持例外规则与安全冗余提示。',
+    descriptionEn:
+      'Pick tech-stack and scenario presets to assemble a deduplicated .dockerignore locally, preview the file live, test sample paths against glob rules, and use negation rules with security warnings.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/dockerignore-generator',
+    iconName: 'ShieldCheck',
+    tags: ['Docker', '.dockerignore', '构建上下文', 'glob', '容器'],
+    tagsEn: ['Docker', '.dockerignore', 'Build Context', 'glob', 'Container'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'node_modules/debug/package.json',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 .dockerignore 生成器。它把 Node.js、Python、Go、Java、Git、编辑器、日志、构建产物、密钥文件等常见忽略项整理成可勾选的预设分组，按组聚合、全局去重后生成稳定的规则文件，并提供路径命中测试，帮助你在构建镜像前缩小上下文、避免把密钥与无关文件送入 Docker。',
+        coreFeatures: [
+          '预设分组：覆盖主流语言运行时、Git、IDE、日志、CI、密钥与文档测试等场景',
+          '自动去重：合并勾选分组与自定义规则，按首次出现顺序稳定输出，无重复行',
+          'glob 命中测试：按 Docker 忽略语义解析根锚定、目录尾斜杠、`*`、`**` 与 `!` 例外',
+          '例外优先：后写的 `!` 规则可重新包含此前被忽略的路径，结果给出命中规则',
+          '安全提示：未忽略 .env、.git 等敏感或冗余项时主动提醒',
+          '纯本地运行：规则与路径只在浏览器内运算，不发起任何网络请求',
+        ],
+        howToUse: [
+          '在左侧勾选符合项目技术栈的分组，或在自定义框中追加每行一条规则',
+          '右侧实时查看生成的 .dockerignore 文本，可一键复制或下载文件',
+          '在路径命中测试框输入相对路径，确认它会被忽略还是进入构建上下文',
+          '留意顶部的安全提示，补齐遗漏的密钥与版本目录忽略规则',
+        ],
+        useCases: [
+          '新建容器化项目时快速生成一份覆盖常见噪音文件的 .dockerignore',
+          '排查为什么某个文件仍进入构建上下文，验证 glob 与例外规则的实际效果',
+          '团队评审前统一忽略约定，减小构建上下文体积、加速镜像构建',
+        ],
+        privacyNote:
+          '所有规则与测试路径仅保存在浏览器内存中参与字符串匹配，不会上传或发送到任何服务器。',
+        faqs: [
+          {
+            question: '这里的匹配规则和真实 Docker 完全一致吗？',
+            answer:
+              '工具实现了 Docker 构建上下文忽略的核心语义：根锚定 `/`、目录尾 `/`、不跨分隔符的 `*`、跨多级的 `**` 以及后写优先的 `!` 例外。极少数边缘写法可能与 Go filepath.Match 存在细微差异，关键规则建议再用 docker build 实测确认。',
+          },
+          {
+            question: '为什么需要 .dockerignore？',
+            answer:
+              'Docker 构建时会把整个上下文目录发送给守护进程，忽略 node_modules、.git、日志和密钥等可显著减少传输体积、加速构建，并降低敏感信息进入镜像层的风险。',
+          },
+          {
+            question: '例外规则 `!` 是怎么生效的？',
+            answer:
+              '规则按出现顺序评估，后写的规则覆盖先前结论。先用一条规则忽略目录，再用 `!path/` 即可把其中特定文件或子目录重新纳入上下文，命中测试会显示最终是哪条规则决定了结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local .dockerignore generator. It organizes common exclusions for Node.js, Python, Go, Java, Git, editors, logs, build output, secrets, and more into selectable preset groups, then aggregates and deduplicates them into a stable rules file, with a path-matching tester so you can shrink the build context and keep secrets out of the image before building.',
+        coreFeatures: [
+          'Preset groups for major runtimes, Git, IDEs, logs, CI, secrets, docs, and tests',
+          'Automatic dedup: merges selected groups with custom rules in stable first-seen order',
+          'Glob matching: root anchoring, trailing-slash directories, `*`, `**`, and `!` negations per Docker ignore semantics',
+          'Negation priority: later `!` rules re-include previously ignored paths, with the deciding rule shown',
+          'Security warnings when sensitive or redundant entries such as .env or .git are missing',
+          'Runs fully locally with no network requests',
+        ],
+        howToUse: [
+          'Check the groups matching your stack on the left, or append one rule per line in the custom box',
+          'Review the generated .dockerignore live on the right and copy or download it',
+          'Enter a relative path in the match tester to see whether it is ignored or sent in the context',
+          'Watch the security warnings to add missing secret and version-control exclusions',
+        ],
+        useCases: [
+          'Bootstrap a .dockerignore covering common noise files for a new containerized project',
+          'Debug why a file still enters the build context and verify glob/negation behavior',
+          'Standardize ignore conventions across a team to shrink context and speed up builds',
+        ],
+        privacyNote:
+          'Rules and test paths stay in browser memory for string matching and are never uploaded or sent anywhere.',
+        faqs: [
+          {
+            question: 'Is the matching identical to real Docker?',
+            answer:
+            'It implements the core Docker context-ignore semantics: root anchoring, trailing-slash directories, non-separator `*`, multi-level `**`, and last-write-wins `!` negations. Very rare edge cases may differ slightly from Go filepath.Match, so confirm critical rules with an actual docker build.',
+          },
+          {
+            question: 'Why do I need a .dockerignore?',
+            answer:
+            'Docker sends the entire context directory to the daemon. Ignoring node_modules, .git, logs, and secrets reduces transfer size, speeds up builds, and lowers the risk of sensitive data ending up in image layers.',
+          },
+          {
+            question: 'How do negation `!` rules work?',
+            answer:
+            'Rules are evaluated in order and later rules override earlier ones. Ignore a directory first, then use `!path/` to re-include specific files or subdirectories; the match tester shows which rule ultimately decided the result.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'vlsm-subnet-planner',
+    name: 'VLSM 可变长子网划分规划器',
+    nameEn: 'VLSM Subnet Planner',
+    description:
+      '输入根 CIDR 与各网段主机需求，在浏览器本地按主机数降序贪心分配最小可容纳子网，输出每条子网的 CIDR、掩码、网络/广播地址、可用主机范围与剩余空闲地址，容量不足时给出明确错误。',
+    descriptionEn:
+      'Enter a root CIDR and per-segment host requirements to greedily allocate the smallest fitting subnets in descending host count locally, with CIDR, mask, network/broadcast, usable range, and free space, plus clear errors on insufficient capacity.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlsm-subnet-planner',
+    iconName: 'Globe',
+    tags: ['VLSM', '子网划分', 'CIDR', 'IPv4', '网络规划'],
+    tagsEn: ['VLSM', 'Subnetting', 'CIDR', 'IPv4', 'Network Planning'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '办公区, 50\n服务区, 20\nDMZ, 10\n管理网段, 10',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的可变长子网掩码（VLSM）规划工具。给定一个根 CIDR 和多条主机需求，它把需求按主机数从大到小排序，依次为每条需求选择能容纳主机数的最小子网并自上而下顺序切分，最终输出每个子网的 CIDR、子网掩码、网络地址、广播地址、可用主机范围、可用主机数以及整体剩余空闲地址，帮助网络工程师高效、无重叠地划分子网。',
+        coreFeatures: [
+          '贪心最优：按主机数降序分配最小前缀，减少地址浪费；同主机数保持输入顺序，结果稳定可复现',
+          '完整字段：每条子网给出 CIDR、掩码、网络/广播地址与剔除两端后的可用主机范围和数量',
+          '容量校验：需求超出根网段或单条需求超过总容量时返回明确错误，不产生残缺规划',
+          '严格输入：校验 CIDR 前缀范围、八位组取值与主机位是否为零，错误以提示而非异常呈现',
+          '无符号安全：基于 BigInt 处理 32 位地址运算，避免位移溢出',
+          '纯本地运行：所有规划只在浏览器内完成，不发起任何网络请求',
+        ],
+        howToUse: [
+          '在根网段框输入起始 CIDR，例如 192.168.1.0/24',
+          '在需求框每行填写「名称, 主机数」或仅主机数，工具会实时重新规划',
+          '在右侧表格查看各子网的 CIDR、掩码与可用范围，并核对剩余空闲地址',
+          '若出现红色错误，按提示缩小主机需求或扩大根网段前缀容量',
+        ],
+        useCases: [
+          '为企业内网按部门规模划分不同大小的子网，提升地址利用率',
+          '教学或实验中演示 VLSM 与固定长度（FLSM）划分的差异',
+          '配置路由器、防火墙或云 VPC 网段前，先离线验证切分方案无重叠且容量足够',
+        ],
+        privacyNote:
+          '输入的网段与需求仅在浏览器内存中参与数值运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: 'VLSM 和普通子网划分（FLSM）有什么区别？',
+            answer:
+              'FLSM 让所有子网大小相同，容易在小网段上浪费地址；VLSM 允许每条子网使用不同前缀，工具按需求大小贪心选择最小可容纳子网，从而显著减少浪费。',
+          },
+          {
+            question: '为什么可用主机数比子网地址数少 2？',
+            answer:
+              '每个子网的首个地址是网络地址、末个地址是广播地址，均不能分配给主机，因此前缀为 /p 的常规子网可用主机数为 2^(32-p) − 2。',
+          },
+          {
+            question: '主机数为 1 时如何处理？支持 /31、/32 吗？',
+            answer:
+              '常规规划最小按 /30 分配（含 2 个可用地址）。RFC 3021 允许点对点链路使用 /31，但它没有独立广播地址，语义特殊，因此本工具统一按 /30 处理以保持通用，需要 /31 时请按设备厂商文档另行规划。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Variable Length Subnet Mask (VLSM) planner. Given a root CIDR and multiple host requirements, it sorts requirements largest-first, allocates the smallest fitting subnet for each in sequence, and reports each subnet CIDR, mask, network and broadcast addresses, usable host range and count, plus overall free space, helping engineers partition networks without overlap.',
+        coreFeatures: [
+          'Greedy allocation: smallest fitting prefix in descending host order; equal sizes keep input order for reproducible results',
+          'Complete fields: CIDR, mask, network/broadcast, usable range excluding both ends, and usable host count per subnet',
+          'Capacity checks: clear structured errors when requirements exceed the root instead of partial plans',
+          'Strict validation: CIDR prefix range, octet values, and zero host bits are validated and reported as messages',
+          'Unsigned-safe: BigInt-based 32-bit arithmetic avoids shift overflow',
+          'Runs fully locally with no network requests',
+        ],
+        howToUse: [
+          'Enter the starting CIDR such as 192.168.1.0/24 in the root field',
+          'Add one requirement per line as "name, hosts" or just a host count; planning updates live',
+          'Review each subnet CIDR, mask, and usable range in the table and check remaining free addresses',
+          'On a red error, reduce host requirements or enlarge the root prefix capacity as directed',
+        ],
+        useCases: [
+          'Partition an enterprise intranet into differently sized subnets by department to improve utilization',
+          'Demonstrate VLSM versus fixed-length (FLSM) subnetting in teaching or labs',
+          'Verify an offline, non-overlapping scheme with enough capacity before configuring routers, firewalls, or cloud VPCs',
+        ],
+        privacyNote:
+          'Network and requirement inputs only participate in numeric calculations in browser memory and are never uploaded, logged, or sent anywhere.',
+        faqs: [
+          {
+            question: 'How does VLSM differ from fixed-length subnetting (FLSM)?',
+            answer:
+              'FLSM makes every subnet the same size and wastes addresses on small segments, while VLSM allows different prefixes per subnet. This tool greedily picks the smallest fitting prefix for each requirement to minimize waste.',
+          },
+          {
+            question: 'Why are there two fewer usable hosts than subnet addresses?',
+            answer:
+              'The first address is the network address and the last is the broadcast address, neither assignable to hosts, so a normal /p subnet offers 2^(32-p) − 2 usable hosts.',
+          },
+          {
+            question: 'How is a single host handled, and are /31 and /32 supported?',
+            answer:
+              'General planning allocates at least a /30 (two usable hosts). RFC 3021 permits /31 on point-to-point links but removes the separate broadcast semantics, so this tool consistently uses /30 for generality; plan /31 separately per your vendor documentation when needed.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
