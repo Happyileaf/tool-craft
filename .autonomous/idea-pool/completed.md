@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
+| 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
+| 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
+| 2026121502015004 | 英文变位词与回文分析器（Anagram 分组求解 + Palindrome 检测） | Web Tool | Exploration | `anagram-palindrome-analyzer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015004.md) |
+| 2026121502015006 | 溶液稀释与浓度换算计算器（C₁V₁=C₂V₂ 稀释公式 + 多浓度单位互转） | Web Tool | Existing Gap | `dilution-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015006.md) |
 | 2026121408142405 | 巴西 CPF / CNPJ 税务号码校验与格式化器（模 11 校验位、掩码与批量校验） | Web Tool | Exploration | `cpf-cnpj-validator` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/2026121408142405.md) |
 | 2026121408142401 | .dockerignore 文件生成器（按技术栈与场景拼装排除规则，含语法预览与体积收益估算） | Web Tool | Existing Gap | `dockerignore-generator` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/2026121408142401.md) |
 | 20261103140203 | VLSM 可变长子网划分规划器 | Web Tool | External Reference | `vlsm-subnet-planner` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/20261103140203.md) |
