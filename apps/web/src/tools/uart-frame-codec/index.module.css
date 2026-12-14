@@ -1,0 +1,132 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.label {
+  color: rgb(107 114 128);
+}
+
+.inputArea {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.inlineField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 16px;
+  margin-bottom: 12px;
+}
+
+.metricRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.metric {
+  background: rgb(243 244 246);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-width: 130px;
+}
+
+.metricName {
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.metricValue {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.waveformScroll {
+  overflow-x: auto;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.waveform {
+  display: block;
+}
+
+.waveLine {
+  fill: none;
+  stroke: rgb(37 99 235);
+  stroke-width: 2;
+}
+
+.samplePoint {
+  fill: rgb(234 88 12);
+}
+
+.bitLabel {
+  font-size: 10px;
+  fill: rgb(75 85 99);
+  text-anchor: middle;
+}
+
+.roleLabel {
+  font-size: 10px;
+  fill: rgb(107 114 128);
+  text-anchor: middle;
+}
+
+.frameBlock {
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.frameBlockError {
+  border-color: rgb(220 38 38);
+  background: rgb(254 242 242);
+}
+
+.bitToken {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  font-weight: 600;
+}
+
+.bitOne {
+  color: rgb(22 101 52);
+}
+
+.bitZero {
+  color: rgb(185 28 28);
+}
+
+.hint {
+  color: rgb(107 114 128);
+  font-size: 13px;
+  line-height: 1.6;
+}

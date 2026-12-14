@@ -1,0 +1,83 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.label {
+  color: rgb(107 114 128);
+}
+
+.inputArea {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.inlineField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.metricRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.metric {
+  background: rgb(243 244 246);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-width: 110px;
+}
+
+.metricName {
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.metricValue {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.verdictReject {
+  color: rgb(185 28 28);
+  font-weight: 600;
+}
+
+.verdictRetain {
+  color: rgb(22 101 52);
+  font-weight: 600;
+}
+
+.hint {
+  color: rgb(107 114 128);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.contingencyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 200px));
+  gap: 12px;
+  margin-bottom: 12px;
+}

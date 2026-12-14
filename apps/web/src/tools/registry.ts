@@ -44835,6 +44835,476 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'vlan-tag-codec',
+    name: '802.1Q VLAN 标签编解码器（含 QinQ 双层）',
+    nameEn: '802.1Q VLAN Tag Codec (with QinQ)',
+    description:
+      '在浏览器本地构建与解析 4 字节 802.1Q 标签（TPID/PCP/DEI/VID），支持 QinQ 双层 8 字节拼装、802.1p 优先级语义与以太网帧内标签定位，VID 保留值与畸形 HEX 均给明确错误。',
+    descriptionEn:
+      'Build and parse 4-byte 802.1Q tags (TPID/PCP/DEI/VID) locally, with QinQ double-tag assembly, 802.1p priority semantics, and in-frame tag location, flagging reserved VID and malformed HEX.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlan-tag-codec',
+    iconName: 'Branches',
+    tags: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', '网络协议'],
+    tagsEn: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', 'Network Protocol'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '81 00 A0 64 08 00',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 IEEE 802.1Q VLAN 标签编解码工具。它把 PCP（3 bit 优先级）、DEI（1 bit 丢弃合格）与 VID（12 bit VLAN 标识）拼装为 4 字节大端标签，也能反向解析标签或在完整以太网帧中定位单标签与 QinQ 双标签，全程不发起任何网络请求。',
+        coreFeatures: [
+          '单层标签：构建/解析 TPID（0x8100/0x88A8/0x9100）+ TCI 四字节，展示位布局与 802.1p 服务等级',
+          'QinQ 双层：外层 S-TAG（0x88A8）+ 内层 C-TAG（0x8100）拼装为 8 字节并可完整解析回两层',
+          '帧内定位：在目的/源 MAC 之后的偏移 12 扫描已知 TPID，给出标签偏移、层级与标签后 EtherType',
+          '严格校验：拒绝 VID=0/4095 保留值、PCP 越界、DEI 非法与奇数位/非 HEX 输入',
+          '纯本地运算：所有位域拼装与大端解析只在浏览器内完成，帧数据不上传',
+        ],
+        howToUse: [
+          '在「构建单层标签」中选择 TPID 并填写 PCP、DEI、VID，即时得到 4 字节 HEX 与字段表',
+          '切换「QinQ 双层」填写内外层 VID 等字段，获取 8 字节标签',
+          '在「解析标签」粘贴 4 或 8 字节 HEX 查看分解字段',
+          '在「帧内定位」粘贴完整以太网帧 HEX，自动识别标签层级与标签后 EtherType',
+        ],
+        useCases: [
+          '交换机/路由器 Trunk 排障时核对报文里的 VLAN 标签与优先级',
+          '验证 QinQ 运营商二层承载方案中内外层标签的字节布局',
+          '网络教学中演示 802.1Q TCI 位域与 802.1p PCP 优先级映射',
+        ],
+        privacyNote:
+          '输入的标签与帧数据仅在浏览器内存中参与位运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么 VID=0 和 VID=4095 不能用？',
+            answer:
+              'IEEE 802.1Q 规定 VID=0 表示仅携带优先级而不标识 VLAN，VID=4095 为保留值，二者都不能作为普通 VLAN 标识，工具会直接报错。',
+          },
+          {
+            question: '单标签和 QinQ 双标签在字节上如何区分？',
+            answer:
+              '单标签为一个 4 字节结构（TPID 通常 0x8100）；QinQ 在客户帧外再封装一层 S-TAG（TPID 0x88A8），共连续 8 字节，解析时按两个已知 TPID 依次拆分。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local IEEE 802.1Q VLAN tag codec. It packs PCP (3-bit priority), DEI (1-bit drop eligibility), and VID (12-bit VLAN id) into a 4-byte big-endian tag, parses tags in reverse, and locates single or QinQ double tags inside a complete Ethernet frame—all without any network request.',
+        coreFeatures: [
+          'Single tag: build/parse the four TPID (0x8100/0x88A8/0x9100) + TCI bytes with bit layout and 802.1p class names',
+          'QinQ: assemble outer S-TAG (0x88A8) plus inner C-TAG (0x8100) into 8 bytes and decode both layers',
+          'In-frame location: scan known TPIDs at offset 12 after MACs, reporting offset, layer count, and next EtherType',
+          'Strict validation: rejects reserved VID 0/4095, out-of-range PCP, invalid DEI, and odd/non-HEX input',
+          'Fully local: bit packing and big-endian parsing stay in the browser; frames are never uploaded',
+        ],
+        howToUse: [
+          'In "Build single tag", pick a TPID and enter PCP, DEI, VID to get the 4-byte HEX and field table',
+          'Switch to "QinQ" and fill outer/inner fields for the 8-byte tag',
+          'Paste a 4- or 8-byte HEX in "Parse tag" to inspect decomposed fields',
+          'Paste a full Ethernet frame HEX in "Frame locate" to identify tag layers and the following EtherType',
+        ],
+        useCases: [
+          'Verifying VLAN tags and priority in switch/router trunk troubleshooting',
+          'Validating inner/outer byte layout of carrier QinQ Layer-2 transport',
+          'Teaching 802.1Q TCI bit fields and 802.1p PCP priority mapping',
+        ],
+        privacyNote:
+          'Tag and frame inputs only participate in bit operations inside browser memory and are never uploaded, logged, or sent anywhere.',
+        faqs: [
+          {
+            question: 'Why are VID 0 and VID 4095 rejected?',
+            answer:
+              'IEEE 802.1Q reserves VID 0 (priority-only, no VLAN id) and VID 4095; neither can identify a normal VLAN, so the tool raises an error.',
+          },
+          {
+            question: 'How are single and QinQ double tags distinguished in bytes?',
+            answer:
+              'A single tag is one 4-byte structure (typically TPID 0x8100); QinQ wraps the customer frame with an extra S-TAG (TPID 0x88A8), yielding 8 consecutive bytes decoded as two known TPIDs in order.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'dft-fft-calculator',
+    name: '离散傅里叶变换（DFT/FFT）计算器',
+    nameEn: 'Discrete Fourier Transform (DFT/FFT) Calculator',
+    description:
+      '在浏览器本地对时域复数序列做 DFT/FFT 正变换，输出幅度谱、相位谱与主频（含采样率频率换算），提供逆变换往返校验与 FFT/朴素 DFT 双算法数值对照，非 2 的幂长度自动回退。',
+    descriptionEn:
+      'Run DFT/FFT locally on complex time-domain series, yielding magnitude/phase spectra and dominant frequency (with sample-rate conversion), inverse round-trip checks, and FFT-vs-naive-DFT comparison with automatic fallback for non-power-of-two lengths.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/dft-fft-calculator',
+    iconName: 'Sigma',
+    tags: ['DFT', 'FFT', '傅里叶', '频谱', '信号处理', '复数'],
+    tagsEn: ['DFT', 'FFT', 'Fourier', 'Spectrum', 'Signal Processing', 'Complex'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1, 0.7071, 0, -0.7071, -1, -0.7071, 0, 0.7071',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的离散傅里叶变换工具。它把时域实数或复数序列转换到频域，输出每个频点的实部、虚部、幅度与相位，自动识别主频并在给定采样率时换算物理频率；同时提供逆变换还原与往返误差、FFT 与朴素 DFT 的数值对照，全程不联网、不上传数据。',
+        coreFeatures: [
+          '双算法：长度为 2 的幂用基-2 Cooley–Tukey FFT（O(N log N)），否则自动回退朴素 DFT（O(N²)），可强制对照',
+          '完整谱输出：逐频点 Re/Im、幅度谱 |X[k]|、相位谱（近零幅度自动标记相位不可靠）',
+          '主频检测：定位幅度最大 bin，并按 Fs 换算物理频率（Hz）',
+          '逆变换：IDFT/IFFT 还原时域序列并给出最大往返误差',
+          '复数输入：支持 3、-2.5i、1+2i 等字面量，逗号/空白/分号分隔',
+        ],
+        howToUse: [
+          '在文本框粘贴或输入时域序列，可通过「强制朴素 DFT」与 FFT 结果对照',
+          '填写采样率 Fs 后，频谱表与主频卡片显示对应物理频率',
+          '在「幅度谱」查看条形图（红色为主频），在「频谱表」查看逐频点数值',
+          '在「逆变换」页核对还原序列与往返误差',
+        ],
+        useCases: [
+          '信号处理教学中理解时域到频域的映射、频谱泄漏与频点分辨率',
+          '快速验证嵌入式 FFT 库输出或算法作业的固定向量',
+          '分析采样序列的主频成分与谐波分布',
+        ],
+        privacyNote:
+          '所有序列仅在浏览器内存中参与浮点运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么有时显示 DFT 而不是 FFT？',
+            answer:
+              '基-2 FFT 要求样本数为 2 的幂；当长度不是 2 的幂时工具自动回退到朴素 DFT 以保证结果正确，并在界面明确标注实际算法。',
+          },
+          {
+            question: '相位显示「不可靠」是什么意思？',
+            answer:
+              '当某个频点幅度接近零（低于全谱最大幅度的 1e-12 倍）时，相位由两个近乎为零的数相除得到，数值上没有稳定意义，因此标记为不可靠并将相位置 0。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Discrete Fourier Transform tool. It converts real or complex time-domain series into the frequency domain, emitting per-bin real/imaginary parts, magnitude, and phase, detecting the dominant frequency (and its physical frequency given a sample rate), with inverse round-trip verification and FFT-vs-naive-DFT comparison—all offline with no uploads.',
+        coreFeatures: [
+          'Dual algorithms: radix-2 Cooley–Tukey FFT (O(N log N)) for power-of-two lengths, automatic naive DFT (O(N²)) fallback otherwise, with forced comparison',
+          'Full spectrum: per-bin Re/Im, magnitude |X[k]|, and phase (flagged unreliable near zero magnitude)',
+          'Dominant-bin detection with physical frequency (Hz) from the sample rate',
+          'Inverse IDFT/IFFT reconstruction with maximum round-trip error',
+          'Complex literals such as 3, -2.5i, 1+2i separated by commas/whitespace/semicolons',
+        ],
+        howToUse: [
+          'Paste or type a time-domain series; use "Force naive DFT" to cross-check the FFT output',
+          'Enter a sample rate Fs to show physical frequencies in the table and dominant card',
+          'Inspect the magnitude chart (dominant bar in red) and per-bin numbers in the spectrum table',
+          'Use the inverse tab to verify reconstruction and round-trip error',
+        ],
+        useCases: [
+          'Teaching time-to-frequency mapping, spectral leakage, and bin resolution',
+          'Verifying embedded FFT library outputs or homework fixed vectors',
+          'Analyzing dominant tones and harmonics of sampled series',
+        ],
+        privacyNote:
+          'Series only participate in floating-point math inside browser memory and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Why does it sometimes show DFT instead of FFT?',
+            answer:
+              'Radix-2 FFT requires a power-of-two sample count; for other lengths the tool falls back to the naive DFT to guarantee correctness and labels the algorithm actually used.',
+          },
+          {
+            question: 'What does an "unreliable" phase mean?',
+            answer:
+              'When a bin magnitude is near zero (below 1e-12 of the peak), its phase is the ratio of two nearly-zero numbers and has no stable numerical meaning, so it is flagged unreliable and set to zero.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'hypothesis-test-calculator',
+    name: '假设检验计算器（t 检验 / 卡方检验）',
+    nameEn: 'Hypothesis Test Calculator (t-test / Chi-square)',
+    description:
+      '浏览器本地完成单样本 t、独立双样本 t（Welch / 合并方差）、卡方拟合优度与 2×2 独立性检验，零依赖数值算法实时求统计量、自由度与 p 值，并给出 α=0.05/0.01 结论与数据告警。',
+    descriptionEn:
+      'Run one-sample t, independent two-sample t (Welch/pooled), chi-square goodness-of-fit, and 2×2 independence tests locally in the browser, with zero-dependency numerical routines producing the statistic, degrees of freedom, p-value, alpha decisions, and data warnings.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/hypothesis-test-calculator',
+    iconName: 'FlaskConical',
+    tags: ['假设检验', 't检验', '卡方', 'p值', '统计学', 'Welch'],
+    tagsEn: ['Hypothesis Test', 't-test', 'Chi-square', 'p-value', 'Statistics', 'Welch'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '4, 5, 6, 7',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的假设检验工具，覆盖常用的 t 检验与卡方检验四类场景。它依据原始观测值实时计算检验统计量、自由度与 p 值，p 值由零依赖的 regularized incomplete beta / gamma 数值算法求出，与主流统计软件结果一致，全程不联网、不上传数据。',
+        coreFeatures: [
+          '单样本 t 检验：给定样本与假设均值 μ₀，输出 t、df=n−1 与双侧 p 值',
+          '独立双样本 t 检验：支持 Welch（不等方差，Satterthwaite 自由度）与合并方差两种模式',
+          '卡方拟合优度：期望计数可留空按均匀分布自动生成，期望计数 <5 自动告警',
+          '2×2 卡方独立性：支持 Yates 连续性校正开关，输出列联表 χ² 与右尾 p 值',
+          '统一给出 α=0.05 / 0.01 是否拒绝 H₀，并展开均值、方差、标准误等关键中间量',
+        ],
+        howToUse: [
+          '在顶部选择检验类型对应的标签页',
+          '按提示输入观测值或列联表单元格（逗号、空白或分号分隔）',
+          '双样本检验可切换 Welch / 合并方差；2×2 检验可开关 Yates 校正',
+          '查看统计量、自由度、p 值与显著性结论卡片，留意黄色数据告警',
+        ],
+        useCases: [
+          '统计学教学中演示 t 检验、卡方检验的完整计算流程与判读',
+          '在不泄露原始数据的前提下快速核对论文或作业中的 p 值',
+          'A/B 试验、问卷列联表等小规模数据的初步显著性判断',
+        ],
+        privacyNote:
+          '所有观测值仅在浏览器内存中参与浮点运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: 'Welch t 检验与合并方差 t 检验如何选择？',
+            answer:
+              '两组方差未知且可能不相等时默认使用 Welch 检验（更稳健，自由度由 Satterthwaite 公式估算，可能为小数）；只有在有理由认为两总体方差相等时才使用合并方差模式，其自由度为 n1+n2−2。',
+          },
+          {
+            question: '什么是 Yates 连续性校正？',
+            answer:
+              '2×2 列联表样本量较小（尤其期望计数低于 5）时，离散的卡方分布对连续 χ² 分布的近似偏差较大；Yates 校正在 |ad−bc| 上减去 N/2 再平方，使检验更保守，降低假阳性。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local hypothesis testing tool covering four common t-test and chi-square scenarios. It computes the test statistic, degrees of freedom, and p-value directly from raw observations; p-values come from zero-dependency regularized incomplete beta/gamma numerical routines matching mainstream statistical software, entirely offline with no uploads.',
+        coreFeatures: [
+          'One-sample t-test: from a sample and hypothesized mean μ₀, emits t, df=n−1, and two-sided p-value',
+          'Independent two-sample t-test: Welch (unequal variance, Satterthwaite df) and pooled-variance modes',
+          'Chi-square goodness-of-fit: expected counts default to uniform when blank, with warnings for expected counts below 5',
+          '2×2 chi-square independence: optional Yates continuity correction, emitting contingency χ² and right-tail p-value',
+          'Unified α=0.05/0.01 reject-or-retain decisions plus expanded intermediates (mean, variance, standard error)',
+        ],
+        howToUse: [
+          'Pick the tab for the desired test type',
+          'Enter observations or contingency cells as prompted (comma/whitespace/semicolon separated)',
+          'Switch Welch vs pooled variance for two-sample tests, or toggle Yates correction for 2×2 tables',
+          'Read the statistic, degrees of freedom, p-value, and significance cards, noting any yellow data warnings',
+        ],
+        useCases: [
+          'Teaching the full workflow and interpretation of t-tests and chi-square tests',
+          'Cross-checking p-values in papers or homework without exposing raw data',
+          'Preliminary significance checks for small A/B experiments and survey contingency tables',
+        ],
+        privacyNote:
+          'Observations only participate in floating-point math inside browser memory and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Welch t-test vs pooled-variance t-test?',
+            answer:
+              'Use Welch by default when group variances are unknown and possibly unequal (more robust; degrees of freedom from the Satterthwaite formula and may be fractional). Use the pooled mode only when the population variances can be assumed equal, giving df = n1+n2−2.',
+          },
+          {
+            question: 'What is Yates continuity correction?',
+            answer:
+              'For small 2×2 tables (notably expected counts under 5), the discrete data approximate the continuous chi-square distribution poorly. Yates correction subtracts N/2 from |ad−bc| before squaring, making the test more conservative and reducing false positives.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'uart-frame-codec',
+    name: 'UART 串行帧编解码与波特率时序计算器',
+    nameEn: 'UART Frame Codec & Baud-Rate Timing Calculator',
+    description:
+      '浏览器本地完成 UART 异步串行帧构造与解析：可选 5–9 数据位、无/偶/奇/Mark/Space 校验、1/1.5/2 停止位与波特率，输出 LSB-first 位流、每比特时长、整帧时长与吞吐量，并检测 parity/framing 错误，附带位时序波形。',
+    descriptionEn:
+      'Build and parse UART asynchronous serial frames locally: configurable 5–9 data bits, none/even/odd/mark/space parity, 1/1.5/2 stop bits, and baud rate, emitting LSB-first bit streams, bit time, frame duration, throughput, parity/framing error detection, and a timing waveform.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/uart-frame-codec',
+    iconName: 'Binary',
+    tags: ['UART', '串口', '波特率', '校验位', '嵌入式', '时序'],
+    tagsEn: ['UART', 'Serial', 'Baud Rate', 'Parity', 'Embedded', 'Timing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'A',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款面向嵌入式与串口调试的纯浏览器工具，实现 UART 通用异步收发传输的字符帧双向编解码与波特率时序计算。所有位运算、校验与时序均在本地完成，不依赖任何网络服务或新增运行时依赖。',
+        coreFeatures: [
+          '帧构造：起始位 0、5–9 数据位（LSB-first）、可选校验位、1/1.5/2 停止位，逐字节输出线上位流',
+          '五种校验：无、偶、奇、Mark（恒 1）、Space（恒 0），校验位实时可复算',
+          '时序计算：bitTime=10⁶/波特率（µs）、整帧时长与最大吞吐量 B/s',
+          '帧解析：粘贴逻辑分析仪位流即可还原字节，检出 parity 错误与停止位 framing 错误',
+          '内联 SVG 位时序波形，标注每位角色（START/D0…/PARITY/STOP）与中点采样点',
+        ],
+        howToUse: [
+          '选择数据位、校验位、停止位与波特率（可自定义）',
+          '构造模式下以文本（UTF-8）或十六进制输入字节，查看每帧位流与波形',
+          '解析模式下粘贴 0/1 位流（以起始位 0 开头），查看还原字节与错误标记',
+          '关注红色 parity/framing 告警与 1.5 停止位的非常规组合提示',
+        ],
+        useCases: [
+          '嵌入式 UART 驱动调试时核对线上位流与校验位',
+          '逻辑分析仪导出采样的离线还原与错误定位',
+          '串口通信教学中演示起始/数据/校验/停止位与波特率时序',
+        ],
+        privacyNote:
+          '所有输入字节与位流仅在浏览器内存中参与位运算，不会上传或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么数据位是最低位（LSB）先发？',
+            answer:
+              'UART 标准规定异步串行字符按 LSB-first 顺序传输，即数据位 D0 最先跟随起始位发出，本工具的位流与波形均遵循该约定。',
+          },
+          {
+            question: 'framing 错误和 parity 错误有什么区别？',
+            answer:
+              'framing（帧定界）错误指采样到的停止位不是高电平 1，通常源于波特率不匹配或线路噪声；parity 错误指线上校验位与按数据位重算的期望值不符，反映数据位可能在传输中翻转。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A browser-only tool for embedded and serial debugging that provides bidirectional UART character-frame encoding/decoding and baud-rate timing. All bit operations, parity, and timing run locally with no network service or new runtime dependency.',
+        coreFeatures: [
+          'Frame builder: start bit 0, 5–9 LSB-first data bits, optional parity, 1/1.5/2 stop bits, emitting the on-wire stream per byte',
+          'Five parity modes: none, even, odd, mark (always 1), space (always 0), with recomputable parity bits',
+          'Timing: bitTime=10⁶/baud (µs), full-frame duration, and maximum throughput in B/s',
+          'Frame parser: paste logic-analyzer bit streams to recover bytes and detect parity/framing errors',
+          'Inline SVG timing waveform labeling each bit role (START/D0…/PARITY/STOP) and mid-bit sample points',
+        ],
+        howToUse: [
+          'Choose data bits, parity, stop bits, and baud rate (custom values allowed)',
+          'In build mode, enter bytes as text (UTF-8) or hex to inspect each frame stream and waveform',
+          'In parse mode, paste a 0/1 stream starting with the start bit and review recovered bytes and error flags',
+          'Watch for red parity/framing warnings and the non-standard 1.5-stop-bit combination notice',
+        ],
+        useCases: [
+          'Verifying on-wire streams and parity while debugging embedded UART drivers',
+          'Offline recovery and error localization from logic-analyzer captures',
+          'Teaching start/data/parity/stop bits and baud-rate timing in serial communication courses',
+        ],
+        privacyNote:
+          'Input bytes and bit streams only participate in bit operations inside browser memory and are never uploaded or transmitted.',
+        faqs: [
+          {
+            question: 'Why is the least significant bit sent first?',
+            answer:
+              'The UART standard mandates LSB-first transmission for asynchronous serial characters, so data bit D0 follows the start bit first; the stream and waveform here follow that convention.',
+          },
+          {
+            question: 'Framing error vs parity error?',
+            answer:
+              'A framing error means the sampled stop bit is not high (1), typically from baud-rate mismatch or line noise. A parity error means the on-wire parity bit differs from the value recomputed over the data bits, suggesting a data bit may have flipped in transit.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'source-map-viewer',
+    name: 'Source Map（.map）查看器与 VLQ mappings 解码器',
+    nameEn: 'Source Map (.map) Viewer & VLQ Mappings Decoder',
+    description:
+      '浏览器本地解析 Source Map JSON，展示 version/file/sources/sourcesContent/names 等元信息，将 Base64 VLQ mappings 逐行解码为生成位置到原始位置的映射表，支持按生成行列查询原始源码位置并预览 sourcesContent。',
+    descriptionEn:
+      'Parse Source Map JSON locally in the browser, inspect version/file/sources/sourcesContent/names metadata, decode Base64 VLQ mappings into a generated-to-original position table, query original locations by generated line/column, and preview sourcesContent.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/source-map-viewer',
+    iconName: 'Map',
+    tags: ['Source Map', 'VLQ', 'mappings', '源码映射', '前端调试'],
+    tagsEn: ['Source Map', 'VLQ', 'mappings', 'Source Mapping', 'Frontend Debug'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSON.stringify(
+      {
+        version: 3,
+        file: 'bundle.min.js',
+        sources: ['src/add.js'],
+        names: ['add', 'a', 'b'],
+        mappings: 'AAAA,SAASA,IAAI',
+      },
+      null,
+      2,
+    ),
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 Source Map 查看工具，把构建产物附带的 .map 文件（JavaScript/CSS 通用）解析为可读的元信息与映射表。核心是对 mappings 字段的 Base64 VLQ 解码与五累计量状态机还原，全程不联网、不上传源码。',
+        coreFeatures: [
+          '解析 version、file、sourceRoot、sources、sourcesContent、names 等字段并统计数量',
+          'Base64 VLQ 解码：按分号分行、逗号分段，维护生成列/source/原始行/原始列/name 五个累计量',
+          '映射表展示生成位置（1-based）→ source、原始行列、name，支持分页与限量渲染保护',
+          '按生成行列查询实际生效的原始源码位置，并可查看对应 sourcesContent 片段',
+          '对非 JSON、缺字段、非法 VLQ 字符、越界索引与空输入给出定位明确的错误提示',
+        ],
+        howToUse: [
+          '把 .map 文件内容粘贴到顶部输入框（内置示例可直接体验）',
+          '左侧查看基本信息与 sources 列表，点击 source 可预览其 sourcesContent',
+          '右侧查看解码后的映射表，或在查询框输入生成行/列定位原始位置',
+          '出现红色错误时按提示检查 JSON 合法性、字段完整性与 VLQ 字符',
+        ],
+        useCases: [
+          '前端线上报错堆栈通过 source map 还原为源码行列',
+          '分析构建产物的压缩/合并关系与源码来源',
+          '学习 Source Map 规范与 Base64 VLQ 编码原理',
+        ],
+        privacyNote:
+          'Source Map 与源码内容仅在浏览器内存中解析，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么映射表的行列有时显示为 “—”？',
+            answer:
+              'mappings 中存在只含 1 个字段（生成列）的段，这类段仅标记生成位置而不携带原始 source/行列信息，因此原始位置与 name 显示为 “—”。',
+          },
+          {
+            question: 'Base64 VLQ 与普通 Base64 有什么区别？',
+            answer:
+              '它复用 Base64 字符集但语义不同：每个字符只用低 5 位承载数值、最高位作为 continuation bit 表示是否还有后续字符，最低位为符号位，是 Source Map 专用的变长整数编码，与 varint/LEB128 也不相同。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Source Map viewer that turns .map files (shared by JavaScript and CSS builds) into readable metadata and a mapping table. At its core it decodes the Base64 VLQ mappings field with a five-accumulator state machine, entirely offline with no source uploads.',
+        coreFeatures: [
+          'Parses version, file, sourceRoot, sources, sourcesContent, and names with counts',
+          'Base64 VLQ decoding: splits lines by semicolons and segments by commas, tracking five accumulators (generated column, source, original line, original column, name)',
+          'Mapping table from generated position (1-based) to source, original line/column, and name, with pagination and bounded rendering',
+          'Query the effective original source location by generated line/column and preview the matching sourcesContent',
+          'Clear, located error messages for non-JSON input, missing fields, illegal VLQ characters, out-of-range indices, and empty input',
+        ],
+        howToUse: [
+          'Paste the .map content into the top input (a built-in example is ready to use)',
+          'Inspect metadata and the sources list on the left; click a source to preview its sourcesContent',
+          'Read the decoded mapping table on the right, or enter a generated line/column to locate the original position',
+          'On red errors, follow the message to check JSON validity, required fields, and VLQ characters',
+        ],
+        useCases: [
+          'Restoring minified production stack traces back to source line/column',
+          'Analyzing how bundled output relates to original sources',
+          'Learning the Source Map specification and Base64 VLQ encoding',
+        ],
+        privacyNote:
+          'Source maps and source contents are parsed only in browser memory and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Why do some mapping rows show “—” for line/column?',
+            answer:
+              'Some mappings segments contain only one field (the generated column); they mark a generated position without carrying original source/line information, so the original location and name render as “—”.',
+          },
+          {
+            question: 'How does Base64 VLQ differ from regular Base64?',
+            answer:
+              'It reuses the Base64 alphabet but with different semantics: each character uses only the low 5 bits for the value, the top bit is a continuation bit indicating more characters follow, and the lowest bit is the sign. It is a Source Map specific variable-length integer encoding, also distinct from varint/LEB128.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
