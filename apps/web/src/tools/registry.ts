@@ -23513,6 +23513,99 @@ sqrt(area) + 2 * r`,
     },
   },
   {
+    slug: 'dilution-calculator',
+    name: '溶液稀释与浓度换算计算器（C₁V₁=C₂V₂）',
+    nameEn: 'Solution Dilution & Concentration Calculator',
+    description:
+      '基于 C₁V₁=C₂V₂ 完成稀释四量求一并给出补溶体积，在 mol/L、g/L、mg/mL、μg/μL、%(w/w) 与 ppm 间按摩尔质量与密度换算，并生成等体积系列稀释分级表，全部本地计算。',
+    descriptionEn:
+      'Solve any one of the four C₁V₁=C₂V₂ dilution terms with solvent makeup volume, convert between mol/L, g/L, mg/mL, μg/μL, % (w/w), and ppm using molar mass and density, and build an equal-volume serial dilution table — all computed locally.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/dilution-calculator',
+    iconName: 'FlaskConical',
+    tags: ['溶液稀释', '浓度换算', '摩尔浓度', 'C1V1', '系列稀释', '化学'],
+    tagsEn: ['Dilution', 'Concentration', 'Molarity', 'C1V1', 'Serial Dilution', 'Chemistry'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的溶液配制工具，包含三个模块：按 C₁V₁=C₂V₂ 在初浓度、初体积、终浓度、终体积中四量求一并提示补加溶剂体积；以 mol/L 为枢纽，结合摩尔质量与溶液密度在多种浓度单位间互转；以及按固定稀释倍数生成 1–20 级系列稀释浓度表。',
+        coreFeatures: [
+          '稀释四量求一：任选一个待求量，其余三个为输入，终体积模式额外给出补溶体积',
+          '浓度单位互转：mol/L、g/L、mg/mL、μg/μL、%(w/w)、ppm 全单位对照',
+          '摩尔质量与密度：依赖摩尔质量或密度的单位在参数缺失时明确标注而非报错',
+          '系列稀释表：Ck = C0 / factor^k 逐级输出浓度与相对初始百分比',
+          '严谨校验：浓度、体积须为正数，终体积小于初体积等非法情形明确警示',
+          '假设透明：ppm 按稀水溶液 1 mg/L ≈ 1 ppm、系列稀释按等体积模型，界面注明',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '在稀释模块选择待求量并填入其余三个参数，即时读取结果与补溶体积',
+          '在浓度换算模块输入数值与单位，并填写摩尔质量（必要时再填密度）查看全单位对照',
+          '在系列稀释模块填写初始浓度、稀释倍数（>1）与级数（1–20）生成分级表',
+        ],
+        useCases: [
+          '化学与生物实验：配制标准溶液、规划梯度稀释与加样量',
+          '教学演示：直观验证 C₁V₁=C₂V₂ 与摩尔浓度、质量浓度关系',
+          '环境与质控：ppm 与 mol/L、质量百分比之间的快速换算',
+        ],
+        privacyNote:
+          '所有计算均在浏览器本地完成，输入的参数不会被上传或记录。',
+        faqs: [
+          {
+            question: 'g/L、mg/mL 与 μg/μL 的数值为什么相等？',
+            answer:
+              '三者量纲等价：1 g/L = 1000 mg / 1000 mL = 1 mg/mL，而 1 mg/mL = 1000 μg / 1000 μL = 1 μg/μL，因此同一浓度在三个单位下数值相同。',
+          },
+          {
+            question: 'ppm 和 %(w/w) 换算依赖什么假设？',
+            answer:
+              'ppm 对稀水溶液按 1 mg/L ≈ 1 ppm 的近似处理；%(w/w) 质量百分比需要溶液密度把体积浓度换算为质量分数，密度缺失时该单位会提示需要密度。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local solution-preparation tool with three modules: solve any one of the four C₁V₁=C₂V₂ terms with solvent makeup volume, convert concentration units around a mol/L hub using molar mass and density, and generate a 1–20 step equal-volume serial dilution table.',
+        coreFeatures: [
+          'Four-term dilution: pick one unknown and enter the other three; final-volume mode adds the solvent makeup volume',
+          'Unit conversion: full comparison across mol/L, g/L, mg/mL, μg/μL, % (w/w), and ppm',
+          'Molar mass and density: units needing these parameters are labeled clearly when they are missing instead of failing',
+          'Serial dilution table: Ck = C0 / factor^k with each level’s concentration and percentage of the initial value',
+          'Strict validation: positive concentrations and volumes, with clear warnings for cases such as final volume below initial volume',
+          'Transparent assumptions: ppm uses the dilute aqueous approximation 1 mg/L ≈ 1 ppm and serial dilution assumes equal-volume transfers, noted in the UI',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'In the dilution module choose the unknown term and enter the other three to read the result and makeup volume',
+          'In the conversion module enter a value and unit, plus molar mass (and density when needed) to see all equivalent units',
+          'In the serial dilution module enter initial concentration, a factor greater than 1, and 1–20 steps to generate the table',
+        ],
+        useCases: [
+          'Chemistry and biology labs: prepare standard solutions and plan gradient dilutions',
+          'Teaching: demonstrate C₁V₁=C₂V₂ and the relationship between molar and mass concentration',
+          'Environmental and QC work: quick conversion among ppm, mol/L, and mass percentage',
+        ],
+        privacyNote:
+          'All calculations run locally in your browser; the parameters you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'Why do g/L, mg/mL, and μg/μL share the same numeric value?',
+            answer:
+              'The dimensions are equivalent: 1 g/L = 1 mg/mL and 1 mg/mL = 1 μg/μL, so one concentration has the identical number in all three units.',
+          },
+          {
+            question: 'What assumptions back the ppm and % (w/w) conversions?',
+            answer:
+              'ppm uses the dilute aqueous approximation 1 mg/L ≈ 1 ppm; % (w/w) needs solution density to turn volume concentration into a mass fraction and prompts for density when it is missing.',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'json-to-csharp',
     name: 'JSON → C# record / class 生成器',
     nameEn: 'JSON to C# Record / Class Generator',
