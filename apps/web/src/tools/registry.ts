@@ -44726,6 +44726,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'evm-abi-selector',
+    name: 'EVM ABI 选择器与 Topic0 计算器',
+    nameEn: 'EVM ABI Selector & Topic0 Calculator',
+    description:
+      '输入 Solidity 风格函数 / 事件 / 自定义错误签名，按 Ethereum ABI 规范用本地零依赖 keccak-256 计算函数 selector（摘要前 4 字节）或事件 Topic0（完整 32 字节）；支持粘贴 ABI JSON 批量展开 tuple 生成规范签名与结果表格，constructor 自动排除、receive/fallback 标注无 selector，并可按 selector 在本批结果内反向匹配签名。仅处理公开签名，不接触私钥。',
+    descriptionEn:
+      'Enter Solidity-style function, event or custom-error signatures and compute the function selector (first 4 hash bytes) or event Topic0 (full 32 bytes) via a local dependency-free keccak-256 following the Ethereum ABI spec. Paste an ABI JSON to batch-expand tuples into canonical signatures and result rows, with constructors excluded, receive/fallback marked selector-less, and reverse selector-to-signature lookup. Public signatures only; private keys are never involved.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/evm-abi-selector',
+    iconName: 'Binary',
+    tags: ['以太坊', 'EVM', 'ABI', 'selector', 'Topic0', 'keccak-256', 'Solidity'],
+    tagsEn: ['Ethereum', 'EVM', 'ABI', 'selector', 'Topic0', 'keccak-256', 'Solidity'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'transfer(address from, uint256 amount)',
+    doc: {
+      zh: {
+        whatIsIt:
+          'EVM ABI 选择器与 Topic0 计算器是一款纯浏览器本地运行的以太坊开发工具。Ethereum ABI 规定：对 canonical signature（无空格、无参数名、tuple 递归展开的 `name(type1,type2)`）做 keccak-256，函数与自定义 error 取摘要前 4 字节作为调用数据开头的 selector，事件则把完整 32 字节摘要作为日志 Topic0。本工具复用与 eip55、CREATE2 工具同源的零依赖 keccak-256 实现完成上述计算。',
+        coreFeatures: [
+          '单条签名模式：自动规范化参数名、空格与 memory/calldata/storage 关键字，输出全摘要与 selector 或 Topic0',
+          'tuple 递归展开：嵌套 `(uint256,address)` 与 tuple 数组 `(address)[]` 均按 ABI 规范拼为 canonical 形式',
+          'ABI JSON 批量模式：过滤 function/event/error/receive/fallback，constructor 自动排除，逐条产出可复制结果',
+          'selector 反向匹配：粘贴 4 字节 selector（可省略 0x、忽略大小写）在本批 ABI 结果中找回签名',
+          '严格错误提示：空签名、括号不匹配、非法类型名、畸形 JSON 均返回明确错误而不抛到页面',
+        ],
+        howToUse: [
+          '在「单条签名」模式选择函数 / 事件 / 错误，粘贴 Solidity 签名即实时看到规范签名、全摘要与 selector 或 Topic0',
+          '切换到「ABI JSON 批量」粘贴合约 ABI 数组，表格列出每个条目的类型、规范签名与哈希结果',
+          '在表格下方的反向匹配框粘贴 selector，即可在本批条目内定位对应签名',
+          '点击任意 hex 旁的复制按钮取走结果',
+        ],
+        useCases: [
+          '智能合约开发中核对链上交易 input data 的前 4 字节 selector',
+          '根据事件日志 Topic0 反查合约事件签名并理解 ERC-20 Transfer 等日志',
+          '离线环境下从 ABI 文件一次性生成全部 selector / Topic0 对照文档',
+        ],
+        privacyNote:
+          'keccak-256 与全部规范化逻辑均在浏览器本地执行，仅处理公开的函数与事件签名，不涉及私钥、地址资产或任何网络请求。',
+        faqs: [
+          {
+            question: '为什么带参数名的签名计算结果与不带参数名一致？',
+            answer:
+              'Ethereum ABI 的 canonical signature 只保留函数名与参数类型，参数名和多余空格不参与哈希。工具会先把 `transfer(address from, uint256 amount)` 规范化为 `transfer(address,uint256)` 再计算，因此 selector 恒为 0xa9059cbb。',
+          },
+          {
+            question: '事件为什么没有 selector 而有 Topic0？',
+            answer:
+              '函数调用时 calldata 只需前 4 字节路由方法，而事件日志通过完整 32 字节 keccak-256 摘要作为 Topic0 来唯一标识事件类型，所以事件输出的是完整哈希而非截断值。',
+          },
+          {
+            question: 'constructor、receive 和 fallback 如何处理？',
+            answer:
+              'constructor 没有 selector，按 ABI 规范在批量结果中直接排除；receive 与 fallback 不携带函数签名，工具保留说明行但 selector、Topic0 与哈希均为空，避免误用。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EVM ABI Selector & Topic0 Calculator is a fully browser-local Ethereum developer tool. The Ethereum ABI defines that the keccak-256 hash of a canonical signature — name(type1,type2) with no spaces, no parameter names and recursively expanded tuples — yields the selector for functions and custom errors as its first 4 bytes, while events use the full 32-byte hash as log Topic0. The tool reuses the dependency-free keccak-256 implementation shared with the eip55 and CREATE2 tools.',
+        coreFeatures: [
+          'Single-signature mode: normalizes parameter names, whitespace and memory/calldata/storage keywords, then outputs the full hash plus selector or Topic0',
+          'Recursive tuple expansion: nested `(uint256,address)` and tuple arrays such as `(address)[]` are assembled into canonical ABI form',
+          'ABI JSON batch mode: filters function/event/error/receive/fallback, excludes constructors and produces copyable per-entry results',
+          'Reverse selector lookup: paste a 4-byte selector (0x optional, case-insensitive) to recover the signature within the current batch',
+          'Strict error reporting: empty signatures, mismatched parentheses, invalid type names and malformed JSON return explicit messages instead of crashing',
+        ],
+        howToUse: [
+          'In Single Signature mode pick function, event or error and paste a Solidity signature to instantly see the canonical form, full hash and selector or Topic0',
+          'Switch to ABI JSON Batch and paste a contract ABI array; the table lists each entry type, canonical signature and hash result',
+          'Paste a selector in the reverse-lookup box below the table to locate the matching signature within the batch',
+          'Use the copy button next to any hex value to take it away',
+        ],
+        useCases: [
+          'Verify the first 4 selector bytes of on-chain transaction input data during smart-contract development',
+          'Map event-log Topic0 values back to contract event signatures such as ERC-20 Transfer',
+          'Generate a complete selector / Topic0 reference from an ABI file in an offline environment',
+        ],
+        privacyNote:
+          'All keccak-256 hashing and normalization run locally in the browser on public function and event signatures; no private keys, address assets or network requests are involved.',
+        faqs: [
+          {
+            question: 'Why does a signature with parameter names hash to the same result as one without?',
+            answer:
+              'The Ethereum ABI canonical signature keeps only the function name and parameter types; parameter names and extra whitespace never participate in hashing. The tool first normalizes `transfer(address from, uint256 amount)` into `transfer(address,uint256)`, so the selector is always 0xa9059cbb.',
+          },
+          {
+            question: 'Why do events have Topic0 instead of a selector?',
+            answer:
+              'Function calldata only needs 4 bytes for method routing, whereas event logs identify their event type uniquely via the full 32-byte keccak-256 hash as Topic0, so events output the complete hash rather than a truncated value.',
+          },
+          {
+            question: 'How are constructor, receive and fallback handled?',
+            answer:
+              'Constructors have no selector and are excluded from batch results per the ABI spec; receive and fallback carry no function signature, so the tool keeps an explanatory row with empty selector, Topic0 and hash to prevent misuse.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -467,4 +467,5 @@ export const toolLoaders: Record<
   'file-hash-checksum': () => import('./file-hash-checksum'),
   'dockerignore-generator': () => import('./dockerignore-generator'),
   'vlan-8021q-codec': () => import('./vlan-8021q-codec'),
+  'evm-abi-selector': () => import('./evm-abi-selector'),
 };
