@@ -15448,6 +15448,99 @@ info: request finished`,
     },
   },
   {
+    slug: 'anagram-palindrome-analyzer',
+    name: '英文变位词与回文分析器',
+    nameEn: 'Anagram & Palindrome Analyzer',
+    description:
+      '对英文单词按排序签名分组求解变位词，支持含 ? 通配的字母袋匹配；并提供单词级与句子级回文检测、可重排为回文判定以及基于最长回文子序列的最少插入次数分析，全部在浏览器本地完成。',
+    descriptionEn:
+      'Group English words into anagram families by sorted-letter signatures with wildcard (? ) letter-bag matching, plus word- and sentence-level palindrome checks, rearrange-to-palindrome feasibility, and minimum-insertion analysis based on the longest palindromic subsequence — entirely in your browser.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/anagram-palindrome-analyzer',
+    iconName: 'Shuffle',
+    tags: ['变位词', '回文', 'Anagram', 'Palindrome', '单词', '文本分析'],
+    tagsEn: ['Anagram', 'Palindrome', 'Word Play', 'Text Analysis', 'Wildcard', 'LPS'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的英文词汇结构分析工具。变位词模块把单词归一为小写字母排序签名并分组，还能用带 ? 通配的字母袋判断候选词可否拼出；回文模块支持单词级与忽略大小写、标点、空白的句子级检测，并判断字符能否重排成回文、计算变成回文所需的最少插入次数（字长减去最长回文子序列长度）。',
+        coreFeatures: [
+          '变位词分组：按字母排序签名把一组单词聚类，无伙伴的单词单独列出',
+          '通配匹配：字母袋中的 ? 可顶替任意字母，判断候选词可否组成并说明用量',
+          '两级回文：单词级严格反转，句子级忽略大小写、标点与空白',
+          '可重排判定：字符频次中奇数频次字符不超过一个即可重排为回文',
+          '最少插入：区间 DP 求最长回文子序列，给出变成回文的最少插入次数',
+          '实时联动与空态提示：输入即算，空输入或无字母时给出明确提示',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '在变位词区每行输入一个单词（也支持逗号或空白分隔），即刻查看分组',
+          '开启通配模式，输入含 ? 的字母袋与候选词，判断能否拼出',
+          '在回文区切换单词级或句子级，输入文本查看检测与最少插入结果',
+        ],
+        useCases: [
+          '英语教学与字谜游戏：讲解变位词、回文与字母重组规律',
+          'Scrabble / Wordle 类游戏：用通配字母袋快速验证候选单词',
+          '算法练习：可视化最长回文子序列与最少插入次数的计算结果',
+        ],
+        privacyNote:
+          '所有文本均在浏览器本地处理，输入的单词不会被上传或记录。',
+        faqs: [
+          {
+            question: '变位词分组的依据是什么？',
+            answer:
+              '每个单词转为小写并仅保留 a–z 字母后排序得到签名，签名相同的单词互为变位词，例如 listen、silent、enlist 同组。',
+          },
+          {
+            question: '最少插入次数怎么计算？',
+            answer:
+              '长度为 n 的字符串，设最长回文子序列长度为 L，则最少插入 n − L 个字符即可使其成为回文；L 用区间动态规划在 O(n²) 时间内求出。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local analyzer for English word structure. The anagram module normalizes words to lowercase sorted-letter signatures and groups them, and can decide whether a candidate word is buildable from a letter bag containing ? wildcards. The palindrome module offers strict word-level and sentence-level checks (ignoring case, punctuation, and whitespace), decides whether letters can be rearranged into a palindrome, and computes the minimum insertions needed (length minus the longest palindromic subsequence).',
+        coreFeatures: [
+          'Anagram grouping: words cluster by sorted-letter signature, with unmatched words listed separately',
+          'Wildcard matching: ? in the letter bag stands for any letter, with usage explained for the candidate',
+          'Two palindrome levels: strict word reversal and sentence-level checks ignoring case, punctuation, and whitespace',
+          'Rearrangement test: a palindrome is possible when at most one character has an odd frequency',
+          'Minimum insertions: interval DP finds the longest palindromic subsequence and derives the insertion count',
+          'Live updates with empty-state hints and explicit messages for letter-less input',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Enter one word per line (comma or whitespace separation also works) to see anagram groups instantly',
+          'Enable wildcard mode and provide a letter bag with ? plus a candidate word to test buildability',
+          'Switch the palindrome section between word and sentence level and inspect the checks and insertion count',
+        ],
+        useCases: [
+          'English teaching and word puzzles: demonstrate anagrams, palindromes, and letter rearrangement',
+          'Scrabble / Wordle-style games: validate candidate words with wildcard letter bags',
+          'Algorithm practice: see longest-palindromic-subsequence and minimum-insertion results concretely',
+        ],
+        privacyNote:
+          'All text is processed locally in your browser; the words you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How are anagram groups determined?',
+            answer:
+              'Each word is lowercased, reduced to a–z letters, and sorted into a signature; words sharing a signature — such as listen, silent, and enlist — are anagrams.',
+          },
+          {
+            question: 'How is the minimum insertion count computed?',
+            answer:
+              'For a string of length n whose longest palindromic subsequence has length L, n − L insertions suffice to make it a palindrome; L is computed with interval DP in O(n²).',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'great-circle',
     name: '大圆距离与方位角计算器',
     nameEn: 'Great Circle Distance & Bearing Calculator',
