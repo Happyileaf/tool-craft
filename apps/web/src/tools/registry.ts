@@ -44828,6 +44828,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'uart-frame-codec',
+    name: 'UART 串行帧编解码与波特率时序计算器',
+    nameEn: 'UART Frame Codec & Baud-Rate Timing Calculator',
+    description:
+      '面向嵌入式与串口调试的 UART 字符帧双向工具：可选 5–9 数据位、无/偶/奇/Mark/Space 校验、1/1.5/2 停止位与 300–921600 波特率，把文本或十六进制字节按起始位、LSB-first 数据位、校验位、停止位逐帧编码为线上位流，并给出每比特时长、整帧传输时长与有效吞吐量；反向粘贴逻辑分析仪位流可还原字节并诊断 parity / framing 错误，配带语义标注的位时序波形。纯本地 Uint8Array 位运算，零新增依赖。',
+    descriptionEn:
+      'A bidirectional UART character-frame tool for embedded and serial debugging: pick 5–9 data bits, none/even/odd/Mark/Space parity, 1/1.5/2 stop bits and baud rates from 300 to 921600, encode text or hex bytes into on-wire bitstreams frame by frame (start bit, LSB-first data bits, parity, stop bits) with per-bit duration, frame time and effective throughput, or decode logic-analyzer bitstreams back into bytes with parity/framing diagnostics and an annotated timing waveform. Pure local bitwise math with zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/uart-frame-codec',
+    iconName: 'Gauge',
+    tags: ['UART', '串口', '波特率', '串行通信', '嵌入式', '校验位', '时序'],
+    tagsEn: ['UART', 'serial', 'baud rate', 'embedded', 'parity', 'timing', 'frame'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'U\n',
+    doc: {
+      zh: {
+        whatIsIt:
+          'UART 串行帧编解码与波特率时序计算器是一款纯浏览器本地运行的嵌入式通信工具。UART 帧在线路空闲时保持高电平 1，一帧以一个低电平起始位 0 开始，随后按 LSB-first（最低位在先）发送 5–9 个数据位、可选校验位，最后以高电平停止位 1 结束。工具在字节与线上位流之间双向转换，并按选定波特率计算确定性的时序与吞吐参数。',
+        coreFeatures: [
+          '灵活帧参数：5–9 数据位、无/偶/奇/Mark/Space 校验、1/1.5/2 停止位，覆盖常见 8N1、7E1 等配置',
+          '双输入成帧：文本按 UTF-8 取字节或直接粘贴十六进制，逐帧输出带语义标注的 0/1 位流',
+          '位流解析诊断：自动跳过空闲位并按下降沿定位起始位，标注 parity 校验错误与停止位 framing 错误',
+          '时序与吞吐：计算每比特微秒时长、整帧时长、最大帧率与有效数据吞吐（B/s 与 bit/s）',
+          '位时序波形：以颜色区分起始、数据、校验、停止与空闲位单元，长输入仅截断波形不截断计算',
+        ],
+        howToUse: [
+          '在顶部选择数据位、校验位、停止位与波特率，参数变化即时重算全部结果',
+          '「成帧」模式下选择文本或十六进制输入，查看每帧位流、校验位与汇总位流并一键复制',
+          '「解析」模式粘贴逻辑分析仪采集的 0/1（或 H/L）位流，查看还原字节、文本与错误标记',
+          '在时序卡片核对波特率对应的位时长与吞吐量，在波形卡片对照每位含义',
+        ],
+        useCases: [
+          '嵌入式固件开发中手工构造或核对 UART 调试串口的线上位流',
+          '逻辑分析仪抓包后反查字节、定位波特率不匹配导致的 framing 错误',
+          '串口教学中演示起始位、LSB-first 数据位、奇偶校验与停止位的完整帧结构',
+        ],
+        privacyNote:
+          '全部成帧、解析、时序与波形计算均在浏览器主线程本地完成，不发起任何网络请求，也不记录输入内容。',
+        faqs: [
+          {
+            question: '为什么数据位是从最低位（LSB）开始发送？',
+            answer:
+              'UART 标准规定异步串行帧按 LSB-first 顺序发送数据位，例如 0x55（01010101）线上数据位序列为 10101010。工具严格按此约定编码与解析，与绝大多数 MCU 的 UART 外设一致。',
+          },
+          {
+            question: '1.5 个停止位是怎么处理的？',
+            answer:
+              '1.5 停止位在线路上占 1.5 个比特时钟，主要用于老式 5 数据位设备。波形中它以一个显式停止位单元呈现，实际时长在时序卡片按 1.5 倍比特时长计入帧长与吞吐计算。',
+          },
+          {
+            question: 'framing（帧）错误和 parity（校验）错误有什么区别？',
+            answer:
+              '停止位采样点期望高电平 1，若采到 0 即 framing 错误，常见于波特率不匹配或线路 break；校验位与按数据位重算的期望值不一致则为 parity 错误，说明传输中某位被翻转。工具对两种错误分别标记并继续尝试解析后续帧。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The UART Frame Codec & Baud-Rate Timing Calculator is a fully browser-local embedded-communication tool. A UART line idles high at 1; each frame starts with one low start bit (0), followed by 5–9 LSB-first data bits, an optional parity bit and one high stop bit (1). The tool converts both ways between bytes and on-wire bitstreams and derives deterministic timing and throughput figures from the selected baud rate.',
+        coreFeatures: [
+          'Flexible frame parameters: 5–9 data bits, none/even/odd/Mark/Space parity and 1/1.5/2 stop bits covering common 8N1 and 7E1 setups',
+          'Dual-input framing: text is encoded to UTF-8 bytes or hex is pasted directly, producing per-frame annotated 0/1 bitstreams',
+          'Bitstream diagnostics: skips idle bits, locates start bits on falling edges and flags parity errors and stop-bit framing errors',
+          'Timing and throughput: per-bit microseconds, frame duration, maximum frame rate and effective payload throughput in B/s and bit/s',
+          'Annotated timing waveform color-codes start, data, parity, stop and idle cells; long inputs truncate only the drawing, never the computation',
+        ],
+        howToUse: [
+          'Choose data bits, parity, stop bits and baud rate on top; every change recomputes all results instantly',
+          'In Framing mode pick text or hex input, inspect each frame bitstream and parity bit, and copy the combined stream',
+          'In Decode mode paste a 0/1 (or H/L) logic-analyzer bitstream to recover bytes, text and error tags',
+          'Cross-check bit duration and throughput on the timing card and each bit meaning on the waveform card',
+        ],
+        useCases: [
+          'Hand-building or verifying on-wire UART debug streams while developing embedded firmware',
+          'Recovering bytes from logic-analyzer captures and pinpointing framing errors caused by baud-rate mismatch',
+          'Teaching the complete frame structure of start bit, LSB-first data, parity and stop bits',
+        ],
+        privacyNote:
+          'All framing, decoding, timing and waveform calculation runs locally in the browser main thread with no network requests and no input logging.',
+        faqs: [
+          {
+            question: 'Why are data bits sent least-significant bit first?',
+            answer:
+              'The UART standard mandates LSB-first transmission, so 0x55 (01010101) appears on the wire as data bits 10101010. The tool follows this convention strictly for both encoding and decoding, matching the UART peripherals of nearly all MCUs.',
+          },
+          {
+            question: 'How is the 1.5 stop-bit option handled?',
+            answer:
+              'A 1.5 stop bit occupies 1.5 bit clocks on the wire and is mostly used with legacy 5-data-bit equipment. The waveform shows one explicit stop cell while the timing card counts 1.5 bit times in frame length and throughput.',
+          },
+          {
+            question: 'What is the difference between a framing error and a parity error?',
+            answer:
+              'The stop-bit sample point expects a high level (1); sampling 0 raises a framing error, typical of baud-rate mismatch or a line break. A parity error means the received parity bit differs from the value recomputed from the data bits, indicating a flipped bit in transit. The tool tags both separately and keeps parsing later frames.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

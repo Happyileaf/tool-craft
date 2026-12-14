@@ -468,4 +468,5 @@ export const toolLoaders: Record<
   'dockerignore-generator': () => import('./dockerignore-generator'),
   'vlan-8021q-codec': () => import('./vlan-8021q-codec'),
   'evm-abi-selector': () => import('./evm-abi-selector'),
+  'uart-frame-codec': () => import('./uart-frame-codec'),
 };
