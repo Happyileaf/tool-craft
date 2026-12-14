@@ -466,4 +466,5 @@ export const toolLoaders: Record<
   'epc-qr-code': () => import('./epc-qr-code'),
   'file-hash-checksum': () => import('./file-hash-checksum'),
   'cpf-cnpj-validator': () => import('./cpf-cnpj-validator'),
+  'dockerignore-generator': () => import('./dockerignore-generator'),
 };

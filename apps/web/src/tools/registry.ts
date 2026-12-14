@@ -44533,7 +44533,7 @@ sqrt(area) + 2 * r`,
       'Validate Brazilian CPF (11-digit) and CNPJ (14-digit) tax IDs locally using the modulo-11 check-digit rules, with auto type detection, mask formatting, CNPJ base/branch breakdown, paste-in batch validation, and per-line failure reasons.',
     category: ToolCategoryEnum.TEXT_CONTENT,
     path: '/tools/cpf-cnpj-validator',
-    iconName: 'SafetyCertificate',
+    iconName: 'Fingerprint',
     tags: ['CPF', 'CNPJ', '巴西税号', '校验位', '批量校验'],
     tagsEn: ['CPF', 'CNPJ', 'Brazil Tax ID', 'Check Digit', 'Batch Validation'],
     isPopular: false,
@@ -44622,6 +44622,110 @@ sqrt(area) + 2 * r`,
             question: 'Do CPF and CNPJ share the same weights?',
             answer:
               'Both use modulo 11, but with different lengths and weights: CPF applies 10..2 over the first 9 digits then 11..2 including the first check digit, while CNPJ cycles 5..2 over 12 digits and 6..2 on the second pass. Both are implemented separately.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'dockerignore-generator',
+    name: '.dockerignore 文件生成器',
+    nameEn: '.dockerignore Generator',
+    description:
+      '按技术栈与场景勾选预设，在浏览器本地拼装去重的 .dockerignore 规则，实时预览文件内容，并对示例路径做 glob 命中测试，支持例外规则与安全冗余提示。',
+    descriptionEn:
+      'Pick tech-stack and scenario presets to assemble a deduplicated .dockerignore locally, preview the file live, test sample paths against glob rules, and use negation rules with security warnings.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/dockerignore-generator',
+    iconName: 'ShieldCheck',
+    tags: ['Docker', '.dockerignore', '构建上下文', 'glob', '容器'],
+    tagsEn: ['Docker', '.dockerignore', 'Build Context', 'glob', 'Container'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'node_modules/debug/package.json',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 .dockerignore 生成器。它把 Node.js、Python、Go、Java、Git、编辑器、日志、构建产物、密钥文件等常见忽略项整理成可勾选的预设分组，按组聚合、全局去重后生成稳定的规则文件，并提供路径命中测试，帮助你在构建镜像前缩小上下文、避免把密钥与无关文件送入 Docker。',
+        coreFeatures: [
+          '预设分组：覆盖主流语言运行时、Git、IDE、日志、CI、密钥与文档测试等场景',
+          '自动去重：合并勾选分组与自定义规则，按首次出现顺序稳定输出，无重复行',
+          'glob 命中测试：按 Docker 忽略语义解析根锚定、目录尾斜杠、`*`、`**` 与 `!` 例外',
+          '例外优先：后写的 `!` 规则可重新包含此前被忽略的路径，结果给出命中规则',
+          '安全提示：未忽略 .env、.git 等敏感或冗余项时主动提醒',
+          '纯本地运行：规则与路径只在浏览器内运算，不发起任何网络请求',
+        ],
+        howToUse: [
+          '在左侧勾选符合项目技术栈的分组，或在自定义框中追加每行一条规则',
+          '右侧实时查看生成的 .dockerignore 文本，可一键复制或下载文件',
+          '在路径命中测试框输入相对路径，确认它会被忽略还是进入构建上下文',
+          '留意顶部的安全提示，补齐遗漏的密钥与版本目录忽略规则',
+        ],
+        useCases: [
+          '新建容器化项目时快速生成一份覆盖常见噪音文件的 .dockerignore',
+          '排查为什么某个文件仍进入构建上下文，验证 glob 与例外规则的实际效果',
+          '团队评审前统一忽略约定，减小构建上下文体积、加速镜像构建',
+        ],
+        privacyNote:
+          '所有规则与测试路径仅保存在浏览器内存中参与字符串匹配，不会上传或发送到任何服务器。',
+        faqs: [
+          {
+            question: '这里的匹配规则和真实 Docker 完全一致吗？',
+            answer:
+              '工具实现了 Docker 构建上下文忽略的核心语义：根锚定 `/`、目录尾 `/`、不跨分隔符的 `*`、跨多级的 `**` 以及后写优先的 `!` 例外。极少数边缘写法可能与 Go filepath.Match 存在细微差异，关键规则建议再用 docker build 实测确认。',
+          },
+          {
+            question: '为什么需要 .dockerignore？',
+            answer:
+              'Docker 构建时会把整个上下文目录发送给守护进程，忽略 node_modules、.git、日志和密钥等可显著减少传输体积、加速构建，并降低敏感信息进入镜像层的风险。',
+          },
+          {
+            question: '例外规则 `!` 是怎么生效的？',
+            answer:
+              '规则按出现顺序评估，后写的规则覆盖先前结论。先用一条规则忽略目录，再用 `!path/` 即可把其中特定文件或子目录重新纳入上下文，命中测试会显示最终是哪条规则决定了结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local .dockerignore generator. It organizes common exclusions for Node.js, Python, Go, Java, Git, editors, logs, build output, secrets, and more into selectable preset groups, then aggregates and deduplicates them into a stable rules file, with a path-matching tester so you can shrink the build context and keep secrets out of the image before building.',
+        coreFeatures: [
+          'Preset groups for major runtimes, Git, IDEs, logs, CI, secrets, docs, and tests',
+          'Automatic dedup: merges selected groups with custom rules in stable first-seen order',
+          'Glob matching: root anchoring, trailing-slash directories, `*`, `**`, and `!` negations per Docker ignore semantics',
+          'Negation priority: later `!` rules re-include previously ignored paths, with the deciding rule shown',
+          'Security warnings when sensitive or redundant entries such as .env or .git are missing',
+          'Runs fully locally with no network requests',
+        ],
+        howToUse: [
+          'Check the groups matching your stack on the left, or append one rule per line in the custom box',
+          'Review the generated .dockerignore live on the right and copy or download it',
+          'Enter a relative path in the match tester to see whether it is ignored or sent in the context',
+          'Watch the security warnings to add missing secret and version-control exclusions',
+        ],
+        useCases: [
+          'Bootstrap a .dockerignore covering common noise files for a new containerized project',
+          'Debug why a file still enters the build context and verify glob/negation behavior',
+          'Standardize ignore conventions across a team to shrink context and speed up builds',
+        ],
+        privacyNote:
+          'Rules and test paths stay in browser memory for string matching and are never uploaded or sent anywhere.',
+        faqs: [
+          {
+            question: 'Is the matching identical to real Docker?',
+            answer:
+            'It implements the core Docker context-ignore semantics: root anchoring, trailing-slash directories, non-separator `*`, multi-level `**`, and last-write-wins `!` negations. Very rare edge cases may differ slightly from Go filepath.Match, so confirm critical rules with an actual docker build.',
+          },
+          {
+            question: 'Why do I need a .dockerignore?',
+            answer:
+            'Docker sends the entire context directory to the daemon. Ignoring node_modules, .git, logs, and secrets reduces transfer size, speeds up builds, and lowers the risk of sensitive data ending up in image layers.',
+          },
+          {
+            question: 'How do negation `!` rules work?',
+            answer:
+            'Rules are evaluated in order and later rules override earlier ones. Ignore a directory first, then use `!path/` to re-include specific files or subdirectories; the match tester shows which rule ultimately decided the result.',
           },
         ],
       },
