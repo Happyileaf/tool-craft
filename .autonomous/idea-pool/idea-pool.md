@@ -409,9 +409,4 @@
 | 2026121420023701 | HTTP ETag 生成与条件请求判定器（强/弱验证器、If-Match/If-None-Match 匹配与 S3 分段 ETag） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121420023701.md) |
 | 2026121500012901 | 线缆电压降（Voltage Drop）计算器（DC / 单相 / 三相，含最小线径与最大敷设长度反算） | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121500012901.md) |
 | 2026121500012902 | 彩票中奖概率与期望收益计算器（可配置组合玩法、各奖级超几何概率与 EV，BigInt 精确计数） | Web Tool | Exploration | Pending | 2026-12-15 | - | [详情](./idea-details/2026121500012902.md) |
-| 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/2026121502015001.md) |
-| 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/2026121502015002.md) |
-| 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/2026121502015003.md) |
-| 2026121502015004 | 英文变位词与回文分析器（Anagram 分组求解 + Palindrome 检测） | Web Tool | Exploration | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/2026121502015004.md) |
-| 2026121502015006 | 溶液稀释与浓度换算计算器（C₁V₁=C₂V₂ 稀释公式 + 多浓度单位互转） | Web Tool | Existing Gap | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/2026121502015006.md) |
 
