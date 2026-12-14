@@ -44927,6 +44927,98 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'dft-fft-calculator',
+    name: '离散傅里叶变换（DFT/FFT）计算器',
+    nameEn: 'Discrete Fourier Transform (DFT/FFT) Calculator',
+    description:
+      '在浏览器本地对时域复数序列做 DFT/FFT 正变换，输出幅度谱、相位谱与主频（含采样率频率换算），提供逆变换往返校验与 FFT/朴素 DFT 双算法数值对照，非 2 的幂长度自动回退。',
+    descriptionEn:
+      'Run DFT/FFT locally on complex time-domain series, yielding magnitude/phase spectra and dominant frequency (with sample-rate conversion), inverse round-trip checks, and FFT-vs-naive-DFT comparison with automatic fallback for non-power-of-two lengths.',
+    category: ToolCategoryEnum.SCIENCE_EDUCATION,
+    path: '/tools/dft-fft-calculator',
+    iconName: 'LineChart',
+    tags: ['DFT', 'FFT', '傅里叶', '频谱', '信号处理', '复数'],
+    tagsEn: ['DFT', 'FFT', 'Fourier', 'Spectrum', 'Signal Processing', 'Complex'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1, 0.7071, 0, -0.7071, -1, -0.7071, 0, 0.7071',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的离散傅里叶变换工具。它把时域实数或复数序列转换到频域，输出每个频点的实部、虚部、幅度与相位，自动识别主频并在给定采样率时换算物理频率；同时提供逆变换还原与往返误差、FFT 与朴素 DFT 的数值对照，全程不联网、不上传数据。',
+        coreFeatures: [
+          '双算法：长度为 2 的幂用基-2 Cooley–Tukey FFT（O(N log N)），否则自动回退朴素 DFT（O(N²)），可强制对照',
+          '完整谱输出：逐频点 Re/Im、幅度谱 |X[k]|、相位谱（近零幅度自动标记相位不可靠）',
+          '主频检测：定位幅度最大 bin，并按 Fs 换算物理频率（Hz）',
+          '逆变换：IDFT/IFFT 还原时域序列并给出最大往返误差',
+          '复数输入：支持 3、-2.5i、1+2i 等字面量，逗号/空白/分号分隔',
+        ],
+        howToUse: [
+          '在文本框粘贴或输入时域序列，可通过「强制朴素 DFT」与 FFT 结果对照',
+          '填写采样率 Fs 后，频谱表与主频卡片显示对应物理频率',
+          '在「幅度谱」查看条形图（红色为主频），在「频谱表」查看逐频点数值',
+          '在「逆变换」页核对还原序列与往返误差',
+        ],
+        useCases: [
+          '信号处理教学中理解时域到频域的映射、频谱泄漏与频点分辨率',
+          '快速验证嵌入式 FFT 库输出或算法作业的固定向量',
+          '分析采样序列的主频成分与谐波分布',
+        ],
+        privacyNote:
+          '所有序列仅在浏览器内存中参与浮点运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么有时显示 DFT 而不是 FFT？',
+            answer:
+              '基-2 FFT 要求样本数为 2 的幂；当长度不是 2 的幂时工具自动回退到朴素 DFT 以保证结果正确，并在界面明确标注实际算法。',
+          },
+          {
+            question: '相位显示「不可靠」是什么意思？',
+            answer:
+              '当某个频点幅度接近零（低于全谱最大幅度的 1e-12 倍）时，相位由两个近乎为零的数相除得到，数值上没有稳定意义，因此标记为不可靠并将相位置 0。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Discrete Fourier Transform tool. It converts real or complex time-domain series into the frequency domain, emitting per-bin real/imaginary parts, magnitude, and phase, detecting the dominant frequency (and its physical frequency given a sample rate), with inverse round-trip verification and FFT-vs-naive-DFT comparison—all offline with no uploads.',
+        coreFeatures: [
+          'Dual algorithms: radix-2 Cooley–Tukey FFT (O(N log N)) for power-of-two lengths, automatic naive DFT (O(N²)) fallback otherwise, with forced comparison',
+          'Full spectrum: per-bin Re/Im, magnitude |X[k]|, and phase (flagged unreliable near zero magnitude)',
+          'Dominant-bin detection with physical frequency (Hz) from the sample rate',
+          'Inverse IDFT/IFFT reconstruction with maximum round-trip error',
+          'Complex literals such as 3, -2.5i, 1+2i separated by commas/whitespace/semicolons',
+        ],
+        howToUse: [
+          'Paste or type a time-domain series; use "Force naive DFT" to cross-check the FFT output',
+          'Enter a sample rate Fs to show physical frequencies in the table and dominant card',
+          'Inspect the magnitude chart (dominant bar in red) and per-bin numbers in the spectrum table',
+          'Use the inverse tab to verify reconstruction and round-trip error',
+        ],
+        useCases: [
+          'Teaching time-to-frequency mapping, spectral leakage, and bin resolution',
+          'Verifying embedded FFT library outputs or homework fixed vectors',
+          'Analyzing dominant tones and harmonics of sampled series',
+        ],
+        privacyNote:
+          'Series only participate in floating-point math inside browser memory and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Why does it sometimes show DFT instead of FFT?',
+            answer:
+              'Radix-2 FFT requires a power-of-two sample count; for other lengths the tool falls back to the naive DFT to guarantee correctness and labels the algorithm actually used.',
+          },
+          {
+            question: 'What does an "unreliable" phase mean?',
+            answer:
+              'When a bin magnitude is near zero (below 1e-12 of the peak), its phase is the ratio of two nearly-zero numbers and has no stable numerical meaning, so it is flagged unreliable and set to zero.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

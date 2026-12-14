@@ -469,4 +469,5 @@ export const toolLoaders: Record<
   'dockerignore-generator': () => import('./dockerignore-generator'),
   'vlsm-subnet-planner': () => import('./vlsm-subnet-planner'),
   'vlan-tag-codec': () => import('./vlan-tag-codec'),
+  'dft-fft-calculator': () => import('./dft-fft-calculator'),
 };
