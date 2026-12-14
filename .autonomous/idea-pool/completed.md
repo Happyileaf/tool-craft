@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121408142401 | .dockerignore 文件生成器（按技术栈与场景拼装排除规则，含语法预览与体积收益估算） | Web Tool | Existing Gap | `dockerignore-generator` / [PR #297](https://github.com/Happyileaf/tool-craft/pull/297) | 2026-12-14 | [详情](./idea-details/2026121408142401.md) |
+| 20261118040103 | UART 串行帧编解码与波特率时序计算器（起始/数据/校验/停止位，含位时序波形） | Web Tool | Existing Gap | `uart-frame-codec` / [PR #297](https://github.com/Happyileaf/tool-craft/pull/297) | 2026-12-14 | [详情](./idea-details/20261118040103.md) |
+| 20261117200505 | 以太坊 ABI 函数选择器与事件 Topic0 计算器（keccak-256 签名摘要） | Web Tool | Existing Gap | `evm-abi-selector` / [PR #297](https://github.com/Happyileaf/tool-craft/pull/297) | 2026-12-14 | [详情](./idea-details/20261117200505.md) |
+| 20261116200512 | 802.1Q VLAN 标签（含 QinQ 双层）编解码与字段解析器 | Web Tool | Existing Gap | `vlan-8021q-codec` / [PR #297](https://github.com/Happyileaf/tool-craft/pull/297) | 2026-12-14 | [详情](./idea-details/20261116200512.md) |
+| 20261107200157 | Markdown 表格 ↔ CSV / JSON / HTML / LaTeX 多向转换器 | Web Tool | Existing Gap | `markdown-table-converter` / [PR #297](https://github.com/Happyileaf/tool-craft/pull/297) | 2026-12-14 | [详情](./idea-details/20261107200157.md) |
 | 20261118080938 | Erlang B 中继线话务量计算器（阻塞概率、所需中继线数与负载反算，含查表与灵敏度对照） | Web Tool | Exploration | `erlang-b-calculator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080938.md) |
 | 20261118080937 | MTA-STS 策略与 TLS-RPT 记录生成器（RFC 8461 / RFC 8460，含策略文件与 DNS TXT 记录拼装校验） | Web Tool | Existing Gap | `mta-sts-tls-rpt-generator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080937.md) |
 | 20261118080936 | I2C 地址换算器（7-bit 地址 / 8-bit 读写地址 / 十六进制与十进制互转及保留地址校验） | Web Tool | Existing Gap | `i2c-address-converter` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080936.md) |

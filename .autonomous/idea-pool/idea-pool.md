@@ -274,7 +274,6 @@
 | 20261107200152 | 培根 / 栅栏 / Playfair / Atbash 古典密码合集 | Web Tool | Exploration | Claimed | 2026-11-07 | trae-agent | [详情](./idea-details/20261107200152.md) |
 | 20261107200153 | HSV / HSL / HWB / Lab / LCH 多色彩空间互转器 | Web Tool | Existing Gap | Pending | 2026-11-07 | | [详情](./idea-details/20261107200153.md) |
 | 20261107200155 | ICMPv4 Echo（Ping）报文构建与十六进制解析器 | Web Tool | External Reference | Pending | 2026-11-07 | | [详情](./idea-details/20261107200155.md) |
-| 20261107200157 | Markdown 表格 ↔ CSV / JSON / HTML / LaTeX 多向转换器 | Web Tool | Existing Gap | In Progress | 2026-11-07 | trae-agent | [详情](./idea-details/20261107200157.md) |
 | 20261107200158 | HSL / HSV 多色彩空间调色板生成与 CSS 设计令牌导出器 | Web Tool | Exploration | Pending | 2026-11-07 | | [详情](./idea-details/20261107200158.md) |
 | 20261108140204 | 调查抽样样本量与误差范围计算器（Cochran 公式 + 有限总体校正 FPC，正反双向） | Web Tool | External Reference | In Progress | 2026-11-08 | trae-agent | [详情](./idea-details/20261108140204.md) |
 | 20261108200229 | Bloom Filter 交互式模拟器（多哈希策略 / 假阳性率可视化） | Web Tool | Existing Gap | Pending | 2026-11-08 | | [详情](./idea-details/20261108200229.md) |
@@ -355,7 +354,6 @@
 | 20261116141424 | RTP 报文头字段解析与构造器（RFC 3550，含 CSRC / 扩展头） | Web Tool | Exploration | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116141424.md) |
 | 20261116141425 | 曼彻斯特 / 差分曼彻斯特线路编解码器（IEEE 802.3 与 Thomas 约定） | Web Tool | External Reference | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116141425.md) |
 | 20261116200511 | ACME dns-01 挑战 TXT 记录与 Key Authorization 生成器（RFC 8555） | Web Tool | Existing Gap | Done | 2026-11-16 | trae-agent | [详情](./idea-details/20261116200511.md) |
-| 20261116200512 | 802.1Q VLAN 标签（含 QinQ 双层）编解码与字段解析器 | Web Tool | Existing Gap | In Progress | 2026-11-16 | trae-agent | [详情](./idea-details/20261116200512.md) |
 | 20261116200513 | CAN 2.0 总线帧字段与位时序 / 波特率计算器（含 CRC-15 与位填充计数） | Web Tool | External Reference | Pending | 2026-11-16 | | [详情](./idea-details/20261116200513.md) |
 | 20261116200514 | JavaScript 错误堆栈（Error Stack）解析与结构化查看器（V8 / Firefox / Safari 多方言） | Web Tool | Existing Gap | Done | 2026-11-16 | trae-agent | [详情](./idea-details/20261116200514.md) |
 | 20261116200515 | APNG 动画 PNG 块（chunk）结构解析与帧信息查看器 | Web Tool | Existing Gap | Pending | 2026-11-16 | | [详情](./idea-details/20261116200515.md) |
@@ -370,13 +368,11 @@
 | 20261117140209 | 室内平均照度计算器（利用系数法/流明法） | Web Tool | Exploration | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117140209.md) |
 | 20261117140210 | 年金现值 / 终值计算器（普通、预付、递延、永续年金） | Web Tool | Existing Gap | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117140210.md) |
 | 20261117200504 | BIC / SWIFT 银行代码校验与解析器（ISO 9362 结构校验） | Web Tool | Existing Gap | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200504.md) |
-| 20261117200505 | 以太坊 ABI 函数选择器与事件 Topic0 计算器（keccak-256 签名摘要） | Web Tool | Existing Gap | In Progress | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200505.md) |
 | 20261117200506 | 离散傅里叶变换（DFT/FFT）计算器（幅度谱 / 相位谱与逆变换） | Web Tool | Exploration | Pending | 2026-11-17 | - | [详情](./idea-details/20261117200506.md) |
 | 20261117200507 | 理想气体状态方程（PV=nRT）计算器（四量求一 + 单位换算） | Web Tool | Exploration | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200507.md) |
 | 20261118040100 | 一致性哈希（Consistent Hashing）环模拟器（含虚拟节点与增删节点迁移量可视化） | Web Tool | Existing Gap | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040100.md) |
 | 20261118040101 | 限流算法交互式模拟器（令牌桶 / 漏桶 / 固定窗口 / 滑动窗口 / 滑动日志） | Web Tool | Exploration | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040101.md) |
 | 20261118040102 | DNS CAA 记录生成与校验器（RFC 8659/8658，issue/issuewild/iodef 标签与多值语法） | Web Tool | Existing Gap | Claimed | 2026-11-18 | trae-agent | [详情](./idea-details/20261118040102.md) |
-| 20261118040103 | UART 串行帧编解码与波特率时序计算器（起始/数据/校验/停止位，含位时序波形） | Web Tool | Existing Gap | In Progress | 2026-11-18 | trae-agent | [详情](./idea-details/20261118040103.md) |
 | 20261118040104 | Merkle 默克尔树构造与审计路径验证器（含根哈希、Merkle Proof 生成与逐层校验可视化） | Web Tool | Exploration | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040104.md) |
 | 20261118140710 | RFC 7807 Problem Details 错误响应生成与解析器（application/problem+json） | Web Tool | Existing Gap | Claimed | 2026-11-18 | trae-agent | [详情](./idea-details/20261118140710.md) |
 | 20261118140711 | JSDoc / TSDoc 文档注释块生成与解析器（函数签名 ↔ 标准注释块双向转换） | Web Tool | Existing Gap | Claimed | 2026-11-18 | trae-agent | [详情](./idea-details/20261118140711.md) |
@@ -404,7 +400,6 @@
 | 2026121314055303 | scrypt 密码哈希生成与校验器（RFC 7914，N/r/p 参数与盐完全本地计算） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055303.md) |
 | 2026121314055304 | IPv4 组播地址 → 以太网组播 MAC 映射计算器（RFC 1112，含反向与边界校验） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055304.md) |
 | 2026121314055305 | BGP AS 路径表示法转换器（ASN 2 字节/4 字节、AS_SEQUENCE/AS_SET、ASDOT/ASPLAIN 互转） | Web Tool | Exploration | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055305.md) |
-| 2026121408142401 | .dockerignore 文件生成器（按技术栈与场景拼装排除规则，含语法预览与体积收益估算） | Web Tool | Existing Gap | In Progress | 2026-12-14 | trae-agent | [详情](./idea-details/2026121408142401.md) |
 | 2026121408142402 | MBR / GPT 磁盘分区表结构只读解析器（扇区级字节布局、分区项与校验验证） | Web Tool | Exploration | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142402.md) |
 | 2026121408142403 | SVG 转 React JSX/TSX 组件转换器（属性 camelCase 化、样式与内联事件改写） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142403.md) |
 | 2026121408142404 | BIP-32 扩展公钥/私钥（xpub/xprv）解析与派生校验器（序列化字段拆解与校验和验证） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142404.md) |
