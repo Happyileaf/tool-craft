@@ -4,6 +4,9 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121408142405 | 巴西 CPF / CNPJ 税务号码校验与格式化器（模 11 校验位、掩码与批量校验） | Web Tool | Exploration | `cpf-cnpj-validator` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/2026121408142405.md) |
+| 2026121408142401 | .dockerignore 文件生成器（按技术栈与场景拼装排除规则，含语法预览与体积收益估算） | Web Tool | Existing Gap | `dockerignore-generator` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/2026121408142401.md) |
+| 20261103140203 | VLSM 可变长子网划分规划器 | Web Tool | External Reference | `vlsm-subnet-planner` / [PR #298](https://github.com/Happyileaf/tool-craft/pull/298) | 2026-12-14 | [详情](./idea-details/20261103140203.md) |
 | 20261118080938 | Erlang B 中继线话务量计算器（阻塞概率、所需中继线数与负载反算，含查表与灵敏度对照） | Web Tool | Exploration | `erlang-b-calculator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080938.md) |
 | 20261118080937 | MTA-STS 策略与 TLS-RPT 记录生成器（RFC 8461 / RFC 8460，含策略文件与 DNS TXT 记录拼装校验） | Web Tool | Existing Gap | `mta-sts-tls-rpt-generator` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080937.md) |
 | 20261118080936 | I2C 地址换算器（7-bit 地址 / 8-bit 读写地址 / 十六进制与十进制互转及保留地址校验） | Web Tool | Existing Gap | `i2c-address-converter` / [PR #277](https://github.com/Happyileaf/tool-craft/pull/277) | 2026-11-19 | [详情](./idea-details/20261118080936.md) |
