@@ -44835,6 +44835,98 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'vlan-tag-codec',
+    name: '802.1Q VLAN 标签编解码器（含 QinQ 双层）',
+    nameEn: '802.1Q VLAN Tag Codec (with QinQ)',
+    description:
+      '在浏览器本地构建与解析 4 字节 802.1Q 标签（TPID/PCP/DEI/VID），支持 QinQ 双层 8 字节拼装、802.1p 优先级语义与以太网帧内标签定位，VID 保留值与畸形 HEX 均给明确错误。',
+    descriptionEn:
+      'Build and parse 4-byte 802.1Q tags (TPID/PCP/DEI/VID) locally, with QinQ double-tag assembly, 802.1p priority semantics, and in-frame tag location, flagging reserved VID and malformed HEX.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlan-tag-codec',
+    iconName: 'Branches',
+    tags: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', '网络协议'],
+    tagsEn: ['VLAN', '802.1Q', 'QinQ', 'TPID', 'PCP', 'Network Protocol'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '81 00 A0 64 08 00',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 IEEE 802.1Q VLAN 标签编解码工具。它把 PCP（3 bit 优先级）、DEI（1 bit 丢弃合格）与 VID（12 bit VLAN 标识）拼装为 4 字节大端标签，也能反向解析标签或在完整以太网帧中定位单标签与 QinQ 双标签，全程不发起任何网络请求。',
+        coreFeatures: [
+          '单层标签：构建/解析 TPID（0x8100/0x88A8/0x9100）+ TCI 四字节，展示位布局与 802.1p 服务等级',
+          'QinQ 双层：外层 S-TAG（0x88A8）+ 内层 C-TAG（0x8100）拼装为 8 字节并可完整解析回两层',
+          '帧内定位：在目的/源 MAC 之后的偏移 12 扫描已知 TPID，给出标签偏移、层级与标签后 EtherType',
+          '严格校验：拒绝 VID=0/4095 保留值、PCP 越界、DEI 非法与奇数位/非 HEX 输入',
+          '纯本地运算：所有位域拼装与大端解析只在浏览器内完成，帧数据不上传',
+        ],
+        howToUse: [
+          '在「构建单层标签」中选择 TPID 并填写 PCP、DEI、VID，即时得到 4 字节 HEX 与字段表',
+          '切换「QinQ 双层」填写内外层 VID 等字段，获取 8 字节标签',
+          '在「解析标签」粘贴 4 或 8 字节 HEX 查看分解字段',
+          '在「帧内定位」粘贴完整以太网帧 HEX，自动识别标签层级与标签后 EtherType',
+        ],
+        useCases: [
+          '交换机/路由器 Trunk 排障时核对报文里的 VLAN 标签与优先级',
+          '验证 QinQ 运营商二层承载方案中内外层标签的字节布局',
+          '网络教学中演示 802.1Q TCI 位域与 802.1p PCP 优先级映射',
+        ],
+        privacyNote:
+          '输入的标签与帧数据仅在浏览器内存中参与位运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么 VID=0 和 VID=4095 不能用？',
+            answer:
+              'IEEE 802.1Q 规定 VID=0 表示仅携带优先级而不标识 VLAN，VID=4095 为保留值，二者都不能作为普通 VLAN 标识，工具会直接报错。',
+          },
+          {
+            question: '单标签和 QinQ 双标签在字节上如何区分？',
+            answer:
+              '单标签为一个 4 字节结构（TPID 通常 0x8100）；QinQ 在客户帧外再封装一层 S-TAG（TPID 0x88A8），共连续 8 字节，解析时按两个已知 TPID 依次拆分。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local IEEE 802.1Q VLAN tag codec. It packs PCP (3-bit priority), DEI (1-bit drop eligibility), and VID (12-bit VLAN id) into a 4-byte big-endian tag, parses tags in reverse, and locates single or QinQ double tags inside a complete Ethernet frame—all without any network request.',
+        coreFeatures: [
+          'Single tag: build/parse the four TPID (0x8100/0x88A8/0x9100) + TCI bytes with bit layout and 802.1p class names',
+          'QinQ: assemble outer S-TAG (0x88A8) plus inner C-TAG (0x8100) into 8 bytes and decode both layers',
+          'In-frame location: scan known TPIDs at offset 12 after MACs, reporting offset, layer count, and next EtherType',
+          'Strict validation: rejects reserved VID 0/4095, out-of-range PCP, invalid DEI, and odd/non-HEX input',
+          'Fully local: bit packing and big-endian parsing stay in the browser; frames are never uploaded',
+        ],
+        howToUse: [
+          'In "Build single tag", pick a TPID and enter PCP, DEI, VID to get the 4-byte HEX and field table',
+          'Switch to "QinQ" and fill outer/inner fields for the 8-byte tag',
+          'Paste a 4- or 8-byte HEX in "Parse tag" to inspect decomposed fields',
+          'Paste a full Ethernet frame HEX in "Frame locate" to identify tag layers and the following EtherType',
+        ],
+        useCases: [
+          'Verifying VLAN tags and priority in switch/router trunk troubleshooting',
+          'Validating inner/outer byte layout of carrier QinQ Layer-2 transport',
+          'Teaching 802.1Q TCI bit fields and 802.1p PCP priority mapping',
+        ],
+        privacyNote:
+          'Tag and frame inputs only participate in bit operations inside browser memory and are never uploaded, logged, or sent anywhere.',
+        faqs: [
+          {
+            question: 'Why are VID 0 and VID 4095 rejected?',
+            answer:
+              'IEEE 802.1Q reserves VID 0 (priority-only, no VLAN id) and VID 4095; neither can identify a normal VLAN, so the tool raises an error.',
+          },
+          {
+            question: 'How are single and QinQ double tags distinguished in bytes?',
+            answer:
+              'A single tag is one 4-byte structure (typically TPID 0x8100); QinQ wraps the customer frame with an extra S-TAG (TPID 0x88A8), yielding 8 consecutive bytes decoded as two known TPIDs in order.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

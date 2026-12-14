@@ -468,4 +468,5 @@ export const toolLoaders: Record<
   'cpf-cnpj-validator': () => import('./cpf-cnpj-validator'),
   'dockerignore-generator': () => import('./dockerignore-generator'),
   'vlsm-subnet-planner': () => import('./vlsm-subnet-planner'),
+  'vlan-tag-codec': () => import('./vlan-tag-codec'),
 };
