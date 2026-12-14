@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-15 ：【Agent自主迭代】新增 VLAN 标签编解码、DFT/FFT 计算、假设检验、UART 帧编解码与 Source Map 查看 5 个网络/数理/编码工具
+
+- **新增**：802.1Q VLAN 标签编解码器（vlan-tag-codec）— 在原始以太网帧与 802.1Q（TPID 0x8100）/QinQ 双层（0x88A8）帧间双向插剥，解析 TCI 的 PCP（3 bit）/DEI（1 bit）/VID（12 bit，0 与 4095 保留），支持帧内标签定位、TPID 识别与裸 hex/文本输入校验，非法帧长、保留 VID 与畸形 hex 明确报错，18 个 Vitest 用例，纯本地运算零依赖
+- **新增**：DFT/FFT 频谱计算器（dft-fft-calculator）— 零依赖实现基-2 迭代 Cooley–Tukey FFT 与朴素 DFT 双算法对照、逆变换重建、幅度/相位谱与主频提取，非 2 的幂长度自动零填充并标注，复数运算全部抽为纯函数，固定向量与双算法结果交叉验证，17 个 Vitest 用例，纯本地运算零依赖
+- **新增**：假设检验计算器（hypothesis-test-calculator）— 内置 Lanczos g=7 logGamma、Lentz 连分式正则化不完全 Beta 与上侧不完全 Gamma，提供单样本/双样本（合并方差）t 检验的 Student-t 双侧 p 值、卡方拟合优度与 2×2 独立性（Yates 校正）检验，统计量、自由度与 p 值完整输出，临界向量（t=2.228/df=10→p≈0.05 等）数值复核，16 个 Vitest 用例，纯本地运算零依赖
+- **新增**：UART 串行帧编解码与时序计算器（uart-frame-codec）— 支持 5–9 数据位、none/even/odd/mark/space 校验、1/1.5/2 停止位与 LSB-first 位流构造，计算每比特时长、整帧时长与最大吞吐量，解析方向逐帧还原字节并检出 parity/framing 错误，附内联 SVG 位时序波形与采样点标注，1.5 停止位按 2 位采样处理，29 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Source Map 查看器与 VLQ 解码器（source-map-viewer）— 本地解析 .map JSON 的 version/sources/sourcesContent/names/mappings，按 Base64 VLQ（5 位分组、continuation/符号位）与分号分行、逗号分段的五累计量状态机解码映射表，支持按生成行列（1-based）查询原始位置与 sourcesContent 片段预览，超大 mappings 限量解码并告警，非法 JSON/VLQ 字符、越界索引给可读错误，24 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-14 ：【Agent自主迭代】新增射频功率换算、BGP AS Path 转换、组播 MAC 映射、EPC SEPA 转账负载、本地文件哈希校验、巴西 CPF/CNPJ 校验、.dockerignore 生成与 VLSM 子网规划 8 个通信协议/工程/编码/网络工具
 
 - **新增**：射频功率单位换算器（rf-power-converter）— 以线性 mW 为枢纽在 dBm/dBW/mW/W 四量纲间实时互转（dBm=10·log₁₀(P/1mW)、dBW=dBm−30），支持以 dB 表示的级联增益/损耗链逐级明细表与净增益、末级输出，线性单位非正值与非有限输入给可读错误，固定锚点（0 dBm=1 mW、30 dBm=1 W）与 +10 dB 精确 ×10 工程向量，17 个 Vitest 用例，纯本地运算零依赖
