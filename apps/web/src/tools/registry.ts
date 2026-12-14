@@ -44523,6 +44523,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'cpf-cnpj-validator',
+    name: '巴西 CPF/CNPJ 税务号码校验器',
+    nameEn: 'Brazil CPF/CNPJ Validator',
+    description:
+      '在浏览器本地按模 11 加权规则校验巴西 CPF（11 位）与 CNPJ（14 位）税号，自动识别类型、掩码格式化、拆解 CNPJ 基座与分支机构号，并支持粘贴批量校验与逐条失败原因。',
+    descriptionEn:
+      'Validate Brazilian CPF (11-digit) and CNPJ (14-digit) tax IDs locally using the modulo-11 check-digit rules, with auto type detection, mask formatting, CNPJ base/branch breakdown, paste-in batch validation, and per-line failure reasons.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/cpf-cnpj-validator',
+    iconName: 'SafetyCertificate',
+    tags: ['CPF', 'CNPJ', '巴西税号', '校验位', '批量校验'],
+    tagsEn: ['CPF', 'CNPJ', 'Brazil Tax ID', 'Check Digit', 'Batch Validation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '529.982.247-25\n11.222.333/0001-81\n11111111111',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的巴西税务号码校验工具，支持个人税号 CPF 与企业税号 CNPJ。它按官方模 11 加权算法重新计算末两位校验位，自动识别输入类型，处理带掩码或纯数字写法，并对粘贴的多行税号逐条给出合法/非法结论与具体失败原因，全程不联网。',
+        coreFeatures: [
+          '自动识别：按清洗后长度判定 CPF（11 位）或 CNPJ（14 位），无需手动切换',
+          '标准算法：两轮模 11 加权重算校验位，正确处理余数小于 2 时校验位为 0 的规则',
+          '掩码处理：自动清洗点、斜杠、连字符与空白，并按 000.000.000-00、00.000.000/0001-00 重新格式化',
+          'CNPJ 拆解：展示基座号（前 8 位）、分支机构号（第 9–12 位）与校验位（末 2 位）',
+          '批量校验：每行一个税号，逐条标注行号、合法性与原因，并拒绝全同数字等明显非法序列',
+          '纯本地运行：税号不离开浏览器，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '把单个或多个税号粘贴到左侧文本框，每行一个，可带掩码也可纯数字',
+          '右侧实时显示每条结果，包括识别类型、合法性、格式化串与失败原因',
+          '点击单条或顶部「复制」按钮取用合法的格式化结果',
+          '使用「填充示例」查看合法与非法税号的对照效果',
+        ],
+        useCases: [
+          '对接巴西本地支付、开户或电商流程时，在前端先过滤明显无效的税号',
+          '清洗含掩码的历史税号数据，统一格式并标记异常记录',
+          '教学或自测模 11 校验位算法，理解 CPF/CNPJ 的结构差异',
+        ],
+        privacyNote:
+          '所有税号仅在浏览器内存中参与字符串运算，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '校验通过是否代表这个税号真实存在或归属某人？',
+            answer:
+              '不是。本工具只验证校验位算法是否合法，无法确认税号是否已被政府发放、是否注销或归属于特定个人/企业；真实归属需调用巴西联邦税务局的官方服务。',
+          },
+          {
+            question: '为什么 111.111.111-11 这类全同数字会被判非法？',
+            answer:
+              '全同数字序列虽然能通过加权公式，但属于官方明确禁止的明显非法占位写法，工具在校验位之外额外拒绝此类序列。',
+          },
+          {
+            question: 'CPF 和 CNPJ 的权重规则一样吗？',
+            answer:
+              '两者都基于模 11，但位数与权重不同：CPF 对前 9 位用 10..2、再纳入首位校验位用 11..2；CNPJ 对前 12 位用 5..2 循环、第二轮用 6..2 循环，工具已分别实现。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local validator for Brazilian tax identifiers: the individual CPF and corporate CNPJ. It recomputes the two trailing check digits using the official modulo-11 weighted rules, auto-detects the type, accepts masked or bare digits, and reports per-line validity with explicit failure reasons for pasted batches, all offline.',
+        coreFeatures: [
+          'Auto-detection: identifies CPF (11 digits) or CNPJ (14 digits) from the sanitized length',
+          'Standard algorithm: two modulo-11 weighted passes, correctly mapping remainders below 2 to check digit 0',
+          'Mask handling: strips dots, slashes, hyphens and whitespace, then reformats to canonical masks',
+          'CNPJ breakdown: shows the base number (first 8 digits), branch number (digits 9-12), and check digits (last 2)',
+          'Batch validation: one ID per line with line numbers, validity, and reasons; repeated-digit sequences are rejected',
+          'Runs fully locally with no network requests',
+        ],
+        howToUse: [
+          'Paste one or many tax IDs into the left box, one per line, masked or bare',
+          'Review each live result on the right, including type, validity, formatted value, and failure reason',
+          'Use the copy button on a row or at the top to grab valid formatted values',
+          'Click "fill sample" to compare valid and invalid examples',
+        ],
+        useCases: [
+          'Pre-filter obviously invalid tax IDs in the frontend before Brazilian payment, onboarding, or checkout flows',
+          'Clean historical masked tax ID data, normalize formatting, and flag anomalous records',
+          'Learn or self-test the modulo-11 check-digit algorithm and CPF/CNPJ structure',
+        ],
+        privacyNote:
+          'Tax IDs are processed only in browser memory through string operations and are never uploaded, logged, or sent anywhere.',
+        faqs: [
+          {
+            question: 'Does a passing check mean the ID really exists or belongs to someone?',
+            answer:
+              'No. The tool only verifies the check-digit math; it cannot confirm the ID was issued, is active, or belongs to a specific person or company. Real ownership requires the Brazilian Federal Revenue official services.',
+          },
+          {
+            question: 'Why are repeated digits like 111.111.111-11 rejected?',
+            answer:
+              'Although repeated-digit sequences can satisfy the weighted formula, they are explicitly prohibited placeholder values, so the tool rejects them in addition to the check-digit rule.',
+          },
+          {
+            question: 'Do CPF and CNPJ share the same weights?',
+            answer:
+              'Both use modulo 11, but with different lengths and weights: CPF applies 10..2 over the first 9 digits then 11..2 including the first check digit, while CNPJ cycles 5..2 over 12 digits and 6..2 on the second pass. Both are implemented separately.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

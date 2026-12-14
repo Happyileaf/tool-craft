@@ -465,4 +465,5 @@ export const toolLoaders: Record<
   'multicast-mac-mapper': () => import('./multicast-mac-mapper'),
   'epc-qr-code': () => import('./epc-qr-code'),
   'file-hash-checksum': () => import('./file-hash-checksum'),
+  'cpf-cnpj-validator': () => import('./cpf-cnpj-validator'),
 };
