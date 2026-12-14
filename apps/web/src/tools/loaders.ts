@@ -465,4 +465,9 @@ export const toolLoaders: Record<
   'multicast-mac-mapper': () => import('./multicast-mac-mapper'),
   'epc-qr-code': () => import('./epc-qr-code'),
   'file-hash-checksum': () => import('./file-hash-checksum'),
+  'dockerignore-generator': () => import('./dockerignore-generator'),
+  'vlan-8021q-codec': () => import('./vlan-8021q-codec'),
+  'evm-abi-selector': () => import('./evm-abi-selector'),
+  'uart-frame-codec': () => import('./uart-frame-codec'),
+  'markdown-table-converter': () => import('./markdown-table-converter'),
 };

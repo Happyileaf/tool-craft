@@ -44523,6 +44523,515 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'dockerignore-generator',
+    name: '.dockerignore 生成器',
+    nameEn: '.dockerignore Generator',
+    description:
+      '勾选 Node.js、Python、Go、Java、Git、IDE、密钥与 CI 等技术栈和场景预设，按 Docker 构建上下文忽略语法（根锚定、** 与 ! 例外）实时拼装去重后的 .dockerignore；支持规则命中模拟、未忽略冗余项提示与体积统计，减小镜像构建上下文并避免 .env、node_modules 误入镜像。纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Pick tech-stack and scenario presets (Node.js, Python, Go, Java, Git, IDEs, secrets, CI) to assemble a deduplicated .dockerignore with Docker semantics (root anchoring, ** and ! exceptions), then simulate rule matching, spot uncovered redundancy and review size stats — shrinking the build context and keeping .env or node_modules out of images. Fully local, zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/dockerignore-generator',
+    iconName: 'FileCode',
+    tags: ['Docker', '.dockerignore', '构建上下文', '容器', '忽略规则', '部署'],
+    tagsEn: ['Docker', '.dockerignore', 'Build Context', 'Container', 'Ignore Rules', 'Deploy'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'node_modules/react/index.js\n.env.production\nsrc/app.ts\ndist/bundle.js\n.git/config',
+    doc: {
+      zh: {
+        whatIsIt:
+          '.dockerignore 生成器是一款纯浏览器本地运行的 Docker 构建上下文忽略文件工具。Docker 在发送构建上下文时会按 .dockerignore 剔除无关文件，规则与 .gitignore 同源（Go filepath.Match）但在根锚定、** 与 ! 例外语义上存在差异。本工具按技术栈与场景预设拼装去重规则，并提供命中模拟帮助开发者确认每条路径的去留。',
+        coreFeatures: [
+          '12 组技术栈 / 场景预设：覆盖 Node.js、Python、Go、Java、Rust、VCS、IDE、操作系统、密钥、文档测试与 CI/CD',
+          'Docker 语义拼装：支持根锚定 `/`、跨层级 `**`、目录规则与 `!` 例外，跨预设全局去重并保留首次出现顺序',
+          '规则命中模拟：输入示例路径即按“最后匹配生效”判定排除、例外纳入或保留，并显示命中的具体规则',
+          '冗余项与体积提示：扫描未覆盖的常见冗余路径（.git、node_modules、.env 等），统计生效规则数与文件字节数',
+        ],
+        howToUse: [
+          '在预设区勾选技术栈与场景，或在自定义规则中逐行补充（! 开头表示例外重新纳入）',
+          '在右侧预览区查看带分组注释的最终 .dockerignore，点击「复制」取走全文',
+          '在命中模拟区粘贴相对构建上下文的路径，逐行确认排除 / 保留结论与命中规则',
+          '查看底部冗余项告警，补全遗漏规则后再复制到项目根目录使用',
+        ],
+        useCases: [
+          '为新 Dockerfile 项目快速生成首版 .dockerignore，避免 node_modules、.git 撑大构建上下文',
+          '排查 .env、*.pem 等密钥文件是否会被 COPY 指令送入镜像层',
+          '验证 `!` 例外规则是否真的把需要的文件重新纳入上下文',
+        ],
+        privacyNote:
+          '全部规则拼装与 glob 匹配均在浏览器本地由零依赖纯函数完成，路径与规则不会上传或离开设备。',
+        faqs: [
+          {
+            question: '.dockerignore 和 .gitignore 的规则有什么区别？',
+            answer:
+              '两者都基于 Go filepath.Match，但 Docker 中含路径分隔符的规则会锚定构建上下文根目录，裸名规则（如 *.log）可在任意层级命中；! 例外同样按最后匹配生效。本工具的命中模拟按 Docker 语义实现，不保证与 Git 行为完全一致。',
+          },
+          {
+            question: '为什么目录规则能命中目录下的所有文件？',
+            answer:
+              '末尾带 / 的规则表示仅匹配目录，Docker 会连带排除该目录内的全部子路径。例如 node_modules/ 会同时命中 node_modules/react/index.js，模拟结果中这类路径显示为“排除”。',
+          },
+          {
+            question: '它和已有的 gitignore-generator 是什么关系？',
+            answer:
+              'gitignore-generator 面向 Git 版本控制生成 .gitignore；本工具面向 Docker 镜像构建上下文，预设与语义围绕构建产物、密钥与 CI 目录组织，并额外提供命中模拟与冗余项提示，两者互补而不互为子集。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The .dockerignore Generator is a fully browser-local tool for Docker build-context ignore files. Before sending the build context, Docker strips paths listed in .dockerignore using Go filepath.Match semantics that differ from .gitignore in root anchoring, ** and ! exception handling. This tool assembles deduplicated rules from tech-stack and scenario presets and simulates matching so developers can verify each path.',
+        coreFeatures: [
+          '12 tech-stack / scenario presets covering Node.js, Python, Go, Java, Rust, VCS, IDEs, OS files, secrets, docs/tests and CI/CD',
+          'Docker-aware assembly: root-anchored `/`, cross-level `**`, directory rules and `!` exceptions, globally deduplicated with first-occurrence ordering',
+          'Match simulation: example paths are judged as excluded, exception-included or kept by last-match-wins semantics, showing the concrete rule hit',
+          'Redundancy and size hints: scans common uncovered paths (.git, node_modules, .env) and counts effective rules and file bytes',
+        ],
+        howToUse: [
+          'Tick tech-stack and scenario presets, or add custom rules one per line (prefix ! to re-include a path)',
+          'Review the grouped, commented .dockerignore preview and click Copy to take the full text',
+          'Paste paths relative to the build context in the simulation panel to confirm exclude/keep outcomes and matched rules',
+          'Address the redundancy alerts at the bottom, then copy the file into the project root',
+        ],
+        useCases: [
+          'Bootstrap a .dockerignore for a new Dockerfile so node_modules and .git never inflate the build context',
+          'Check whether secrets such as .env or *.pem would be copied into an image layer',
+          'Verify that a ! exception actually re-includes a required file in the context',
+        ],
+        privacyNote:
+          'All rule assembly and glob matching run locally in the browser via dependency-free pure functions; paths and rules are never uploaded and never leave the device.',
+        faqs: [
+          {
+            question: 'How do .dockerignore rules differ from .gitignore?',
+            answer:
+              'Both build on Go filepath.Match, but in Docker any rule containing a path separator is anchored to the build-context root, while bare names such as *.log match at any level. ! exceptions likewise follow last-match-wins semantics. The simulation here implements Docker behavior and is not guaranteed to match Git.',
+          },
+          {
+            question: 'Why does a directory rule match every file beneath it?',
+            answer:
+              'A rule ending in / matches directories only, and Docker then excludes every child path inside that directory. For example node_modules/ also matches node_modules/react/index.js, which the simulation reports as excluded.',
+          },
+          {
+            question: 'How does this relate to the existing gitignore-generator?',
+            answer:
+              'gitignore-generator targets Git version control, while this tool targets the Docker image build context with presets and semantics centered on build artifacts, secrets and CI directories, plus match simulation and redundancy hints. The two complement rather than subsume each other.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'vlan-8021q-codec',
+    name: '802.1Q VLAN 标签编解码器',
+    nameEn: '802.1Q VLAN Tag Codec',
+    description:
+      '在浏览器本地完成 802.1Q VLAN 标签（TPID 0x8100、PCP、DEI、VID）的字段构建与十六进制解析，支持 QinQ 双层标签（外层 S-TAG 0x88A8 + 内层 C-TAG 0x8100）拼装往返，以及从以太网帧 hex 中定位标签偏移、层数与标签后 EtherType；含位布局示意与 802.1p 服务等级标注，纯确定性位运算、零新增依赖。',
+    descriptionEn:
+      'Build and parse 802.1Q VLAN tags (TPID 0x8100, PCP, DEI, VID) locally in the browser, assemble and round-trip QinQ double tags (outer S-TAG 0x88A8 plus inner C-TAG 0x8100), and locate tag offset, layer count and the post-tag EtherType inside an Ethernet frame hex dump, with bit-layout diagrams and 802.1p class labels. Deterministic bit math only, zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlan-8021q-codec',
+    iconName: 'Tags',
+    tags: ['802.1Q', 'VLAN', 'QinQ', 'TPID', 'PCP', '以太网', '网络排障'],
+    tagsEn: ['802.1Q', 'VLAN', 'QinQ', 'TPID', 'PCP', 'Ethernet', 'Network Troubleshooting'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '81 00 A0 64',
+    doc: {
+      zh: {
+        whatIsIt:
+          '802.1Q VLAN 标签编解码器是一款纯浏览器本地运行的以太网二层工具。802.1Q 在标准以太网帧源 MAC 后插入 4 字节标签：高 2 字节 TPID（0x8100）标识标签，低 2 字节 TCI 由 3 位 PCP、1 位 DEI 与 12 位 VID 组成；运营商 QinQ（802.1ad）再叠加一层 TPID 0x88A8 的 S-TAG。本工具在字段与字节级 hex 之间双向转换，并可在完整帧转储中自动定位标签。',
+        coreFeatures: [
+          '单标签构建：输入 PCP（0–7）、DEI（0/1）、VID（1–4094）与可选 TPID，输出 4 字节大端 hex 与位布局',
+          '反向解析：粘贴 4 字节（或 8 字节 QinQ）hex，拆出 TPID/PCP/DEI/VID/TCI 并标注 802.1p 服务等级含义',
+          'QinQ 双层：外层 S-TAG（0x88A8）与内层 C-TAG（0x8100）拼装为 8 字节并完整往返解析',
+          '帧内定位：扫描以太网帧偏移 12 处的已知 TPID（0x8100/0x88A8/0x9100），给出标签起始偏移、层数与标签后 EtherType',
+          '严格边界校验：VID 0/4095 保留、PCP 越界、非法或奇数位 hex、截断帧均返回明确错误而非抛异常',
+        ],
+        howToUse: [
+          '选择「构建单标签」填写 PCP/DEI/VID，实时查看 4 字节 hex 与位布局，可一键复制',
+          '选择「解析标签」粘贴 4 字节单标签或 8 字节 QinQ hex，查看字段分解与 PCP 等级说明',
+          '选择「QinQ 双层」分别填写外层与内层字段，得到 8 字节拼合结果与往返校验',
+          '选择「帧内定位」粘贴完整以太网帧 hex，工具自动识别标签偏移、层数与后续 EtherType',
+        ],
+        useCases: [
+          '交换网络排障时在报文十六进制转储中快速识别 VLAN ID 与优先级',
+          '教学演示 802.1Q TCI 位域划分与 QinQ 双层封装结构',
+          '手工构造测试报文标签，验证交换机 Trunk 与运营商 QinQ 配置',
+        ],
+        privacyNote:
+          '全部字段拼装、位运算与帧解析均在浏览器本地完成，报文 hex 不会上传或离开设备。',
+        faqs: [
+          {
+            question: '为什么 VID 输入 0 或 4095 会报错？',
+            answer:
+              'IEEE 802.1Q 规定 VID=0 表示优先级标签（不携带 VLAN 标识），VID=4095（0xFFF）为保留值，可用的业务 VLAN 范围是 1–4094，工具据此做硬校验。',
+          },
+          {
+            question: 'PCP 和 802.1p 是什么关系？',
+            answer:
+              'TCI 高 3 位 PCP 即 802.1p 优先级代码点，取值 0–7，对应从后台尽力而为到网络控制的 8 个服务等级，解析结果会直接显示当前 PCP 的等级名称。',
+          },
+          {
+            question: 'QinQ 双层标签在帧中如何排列？',
+            answer:
+              'QinQ 在源 MAC 后先放运营商外层 S-TAG（TPID 0x88A8），再放客户内层 C-TAG（TPID 0x8100），共 8 字节，其后才是真正的 EtherType。帧内定位模式会连续识别两层并把 EtherType 偏移推进到 20。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The 802.1Q VLAN Tag Codec is a browser-local Layer-2 Ethernet tool. An 802.1Q tag inserts four bytes after the source MAC: a 2-byte TPID (0x8100) followed by a 2-byte TCI composed of a 3-bit PCP, 1-bit DEI and 12-bit VID; carrier QinQ (802.1ad) stacks an additional S-TAG with TPID 0x88A8. This tool converts bidirectionally between fields and byte-level hex and locates tags inside full frame dumps.',
+        coreFeatures: [
+          'Single-tag builder: enter PCP (0–7), DEI (0/1), VID (1–4094) and an optional TPID to get a 4-byte big-endian hex tag and bit layout',
+          'Reverse parsing: paste 4-byte (or 8-byte QinQ) hex to extract TPID/PCP/DEI/VID/TCI with the 802.1p service class label',
+          'QinQ double tagging: assemble outer S-TAG (0x88A8) and inner C-TAG (0x8100) into 8 bytes with full round-trip parsing',
+          'Frame location: scan known TPIDs (0x8100/0x88A8/0x9100) at Ethernet offset 12 and report tag offset, layer count and the post-tag EtherType',
+          'Strict validation: reserved VID 0/4095, out-of-range PCP, malformed or odd-length hex and truncated frames produce explicit errors instead of exceptions',
+        ],
+        howToUse: [
+          'Pick Build Single Tag, fill PCP/DEI/VID, and review the 4-byte hex and bit layout with one-click copy',
+          'Pick Parse Tag and paste a 4-byte tag or 8-byte QinQ hex to see field breakdown and PCP class',
+          'Pick QinQ Double Tag, fill outer and inner fields, and obtain the 8-byte assembly with round-trip verification',
+          'Pick Frame Location and paste a full Ethernet frame hex to auto-detect tag offset, layers and following EtherType',
+        ],
+        useCases: [
+          'Quickly identify VLAN IDs and priority in packet hex dumps during switch troubleshooting',
+          'Teach 802.1Q TCI bit fields and the QinQ double-encapsulation structure',
+          'Craft test frame tags to validate trunk and carrier QinQ configurations',
+        ],
+        privacyNote:
+          'All field assembly, bit math and frame parsing run locally in the browser; packet hex is never uploaded and never leaves the device.',
+        faqs: [
+          {
+            question: 'Why do VID 0 and 4095 raise errors?',
+            answer:
+              'IEEE 802.1Q reserves VID=0 for priority-only frames without a VLAN identifier and VID=4095 (0xFFF) as reserved; usable business VLANs range from 1 to 4094, which the tool enforces.',
+          },
+          {
+            question: 'How does PCP relate to 802.1p?',
+            answer:
+              'The top 3 bits of TCI, PCP, are the 802.1p priority code point with values 0–7 mapping to eight service classes from background best-effort to network control; parsed results show the class name for the current PCP.',
+          },
+          {
+            question: 'How are the two QinQ tags ordered in a frame?',
+            answer:
+              'QinQ places the carrier outer S-TAG (TPID 0x88A8) first after the source MAC, then the customer inner C-TAG (TPID 0x8100), totaling 8 bytes, followed by the real EtherType. Frame location recognizes both layers and advances the EtherType offset to 20.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'evm-abi-selector',
+    name: 'EVM ABI 选择器与 Topic0 计算器',
+    nameEn: 'EVM ABI Selector & Topic0 Calculator',
+    description:
+      '输入 Solidity 风格函数 / 事件 / 自定义错误签名，按 Ethereum ABI 规范用本地零依赖 keccak-256 计算函数 selector（摘要前 4 字节）或事件 Topic0（完整 32 字节）；支持粘贴 ABI JSON 批量展开 tuple 生成规范签名与结果表格，constructor 自动排除、receive/fallback 标注无 selector，并可按 selector 在本批结果内反向匹配签名。仅处理公开签名，不接触私钥。',
+    descriptionEn:
+      'Enter Solidity-style function, event or custom-error signatures and compute the function selector (first 4 hash bytes) or event Topic0 (full 32 bytes) via a local dependency-free keccak-256 following the Ethereum ABI spec. Paste an ABI JSON to batch-expand tuples into canonical signatures and result rows, with constructors excluded, receive/fallback marked selector-less, and reverse selector-to-signature lookup. Public signatures only; private keys are never involved.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/evm-abi-selector',
+    iconName: 'Binary',
+    tags: ['以太坊', 'EVM', 'ABI', 'selector', 'Topic0', 'keccak-256', 'Solidity'],
+    tagsEn: ['Ethereum', 'EVM', 'ABI', 'selector', 'Topic0', 'keccak-256', 'Solidity'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'transfer(address from, uint256 amount)',
+    doc: {
+      zh: {
+        whatIsIt:
+          'EVM ABI 选择器与 Topic0 计算器是一款纯浏览器本地运行的以太坊开发工具。Ethereum ABI 规定：对 canonical signature（无空格、无参数名、tuple 递归展开的 `name(type1,type2)`）做 keccak-256，函数与自定义 error 取摘要前 4 字节作为调用数据开头的 selector，事件则把完整 32 字节摘要作为日志 Topic0。本工具复用与 eip55、CREATE2 工具同源的零依赖 keccak-256 实现完成上述计算。',
+        coreFeatures: [
+          '单条签名模式：自动规范化参数名、空格与 memory/calldata/storage 关键字，输出全摘要与 selector 或 Topic0',
+          'tuple 递归展开：嵌套 `(uint256,address)` 与 tuple 数组 `(address)[]` 均按 ABI 规范拼为 canonical 形式',
+          'ABI JSON 批量模式：过滤 function/event/error/receive/fallback，constructor 自动排除，逐条产出可复制结果',
+          'selector 反向匹配：粘贴 4 字节 selector（可省略 0x、忽略大小写）在本批 ABI 结果中找回签名',
+          '严格错误提示：空签名、括号不匹配、非法类型名、畸形 JSON 均返回明确错误而不抛到页面',
+        ],
+        howToUse: [
+          '在「单条签名」模式选择函数 / 事件 / 错误，粘贴 Solidity 签名即实时看到规范签名、全摘要与 selector 或 Topic0',
+          '切换到「ABI JSON 批量」粘贴合约 ABI 数组，表格列出每个条目的类型、规范签名与哈希结果',
+          '在表格下方的反向匹配框粘贴 selector，即可在本批条目内定位对应签名',
+          '点击任意 hex 旁的复制按钮取走结果',
+        ],
+        useCases: [
+          '智能合约开发中核对链上交易 input data 的前 4 字节 selector',
+          '根据事件日志 Topic0 反查合约事件签名并理解 ERC-20 Transfer 等日志',
+          '离线环境下从 ABI 文件一次性生成全部 selector / Topic0 对照文档',
+        ],
+        privacyNote:
+          'keccak-256 与全部规范化逻辑均在浏览器本地执行，仅处理公开的函数与事件签名，不涉及私钥、地址资产或任何网络请求。',
+        faqs: [
+          {
+            question: '为什么带参数名的签名计算结果与不带参数名一致？',
+            answer:
+              'Ethereum ABI 的 canonical signature 只保留函数名与参数类型，参数名和多余空格不参与哈希。工具会先把 `transfer(address from, uint256 amount)` 规范化为 `transfer(address,uint256)` 再计算，因此 selector 恒为 0xa9059cbb。',
+          },
+          {
+            question: '事件为什么没有 selector 而有 Topic0？',
+            answer:
+              '函数调用时 calldata 只需前 4 字节路由方法，而事件日志通过完整 32 字节 keccak-256 摘要作为 Topic0 来唯一标识事件类型，所以事件输出的是完整哈希而非截断值。',
+          },
+          {
+            question: 'constructor、receive 和 fallback 如何处理？',
+            answer:
+              'constructor 没有 selector，按 ABI 规范在批量结果中直接排除；receive 与 fallback 不携带函数签名，工具保留说明行但 selector、Topic0 与哈希均为空，避免误用。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The EVM ABI Selector & Topic0 Calculator is a fully browser-local Ethereum developer tool. The Ethereum ABI defines that the keccak-256 hash of a canonical signature — name(type1,type2) with no spaces, no parameter names and recursively expanded tuples — yields the selector for functions and custom errors as its first 4 bytes, while events use the full 32-byte hash as log Topic0. The tool reuses the dependency-free keccak-256 implementation shared with the eip55 and CREATE2 tools.',
+        coreFeatures: [
+          'Single-signature mode: normalizes parameter names, whitespace and memory/calldata/storage keywords, then outputs the full hash plus selector or Topic0',
+          'Recursive tuple expansion: nested `(uint256,address)` and tuple arrays such as `(address)[]` are assembled into canonical ABI form',
+          'ABI JSON batch mode: filters function/event/error/receive/fallback, excludes constructors and produces copyable per-entry results',
+          'Reverse selector lookup: paste a 4-byte selector (0x optional, case-insensitive) to recover the signature within the current batch',
+          'Strict error reporting: empty signatures, mismatched parentheses, invalid type names and malformed JSON return explicit messages instead of crashing',
+        ],
+        howToUse: [
+          'In Single Signature mode pick function, event or error and paste a Solidity signature to instantly see the canonical form, full hash and selector or Topic0',
+          'Switch to ABI JSON Batch and paste a contract ABI array; the table lists each entry type, canonical signature and hash result',
+          'Paste a selector in the reverse-lookup box below the table to locate the matching signature within the batch',
+          'Use the copy button next to any hex value to take it away',
+        ],
+        useCases: [
+          'Verify the first 4 selector bytes of on-chain transaction input data during smart-contract development',
+          'Map event-log Topic0 values back to contract event signatures such as ERC-20 Transfer',
+          'Generate a complete selector / Topic0 reference from an ABI file in an offline environment',
+        ],
+        privacyNote:
+          'All keccak-256 hashing and normalization run locally in the browser on public function and event signatures; no private keys, address assets or network requests are involved.',
+        faqs: [
+          {
+            question: 'Why does a signature with parameter names hash to the same result as one without?',
+            answer:
+              'The Ethereum ABI canonical signature keeps only the function name and parameter types; parameter names and extra whitespace never participate in hashing. The tool first normalizes `transfer(address from, uint256 amount)` into `transfer(address,uint256)`, so the selector is always 0xa9059cbb.',
+          },
+          {
+            question: 'Why do events have Topic0 instead of a selector?',
+            answer:
+              'Function calldata only needs 4 bytes for method routing, whereas event logs identify their event type uniquely via the full 32-byte keccak-256 hash as Topic0, so events output the complete hash rather than a truncated value.',
+          },
+          {
+            question: 'How are constructor, receive and fallback handled?',
+            answer:
+              'Constructors have no selector and are excluded from batch results per the ABI spec; receive and fallback carry no function signature, so the tool keeps an explanatory row with empty selector, Topic0 and hash to prevent misuse.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'uart-frame-codec',
+    name: 'UART 串行帧编解码与波特率时序计算器',
+    nameEn: 'UART Frame Codec & Baud-Rate Timing Calculator',
+    description:
+      '面向嵌入式与串口调试的 UART 字符帧双向工具：可选 5–9 数据位、无/偶/奇/Mark/Space 校验、1/1.5/2 停止位与 300–921600 波特率，把文本或十六进制字节按起始位、LSB-first 数据位、校验位、停止位逐帧编码为线上位流，并给出每比特时长、整帧传输时长与有效吞吐量；反向粘贴逻辑分析仪位流可还原字节并诊断 parity / framing 错误，配带语义标注的位时序波形。纯本地 Uint8Array 位运算，零新增依赖。',
+    descriptionEn:
+      'A bidirectional UART character-frame tool for embedded and serial debugging: pick 5–9 data bits, none/even/odd/Mark/Space parity, 1/1.5/2 stop bits and baud rates from 300 to 921600, encode text or hex bytes into on-wire bitstreams frame by frame (start bit, LSB-first data bits, parity, stop bits) with per-bit duration, frame time and effective throughput, or decode logic-analyzer bitstreams back into bytes with parity/framing diagnostics and an annotated timing waveform. Pure local bitwise math with zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/uart-frame-codec',
+    iconName: 'Gauge',
+    tags: ['UART', '串口', '波特率', '串行通信', '嵌入式', '校验位', '时序'],
+    tagsEn: ['UART', 'serial', 'baud rate', 'embedded', 'parity', 'timing', 'frame'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'U\n',
+    doc: {
+      zh: {
+        whatIsIt:
+          'UART 串行帧编解码与波特率时序计算器是一款纯浏览器本地运行的嵌入式通信工具。UART 帧在线路空闲时保持高电平 1，一帧以一个低电平起始位 0 开始，随后按 LSB-first（最低位在先）发送 5–9 个数据位、可选校验位，最后以高电平停止位 1 结束。工具在字节与线上位流之间双向转换，并按选定波特率计算确定性的时序与吞吐参数。',
+        coreFeatures: [
+          '灵活帧参数：5–9 数据位、无/偶/奇/Mark/Space 校验、1/1.5/2 停止位，覆盖常见 8N1、7E1 等配置',
+          '双输入成帧：文本按 UTF-8 取字节或直接粘贴十六进制，逐帧输出带语义标注的 0/1 位流',
+          '位流解析诊断：自动跳过空闲位并按下降沿定位起始位，标注 parity 校验错误与停止位 framing 错误',
+          '时序与吞吐：计算每比特微秒时长、整帧时长、最大帧率与有效数据吞吐（B/s 与 bit/s）',
+          '位时序波形：以颜色区分起始、数据、校验、停止与空闲位单元，长输入仅截断波形不截断计算',
+        ],
+        howToUse: [
+          '在顶部选择数据位、校验位、停止位与波特率，参数变化即时重算全部结果',
+          '「成帧」模式下选择文本或十六进制输入，查看每帧位流、校验位与汇总位流并一键复制',
+          '「解析」模式粘贴逻辑分析仪采集的 0/1（或 H/L）位流，查看还原字节、文本与错误标记',
+          '在时序卡片核对波特率对应的位时长与吞吐量，在波形卡片对照每位含义',
+        ],
+        useCases: [
+          '嵌入式固件开发中手工构造或核对 UART 调试串口的线上位流',
+          '逻辑分析仪抓包后反查字节、定位波特率不匹配导致的 framing 错误',
+          '串口教学中演示起始位、LSB-first 数据位、奇偶校验与停止位的完整帧结构',
+        ],
+        privacyNote:
+          '全部成帧、解析、时序与波形计算均在浏览器主线程本地完成，不发起任何网络请求，也不记录输入内容。',
+        faqs: [
+          {
+            question: '为什么数据位是从最低位（LSB）开始发送？',
+            answer:
+              'UART 标准规定异步串行帧按 LSB-first 顺序发送数据位，例如 0x55（01010101）线上数据位序列为 10101010。工具严格按此约定编码与解析，与绝大多数 MCU 的 UART 外设一致。',
+          },
+          {
+            question: '1.5 个停止位是怎么处理的？',
+            answer:
+              '1.5 停止位在线路上占 1.5 个比特时钟，主要用于老式 5 数据位设备。波形中它以一个显式停止位单元呈现，实际时长在时序卡片按 1.5 倍比特时长计入帧长与吞吐计算。',
+          },
+          {
+            question: 'framing（帧）错误和 parity（校验）错误有什么区别？',
+            answer:
+              '停止位采样点期望高电平 1，若采到 0 即 framing 错误，常见于波特率不匹配或线路 break；校验位与按数据位重算的期望值不一致则为 parity 错误，说明传输中某位被翻转。工具对两种错误分别标记并继续尝试解析后续帧。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The UART Frame Codec & Baud-Rate Timing Calculator is a fully browser-local embedded-communication tool. A UART line idles high at 1; each frame starts with one low start bit (0), followed by 5–9 LSB-first data bits, an optional parity bit and one high stop bit (1). The tool converts both ways between bytes and on-wire bitstreams and derives deterministic timing and throughput figures from the selected baud rate.',
+        coreFeatures: [
+          'Flexible frame parameters: 5–9 data bits, none/even/odd/Mark/Space parity and 1/1.5/2 stop bits covering common 8N1 and 7E1 setups',
+          'Dual-input framing: text is encoded to UTF-8 bytes or hex is pasted directly, producing per-frame annotated 0/1 bitstreams',
+          'Bitstream diagnostics: skips idle bits, locates start bits on falling edges and flags parity errors and stop-bit framing errors',
+          'Timing and throughput: per-bit microseconds, frame duration, maximum frame rate and effective payload throughput in B/s and bit/s',
+          'Annotated timing waveform color-codes start, data, parity, stop and idle cells; long inputs truncate only the drawing, never the computation',
+        ],
+        howToUse: [
+          'Choose data bits, parity, stop bits and baud rate on top; every change recomputes all results instantly',
+          'In Framing mode pick text or hex input, inspect each frame bitstream and parity bit, and copy the combined stream',
+          'In Decode mode paste a 0/1 (or H/L) logic-analyzer bitstream to recover bytes, text and error tags',
+          'Cross-check bit duration and throughput on the timing card and each bit meaning on the waveform card',
+        ],
+        useCases: [
+          'Hand-building or verifying on-wire UART debug streams while developing embedded firmware',
+          'Recovering bytes from logic-analyzer captures and pinpointing framing errors caused by baud-rate mismatch',
+          'Teaching the complete frame structure of start bit, LSB-first data, parity and stop bits',
+        ],
+        privacyNote:
+          'All framing, decoding, timing and waveform calculation runs locally in the browser main thread with no network requests and no input logging.',
+        faqs: [
+          {
+            question: 'Why are data bits sent least-significant bit first?',
+            answer:
+              'The UART standard mandates LSB-first transmission, so 0x55 (01010101) appears on the wire as data bits 10101010. The tool follows this convention strictly for both encoding and decoding, matching the UART peripherals of nearly all MCUs.',
+          },
+          {
+            question: 'How is the 1.5 stop-bit option handled?',
+            answer:
+              'A 1.5 stop bit occupies 1.5 bit clocks on the wire and is mostly used with legacy 5-data-bit equipment. The waveform shows one explicit stop cell while the timing card counts 1.5 bit times in frame length and throughput.',
+          },
+          {
+            question: 'What is the difference between a framing error and a parity error?',
+            answer:
+              'The stop-bit sample point expects a high level (1); sampling 0 raises a framing error, typical of baud-rate mismatch or a line break. A parity error means the received parity bit differs from the value recomputed from the data bits, indicating a flipped bit in transit. The tool tags both separately and keeps parsing later frames.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'markdown-table-converter',
+    name: 'Markdown 表格多向转换器',
+    nameEn: 'Markdown Table Multi-Format Converter',
+    description:
+      '在 GFM Markdown、CSV、TSV、JSON 对象数组、HTML <table> 与 LaTeX tabular 之间互转表格：统一解析为「表头 + 数据行 + 列对齐」中间模型后双向渲染，完整处理引号转义（RFC 4180）、管道符转义、HTML 实体与 LaTeX 特殊字符，保留 left/center/right 对齐，内置规范化预览。零依赖纯本地解析，不上传数据。',
+    descriptionEn:
+      'Convert tables between GFM Markdown, CSV, TSV, JSON object arrays, HTML <table> and LaTeX tabular: every source is parsed into a shared "headers + rows + column alignment" model and rendered to any target, with full RFC 4180 quoting, pipe escaping, HTML entities and LaTeX special-character handling, preserved left/center/right alignment and a normalized preview. Zero-dependency, fully local parsing with no uploads.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/markdown-table-converter',
+    iconName: 'Table2',
+    tags: ['Markdown', '表格', 'CSV', 'JSON', 'HTML', 'LaTeX', '转换'],
+    tagsEn: ['Markdown', 'table', 'CSV', 'JSON', 'HTML', 'LaTeX', 'converter'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '| name | qty |\n|:---|---:|\n| apple | 12 |',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Markdown 表格多向转换器是一款纯浏览器本地运行的结构化文本工具，支持 GFM Markdown、CSV、TSV、JSON 对象数组、HTML <table> 与 LaTeX tabular 六种表格形态。任意来源先被解析为统一的中间模型（表头、等宽数据行、每列对齐），再渲染为任意目标格式，因此六者之间可两两互转。',
+        coreFeatures: [
+          '六格式枢纽：Markdown / CSV / TSV / JSON / HTML / LaTeX 任意来源到任意目标，一键交换来源与目标',
+          '规范转义：CSV/TSV 遵循 RFC 4180 双引号与内嵌换行规则，Markdown 支持 \\| 转义管道符，HTML 实体与 LaTeX 特殊字符自动转义反转义',
+          '对齐保留：Markdown 的 :---、:---:、---: 对齐在 HTML text-align 与 LaTeX l/c/r 列说明符之间传递',
+          '健壮解析：容忍无外框管道符、缺列自动补空、JSON 缺失键补空字符串、无 thead 的 HTML 以首行作表头',
+          '规范化预览：转换同时渲染等宽表格预览，便于在复制前核对行列与对齐',
+        ],
+        howToUse: [
+          '选择来源格式并粘贴对应文本，或点击「载入示例」查看 GFM 样例',
+          '选择目标格式，结果区即时给出可复制的目标文本',
+          '点击「交换（输出变输入）」可把当前结果作为新输入，实现链式多跳转换',
+          '在规范化预览卡片核对行列数、空单元格与对齐效果',
+        ],
+        useCases: [
+          '把接口返回的 JSON 对象数组快速转成 Markdown 表格写入文档或 PR 描述',
+          '在 Excel 导出的 CSV 与 LaTeX 论文表格、HTML 邮件表格之间互相搬运',
+          '清洗粘贴自 Wiki 的 Markdown 表格，统一转义与对齐写法',
+        ],
+        privacyNote:
+          '全部解析、转义与渲染均在浏览器本地完成，不发起任何网络请求，也不记录或暂存表格内容。',
+        faqs: [
+          {
+            question: '为什么 CSV 里的管道符 | 没有被加引号？',
+            answer:
+              'CSV 的字段分隔符是逗号而非管道符，| 在 RFC 4180 中属于普通字符，无需引号包裹；只有包含逗号、双引号或换行的字段才会被双引号包裹，内部引号双写。管道符需要转义的场景是 Markdown 表格，工具会写成 \\|。',
+          },
+          {
+            question: '列对齐信息会在所有格式间保留吗？',
+            answer:
+              '对齐只在具备对齐表达能力的格式间保留：GFM Markdown（:--- 等）、HTML（text-align style）与 LaTeX（l/c/r 列说明符）。CSV、TSV 与 JSON 规范本身不携带列对齐，经过这些格式中转后对齐会回落为默认值。',
+          },
+          {
+            question: 'JSON 对象数组的列顺序如何确定？',
+            answer:
+              '列顺序取数组首个对象的键顺序，后续对象出现的新键追加到末尾；某个对象缺失的键在对应单元格补空字符串，null/undefined 同样留空，对象类型的值以 JSON 字符串呈现，保证每行等宽。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Markdown Table Multi-Format Converter is a fully browser-local structured-text tool supporting six table representations: GFM Markdown, CSV, TSV, JSON object arrays, HTML <table> and LaTeX tabular. Every source is first parsed into a shared intermediate model (headers, equal-width rows, per-column alignment) and then rendered to any target, so any pair of the six formats can convert into each other.',
+        coreFeatures: [
+          'Six-format hub: any source to any target among Markdown / CSV / TSV / JSON / HTML / LaTeX, with one-click source/target swap',
+          'Spec-compliant escaping: RFC 4180 quoting and embedded newlines for CSV/TSV, \\| pipe escaping in Markdown, HTML entities and LaTeX special characters handled both ways',
+          'Alignment preserved: Markdown :---/:---:/---: maps onto HTML text-align and LaTeX l/c/r column specifiers',
+          'Robust parsing: tolerates borderless pipes, pads missing cells, fills missing JSON keys with empty strings and treats the first HTML row as header when thead is absent',
+          'Normalized preview: an equal-width table preview renders alongside the output for checking rows, columns and alignment before copying',
+        ],
+        howToUse: [
+          'Pick a source format and paste the text, or click "Load sample" for a GFM example',
+          'Pick a target format and the result area instantly shows copyable output',
+          'Click "Swap (output becomes input)" to feed the current result back in for chained conversions',
+          'Verify row/column counts, empty cells and alignment in the normalized preview card',
+        ],
+        useCases: [
+          'Turning JSON object arrays from APIs into Markdown tables for docs or PR descriptions',
+          'Moving Excel-exported CSV into LaTeX paper tables or HTML email tables and back',
+          'Cleaning Markdown tables pasted from wikis with consistent escaping and alignment',
+        ],
+        privacyNote:
+          'All parsing, escaping and rendering happens locally in the browser with no network requests and no logging or storage of table content.',
+        faqs: [
+          {
+            question: 'Why is the pipe character | not quoted in CSV output?',
+            answer:
+              'The CSV field delimiter is the comma, not the pipe; | is an ordinary character under RFC 4180 and needs no quoting. Only fields containing commas, double quotes or line breaks are wrapped in quotes with inner quotes doubled. Pipes require escaping in Markdown tables, where the tool writes \\|.',
+          },
+          {
+            question: 'Is column alignment kept across every format?',
+            answer:
+              'Alignment is only preserved among formats that can express it: GFM Markdown (:--- etc.), HTML (text-align style) and LaTeX (l/c/r specifiers). CSV, TSV and JSON carry no column alignment by specification, so routing through them resets alignment to the default.',
+          },
+          {
+            question: 'How is the column order decided for JSON object arrays?',
+            answer:
+              'Columns follow the key order of the first object; new keys in later objects are appended at the end. Missing keys, null and undefined become empty cells, object-typed values are rendered as JSON strings, and every row is padded to equal width.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
