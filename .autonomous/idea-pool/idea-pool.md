@@ -406,4 +406,5 @@
 | 2026121408142402 | MBR / GPT 磁盘分区表结构只读解析器（扇区级字节布局、分区项与校验验证） | Web Tool | Exploration | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142402.md) |
 | 2026121408142403 | SVG 转 React JSX/TSX 组件转换器（属性 camelCase 化、样式与内联事件改写） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142403.md) |
 | 2026121408142404 | BIP-32 扩展公钥/私钥（xpub/xprv）解析与派生校验器（序列化字段拆解与校验和验证） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142404.md) |
+| 2026121420023701 | HTTP ETag 生成与条件请求判定器（强/弱验证器、If-Match/If-None-Match 匹配与 S3 分段 ETag） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121420023701.md) |
 
