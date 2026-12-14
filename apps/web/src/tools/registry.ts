@@ -45111,6 +45111,98 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'uart-frame-codec',
+    name: 'UART 串行帧编解码与波特率时序计算器',
+    nameEn: 'UART Frame Codec & Baud-Rate Timing Calculator',
+    description:
+      '浏览器本地完成 UART 异步串行帧构造与解析：可选 5–9 数据位、无/偶/奇/Mark/Space 校验、1/1.5/2 停止位与波特率，输出 LSB-first 位流、每比特时长、整帧时长与吞吐量，并检测 parity/framing 错误，附带位时序波形。',
+    descriptionEn:
+      'Build and parse UART asynchronous serial frames locally: configurable 5–9 data bits, none/even/odd/mark/space parity, 1/1.5/2 stop bits, and baud rate, emitting LSB-first bit streams, bit time, frame duration, throughput, parity/framing error detection, and a timing waveform.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/uart-frame-codec',
+    iconName: 'Binary',
+    tags: ['UART', '串口', '波特率', '校验位', '嵌入式', '时序'],
+    tagsEn: ['UART', 'Serial', 'Baud Rate', 'Parity', 'Embedded', 'Timing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'A',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款面向嵌入式与串口调试的纯浏览器工具，实现 UART 通用异步收发传输的字符帧双向编解码与波特率时序计算。所有位运算、校验与时序均在本地完成，不依赖任何网络服务或新增运行时依赖。',
+        coreFeatures: [
+          '帧构造：起始位 0、5–9 数据位（LSB-first）、可选校验位、1/1.5/2 停止位，逐字节输出线上位流',
+          '五种校验：无、偶、奇、Mark（恒 1）、Space（恒 0），校验位实时可复算',
+          '时序计算：bitTime=10⁶/波特率（µs）、整帧时长与最大吞吐量 B/s',
+          '帧解析：粘贴逻辑分析仪位流即可还原字节，检出 parity 错误与停止位 framing 错误',
+          '内联 SVG 位时序波形，标注每位角色（START/D0…/PARITY/STOP）与中点采样点',
+        ],
+        howToUse: [
+          '选择数据位、校验位、停止位与波特率（可自定义）',
+          '构造模式下以文本（UTF-8）或十六进制输入字节，查看每帧位流与波形',
+          '解析模式下粘贴 0/1 位流（以起始位 0 开头），查看还原字节与错误标记',
+          '关注红色 parity/framing 告警与 1.5 停止位的非常规组合提示',
+        ],
+        useCases: [
+          '嵌入式 UART 驱动调试时核对线上位流与校验位',
+          '逻辑分析仪导出采样的离线还原与错误定位',
+          '串口通信教学中演示起始/数据/校验/停止位与波特率时序',
+        ],
+        privacyNote:
+          '所有输入字节与位流仅在浏览器内存中参与位运算，不会上传或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么数据位是最低位（LSB）先发？',
+            answer:
+              'UART 标准规定异步串行字符按 LSB-first 顺序传输，即数据位 D0 最先跟随起始位发出，本工具的位流与波形均遵循该约定。',
+          },
+          {
+            question: 'framing 错误和 parity 错误有什么区别？',
+            answer:
+              'framing（帧定界）错误指采样到的停止位不是高电平 1，通常源于波特率不匹配或线路噪声；parity 错误指线上校验位与按数据位重算的期望值不符，反映数据位可能在传输中翻转。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A browser-only tool for embedded and serial debugging that provides bidirectional UART character-frame encoding/decoding and baud-rate timing. All bit operations, parity, and timing run locally with no network service or new runtime dependency.',
+        coreFeatures: [
+          'Frame builder: start bit 0, 5–9 LSB-first data bits, optional parity, 1/1.5/2 stop bits, emitting the on-wire stream per byte',
+          'Five parity modes: none, even, odd, mark (always 1), space (always 0), with recomputable parity bits',
+          'Timing: bitTime=10⁶/baud (µs), full-frame duration, and maximum throughput in B/s',
+          'Frame parser: paste logic-analyzer bit streams to recover bytes and detect parity/framing errors',
+          'Inline SVG timing waveform labeling each bit role (START/D0…/PARITY/STOP) and mid-bit sample points',
+        ],
+        howToUse: [
+          'Choose data bits, parity, stop bits, and baud rate (custom values allowed)',
+          'In build mode, enter bytes as text (UTF-8) or hex to inspect each frame stream and waveform',
+          'In parse mode, paste a 0/1 stream starting with the start bit and review recovered bytes and error flags',
+          'Watch for red parity/framing warnings and the non-standard 1.5-stop-bit combination notice',
+        ],
+        useCases: [
+          'Verifying on-wire streams and parity while debugging embedded UART drivers',
+          'Offline recovery and error localization from logic-analyzer captures',
+          'Teaching start/data/parity/stop bits and baud-rate timing in serial communication courses',
+        ],
+        privacyNote:
+          'Input bytes and bit streams only participate in bit operations inside browser memory and are never uploaded or transmitted.',
+        faqs: [
+          {
+            question: 'Why is the least significant bit sent first?',
+            answer:
+              'The UART standard mandates LSB-first transmission for asynchronous serial characters, so data bit D0 follows the start bit first; the stream and waveform here follow that convention.',
+          },
+          {
+            question: 'Framing error vs parity error?',
+            answer:
+              'A framing error means the sampled stop bit is not high (1), typically from baud-rate mismatch or line noise. A parity error means the on-wire parity bit differs from the value recomputed over the data bits, suggesting a data bit may have flipped in transit.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
