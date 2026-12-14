@@ -4023,6 +4023,192 @@ info: request finished`,
     },
   },
   {
+    slug: 'dimension-ratio-converter',
+    name: '无量纲比率单位换算器（ppm / ppb / ppt / % / ‰ / bp）',
+    nameEn: 'Dimensionless Ratio Unit Converter (ppm / ppb / ppt / % / ‰ / bp)',
+    description:
+      '以 10 的幂次为换算枢纽，在百分比、千分比、金融基点 bp、ppm、ppb、ppt 等无量纲浓度与比率单位间实时互转，一次输入给出全单位对照，并可按体系总量推导对应组分的质量或体积。',
+    descriptionEn:
+      'Convert between dimensionless ratio and concentration units — percent, permille, basis points (bp), ppm, ppb, and ppt — through powers of ten, with a full-unit comparison table from one input and component mass or volume derived from a total amount.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/dimension-ratio-converter',
+    iconName: 'Gauge',
+    tags: ['单位换算', 'ppm', '浓度', '比率', '基点', '百分比'],
+    tagsEn: ['Unit', 'ppm', 'Concentration', 'Ratio', 'Basis Point', 'Percentage'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运算的无量纲比率换算工具。百分比 %（10⁻²）、千分比 ‰（10⁻³）、基点 bp（10⁻⁴）、ppm（10⁻⁶）、ppb（10⁻⁹）、ppt（10⁻¹²）本质都是 10 的幂次，工具先把输入归一化为比率小数，再一次性换算出全部单位，并支持给定体系总量求对应组分的量。',
+        coreFeatures: [
+          '六单位互转：%、‰、bp、ppm、ppb、ppt 任选输入，其余单位同屏对照',
+          '幂次枢纽：内部统一换算为无量纲小数，避免链式换算误差',
+          '组分推导：给定质量或体积总量，按比率求溶质/组分的量并自动换算单位',
+          '实时联动：修改数值、单位或总量即刻刷新，无需点击按钮',
+          '严谨提示：空值、文本、Infinity 或负总量均给出明确警示',
+          '精度控制：内部全精度计算，展示去除尾随 0，极端量级自动采用指数记数',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '在输入框填入数值（支持小数），并选择其对应的比率单位',
+          '对照表即时列出该数值在全部六个单位下的等价值',
+          '在组分推导区填入体系总量，选择质量或体积模式及单位，即得组分量',
+        ],
+        useCases: [
+          '环境与化学：ppm / ppb 痕量浓度与百分比表述互转',
+          '金融利率：基点 bp 与百分点、小数比率的快速换算',
+          '溶液配制：按总量与浓度比率估算溶质质量或组分体积',
+        ],
+        privacyNote:
+          '所有计算均在浏览器本地完成，输入的数值不会被上传或记录。',
+        faqs: [
+          {
+            question: '1% 等于多少 ppm？',
+            answer:
+              '1% 即 0.01，而 1 ppm 为 10⁻⁶，因此 1% = 10000 ppm；同理 1% = 100 bp = 10‰。',
+          },
+          {
+            question: '基点 bp 和百分比如何换算？',
+            answer:
+              '1 个基点等于 0.01 个百分点，即 1 bp = 0.01% = 10⁻⁴；50 bp 即 0.5%，也就是 5000 ppm。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-based converter for dimensionless ratios. Percent (10⁻²), permille (10⁻³), basis points (10⁻⁴), ppm (10⁻⁶), ppb (10⁻⁹), and ppt (10⁻¹²) are all powers of ten: the input is first normalized to a decimal ratio, then mapped to every supported unit at once, and a component amount can be derived from a user-supplied total.',
+        coreFeatures: [
+          'Six-unit conversion: pick %, ‰, bp, ppm, ppb, or ppt as input and see all others side by side',
+          'Power-of-ten hub: every value is normalized to a decimal ratio internally, avoiding chained-rounding error',
+          'Component derivation: enter a total mass or volume and get the component amount with automatic unit handling',
+          'Live updates: results refresh immediately as values, units, or totals change',
+          'Strict validation: clear warnings for blank, textual, Infinity, or negative-total input',
+          'Precision control: full-precision math with trailing zeros trimmed and exponential notation for extreme magnitudes',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Enter a numeric value (decimals supported) and choose its ratio unit',
+          'The comparison table instantly shows the equivalent value in all six units',
+          'In the component section, enter a total amount and pick a mass or volume mode and unit to read the component amount',
+        ],
+        useCases: [
+          'Environmental and chemistry work: convert trace ppm / ppb levels to percent wording',
+          'Finance: translate basis points into percentage points or decimal ratios',
+          'Solution preparation: estimate solute mass or component volume from total and concentration ratio',
+        ],
+        privacyNote:
+          'All calculations run locally in your browser; the numbers you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How many ppm is 1%?',
+            answer:
+              '1% is 0.01 and 1 ppm is 10⁻⁶, so 1% = 10000 ppm; it also equals 100 bp and 10‰.',
+          },
+          {
+            question: 'How do basis points map to percent?',
+            answer:
+              'One basis point equals 0.01 percentage point, i.e. 1 bp = 0.01% = 10⁻⁴; 50 bp is 0.5%, or 5000 ppm.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'solid-geometry-calculator',
+    name: '三维立体几何计算器（体积 / 表面积 / 容量）',
+    nameEn: 'Solid Geometry Calculator (Volume / Surface Area / Capacity)',
+    description:
+      '覆盖长方体、立方体、圆柱、圆锥、球、正棱锥、正棱柱与圆台八种几何体，按尺寸实时计算体积、侧面积、底面积、总表面积与升 / 加仑容量，并支持已知体积反求棱长、半径或高等尺寸。',
+    descriptionEn:
+      'Compute volume, lateral and base area, total surface area, and liter/gallon capacity for eight solids — cuboid, cube, cylinder, cone, sphere, square pyramid, regular prism, and frustum — with reverse solving of an edge, radius, or height from a target volume.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/solid-geometry-calculator',
+    iconName: 'Boxes',
+    tags: ['立体几何', '体积', '表面积', '容量', '几何体', '计算器'],
+    tagsEn: ['Solid Geometry', 'Volume', 'Surface Area', 'Capacity', '3D Shape', 'Calculator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运算的三维几何工具，内置八种常见几何体的体积与表面积公式。选择几何体并填入棱长、半径、高等尺寸后，即时输出体积、侧面积、底面积、总表面积以及以升和美制加仑表示的容量；反向模式可在给定目标体积与其余尺寸时反求一个尺寸。',
+        coreFeatures: [
+          '八种几何体：长方体、立方体、圆柱、圆锥、球、正四棱锥、正 n 棱柱、圆台',
+          '完整结果：体积、侧面积、底面积、总表面积同屏展示，面积拆分清晰',
+          '容量换算：体积以 cm³ 计，自动换算升 L 与美制加仑（1 L = 0.264172 gal）',
+          '反向求解：已知目标体积反求高、棱长或半径，闭式公式即时给出',
+          '参数校验：尺寸须为正数，棱柱边数限制 3–20 的整数，非法输入明确警示',
+          '实时联动：切换几何体或修改尺寸即刻重算，无需点击按钮',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '用单选切换正向计算或已知体积反求尺寸模式',
+          '在下拉框选择几何体，表单会动态展示该体所需的尺寸输入',
+          '填入正数尺寸（正棱柱边数为 3–20 的整数），结果区即时刷新',
+        ],
+        useCases: [
+          '学生作业与教师备课：核对立体几何体积、表面积答案',
+          '包装与仓储：估算箱体、罐体的容积与容量（升 / 加仑）',
+          '工程估算：由目标容积反推容器高度或底面半径',
+        ],
+        privacyNote:
+          '所有计算均在浏览器本地完成，输入的尺寸不会被上传或记录。',
+        faqs: [
+          {
+            question: '容量升和加仑是怎么从体积换算来的？',
+            answer:
+              '尺寸以厘米输入，体积单位为 cm³，1000 cm³ = 1 L；美制加仑按 1 L = 0.264172 US gallon 换算。',
+          },
+          {
+            question: '反向求解支持哪些尺寸？',
+            answer:
+              '柱、锥、台、棱柱与棱锥反求高，长方体反求第三条棱长，立方体反求棱长，球反求半径，均为闭式公式，无需迭代。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-based 3D geometry tool with built-in volume and surface-area formulas for eight common solids. Pick a solid and enter edge lengths, radius, or height to instantly see volume, lateral and base area, total surface area, and capacity in liters and US gallons; reverse mode solves one dimension back from a target volume.',
+        coreFeatures: [
+          'Eight solids: cuboid, cube, cylinder, cone, sphere, square pyramid, regular n-prism, and frustum',
+          'Full results: volume, lateral area, base area, and total surface area shown together with clear breakdown',
+          'Capacity conversion: volume in cm³ auto-converted to liters and US gallons (1 L = 0.264172 gal)',
+          'Reverse solving: derive height, edge, or radius from a target volume using closed-form equations',
+          'Validation: dimensions must be positive, prism side count is an integer from 3 to 20, with clear warnings otherwise',
+          'Live updates: switching solids or editing dimensions recalculates instantly',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Toggle between forward calculation and reverse solving from a known volume',
+          'Choose a solid in the dropdown; the form dynamically shows its required dimension inputs',
+          'Enter positive dimensions (prism side count is an integer from 3 to 20); results refresh immediately',
+        ],
+        useCases: [
+          'Students and teachers: verify solid-geometry volume and surface-area answers',
+          'Packaging and warehousing: estimate box or tank capacity in liters and gallons',
+          'Engineering: back-solve container height or base radius from a required volume',
+        ],
+        privacyNote:
+          'All calculations run locally in your browser; the dimensions you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How are liters and gallons derived from volume?',
+            answer:
+              'Dimensions are entered in centimeters so volume is in cm³ and 1000 cm³ = 1 L; US gallons use 1 L = 0.264172 US gallon.',
+          },
+          {
+            question: 'Which dimensions can be solved in reverse mode?',
+            answer:
+              'Height for prisms, pyramids, cylinders, cones, and frustums; the third edge for a cuboid; edge length for a cube; and radius for a sphere — all closed-form, no iteration.',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'list-set-operations',
     name: '列表集合运算（交集 / 并集 / 差集）',
     nameEn: 'List Set Operations',
@@ -6618,6 +6804,99 @@ info: request finished`,
             question: 'What is the difference between an ideographic space (U+3000) and a normal space?',
             answer:
               'A normal space is U+0020 (ASCII Space); the ideographic space is U+3000, typically as wide as a CJK character and common in Chinese/Japanese typesetting. They are nearly indistinguishable visually, but a stray U+3000 in code, Markdown indentation, CSV, or CLI arguments breaks parsing. This tool maps U+3000 ↔ U+0020 and reports space replacements in a dedicated count so the invisible issue is easy to spot.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'punctuation-normalizer',
+    name: '中英文标点与排版规范化转换器',
+    nameEn: 'Chinese-English Punctuation & Typography Normalizer',
+    description:
+      '对中英混排文本执行直引号配对弯引号、连字符转 en/em dash、多点省略号、重复标点压缩、中英文交界自动空格与英文句首大写等可开关的规范化规则，输出整理后的文本与逐条替换统计。',
+    descriptionEn:
+      'Normalize mixed Chinese-English text with toggleable rules: paired curly quotes, en/em dashes from hyphens, ellipsis folding, repeated-punctuation cleanup, automatic CJK-Latin spacing, and English sentence capitalization, with per-rule replacement statistics.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/punctuation-normalizer',
+    iconName: 'FontSize',
+    tags: ['标点', '排版', '弯引号', '中英文空格', '文本规范化', '省略号'],
+    tagsEn: ['Punctuation', 'Typography', 'Curly Quotes', 'CJK Spacing', 'Text Normalization', 'Ellipsis'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的中英文排版整理工具，把写作中常见的直引号、连字符、连续点号、重复标点与中英文紧贴等问题，按可独立开关的规则一次性规范化，并给出每条规则的命中次数，便于人工复核改动范围。',
+        coreFeatures: [
+          '弯引号配对：英文直引号按开合状态机转为 “ ” 与 ‘ ’，嵌套与多行均正确',
+          '破折号整理：--- 转为 em dash —、-- 转为 en dash –，不破坏连写词',
+          '省略号折叠：连续三个及以上英文点号压成一个 …',
+          '重复标点清理：句末标点最多保留两个，其余重复标点压缩为一个',
+          '中英文空格：CJK 与拉丁字母 / 数字交界处自动补一个半角空格，已有空格不重复',
+          '规则可开关与逐条统计：每条规则独立启用并输出命中次数，结果可一键复制',
+          '纯本地运行：文本不离开浏览器，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '把待整理的文本粘贴到输入框，输出区即时显示规范化结果',
+          '用复选框按需关闭不希望应用的规则，统计表格同步更新命中次数',
+          '点击复制按钮把整理后的文本写入剪贴板',
+        ],
+        useCases: [
+          '技术文章与公众号排版：发布前统一引号、破折号与中英文空格',
+          '文档与论文：把英文稿中的直引号、多点省略号整理为规范标点',
+          '翻译润色：中英混排时自动补齐交界空格并清理误触的重复标点',
+        ],
+        privacyNote:
+          '所有文本处理均在浏览器本地完成，输入内容不会被上传或记录。',
+        faqs: [
+          {
+            question: '弯引号如何判断该用开引号还是合引号？',
+            answer:
+              '工具为双引号与单引号各维护一个开合状态，每遇到一个引号就在开 / 合之间切换，因此成对出现的直引号会被正确替换为 “…” 与 ‘…’。',
+          },
+          {
+            question: '会不会破坏 foo-bar 这类连写单词？',
+            answer:
+              '不会。连字符规则只处理被空白或 token 边界分隔的 -- 与 ---，单词内部的单连字符保持原样。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local typography cleaner for mixed Chinese-English writing. Common issues — straight quotes, hyphens, dotted ellipses, repeated punctuation, and CJK text glued to Latin words — are normalized with independently toggleable rules, and each rule reports how many replacements it made so edits stay reviewable.',
+        coreFeatures: [
+          'Curly quote pairing: straight quotes become “ ” and ‘ ’ via an open/close state machine, including nested and multi-line cases',
+          'Dash cleanup: --- becomes an em dash — and -- an en dash – without breaking hyphenated words',
+          'Ellipsis folding: three or more consecutive dots collapse into one …',
+          'Repeated-punctuation cleanup: at most two sentence-ending marks, other repeated punctuation collapses to one',
+          'CJK-Latin spacing: one half-width space is inserted at CJK / Latin-letter or digit boundaries without duplicating existing spaces',
+          'Toggleable rules with per-rule counts and one-click copy of the result',
+          '100% local: text never leaves your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Paste the text to clean into the input box; the output updates instantly',
+          'Use the checkboxes to disable rules you do not want; the stats table updates in step',
+          'Click the copy button to write the cleaned text to the clipboard',
+        ],
+        useCases: [
+          'Article and blog formatting: unify quotes, dashes, and CJK spacing before publishing',
+          'Documents and papers: convert straight quotes and dotted ellipses in English drafts',
+          'Translation polish: add boundary spacing in bilingual text and remove accidental repeated punctuation',
+        ],
+        privacyNote:
+          'All text processing runs locally in your browser; your content is never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How does it decide opening versus closing quotes?',
+            answer:
+              'Separate open/close states are kept for double and single quotes; each quote flips the state, so paired straight quotes become correct “…” and ‘…’ pairs.',
+          },
+          {
+            question: 'Will it break hyphenated words like foo-bar?',
+            answer:
+              'No. The dash rule only touches -- and --- separated by whitespace or token boundaries; single hyphens inside words are untouched.',
           },
         ],
       },
@@ -15169,6 +15448,99 @@ info: request finished`,
     },
   },
   {
+    slug: 'anagram-palindrome-analyzer',
+    name: '英文变位词与回文分析器',
+    nameEn: 'Anagram & Palindrome Analyzer',
+    description:
+      '对英文单词按排序签名分组求解变位词，支持含 ? 通配的字母袋匹配；并提供单词级与句子级回文检测、可重排为回文判定以及基于最长回文子序列的最少插入次数分析，全部在浏览器本地完成。',
+    descriptionEn:
+      'Group English words into anagram families by sorted-letter signatures with wildcard (? ) letter-bag matching, plus word- and sentence-level palindrome checks, rearrange-to-palindrome feasibility, and minimum-insertion analysis based on the longest palindromic subsequence — entirely in your browser.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/anagram-palindrome-analyzer',
+    iconName: 'Shuffle',
+    tags: ['变位词', '回文', 'Anagram', 'Palindrome', '单词', '文本分析'],
+    tagsEn: ['Anagram', 'Palindrome', 'Word Play', 'Text Analysis', 'Wildcard', 'LPS'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的英文词汇结构分析工具。变位词模块把单词归一为小写字母排序签名并分组，还能用带 ? 通配的字母袋判断候选词可否拼出；回文模块支持单词级与忽略大小写、标点、空白的句子级检测，并判断字符能否重排成回文、计算变成回文所需的最少插入次数（字长减去最长回文子序列长度）。',
+        coreFeatures: [
+          '变位词分组：按字母排序签名把一组单词聚类，无伙伴的单词单独列出',
+          '通配匹配：字母袋中的 ? 可顶替任意字母，判断候选词可否组成并说明用量',
+          '两级回文：单词级严格反转，句子级忽略大小写、标点与空白',
+          '可重排判定：字符频次中奇数频次字符不超过一个即可重排为回文',
+          '最少插入：区间 DP 求最长回文子序列，给出变成回文的最少插入次数',
+          '实时联动与空态提示：输入即算，空输入或无字母时给出明确提示',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '在变位词区每行输入一个单词（也支持逗号或空白分隔），即刻查看分组',
+          '开启通配模式，输入含 ? 的字母袋与候选词，判断能否拼出',
+          '在回文区切换单词级或句子级，输入文本查看检测与最少插入结果',
+        ],
+        useCases: [
+          '英语教学与字谜游戏：讲解变位词、回文与字母重组规律',
+          'Scrabble / Wordle 类游戏：用通配字母袋快速验证候选单词',
+          '算法练习：可视化最长回文子序列与最少插入次数的计算结果',
+        ],
+        privacyNote:
+          '所有文本均在浏览器本地处理，输入的单词不会被上传或记录。',
+        faqs: [
+          {
+            question: '变位词分组的依据是什么？',
+            answer:
+              '每个单词转为小写并仅保留 a–z 字母后排序得到签名，签名相同的单词互为变位词，例如 listen、silent、enlist 同组。',
+          },
+          {
+            question: '最少插入次数怎么计算？',
+            answer:
+              '长度为 n 的字符串，设最长回文子序列长度为 L，则最少插入 n − L 个字符即可使其成为回文；L 用区间动态规划在 O(n²) 时间内求出。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local analyzer for English word structure. The anagram module normalizes words to lowercase sorted-letter signatures and groups them, and can decide whether a candidate word is buildable from a letter bag containing ? wildcards. The palindrome module offers strict word-level and sentence-level checks (ignoring case, punctuation, and whitespace), decides whether letters can be rearranged into a palindrome, and computes the minimum insertions needed (length minus the longest palindromic subsequence).',
+        coreFeatures: [
+          'Anagram grouping: words cluster by sorted-letter signature, with unmatched words listed separately',
+          'Wildcard matching: ? in the letter bag stands for any letter, with usage explained for the candidate',
+          'Two palindrome levels: strict word reversal and sentence-level checks ignoring case, punctuation, and whitespace',
+          'Rearrangement test: a palindrome is possible when at most one character has an odd frequency',
+          'Minimum insertions: interval DP finds the longest palindromic subsequence and derives the insertion count',
+          'Live updates with empty-state hints and explicit messages for letter-less input',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Enter one word per line (comma or whitespace separation also works) to see anagram groups instantly',
+          'Enable wildcard mode and provide a letter bag with ? plus a candidate word to test buildability',
+          'Switch the palindrome section between word and sentence level and inspect the checks and insertion count',
+        ],
+        useCases: [
+          'English teaching and word puzzles: demonstrate anagrams, palindromes, and letter rearrangement',
+          'Scrabble / Wordle-style games: validate candidate words with wildcard letter bags',
+          'Algorithm practice: see longest-palindromic-subsequence and minimum-insertion results concretely',
+        ],
+        privacyNote:
+          'All text is processed locally in your browser; the words you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How are anagram groups determined?',
+            answer:
+              'Each word is lowercased, reduced to a–z letters, and sorted into a signature; words sharing a signature — such as listen, silent, and enlist — are anagrams.',
+          },
+          {
+            question: 'How is the minimum insertion count computed?',
+            answer:
+              'For a string of length n whose longest palindromic subsequence has length L, n − L insertions suffice to make it a palindrome; L is computed with interval DP in O(n²).',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'great-circle',
     name: '大圆距离与方位角计算器',
     nameEn: 'Great Circle Distance & Bearing Calculator',
@@ -23135,6 +23507,99 @@ sqrt(area) + 2 * r`,
             question: 'Why is my formula rejected?',
             answer:
               'Common causes: wrong capitalization (h2o instead of H2O), an unknown element (Xz), unbalanced or stray parentheses (Ca(OH)2 is correct), a zero subscript (H0), or a number with no element or closing parenthesis before it. In batch mode only the offending formula shows a red error; others still calculate.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'dilution-calculator',
+    name: '溶液稀释与浓度换算计算器（C₁V₁=C₂V₂）',
+    nameEn: 'Solution Dilution & Concentration Calculator',
+    description:
+      '基于 C₁V₁=C₂V₂ 完成稀释四量求一并给出补溶体积，在 mol/L、g/L、mg/mL、μg/μL、%(w/w) 与 ppm 间按摩尔质量与密度换算，并生成等体积系列稀释分级表，全部本地计算。',
+    descriptionEn:
+      'Solve any one of the four C₁V₁=C₂V₂ dilution terms with solvent makeup volume, convert between mol/L, g/L, mg/mL, μg/μL, % (w/w), and ppm using molar mass and density, and build an equal-volume serial dilution table — all computed locally.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/dilution-calculator',
+    iconName: 'FlaskConical',
+    tags: ['溶液稀释', '浓度换算', '摩尔浓度', 'C1V1', '系列稀释', '化学'],
+    tagsEn: ['Dilution', 'Concentration', 'Molarity', 'C1V1', 'Serial Dilution', 'Chemistry'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的溶液配制工具，包含三个模块：按 C₁V₁=C₂V₂ 在初浓度、初体积、终浓度、终体积中四量求一并提示补加溶剂体积；以 mol/L 为枢纽，结合摩尔质量与溶液密度在多种浓度单位间互转；以及按固定稀释倍数生成 1–20 级系列稀释浓度表。',
+        coreFeatures: [
+          '稀释四量求一：任选一个待求量，其余三个为输入，终体积模式额外给出补溶体积',
+          '浓度单位互转：mol/L、g/L、mg/mL、μg/μL、%(w/w)、ppm 全单位对照',
+          '摩尔质量与密度：依赖摩尔质量或密度的单位在参数缺失时明确标注而非报错',
+          '系列稀释表：Ck = C0 / factor^k 逐级输出浓度与相对初始百分比',
+          '严谨校验：浓度、体积须为正数，终体积小于初体积等非法情形明确警示',
+          '假设透明：ppm 按稀水溶液 1 mg/L ≈ 1 ppm、系列稀释按等体积模型，界面注明',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '在稀释模块选择待求量并填入其余三个参数，即时读取结果与补溶体积',
+          '在浓度换算模块输入数值与单位，并填写摩尔质量（必要时再填密度）查看全单位对照',
+          '在系列稀释模块填写初始浓度、稀释倍数（>1）与级数（1–20）生成分级表',
+        ],
+        useCases: [
+          '化学与生物实验：配制标准溶液、规划梯度稀释与加样量',
+          '教学演示：直观验证 C₁V₁=C₂V₂ 与摩尔浓度、质量浓度关系',
+          '环境与质控：ppm 与 mol/L、质量百分比之间的快速换算',
+        ],
+        privacyNote:
+          '所有计算均在浏览器本地完成，输入的参数不会被上传或记录。',
+        faqs: [
+          {
+            question: 'g/L、mg/mL 与 μg/μL 的数值为什么相等？',
+            answer:
+              '三者量纲等价：1 g/L = 1000 mg / 1000 mL = 1 mg/mL，而 1 mg/mL = 1000 μg / 1000 μL = 1 μg/μL，因此同一浓度在三个单位下数值相同。',
+          },
+          {
+            question: 'ppm 和 %(w/w) 换算依赖什么假设？',
+            answer:
+              'ppm 对稀水溶液按 1 mg/L ≈ 1 ppm 的近似处理；%(w/w) 质量百分比需要溶液密度把体积浓度换算为质量分数，密度缺失时该单位会提示需要密度。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local solution-preparation tool with three modules: solve any one of the four C₁V₁=C₂V₂ terms with solvent makeup volume, convert concentration units around a mol/L hub using molar mass and density, and generate a 1–20 step equal-volume serial dilution table.',
+        coreFeatures: [
+          'Four-term dilution: pick one unknown and enter the other three; final-volume mode adds the solvent makeup volume',
+          'Unit conversion: full comparison across mol/L, g/L, mg/mL, μg/μL, % (w/w), and ppm',
+          'Molar mass and density: units needing these parameters are labeled clearly when they are missing instead of failing',
+          'Serial dilution table: Ck = C0 / factor^k with each level’s concentration and percentage of the initial value',
+          'Strict validation: positive concentrations and volumes, with clear warnings for cases such as final volume below initial volume',
+          'Transparent assumptions: ppm uses the dilute aqueous approximation 1 mg/L ≈ 1 ppm and serial dilution assumes equal-volume transfers, noted in the UI',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'In the dilution module choose the unknown term and enter the other three to read the result and makeup volume',
+          'In the conversion module enter a value and unit, plus molar mass (and density when needed) to see all equivalent units',
+          'In the serial dilution module enter initial concentration, a factor greater than 1, and 1–20 steps to generate the table',
+        ],
+        useCases: [
+          'Chemistry and biology labs: prepare standard solutions and plan gradient dilutions',
+          'Teaching: demonstrate C₁V₁=C₂V₂ and the relationship between molar and mass concentration',
+          'Environmental and QC work: quick conversion among ppm, mol/L, and mass percentage',
+        ],
+        privacyNote:
+          'All calculations run locally in your browser; the parameters you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'Why do g/L, mg/mL, and μg/μL share the same numeric value?',
+            answer:
+              'The dimensions are equivalent: 1 g/L = 1 mg/mL and 1 mg/mL = 1 μg/μL, so one concentration has the identical number in all three units.',
+          },
+          {
+            question: 'What assumptions back the ppm and % (w/w) conversions?',
+            answer:
+              'ppm uses the dilute aqueous approximation 1 mg/L ≈ 1 ppm; % (w/w) needs solution density to turn volume concentration into a mass fraction and prompts for density when it is missing.',
           },
         ],
       },
