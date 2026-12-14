@@ -62,6 +62,7 @@ export const toolLoaders: Record<
   'base32-codec': () => import('./base32-codec'),
   'percentage-calculator': () => import('./percentage-calculator'),
   'dimension-ratio-converter': () => import('./dimension-ratio-converter'),
+  'punctuation-normalizer': () => import('./punctuation-normalizer'),
   'solid-geometry-calculator': () => import('./solid-geometry-calculator'),
   'css-unit-converter': () => import('./css-unit-converter'),
   'list-set-operations': () => import('./list-set-operations'),

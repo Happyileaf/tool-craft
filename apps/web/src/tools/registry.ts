@@ -6810,6 +6810,99 @@ info: request finished`,
     },
   },
   {
+    slug: 'punctuation-normalizer',
+    name: '中英文标点与排版规范化转换器',
+    nameEn: 'Chinese-English Punctuation & Typography Normalizer',
+    description:
+      '对中英混排文本执行直引号配对弯引号、连字符转 en/em dash、多点省略号、重复标点压缩、中英文交界自动空格与英文句首大写等可开关的规范化规则，输出整理后的文本与逐条替换统计。',
+    descriptionEn:
+      'Normalize mixed Chinese-English text with toggleable rules: paired curly quotes, en/em dashes from hyphens, ellipsis folding, repeated-punctuation cleanup, automatic CJK-Latin spacing, and English sentence capitalization, with per-rule replacement statistics.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/punctuation-normalizer',
+    iconName: 'FontSize',
+    tags: ['标点', '排版', '弯引号', '中英文空格', '文本规范化', '省略号'],
+    tagsEn: ['Punctuation', 'Typography', 'Curly Quotes', 'CJK Spacing', 'Text Normalization', 'Ellipsis'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的中英文排版整理工具，把写作中常见的直引号、连字符、连续点号、重复标点与中英文紧贴等问题，按可独立开关的规则一次性规范化，并给出每条规则的命中次数，便于人工复核改动范围。',
+        coreFeatures: [
+          '弯引号配对：英文直引号按开合状态机转为 “ ” 与 ‘ ’，嵌套与多行均正确',
+          '破折号整理：--- 转为 em dash —、-- 转为 en dash –，不破坏连写词',
+          '省略号折叠：连续三个及以上英文点号压成一个 …',
+          '重复标点清理：句末标点最多保留两个，其余重复标点压缩为一个',
+          '中英文空格：CJK 与拉丁字母 / 数字交界处自动补一个半角空格，已有空格不重复',
+          '规则可开关与逐条统计：每条规则独立启用并输出命中次数，结果可一键复制',
+          '纯本地运行：文本不离开浏览器，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '把待整理的文本粘贴到输入框，输出区即时显示规范化结果',
+          '用复选框按需关闭不希望应用的规则，统计表格同步更新命中次数',
+          '点击复制按钮把整理后的文本写入剪贴板',
+        ],
+        useCases: [
+          '技术文章与公众号排版：发布前统一引号、破折号与中英文空格',
+          '文档与论文：把英文稿中的直引号、多点省略号整理为规范标点',
+          '翻译润色：中英混排时自动补齐交界空格并清理误触的重复标点',
+        ],
+        privacyNote:
+          '所有文本处理均在浏览器本地完成，输入内容不会被上传或记录。',
+        faqs: [
+          {
+            question: '弯引号如何判断该用开引号还是合引号？',
+            answer:
+              '工具为双引号与单引号各维护一个开合状态，每遇到一个引号就在开 / 合之间切换，因此成对出现的直引号会被正确替换为 “…” 与 ‘…’。',
+          },
+          {
+            question: '会不会破坏 foo-bar 这类连写单词？',
+            answer:
+              '不会。连字符规则只处理被空白或 token 边界分隔的 -- 与 ---，单词内部的单连字符保持原样。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local typography cleaner for mixed Chinese-English writing. Common issues — straight quotes, hyphens, dotted ellipses, repeated punctuation, and CJK text glued to Latin words — are normalized with independently toggleable rules, and each rule reports how many replacements it made so edits stay reviewable.',
+        coreFeatures: [
+          'Curly quote pairing: straight quotes become “ ” and ‘ ’ via an open/close state machine, including nested and multi-line cases',
+          'Dash cleanup: --- becomes an em dash — and -- an en dash – without breaking hyphenated words',
+          'Ellipsis folding: three or more consecutive dots collapse into one …',
+          'Repeated-punctuation cleanup: at most two sentence-ending marks, other repeated punctuation collapses to one',
+          'CJK-Latin spacing: one half-width space is inserted at CJK / Latin-letter or digit boundaries without duplicating existing spaces',
+          'Toggleable rules with per-rule counts and one-click copy of the result',
+          '100% local: text never leaves your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Paste the text to clean into the input box; the output updates instantly',
+          'Use the checkboxes to disable rules you do not want; the stats table updates in step',
+          'Click the copy button to write the cleaned text to the clipboard',
+        ],
+        useCases: [
+          'Article and blog formatting: unify quotes, dashes, and CJK spacing before publishing',
+          'Documents and papers: convert straight quotes and dotted ellipses in English drafts',
+          'Translation polish: add boundary spacing in bilingual text and remove accidental repeated punctuation',
+        ],
+        privacyNote:
+          'All text processing runs locally in your browser; your content is never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How does it decide opening versus closing quotes?',
+            answer:
+              'Separate open/close states are kept for double and single quotes; each quote flips the state, so paired straight quotes become correct “…” and ‘…’ pairs.',
+          },
+          {
+            question: 'Will it break hyphenated words like foo-bar?',
+            answer:
+              'No. The dash rule only touches -- and --- separated by whitespace or token boundaries; single hyphens inside words are untouched.',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'aspect-ratio-calculator',
     name: '宽高比计算器',
     nameEn: 'Aspect Ratio Calculator',
