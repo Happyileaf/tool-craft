@@ -4023,6 +4023,99 @@ info: request finished`,
     },
   },
   {
+    slug: 'dimension-ratio-converter',
+    name: '无量纲比率单位换算器（ppm / ppb / ppt / % / ‰ / bp）',
+    nameEn: 'Dimensionless Ratio Unit Converter (ppm / ppb / ppt / % / ‰ / bp)',
+    description:
+      '以 10 的幂次为换算枢纽，在百分比、千分比、金融基点 bp、ppm、ppb、ppt 等无量纲浓度与比率单位间实时互转，一次输入给出全单位对照，并可按体系总量推导对应组分的质量或体积。',
+    descriptionEn:
+      'Convert between dimensionless ratio and concentration units — percent, permille, basis points (bp), ppm, ppb, and ppt — through powers of ten, with a full-unit comparison table from one input and component mass or volume derived from a total amount.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/dimension-ratio-converter',
+    iconName: 'Gauge',
+    tags: ['单位换算', 'ppm', '浓度', '比率', '基点', '百分比'],
+    tagsEn: ['Unit', 'ppm', 'Concentration', 'Ratio', 'Basis Point', 'Percentage'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运算的无量纲比率换算工具。百分比 %（10⁻²）、千分比 ‰（10⁻³）、基点 bp（10⁻⁴）、ppm（10⁻⁶）、ppb（10⁻⁹）、ppt（10⁻¹²）本质都是 10 的幂次，工具先把输入归一化为比率小数，再一次性换算出全部单位，并支持给定体系总量求对应组分的量。',
+        coreFeatures: [
+          '六单位互转：%、‰、bp、ppm、ppb、ppt 任选输入，其余单位同屏对照',
+          '幂次枢纽：内部统一换算为无量纲小数，避免链式换算误差',
+          '组分推导：给定质量或体积总量，按比率求溶质/组分的量并自动换算单位',
+          '实时联动：修改数值、单位或总量即刻刷新，无需点击按钮',
+          '严谨提示：空值、文本、Infinity 或负总量均给出明确警示',
+          '精度控制：内部全精度计算，展示去除尾随 0，极端量级自动采用指数记数',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '在输入框填入数值（支持小数），并选择其对应的比率单位',
+          '对照表即时列出该数值在全部六个单位下的等价值',
+          '在组分推导区填入体系总量，选择质量或体积模式及单位，即得组分量',
+        ],
+        useCases: [
+          '环境与化学：ppm / ppb 痕量浓度与百分比表述互转',
+          '金融利率：基点 bp 与百分点、小数比率的快速换算',
+          '溶液配制：按总量与浓度比率估算溶质质量或组分体积',
+        ],
+        privacyNote:
+          '所有计算均在浏览器本地完成，输入的数值不会被上传或记录。',
+        faqs: [
+          {
+            question: '1% 等于多少 ppm？',
+            answer:
+              '1% 即 0.01，而 1 ppm 为 10⁻⁶，因此 1% = 10000 ppm；同理 1% = 100 bp = 10‰。',
+          },
+          {
+            question: '基点 bp 和百分比如何换算？',
+            answer:
+              '1 个基点等于 0.01 个百分点，即 1 bp = 0.01% = 10⁻⁴；50 bp 即 0.5%，也就是 5000 ppm。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-based converter for dimensionless ratios. Percent (10⁻²), permille (10⁻³), basis points (10⁻⁴), ppm (10⁻⁶), ppb (10⁻⁹), and ppt (10⁻¹²) are all powers of ten: the input is first normalized to a decimal ratio, then mapped to every supported unit at once, and a component amount can be derived from a user-supplied total.',
+        coreFeatures: [
+          'Six-unit conversion: pick %, ‰, bp, ppm, ppb, or ppt as input and see all others side by side',
+          'Power-of-ten hub: every value is normalized to a decimal ratio internally, avoiding chained-rounding error',
+          'Component derivation: enter a total mass or volume and get the component amount with automatic unit handling',
+          'Live updates: results refresh immediately as values, units, or totals change',
+          'Strict validation: clear warnings for blank, textual, Infinity, or negative-total input',
+          'Precision control: full-precision math with trailing zeros trimmed and exponential notation for extreme magnitudes',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Enter a numeric value (decimals supported) and choose its ratio unit',
+          'The comparison table instantly shows the equivalent value in all six units',
+          'In the component section, enter a total amount and pick a mass or volume mode and unit to read the component amount',
+        ],
+        useCases: [
+          'Environmental and chemistry work: convert trace ppm / ppb levels to percent wording',
+          'Finance: translate basis points into percentage points or decimal ratios',
+          'Solution preparation: estimate solute mass or component volume from total and concentration ratio',
+        ],
+        privacyNote:
+          'All calculations run locally in your browser; the numbers you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How many ppm is 1%?',
+            answer:
+              '1% is 0.01 and 1 ppm is 10⁻⁶, so 1% = 10000 ppm; it also equals 100 bp and 10‰.',
+          },
+          {
+            question: 'How do basis points map to percent?',
+            answer:
+              'One basis point equals 0.01 percentage point, i.e. 1 bp = 0.01% = 10⁻⁴; 50 bp is 0.5%, or 5000 ppm.',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'list-set-operations',
     name: '列表集合运算（交集 / 并集 / 差集）',
     nameEn: 'List Set Operations',
