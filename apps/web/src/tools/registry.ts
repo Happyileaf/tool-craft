@@ -44523,6 +44523,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'dockerignore-generator',
+    name: '.dockerignore 生成器',
+    nameEn: '.dockerignore Generator',
+    description:
+      '勾选 Node.js、Python、Go、Java、Git、IDE、密钥与 CI 等技术栈和场景预设，按 Docker 构建上下文忽略语法（根锚定、** 与 ! 例外）实时拼装去重后的 .dockerignore；支持规则命中模拟、未忽略冗余项提示与体积统计，减小镜像构建上下文并避免 .env、node_modules 误入镜像。纯浏览器本地运算、零新增依赖。',
+    descriptionEn:
+      'Pick tech-stack and scenario presets (Node.js, Python, Go, Java, Git, IDEs, secrets, CI) to assemble a deduplicated .dockerignore with Docker semantics (root anchoring, ** and ! exceptions), then simulate rule matching, spot uncovered redundancy and review size stats — shrinking the build context and keeping .env or node_modules out of images. Fully local, zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/dockerignore-generator',
+    iconName: 'FileCode',
+    tags: ['Docker', '.dockerignore', '构建上下文', '容器', '忽略规则', '部署'],
+    tagsEn: ['Docker', '.dockerignore', 'Build Context', 'Container', 'Ignore Rules', 'Deploy'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'node_modules/react/index.js\n.env.production\nsrc/app.ts\ndist/bundle.js\n.git/config',
+    doc: {
+      zh: {
+        whatIsIt:
+          '.dockerignore 生成器是一款纯浏览器本地运行的 Docker 构建上下文忽略文件工具。Docker 在发送构建上下文时会按 .dockerignore 剔除无关文件，规则与 .gitignore 同源（Go filepath.Match）但在根锚定、** 与 ! 例外语义上存在差异。本工具按技术栈与场景预设拼装去重规则，并提供命中模拟帮助开发者确认每条路径的去留。',
+        coreFeatures: [
+          '12 组技术栈 / 场景预设：覆盖 Node.js、Python、Go、Java、Rust、VCS、IDE、操作系统、密钥、文档测试与 CI/CD',
+          'Docker 语义拼装：支持根锚定 `/`、跨层级 `**`、目录规则与 `!` 例外，跨预设全局去重并保留首次出现顺序',
+          '规则命中模拟：输入示例路径即按“最后匹配生效”判定排除、例外纳入或保留，并显示命中的具体规则',
+          '冗余项与体积提示：扫描未覆盖的常见冗余路径（.git、node_modules、.env 等），统计生效规则数与文件字节数',
+        ],
+        howToUse: [
+          '在预设区勾选技术栈与场景，或在自定义规则中逐行补充（! 开头表示例外重新纳入）',
+          '在右侧预览区查看带分组注释的最终 .dockerignore，点击「复制」取走全文',
+          '在命中模拟区粘贴相对构建上下文的路径，逐行确认排除 / 保留结论与命中规则',
+          '查看底部冗余项告警，补全遗漏规则后再复制到项目根目录使用',
+        ],
+        useCases: [
+          '为新 Dockerfile 项目快速生成首版 .dockerignore，避免 node_modules、.git 撑大构建上下文',
+          '排查 .env、*.pem 等密钥文件是否会被 COPY 指令送入镜像层',
+          '验证 `!` 例外规则是否真的把需要的文件重新纳入上下文',
+        ],
+        privacyNote:
+          '全部规则拼装与 glob 匹配均在浏览器本地由零依赖纯函数完成，路径与规则不会上传或离开设备。',
+        faqs: [
+          {
+            question: '.dockerignore 和 .gitignore 的规则有什么区别？',
+            answer:
+              '两者都基于 Go filepath.Match，但 Docker 中含路径分隔符的规则会锚定构建上下文根目录，裸名规则（如 *.log）可在任意层级命中；! 例外同样按最后匹配生效。本工具的命中模拟按 Docker 语义实现，不保证与 Git 行为完全一致。',
+          },
+          {
+            question: '为什么目录规则能命中目录下的所有文件？',
+            answer:
+              '末尾带 / 的规则表示仅匹配目录，Docker 会连带排除该目录内的全部子路径。例如 node_modules/ 会同时命中 node_modules/react/index.js，模拟结果中这类路径显示为“排除”。',
+          },
+          {
+            question: '它和已有的 gitignore-generator 是什么关系？',
+            answer:
+              'gitignore-generator 面向 Git 版本控制生成 .gitignore；本工具面向 Docker 镜像构建上下文，预设与语义围绕构建产物、密钥与 CI 目录组织，并额外提供命中模拟与冗余项提示，两者互补而不互为子集。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The .dockerignore Generator is a fully browser-local tool for Docker build-context ignore files. Before sending the build context, Docker strips paths listed in .dockerignore using Go filepath.Match semantics that differ from .gitignore in root anchoring, ** and ! exception handling. This tool assembles deduplicated rules from tech-stack and scenario presets and simulates matching so developers can verify each path.',
+        coreFeatures: [
+          '12 tech-stack / scenario presets covering Node.js, Python, Go, Java, Rust, VCS, IDEs, OS files, secrets, docs/tests and CI/CD',
+          'Docker-aware assembly: root-anchored `/`, cross-level `**`, directory rules and `!` exceptions, globally deduplicated with first-occurrence ordering',
+          'Match simulation: example paths are judged as excluded, exception-included or kept by last-match-wins semantics, showing the concrete rule hit',
+          'Redundancy and size hints: scans common uncovered paths (.git, node_modules, .env) and counts effective rules and file bytes',
+        ],
+        howToUse: [
+          'Tick tech-stack and scenario presets, or add custom rules one per line (prefix ! to re-include a path)',
+          'Review the grouped, commented .dockerignore preview and click Copy to take the full text',
+          'Paste paths relative to the build context in the simulation panel to confirm exclude/keep outcomes and matched rules',
+          'Address the redundancy alerts at the bottom, then copy the file into the project root',
+        ],
+        useCases: [
+          'Bootstrap a .dockerignore for a new Dockerfile so node_modules and .git never inflate the build context',
+          'Check whether secrets such as .env or *.pem would be copied into an image layer',
+          'Verify that a ! exception actually re-includes a required file in the context',
+        ],
+        privacyNote:
+          'All rule assembly and glob matching run locally in the browser via dependency-free pure functions; paths and rules are never uploaded and never leave the device.',
+        faqs: [
+          {
+            question: 'How do .dockerignore rules differ from .gitignore?',
+            answer:
+              'Both build on Go filepath.Match, but in Docker any rule containing a path separator is anchored to the build-context root, while bare names such as *.log match at any level. ! exceptions likewise follow last-match-wins semantics. The simulation here implements Docker behavior and is not guaranteed to match Git.',
+          },
+          {
+            question: 'Why does a directory rule match every file beneath it?',
+            answer:
+              'A rule ending in / matches directories only, and Docker then excludes every child path inside that directory. For example node_modules/ also matches node_modules/react/index.js, which the simulation reports as excluded.',
+          },
+          {
+            question: 'How does this relate to the existing gitignore-generator?',
+            answer:
+              'gitignore-generator targets Git version control, while this tool targets the Docker image build context with presets and semantics centered on build artifacts, secrets and CI directories, plus match simulation and redundancy hints. The two complement rather than subsume each other.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
