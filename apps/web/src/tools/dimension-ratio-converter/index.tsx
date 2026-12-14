@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo, useState } from 'react';
 import { Alert, Input, Select, Table, Tag, Tooltip } from 'antd';
 
