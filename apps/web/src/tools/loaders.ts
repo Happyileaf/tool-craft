@@ -466,4 +466,5 @@ export const toolLoaders: Record<
   'epc-qr-code': () => import('./epc-qr-code'),
   'file-hash-checksum': () => import('./file-hash-checksum'),
   'dockerignore-generator': () => import('./dockerignore-generator'),
+  'vlan-8021q-codec': () => import('./vlan-8021q-codec'),
 };

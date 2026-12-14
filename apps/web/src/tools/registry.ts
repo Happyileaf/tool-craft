@@ -44624,6 +44624,108 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'vlan-8021q-codec',
+    name: '802.1Q VLAN 标签编解码器',
+    nameEn: '802.1Q VLAN Tag Codec',
+    description:
+      '在浏览器本地完成 802.1Q VLAN 标签（TPID 0x8100、PCP、DEI、VID）的字段构建与十六进制解析，支持 QinQ 双层标签（外层 S-TAG 0x88A8 + 内层 C-TAG 0x8100）拼装往返，以及从以太网帧 hex 中定位标签偏移、层数与标签后 EtherType；含位布局示意与 802.1p 服务等级标注，纯确定性位运算、零新增依赖。',
+    descriptionEn:
+      'Build and parse 802.1Q VLAN tags (TPID 0x8100, PCP, DEI, VID) locally in the browser, assemble and round-trip QinQ double tags (outer S-TAG 0x88A8 plus inner C-TAG 0x8100), and locate tag offset, layer count and the post-tag EtherType inside an Ethernet frame hex dump, with bit-layout diagrams and 802.1p class labels. Deterministic bit math only, zero new dependencies.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/vlan-8021q-codec',
+    iconName: 'Tags',
+    tags: ['802.1Q', 'VLAN', 'QinQ', 'TPID', 'PCP', '以太网', '网络排障'],
+    tagsEn: ['802.1Q', 'VLAN', 'QinQ', 'TPID', 'PCP', 'Ethernet', 'Network Troubleshooting'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '81 00 A0 64',
+    doc: {
+      zh: {
+        whatIsIt:
+          '802.1Q VLAN 标签编解码器是一款纯浏览器本地运行的以太网二层工具。802.1Q 在标准以太网帧源 MAC 后插入 4 字节标签：高 2 字节 TPID（0x8100）标识标签，低 2 字节 TCI 由 3 位 PCP、1 位 DEI 与 12 位 VID 组成；运营商 QinQ（802.1ad）再叠加一层 TPID 0x88A8 的 S-TAG。本工具在字段与字节级 hex 之间双向转换，并可在完整帧转储中自动定位标签。',
+        coreFeatures: [
+          '单标签构建：输入 PCP（0–7）、DEI（0/1）、VID（1–4094）与可选 TPID，输出 4 字节大端 hex 与位布局',
+          '反向解析：粘贴 4 字节（或 8 字节 QinQ）hex，拆出 TPID/PCP/DEI/VID/TCI 并标注 802.1p 服务等级含义',
+          'QinQ 双层：外层 S-TAG（0x88A8）与内层 C-TAG（0x8100）拼装为 8 字节并完整往返解析',
+          '帧内定位：扫描以太网帧偏移 12 处的已知 TPID（0x8100/0x88A8/0x9100），给出标签起始偏移、层数与标签后 EtherType',
+          '严格边界校验：VID 0/4095 保留、PCP 越界、非法或奇数位 hex、截断帧均返回明确错误而非抛异常',
+        ],
+        howToUse: [
+          '选择「构建单标签」填写 PCP/DEI/VID，实时查看 4 字节 hex 与位布局，可一键复制',
+          '选择「解析标签」粘贴 4 字节单标签或 8 字节 QinQ hex，查看字段分解与 PCP 等级说明',
+          '选择「QinQ 双层」分别填写外层与内层字段，得到 8 字节拼合结果与往返校验',
+          '选择「帧内定位」粘贴完整以太网帧 hex，工具自动识别标签偏移、层数与后续 EtherType',
+        ],
+        useCases: [
+          '交换网络排障时在报文十六进制转储中快速识别 VLAN ID 与优先级',
+          '教学演示 802.1Q TCI 位域划分与 QinQ 双层封装结构',
+          '手工构造测试报文标签，验证交换机 Trunk 与运营商 QinQ 配置',
+        ],
+        privacyNote:
+          '全部字段拼装、位运算与帧解析均在浏览器本地完成，报文 hex 不会上传或离开设备。',
+        faqs: [
+          {
+            question: '为什么 VID 输入 0 或 4095 会报错？',
+            answer:
+              'IEEE 802.1Q 规定 VID=0 表示优先级标签（不携带 VLAN 标识），VID=4095（0xFFF）为保留值，可用的业务 VLAN 范围是 1–4094，工具据此做硬校验。',
+          },
+          {
+            question: 'PCP 和 802.1p 是什么关系？',
+            answer:
+              'TCI 高 3 位 PCP 即 802.1p 优先级代码点，取值 0–7，对应从后台尽力而为到网络控制的 8 个服务等级，解析结果会直接显示当前 PCP 的等级名称。',
+          },
+          {
+            question: 'QinQ 双层标签在帧中如何排列？',
+            answer:
+              'QinQ 在源 MAC 后先放运营商外层 S-TAG（TPID 0x88A8），再放客户内层 C-TAG（TPID 0x8100），共 8 字节，其后才是真正的 EtherType。帧内定位模式会连续识别两层并把 EtherType 偏移推进到 20。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The 802.1Q VLAN Tag Codec is a browser-local Layer-2 Ethernet tool. An 802.1Q tag inserts four bytes after the source MAC: a 2-byte TPID (0x8100) followed by a 2-byte TCI composed of a 3-bit PCP, 1-bit DEI and 12-bit VID; carrier QinQ (802.1ad) stacks an additional S-TAG with TPID 0x88A8. This tool converts bidirectionally between fields and byte-level hex and locates tags inside full frame dumps.',
+        coreFeatures: [
+          'Single-tag builder: enter PCP (0–7), DEI (0/1), VID (1–4094) and an optional TPID to get a 4-byte big-endian hex tag and bit layout',
+          'Reverse parsing: paste 4-byte (or 8-byte QinQ) hex to extract TPID/PCP/DEI/VID/TCI with the 802.1p service class label',
+          'QinQ double tagging: assemble outer S-TAG (0x88A8) and inner C-TAG (0x8100) into 8 bytes with full round-trip parsing',
+          'Frame location: scan known TPIDs (0x8100/0x88A8/0x9100) at Ethernet offset 12 and report tag offset, layer count and the post-tag EtherType',
+          'Strict validation: reserved VID 0/4095, out-of-range PCP, malformed or odd-length hex and truncated frames produce explicit errors instead of exceptions',
+        ],
+        howToUse: [
+          'Pick Build Single Tag, fill PCP/DEI/VID, and review the 4-byte hex and bit layout with one-click copy',
+          'Pick Parse Tag and paste a 4-byte tag or 8-byte QinQ hex to see field breakdown and PCP class',
+          'Pick QinQ Double Tag, fill outer and inner fields, and obtain the 8-byte assembly with round-trip verification',
+          'Pick Frame Location and paste a full Ethernet frame hex to auto-detect tag offset, layers and following EtherType',
+        ],
+        useCases: [
+          'Quickly identify VLAN IDs and priority in packet hex dumps during switch troubleshooting',
+          'Teach 802.1Q TCI bit fields and the QinQ double-encapsulation structure',
+          'Craft test frame tags to validate trunk and carrier QinQ configurations',
+        ],
+        privacyNote:
+          'All field assembly, bit math and frame parsing run locally in the browser; packet hex is never uploaded and never leaves the device.',
+        faqs: [
+          {
+            question: 'Why do VID 0 and 4095 raise errors?',
+            answer:
+              'IEEE 802.1Q reserves VID=0 for priority-only frames without a VLAN identifier and VID=4095 (0xFFF) as reserved; usable business VLANs range from 1 to 4094, which the tool enforces.',
+          },
+          {
+            question: 'How does PCP relate to 802.1p?',
+            answer:
+              'The top 3 bits of TCI, PCP, are the 802.1p priority code point with values 0–7 mapping to eight service classes from background best-effort to network control; parsed results show the class name for the current PCP.',
+          },
+          {
+            question: 'How are the two QinQ tags ordered in a frame?',
+            answer:
+              'QinQ places the carrier outer S-TAG (TPID 0x88A8) first after the source MAC, then the customer inner C-TAG (TPID 0x8100), totaling 8 bytes, followed by the real EtherType. Frame location recognizes both layers and advances the EtherType offset to 20.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
