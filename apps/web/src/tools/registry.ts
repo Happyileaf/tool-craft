@@ -4116,6 +4116,99 @@ info: request finished`,
     },
   },
   {
+    slug: 'solid-geometry-calculator',
+    name: '三维立体几何计算器（体积 / 表面积 / 容量）',
+    nameEn: 'Solid Geometry Calculator (Volume / Surface Area / Capacity)',
+    description:
+      '覆盖长方体、立方体、圆柱、圆锥、球、正棱锥、正棱柱与圆台八种几何体，按尺寸实时计算体积、侧面积、底面积、总表面积与升 / 加仑容量，并支持已知体积反求棱长、半径或高等尺寸。',
+    descriptionEn:
+      'Compute volume, lateral and base area, total surface area, and liter/gallon capacity for eight solids — cuboid, cube, cylinder, cone, sphere, square pyramid, regular prism, and frustum — with reverse solving of an edge, radius, or height from a target volume.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/solid-geometry-calculator',
+    iconName: 'Boxes',
+    tags: ['立体几何', '体积', '表面积', '容量', '几何体', '计算器'],
+    tagsEn: ['Solid Geometry', 'Volume', 'Surface Area', 'Capacity', '3D Shape', 'Calculator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运算的三维几何工具，内置八种常见几何体的体积与表面积公式。选择几何体并填入棱长、半径、高等尺寸后，即时输出体积、侧面积、底面积、总表面积以及以升和美制加仑表示的容量；反向模式可在给定目标体积与其余尺寸时反求一个尺寸。',
+        coreFeatures: [
+          '八种几何体：长方体、立方体、圆柱、圆锥、球、正四棱锥、正 n 棱柱、圆台',
+          '完整结果：体积、侧面积、底面积、总表面积同屏展示，面积拆分清晰',
+          '容量换算：体积以 cm³ 计，自动换算升 L 与美制加仑（1 L = 0.264172 gal）',
+          '反向求解：已知目标体积反求高、棱长或半径，闭式公式即时给出',
+          '参数校验：尺寸须为正数，棱柱边数限制 3–20 的整数，非法输入明确警示',
+          '实时联动：切换几何体或修改尺寸即刻重算，无需点击按钮',
+          '纯本地运行：所有运算在浏览器内完成，绝不发起任何网络请求',
+        ],
+        howToUse: [
+          '用单选切换正向计算或已知体积反求尺寸模式',
+          '在下拉框选择几何体，表单会动态展示该体所需的尺寸输入',
+          '填入正数尺寸（正棱柱边数为 3–20 的整数），结果区即时刷新',
+        ],
+        useCases: [
+          '学生作业与教师备课：核对立体几何体积、表面积答案',
+          '包装与仓储：估算箱体、罐体的容积与容量（升 / 加仑）',
+          '工程估算：由目标容积反推容器高度或底面半径',
+        ],
+        privacyNote:
+          '所有计算均在浏览器本地完成，输入的尺寸不会被上传或记录。',
+        faqs: [
+          {
+            question: '容量升和加仑是怎么从体积换算来的？',
+            answer:
+              '尺寸以厘米输入，体积单位为 cm³，1000 cm³ = 1 L；美制加仑按 1 L = 0.264172 US gallon 换算。',
+          },
+          {
+            question: '反向求解支持哪些尺寸？',
+            answer:
+              '柱、锥、台、棱柱与棱锥反求高，长方体反求第三条棱长，立方体反求棱长，球反求半径，均为闭式公式，无需迭代。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-based 3D geometry tool with built-in volume and surface-area formulas for eight common solids. Pick a solid and enter edge lengths, radius, or height to instantly see volume, lateral and base area, total surface area, and capacity in liters and US gallons; reverse mode solves one dimension back from a target volume.',
+        coreFeatures: [
+          'Eight solids: cuboid, cube, cylinder, cone, sphere, square pyramid, regular n-prism, and frustum',
+          'Full results: volume, lateral area, base area, and total surface area shown together with clear breakdown',
+          'Capacity conversion: volume in cm³ auto-converted to liters and US gallons (1 L = 0.264172 gal)',
+          'Reverse solving: derive height, edge, or radius from a target volume using closed-form equations',
+          'Validation: dimensions must be positive, prism side count is an integer from 3 to 20, with clear warnings otherwise',
+          'Live updates: switching solids or editing dimensions recalculates instantly',
+          '100% local: everything runs in your browser and no network request is ever made',
+        ],
+        howToUse: [
+          'Toggle between forward calculation and reverse solving from a known volume',
+          'Choose a solid in the dropdown; the form dynamically shows its required dimension inputs',
+          'Enter positive dimensions (prism side count is an integer from 3 to 20); results refresh immediately',
+        ],
+        useCases: [
+          'Students and teachers: verify solid-geometry volume and surface-area answers',
+          'Packaging and warehousing: estimate box or tank capacity in liters and gallons',
+          'Engineering: back-solve container height or base radius from a required volume',
+        ],
+        privacyNote:
+          'All calculations run locally in your browser; the dimensions you enter are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'How are liters and gallons derived from volume?',
+            answer:
+              'Dimensions are entered in centimeters so volume is in cm³ and 1000 cm³ = 1 L; US gallons use 1 L = 0.264172 US gallon.',
+          },
+          {
+            question: 'Which dimensions can be solved in reverse mode?',
+            answer:
+              'Height for prisms, pyramids, cylinders, cones, and frustums; the third edge for a cuboid; edge length for a cube; and radius for a sphere — all closed-form, no iteration.',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'list-set-operations',
     name: '列表集合运算（交集 / 并集 / 差集）',
     nameEn: 'List Set Operations',
