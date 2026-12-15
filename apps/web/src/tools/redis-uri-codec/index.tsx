@@ -1,3 +1,5 @@
+'use client';
+
 import { Alert, Button, Card, Col, Divider, Form, Input, InputNumber, Row, Segmented, Space, Table, Tag, Typography } from 'antd';
 import { useMemo, useState } from 'react';
 import { buildRedisUri, parseRedisUri, type CodecResult, type ParsedRedisUri, type RedisScheme, type RedisUriInput } from './utils/codec';

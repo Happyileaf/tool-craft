@@ -1,3 +1,5 @@
+'use client';
+
 import { Alert, Card, Col, Input, Row, Segmented, Space, Tag, Typography } from 'antd';
 import { useMemo, useState } from 'react';
 import { cssToXpath, xpathToCss, type ConvertResult } from './utils/converter';

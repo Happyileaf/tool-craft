@@ -1,3 +1,5 @@
+'use client';
+
 import { Alert, Button, Card, Col, Divider, Empty, Input, Row, Select, Space, Switch, Typography } from 'antd';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { useMemo, useState } from 'react';
