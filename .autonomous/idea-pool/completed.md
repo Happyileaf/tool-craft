@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261215200148 | 航空起降风分量计算器（侧风 / 顶风 / 顺风分解，跑道方位与风向夹角，E6B 风三角） | Web Tool | Exploration | `aviation-wind-component-calculator` / [PR #311](https://github.com/Happyileaf/tool-craft/pull/311) | 2026-12-16 | [详情](./idea-details/20261215200148.md) |
+| 20261215200149 | PWM 脉宽调制参数计算器（频率 / 周期 / 占空比 / 高低电平时间 / 定时器分辨率位数互算） | Web Tool | Existing Gap | `pwm-timer-calculator` / [PR #311](https://github.com/Happyileaf/tool-craft/pull/311) | 2026-12-16 | [详情](./idea-details/20261215200149.md) |
+| 20261215200150 | 力量训练一次最大重量（1RM）估算器（Epley / Brzycki / Lombardi 多公式 + 负荷百分比训练表） | Web Tool | Exploration | `one-rep-max-calculator` / [PR #311](https://github.com/Happyileaf/tool-craft/pull/311) | 2026-12-16 | [详情](./idea-details/20261215200150.md) |
+| 20261215200151 | Crockford Base32 通用编解码器（Douglas Crockford 字母表，含 check symbol 与易混字符归一化） | Web Tool | Existing Gap | `crockford-base32-codec` / [PR #311](https://github.com/Happyileaf/tool-craft/pull/311) | 2026-12-16 | [详情](./idea-details/20261215200151.md) |
+| 20261215200152 | 键盘布局误击文本转换器（QWERTY ↔ Dvorak / AZERTY 等布局，按物理键位还原“本想输入”的文本） | Web Tool | User Feedback | `keyboard-layout-mistype-converter` / [PR #311](https://github.com/Happyileaf/tool-craft/pull/311) | 2026-12-16 | [详情](./idea-details/20261215200152.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
