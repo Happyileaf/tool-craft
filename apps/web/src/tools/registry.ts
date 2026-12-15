@@ -45979,6 +45979,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'redis-uri-codec',
+    name: 'Redis 连接 URI 构建与解析器',
+    nameEn: 'Redis Connection URI Builder & Parser',
+    description:
+      '在浏览器本地双向处理 redis:// 与 rediss:// 连接串：表单构建时自动对用户名密码做百分号编码、query 稳定排序；粘贴 URI 则拆解为 scheme、主机、端口、db、账号与参数，并对非法 scheme、缺主机、端口/db 越界和未编码保留字符给出明确报错。',
+    descriptionEn:
+      'Build and parse redis:// and rediss:// connection strings locally. The builder percent-encodes credentials and sorts query params deterministically; pasting a URI breaks it into scheme, host, port, db, credentials and params, with clear errors for bad schemes, missing host, out-of-range port/db and unencoded reserved characters.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/redis-uri-codec',
+    iconName: 'DatabaseOutlined',
+    tags: ['Redis', '连接串', 'URI', '百分号编码', '配置'],
+    tagsEn: ['Redis', 'Connection String', 'URI', 'Percent-Encoding', 'Config'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'redis://default:s3cr%40et@redis.example.com:6379/0?timeout=5000',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 Redis 连接 URI 双向工具。构建侧通过表单收集 scheme（redis/rediss）、用户名、密码、主机、端口、db 与额外 query 参数，自动对 userinfo 中的 @ : / ? # 等保留字符做百分号编码，并让 query 按 key 排序以获得稳定输出；解析侧把连接串拆回逐字段卡片，校验 scheme、端口 1–65535、非负 db 以及未编码保留字符，全程不发起任何网络连接。',
+        coreFeatures: [
+          '双向处理：表单构建连接串，或粘贴 URI 拆解为结构化字段',
+          '自动百分号编码：密码含 @ : / ? # 等特殊字符也能安全表达',
+          '稳定输出：query 参数按 key 排序，固定输入得到固定结果',
+          '完整校验：非法 scheme、缺主机、端口/db 越界、未编码 @ 等明确报错',
+          'rediss TLS 与无用户名的 :password@ 形态均正确支持',
+          '纯本地运算：不连接 Redis、不上传任何凭据',
+        ],
+        howToUse: [
+          '在左上表单填写 scheme、主机、端口、账号密码与 db，结果实时显示在下方',
+          '额外 query 参数按每行 key=value 填写，留空的值不会输出',
+          '点击「复制 URI」获取可直接粘贴到客户端配置的连接串',
+          '在右侧文本框粘贴已有连接串，即可逐字段查看解析结果或错误原因',
+        ],
+        useCases: [
+          '为 ioredis、redis-py、Spring Data 等客户端快速拼装连接 URI',
+          '把含特殊字符的密码安全地编码进连接串，避免手写转义出错',
+          '排查线上连接串：拆解字段、定位未编码保留字符或越界端口',
+        ],
+        privacyNote:
+          '所有主机与凭据仅在浏览器内存中处理，不会连接任何 Redis 实例，也不会把连接串上传或记录到服务器。',
+        faqs: [
+          {
+            question: '为什么密码里的 @ 要变成 %40？',
+            answer:
+              '@ 在 URI 中用于分隔用户信息与主机，若密码原样包含 @ 会让解析器错误切分。百分号编码（@→%40、:→%3A 等）保证密码被当作一个完整数据段，解析时再还原。',
+          },
+          {
+            question: 'redis:// 和 rediss:// 有什么区别？',
+            answer:
+              'redis:// 是默认的明文连接（常用 6379），rediss:// 表示在 TLS/SSL 加密通道上通信，常用于云厂商托管 Redis。两者端口都可按需覆盖。',
+          },
+          {
+            question: '没有用户名只有密码怎么写？',
+            answer:
+              'Redis 6 之前的 ACL 只有密码，URI 写作 redis://:password@host:port，即冒号开头、用户名留空。本工具在用户名为空但填写密码时会自动生成这种形态。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local bidirectional tool for Redis connection URIs. The builder collects scheme (redis/rediss), username, password, host, port, db and extra query params through a form, percent-encoding reserved characters such as @ : / ? # in the userinfo and sorting query keys for deterministic output. The parser splits a URI back into field cards and validates scheme, port range 1–65535, non-negative db and unencoded reserved characters, all without any network connection.',
+        coreFeatures: [
+          'Bidirectional: build from a form or paste a URI to break it into structured fields',
+          'Automatic percent-encoding so passwords with @ : / ? # are expressed safely',
+          'Deterministic output: query params sorted by key for stable, reproducible results',
+          'Thorough validation: bad scheme, missing host, out-of-range port/db and unencoded @ raise clear errors',
+          'Supports rediss TLS and the username-less :password@ form',
+          'Pure local computation: never connects to Redis or uploads credentials',
+        ],
+        howToUse: [
+          'Fill scheme, host, port, credentials and db in the upper-left form; the result appears below live',
+          'Add extra query params as one key=value per line; blank values are omitted',
+          'Click "copy URI" to get a connection string ready for client configuration',
+          'Paste an existing connection string in the right box to inspect each field or the error reason',
+        ],
+        useCases: [
+          'Quickly assemble connection URIs for ioredis, redis-py, Spring Data and similar clients',
+          'Safely encode passwords containing special characters without hand-written escaping mistakes',
+          'Debug production connection strings by splitting fields and spotting unencoded chars or bad ports',
+        ],
+        privacyNote:
+          'Hosts and credentials are processed only in browser memory; the tool never connects to a Redis instance and never uploads or logs the connection string.',
+        faqs: [
+          {
+            question: 'Why does @ in a password become %40?',
+            answer:
+              '@ separates user information from the host in a URI. A literal @ in the password would break parsing, so percent-encoding (@→%40, :→%3A, etc.) keeps the password as one data segment that is restored when parsed.',
+          },
+          {
+            question: 'What is the difference between redis:// and rediss://?',
+            answer:
+              'redis:// is the default plaintext connection (typically port 6379), while rediss:// runs over a TLS/SSL encrypted channel, commonly used by cloud-managed Redis. Either port can be overridden as needed.',
+          },
+          {
+            question: 'How do I write a password without a username?',
+            answer:
+              'Pre-Redis-6 ACL only had a password, so the URI is redis://:password@host:port — a leading colon with an empty username. This tool emits that form automatically when a password is set without a username.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
