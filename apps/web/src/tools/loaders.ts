@@ -479,4 +479,5 @@ export const toolLoaders: Record<
   'uart-frame-codec': () => import('./uart-frame-codec'),
   'source-map-viewer': () => import('./source-map-viewer'),
   'css-xpath-converter': () => import('./css-xpath-converter'),
+  'htaccess-generator': () => import('./htaccess-generator'),
 };

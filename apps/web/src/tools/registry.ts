@@ -45875,6 +45875,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'htaccess-generator',
+    name: 'Apache .htaccess 配置片段生成器',
+    nameEn: 'Apache .htaccess Snippet Generator',
+    description:
+      '在浏览器本地用表单勾选拼装 .htaccess：HTTP→HTTPS 与 www 规范化、301/302 跳转、自定义错误文档、mod_deflate 压缩、mod_expires 缓存、安全响应头与访问控制，实时预览并复制，未启用模块不产出指令。',
+    descriptionEn:
+      'Assemble .htaccess snippets through a local form: HTTP to HTTPS and www normalization, 301/302 redirects, custom error documents, mod_deflate compression, mod_expires caching, security headers, and access control, with live preview and copy; disabled modules emit nothing.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/htaccess-generator',
+    iconName: 'FileTextOutlined',
+    tags: ['Apache', '.htaccess', '重写规则', '跳转', '安全头', '缓存'],
+    tagsEn: ['Apache', '.htaccess', 'Rewrite', 'Redirect', 'Security Headers', 'Caching'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'RewriteEngine On',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 Apache .htaccess 配置生成器。它把 HTTPS 强制跳转、www 规范化、单页 301/302 跳转、ErrorDocument 错误文档、mod_deflate Gzip 压缩、按扩展名的 mod_expires 浏览器缓存、HSTS 等安全响应头以及文件访问控制，整理成分区表单；勾选并填写后实时拼装出带注释分区的 .htaccess 文本，未启用的模块不会产生任何指令。',
+        coreFeatures: [
+          '跳转与规范化：HTTPS 强制、www 添加/去除、多条 301/302 RewriteRule',
+          '错误文档：自定义 404 等 ErrorDocument 路径',
+          '压缩缓存：mod_deflate Gzip 与按扩展名的 Cache-Control max-age',
+          '安全响应头：HSTS、X-Frame-Options、nosniff、Referrer-Policy、CSP',
+          '访问控制：对 .env、.htaccess 等敏感文件 Require all denied',
+          '稳定输出：纯字符串拼装、固定输入固定输出，非法字段跳过并提示',
+        ],
+        howToUse: [
+          '在左侧卡片勾选需要的模块并填写对应字段',
+          '右侧实时查看生成的 .htaccess，可一键复制到站点根目录',
+          '出现黄色告警时按提示修正空白来源、越界错误码或负缓存时长',
+          '不确定某模块时保持默认关闭，输出中不会包含该段指令',
+        ],
+        useCases: [
+          '为 Apache 站点快速配置 HTTPS 跳转与浏览器缓存策略',
+          '统一团队的安全响应头与敏感文件访问控制约定',
+          '生成页面迁移所需的 301/302 重写规则，避免手写语法错误',
+        ],
+        privacyNote:
+          '所有配置仅保存在浏览器内存并在本地拼装文本，不会上传到任何服务器，也不会接触真实站点文件。',
+        faqs: [
+          {
+            question: '生成的配置适用于 Nginx 吗？',
+            answer:
+              '不适用。输出的是 Apache 的 .htaccess 指令（RewriteRule、IfModule、Header 等），Nginx 使用不同的 server 块语法，需要改写后才能使用。',
+          },
+          {
+            question: '为什么某些模块没有出现在结果里？',
+            answer:
+              '只有被启用且字段合法的模块才会输出。未勾选开关、留空关键字段或填写了非法值（如负的缓存秒数、越界 HTTP 码）的片段会被跳过，并在右侧给出告警。',
+          },
+          {
+            question: 'RewriteRule 中的来源怎么写？',
+            answer:
+              '来源按 Apache 正则匹配 URL 路径，例如 ^/old$ 精确匹配 /old；目标可写站内路径或完整 https:// URL。301 表示永久跳转、302 表示临时跳转。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Apache .htaccess generator. It turns HTTPS enforcement, www normalization, multiple 301/302 redirects, ErrorDocument pages, mod_deflate Gzip, extension-based mod_expires caching, security headers such as HSTS, and file access control into sectioned form controls. As you toggle and fill fields, it assembles commented .htaccess text live, and disabled modules never emit directives.',
+        coreFeatures: [
+          'Redirects and normalization: forced HTTPS, add/remove www, multiple 301/302 RewriteRules',
+          'Error documents: custom ErrorDocument paths such as 404',
+          'Compression and caching: mod_deflate Gzip and extension-based Cache-Control max-age',
+          'Security headers: HSTS, X-Frame-Options, nosniff, Referrer-Policy, CSP',
+          'Access control: Require all denied for sensitive files like .env and .htaccess',
+          'Deterministic output: pure string assembly with fixed input/output; invalid fields are skipped and flagged',
+        ],
+        howToUse: [
+          'Toggle the modules you need in the left cards and fill in their fields',
+          'Review the generated .htaccess on the right and copy it into your site root',
+          'When a yellow warning appears, fix blank sources, out-of-range codes, or negative cache times',
+          'Leave a module at its default off state and it will be absent from the output',
+        ],
+        useCases: [
+          'Quickly configure HTTPS redirects and browser caching for an Apache site',
+          'Standardize security headers and sensitive-file access control across a team',
+          'Produce 301/302 rewrite rules for page migrations without hand-written syntax errors',
+        ],
+        privacyNote:
+          'All settings stay in browser memory and are assembled locally into text; nothing is uploaded to a server or touches real site files.',
+        faqs: [
+          {
+            question: 'Does the generated config work on Nginx?',
+            answer:
+              'No. The output contains Apache .htaccess directives (RewriteRule, IfModule, Header, etc.). Nginx uses a different server-block syntax and the rules must be rewritten before use.',
+          },
+          {
+            question: 'Why are some modules missing from the result?',
+            answer:
+              'Only enabled modules with valid fields are emitted. Toggled-off switches, blank key fields, or invalid values (negative cache seconds, out-of-range HTTP codes) cause the snippet to be skipped, with a warning shown on the right.',
+          },
+          {
+            question: 'How do I write the source in a RewriteRule?',
+            answer:
+              'The source is an Apache regex matched against the URL path, e.g. ^/old$ matches /old exactly; the target can be an in-site path or a full https:// URL. 301 is a permanent redirect and 302 a temporary one.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
