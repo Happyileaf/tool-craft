@@ -487,4 +487,5 @@ export const toolLoaders: Record<
     import('./aviation-wind-component-calculator'),
   'pwm-timer-calculator': () => import('./pwm-timer-calculator'),
   'one-rep-max-calculator': () => import('./one-rep-max-calculator'),
+  'crockford-base32-codec': () => import('./crockford-base32-codec'),
 };

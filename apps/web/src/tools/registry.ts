@@ -46547,6 +46547,92 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'crockford-base32-codec',
+    name: 'Crockford Base32 编解码器',
+    nameEn: 'Crockford Base32 Codec',
+    description:
+      '使用 Douglas Crockford 字母表进行 UTF-8 Base32 编解码，支持易混字符归一化和可选校验符。',
+    descriptionEn:
+      'Encode and decode UTF-8 with Douglas Crockford Base32, including confusable normalization and an optional check symbol.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/crockford-base32-codec',
+    iconName: 'Binary',
+    tags: ['Crockford', 'Base32', '编码', '解码', '校验符', 'UTF-8'],
+    tagsEn: ['Crockford', 'Base32', 'encode', 'decode', 'check symbol', 'UTF-8'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'foobar',
+    doc: {
+      zh: {
+        whatIsIt:
+          '基于 Crockford Base32 字母表的本地编解码器，兼容小写、连字符和 O/I/L 易混字符归一化，并支持模 37 校验符。',
+        coreFeatures: [
+          'UTF-8 文本与 Base32 双向转换',
+          'O→0、I/L→1 和小写归一化',
+          '可选 Crockford check symbol',
+          '非法字符和无效尾随位定位',
+        ],
+        howToUse: [
+          '选择编码或解码模式',
+          '按需开启校验符开关',
+          '输入文本后查看结果、归一化提示或错误',
+        ],
+        useCases: [
+          '生成对人工抄写更友好的短标识',
+          '解析含易混字符的 Crockford Base32 数据',
+          '通过校验符发现转录错误',
+        ],
+        privacyNote: '所有转换均在浏览器本地完成，不发送任何文本。',
+        faqs: [
+          {
+            question: 'Crockford Base32 与 RFC 4648 Base32 有何不同？',
+            answer:
+              '位分组方式相同，但字母表不同；Crockford 去除易混的 I/L/O/U，默认不使用 padding，并支持额外校验符。',
+          },
+          {
+            question: '为什么解码时会修改 O、I、L？',
+            answer:
+              '这是 Crockford 规范的易混字符归一化：O 视作 0，I 和 L 视作 1，以降低人工转录错误。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local Crockford Base32 codec for UTF-8 text, with lowercase/hyphen handling, confusable normalization and an optional modulo-37 check symbol.',
+        coreFeatures: [
+          'Bidirectional UTF-8 and Base32 conversion',
+          'O→0, I/L→1 and lowercase normalization',
+          'Optional Crockford check symbol',
+          'Location-aware errors for invalid characters and trailing bits',
+        ],
+        howToUse: [
+          'Choose encode or decode mode',
+          'Toggle the check symbol if needed',
+          'Enter text and review output, normalization notes or errors',
+        ],
+        useCases: [
+          'Creating human-friendly short identifiers',
+          'Decoding Crockford Base32 containing visually similar characters',
+          'Detecting transcription errors with a check symbol',
+        ],
+        privacyNote: 'All conversions run locally in your browser and no text is sent anywhere.',
+        faqs: [
+          {
+            question: 'How does Crockford Base32 differ from RFC 4648?',
+            answer:
+              'The bit grouping is the same, but Crockford uses a different alphabet, excludes confusing I/L/O/U, omits padding by default and supports a check symbol.',
+          },
+          {
+            question: 'Why are O, I and L changed during decoding?',
+            answer:
+              'Crockford normalization treats O as 0 and I/L as 1 to reduce human transcription errors.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
