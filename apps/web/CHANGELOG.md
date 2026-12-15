@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-16 ：【Agent自主迭代】新增航空风分量、PWM 定时器、1RM 估算、Crockford Base32 与键盘布局误击转换 5 个工程/健康/编码/文本工具
+
+- **新增**：航空起降风分量计算器（aviation-wind-component-calculator）— 按气象来向与跑道方位分解侧风、顶风/顺风，同步计算反向跑道，支持节/km/h/m/s、左右侧风方向、可选侧风限制及 SVG 风矢量示意，24 个 Vitest 用例，纯本地运算零依赖
+- **新增**：PWM 脉宽调制参数计算器（pwm-timer-calculator）— 支持目标频率/占空比正向求解与 ARR/CCR 反算，输出预分频、理想/取整 CCR、实际占空比、分辨率步进、高低电平时间与误差，覆盖 0%/100% 边界及寄存器越界校验，15 个 Vitest 用例，纯本地运算零依赖
+- **新增**：一次最大重量 1RM 估算器（one-rep-max-calculator）— 对照 Epley、Brzycki、Lombardi、Wathan 四公式及均值，支持 kg/lb 切换、高次数可信度提示与 50%–100% 每 5% 负荷训练表，26 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Crockford Base32 编解码器（crockford-base32-codec）— 按 Douglas Crockford 字母表处理 UTF-8 位流，支持小写、连字符、O/I/L 易混字符归一化、模 37 check symbol 验证、非法字符与无效尾随位定位，18 个 Vitest 用例，纯本地运算零依赖
+- **新增**：键盘布局误击文本转换器（keyboard-layout-mistype-converter）— 以物理键位为中介在 QWERTY、Dvorak、AZERTY 间任意互转，覆盖大小写、数字行与常见标点，未知字符原样保留并按位置警告，33 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-15 ：【Agent自主迭代】新增 CSS↔XPath 双向转换、.htaccess 生成、Redis URI 编解码、crontab 生成与 SSH config 编解码 5 个开发配置/代码工具
 
 - **新增**：CSS 选择器 ↔ XPath 双向转换器（css-xpath-converter）— 在标签、#id、.class、后代/子代/兄弟组合器、7 种属性运算与 first/last/nth-child 结构伪类子集间本地双向互转，方括号深度感知的 tokenizer 正确区分属性选择器内 `~=` 与兄弟组合器，逗号分组、伪元素、XPath 轴与 text() 等不可等价语法给明确报错，11 个 Vitest 用例，纯本地运算零依赖
