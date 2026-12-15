@@ -46291,6 +46291,434 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'aviation-wind-component-calculator',
+    name: '航空起降风分量计算器',
+    nameEn: 'Aviation Wind Component Calculator',
+    description:
+      '根据跑道磁方位、风向和风速分解侧风、顶风与顺风，同步评估反向跑道和侧风限制。',
+    descriptionEn:
+      'Resolve wind into crosswind, headwind and tailwind components for a runway and its reciprocal heading.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/aviation-wind-component-calculator',
+    iconName: 'Gauge',
+    tags: ['航空', '跑道', '侧风', '顶风', '顺风', 'E6B'],
+    tagsEn: ['aviation', 'runway', 'crosswind', 'headwind', 'tailwind', 'E6B'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '跑道 090°，风向 000°，风速 20 kt',
+    doc: {
+      zh: {
+        whatIsIt:
+          '将气象风向和风速相对跑道方向分解为侧风、顶风与顺风分量，并同步计算相差 180° 的反向跑道，支持可选侧风限制检查。',
+        coreFeatures: [
+          '主跑道与反向跑道双方向风分量',
+          '节、km/h、m/s 三种风速单位',
+          '左右侧风方向和侧风限制余量',
+          '跑道与风矢量示意、结果一键复制',
+        ],
+        howToUse: [
+          '输入跑道磁方位、气象风向和风速',
+          '选择风速单位，按需填写侧风限制',
+          '查看主跑道与反向跑道的侧风、顶顺风结果',
+        ],
+        useCases: [
+          '飞行训练中判断起降方向的风分量',
+          '比较主跑道和反向跑道的风条件',
+          '按飞机侧风限制检查当前风速是否超限',
+        ],
+        privacyNote: '所有输入和计算均在浏览器本地完成，不会上传飞行或气象信息。',
+        faqs: [
+          {
+            question: '风向是风吹来的方向还是吹向的方向？',
+            answer: '输入气象风向，即风从哪个方向吹来；北风使用 000°，东风使用 090°。',
+          },
+          {
+            question: '为什么同时显示反向跑道？',
+            answer:
+              '反向跑道相差 180°，顶顺风和左右侧风分量会反号，便于比较两个方向。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Resolve meteorological wind direction and speed into crosswind, headwind and tailwind components, with reciprocal-runway results and an optional crosswind limit check.',
+        coreFeatures: [
+          'Components for both the runway and its reciprocal',
+          'Knots, km/h and m/s wind-speed units',
+          'Left/right crosswind direction and limit margin',
+          'Runway diagram and one-click result copy',
+        ],
+        howToUse: [
+          'Enter the runway heading, wind direction and speed',
+          'Choose a wind-speed unit and optional crosswind limit',
+          'Review both runway directions',
+        ],
+        useCases: [
+          'Training for takeoff and landing wind assessment',
+          'Comparing opposite runway directions',
+          'Checking wind against an aircraft crosswind limit',
+        ],
+        privacyNote:
+          'All inputs and calculations stay in your browser; no flight or weather data is uploaded.',
+        faqs: [
+          {
+            question: 'Is wind direction where wind comes from or blows toward?',
+            answer:
+              'Use the meteorological direction the wind comes from: 000° for north wind and 090° for east wind.',
+          },
+          {
+            question: 'Why show the reciprocal runway?',
+            answer:
+              'The reciprocal differs by 180°, reversing headwind/tailwind and left/right crosswind signs for easy comparison.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'pwm-timer-calculator',
+    name: 'PWM 脉宽调制参数计算器',
+    nameEn: 'PWM Timer Calculator',
+    description:
+      '在定时器时钟、分辨率、ARR、CCR、频率和占空比之间互算，并展示实际误差与高低电平时间。',
+    descriptionEn:
+      'Convert timer clock, resolution, ARR, CCR, frequency and duty cycle, including rounding error and high/low timing.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/pwm-timer-calculator',
+    iconName: 'Timer',
+    tags: ['PWM', '定时器', '占空比', 'ARR', 'CCR', '嵌入式'],
+    tagsEn: ['PWM', 'timer', 'duty cycle', 'ARR', 'CCR', 'embedded'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1 MHz 时钟，8 位分辨率，1 kHz，50% 占空比',
+    doc: {
+      zh: {
+        whatIsIt:
+          '面向 MCU 定时器的 PWM 参数计算器，支持由目标频率和占空比推导 ARR/CCR，也支持由现有寄存器反推实际波形。',
+        coreFeatures: [
+          '正向和反向两种计算模式',
+          '自动与手动预分频器',
+          'ARR、CCR、占空比步进和取整误差',
+          '高电平与低电平持续时间',
+        ],
+        howToUse: [
+          '选择计算模式并输入定时器时钟',
+          '填写分辨率、频率、占空比或 ARR/CCR',
+          '查看寄存器值、实际误差和电平时间',
+        ],
+        useCases: [
+          'STM32 等 MCU 的定时器初始化',
+          '评估有限分辨率导致的 PWM 取整误差',
+          '解析已有 ARR/CCR 配置的实际占空比',
+        ],
+        privacyNote: '所有参数仅在浏览器本地计算，不会上传。',
+        faqs: [
+          {
+            question: '预分频输入的是寄存器值还是实际分频值？',
+            answer: '工具使用实际分频值；在 STM32 中通常等于 PSC 寄存器值加一。',
+          },
+          {
+            question: '为什么 100% 占空比可能显示略小于 100%？',
+            answer:
+              '向上计数模型中周期为 ARR+1 个 tick，CCR 最大为 ARR，因此最高可配置占空比为 ARR/(ARR+1)。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'An MCU-oriented PWM timer calculator that derives ARR/CCR from target timing or reconstructs waveform timing from existing registers.',
+        coreFeatures: [
+          'Forward and reverse calculation modes',
+          'Automatic or manual prescaler',
+          'ARR, CCR, duty-cycle step and rounding error',
+          'High and low signal duration',
+        ],
+        howToUse: [
+          'Choose a mode and enter the timer clock',
+          'Provide resolution, frequency and duty cycle, or ARR/CCR',
+          'Review registers, actual error and timing',
+        ],
+        useCases: [
+          'Initializing MCU timers such as STM32',
+          'Evaluating quantization error from limited resolution',
+          'Interpreting an existing ARR/CCR configuration',
+        ],
+        privacyNote: 'All parameters are calculated locally in your browser and never uploaded.',
+        faqs: [
+          {
+            question: 'Is the prescaler the register value or actual division?',
+            answer:
+              'The tool uses the actual division factor; on STM32 this is usually the PSC register value plus one.',
+          },
+          {
+            question: 'Why may 100% duty cycle display slightly below 100%?',
+            answer:
+              'In an up-counting model, the period has ARR+1 ticks while the maximum CCR is ARR, giving ARR/(ARR+1).',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'one-rep-max-calculator',
+    name: '一次最大重量 1RM 估算器',
+    nameEn: 'One-Rep Max Calculator',
+    description:
+      '使用 Epley、Brzycki、Lombardi 与 Wathan 公式估算 1RM，并生成负荷百分比训练表。',
+    descriptionEn:
+      'Estimate one-rep max with Epley, Brzycki, Lombardi and Wathan formulas and generate percentage-based training tables.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/one-rep-max-calculator',
+    iconName: 'Calculator',
+    tags: ['力量训练', '1RM', 'Epley', 'Brzycki', '训练表', '健身'],
+    tagsEn: ['strength training', '1RM', 'Epley', 'Brzycki', 'training table', 'fitness'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '100 kg × 10 次',
+    doc: {
+      zh: {
+        whatIsIt:
+          '根据已完成的重量和重复次数，使用四种常见公式估算一次最大重量，并以选定 1RM 生成 50%–100% 负荷训练表。',
+        coreFeatures: [
+          'Epley、Brzycki、Lombardi、Wathan 四公式对照',
+          'kg/lb 单位换算',
+          '高次数低可信度提示',
+          '11 档负荷百分比训练表',
+        ],
+        howToUse: [
+          '输入一组已完成的重量和重复次数',
+          '选择重量单位并查看四个公式结果',
+          '参考下方训练表安排训练负荷',
+        ],
+        useCases: [
+          '估算深蹲、卧推、硬拉等动作的 1RM',
+          '将百分比训练计划换算为具体重量',
+          '比较不同 1RM 估算公式的差异',
+        ],
+        privacyNote: '训练重量仅在浏览器本地计算，不收集或上传健康数据。',
+        faqs: [
+          {
+            question: '为什么重复次数超过 12 次会显示警告？',
+            answer: '常见 1RM 公式主要依据低次数数据建立，高次数估算误差通常更大，因此仅降低可信度，不阻止计算。',
+          },
+          {
+            question: '应该采用哪个公式的结果？',
+            answer: '可将多公式均值作为参考；不同公式会因训练动作和个体差异产生偏差，不应替代专业指导。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Estimate one-rep max from a completed weight and rep count using four common formulas and build a 50%–100% load table.',
+        coreFeatures: [
+          'Side-by-side Epley, Brzycki, Lombardi and Wathan estimates',
+          'kg/lb conversion',
+          'Low-confidence warning for high rep counts',
+          'Eleven percentage-based training rows',
+        ],
+        howToUse: [
+          'Enter a completed weight and repetition count',
+          'Choose the weight unit and review all estimates',
+          'Use the training table to plan loads',
+        ],
+        useCases: [
+          'Estimating 1RM for squat, bench press and deadlift',
+          'Converting percentage-based plans into weights',
+          'Comparing common estimation formulas',
+        ],
+        privacyNote:
+          'Training weights are calculated locally in your browser; no health data is collected or uploaded.',
+        faqs: [
+          {
+            question: 'Why warn above 12 repetitions?',
+            answer:
+              'Common 1RM formulas are based mainly on low-rep data, so high-rep estimates are generally less reliable.',
+          },
+          {
+            question: 'Which formula should I use?',
+            answer:
+              'The average is a useful reference, but individual and exercise-specific differences mean it should not replace professional guidance.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'crockford-base32-codec',
+    name: 'Crockford Base32 编解码器',
+    nameEn: 'Crockford Base32 Codec',
+    description:
+      '使用 Douglas Crockford 字母表进行 UTF-8 Base32 编解码，支持易混字符归一化和可选校验符。',
+    descriptionEn:
+      'Encode and decode UTF-8 with Douglas Crockford Base32, including confusable normalization and an optional check symbol.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/crockford-base32-codec',
+    iconName: 'Binary',
+    tags: ['Crockford', 'Base32', '编码', '解码', '校验符', 'UTF-8'],
+    tagsEn: ['Crockford', 'Base32', 'encode', 'decode', 'check symbol', 'UTF-8'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'foobar',
+    doc: {
+      zh: {
+        whatIsIt:
+          '基于 Crockford Base32 字母表的本地编解码器，兼容小写、连字符和 O/I/L 易混字符归一化，并支持模 37 校验符。',
+        coreFeatures: [
+          'UTF-8 文本与 Base32 双向转换',
+          'O→0、I/L→1 和小写归一化',
+          '可选 Crockford check symbol',
+          '非法字符和无效尾随位定位',
+        ],
+        howToUse: [
+          '选择编码或解码模式',
+          '按需开启校验符开关',
+          '输入文本后查看结果、归一化提示或错误',
+        ],
+        useCases: [
+          '生成对人工抄写更友好的短标识',
+          '解析含易混字符的 Crockford Base32 数据',
+          '通过校验符发现转录错误',
+        ],
+        privacyNote: '所有转换均在浏览器本地完成，不发送任何文本。',
+        faqs: [
+          {
+            question: 'Crockford Base32 与 RFC 4648 Base32 有何不同？',
+            answer:
+              '位分组方式相同，但字母表不同；Crockford 去除易混的 I/L/O/U，默认不使用 padding，并支持额外校验符。',
+          },
+          {
+            question: '为什么解码时会修改 O、I、L？',
+            answer:
+              '这是 Crockford 规范的易混字符归一化：O 视作 0，I 和 L 视作 1，以降低人工转录错误。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local Crockford Base32 codec for UTF-8 text, with lowercase/hyphen handling, confusable normalization and an optional modulo-37 check symbol.',
+        coreFeatures: [
+          'Bidirectional UTF-8 and Base32 conversion',
+          'O→0, I/L→1 and lowercase normalization',
+          'Optional Crockford check symbol',
+          'Location-aware errors for invalid characters and trailing bits',
+        ],
+        howToUse: [
+          'Choose encode or decode mode',
+          'Toggle the check symbol if needed',
+          'Enter text and review output, normalization notes or errors',
+        ],
+        useCases: [
+          'Creating human-friendly short identifiers',
+          'Decoding Crockford Base32 containing visually similar characters',
+          'Detecting transcription errors with a check symbol',
+        ],
+        privacyNote: 'All conversions run locally in your browser and no text is sent anywhere.',
+        faqs: [
+          {
+            question: 'How does Crockford Base32 differ from RFC 4648?',
+            answer:
+              'The bit grouping is the same, but Crockford uses a different alphabet, excludes confusing I/L/O/U, omits padding by default and supports a check symbol.',
+          },
+          {
+            question: 'Why are O, I and L changed during decoding?',
+            answer:
+              'Crockford normalization treats O as 0 and I/L as 1 to reduce human transcription errors.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'keyboard-layout-mistype-converter',
+    name: '键盘布局误击文本转换器',
+    nameEn: 'Keyboard Layout Mistype Converter',
+    description:
+      '按物理键位在 QWERTY、Dvorak 与 AZERTY 之间转换误击文本，并保留未知字符与位置警告。',
+    descriptionEn:
+      'Convert mistyped text across QWERTY, Dvorak and AZERTY by physical key, with warnings for unknown characters and positions.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/keyboard-layout-mistype-converter',
+    iconName: 'Type',
+    tags: ['键盘布局', '误击', 'QWERTY', 'Dvorak', 'AZERTY', '文本转换'],
+    tagsEn: ['keyboard layout', 'mistype', 'QWERTY', 'Dvorak', 'AZERTY', 'text converter'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'jdpps',
+    doc: {
+      zh: {
+        whatIsIt:
+          '用于还原选错键盘布局时输入的文本，以物理键位为中介，在 QWERTY、Dvorak 和 AZERTY 之间进行双向字符转换。',
+        coreFeatures: [
+          '三种布局任意方向互转',
+          '支持大小写、数字行和常见标点',
+          '未知字符原样保留并汇总位置',
+          '一键互换实际布局与目标布局',
+        ],
+        howToUse: [
+          '选择当前系统实际使用的键盘布局',
+          '选择你原本以为正在使用的布局',
+          '粘贴误击文本并查看还原结果与警告',
+        ],
+        useCases: [
+          '在 Dvorak 或 AZERTY 布局下误按 QWERTY 输入后还原文本',
+          '检查多键盘布局环境中的字符对应关系',
+          '转换包含数字和常见符号的短文本',
+        ],
+        privacyNote: '文本仅在浏览器本地转换，不会上传或存储。',
+        faqs: [
+          {
+            question: '为什么有些字符保持不变？',
+            answer:
+              '空格、换行以及当前映射范围之外的字符会原样保留，并在警告表中列出位置，避免对修饰键组合做不可靠猜测。',
+          },
+          {
+            question: '支持 QWERTZ 或其他布局吗？',
+            answer: '当前版本覆盖 QWERTY、Dvorak 与 AZERTY，其他布局需要扩展静态物理键位表。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Recover text typed with the wrong keyboard layout by mapping physical keys across QWERTY, Dvorak and AZERTY in either direction.',
+        coreFeatures: [
+          'Any-direction conversion among three layouts',
+          'Uppercase, lowercase, number row and common punctuation',
+          'Unknown characters are preserved with position warnings',
+          'One-click swap of actual and intended layouts',
+        ],
+        howToUse: [
+          'Choose the layout currently active on the system',
+          'Choose the layout you thought you were using',
+          'Paste mistyped text and review the recovered output and warnings',
+        ],
+        useCases: [
+          'Recovering QWERTY typing made while Dvorak or AZERTY is active',
+          'Learning character relationships across keyboard layouts',
+          'Converting short text with numbers and common symbols',
+        ],
+        privacyNote:
+          'Text is converted locally in your browser and is never uploaded or stored.',
+        faqs: [
+          {
+            question: 'Why are some characters unchanged?',
+            answer:
+              'Spaces, line breaks and characters outside the current mapping are preserved and listed with positions to avoid guessing modifier combinations.',
+          },
+          {
+            question: 'Are QWERTZ or other layouts supported?',
+            answer:
+              'This release covers QWERTY, Dvorak and AZERTY; additional layouts require extending the static physical-key tables.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -483,4 +483,11 @@ export const toolLoaders: Record<
   'redis-uri-codec': () => import('./redis-uri-codec'),
   'crontab-generator': () => import('./crontab-generator'),
   'ssh-config-codec': () => import('./ssh-config-codec'),
+  'aviation-wind-component-calculator': () =>
+    import('./aviation-wind-component-calculator'),
+  'pwm-timer-calculator': () => import('./pwm-timer-calculator'),
+  'one-rep-max-calculator': () => import('./one-rep-max-calculator'),
+  'crockford-base32-codec': () => import('./crockford-base32-codec'),
+  'keyboard-layout-mistype-converter': () =>
+    import('./keyboard-layout-mistype-converter'),
 };
