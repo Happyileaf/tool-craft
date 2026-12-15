@@ -46633,6 +46633,92 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'keyboard-layout-mistype-converter',
+    name: '键盘布局误击文本转换器',
+    nameEn: 'Keyboard Layout Mistype Converter',
+    description:
+      '按物理键位在 QWERTY、Dvorak 与 AZERTY 之间转换误击文本，并保留未知字符与位置警告。',
+    descriptionEn:
+      'Convert mistyped text across QWERTY, Dvorak and AZERTY by physical key, with warnings for unknown characters and positions.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/keyboard-layout-mistype-converter',
+    iconName: 'Type',
+    tags: ['键盘布局', '误击', 'QWERTY', 'Dvorak', 'AZERTY', '文本转换'],
+    tagsEn: ['keyboard layout', 'mistype', 'QWERTY', 'Dvorak', 'AZERTY', 'text converter'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'jdpps',
+    doc: {
+      zh: {
+        whatIsIt:
+          '用于还原选错键盘布局时输入的文本，以物理键位为中介，在 QWERTY、Dvorak 和 AZERTY 之间进行双向字符转换。',
+        coreFeatures: [
+          '三种布局任意方向互转',
+          '支持大小写、数字行和常见标点',
+          '未知字符原样保留并汇总位置',
+          '一键互换实际布局与目标布局',
+        ],
+        howToUse: [
+          '选择当前系统实际使用的键盘布局',
+          '选择你原本以为正在使用的布局',
+          '粘贴误击文本并查看还原结果与警告',
+        ],
+        useCases: [
+          '在 Dvorak 或 AZERTY 布局下误按 QWERTY 输入后还原文本',
+          '检查多键盘布局环境中的字符对应关系',
+          '转换包含数字和常见符号的短文本',
+        ],
+        privacyNote: '文本仅在浏览器本地转换，不会上传或存储。',
+        faqs: [
+          {
+            question: '为什么有些字符保持不变？',
+            answer:
+              '空格、换行以及当前映射范围之外的字符会原样保留，并在警告表中列出位置，避免对修饰键组合做不可靠猜测。',
+          },
+          {
+            question: '支持 QWERTZ 或其他布局吗？',
+            answer: '当前版本覆盖 QWERTY、Dvorak 与 AZERTY，其他布局需要扩展静态物理键位表。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Recover text typed with the wrong keyboard layout by mapping physical keys across QWERTY, Dvorak and AZERTY in either direction.',
+        coreFeatures: [
+          'Any-direction conversion among three layouts',
+          'Uppercase, lowercase, number row and common punctuation',
+          'Unknown characters are preserved with position warnings',
+          'One-click swap of actual and intended layouts',
+        ],
+        howToUse: [
+          'Choose the layout currently active on the system',
+          'Choose the layout you thought you were using',
+          'Paste mistyped text and review the recovered output and warnings',
+        ],
+        useCases: [
+          'Recovering QWERTY typing made while Dvorak or AZERTY is active',
+          'Learning character relationships across keyboard layouts',
+          'Converting short text with numbers and common symbols',
+        ],
+        privacyNote:
+          'Text is converted locally in your browser and is never uploaded or stored.',
+        faqs: [
+          {
+            question: 'Why are some characters unchanged?',
+            answer:
+              'Spaces, line breaks and characters outside the current mapping are preserved and listed with positions to avoid guessing modifier combinations.',
+          },
+          {
+            question: 'Are QWERTZ or other layouts supported?',
+            answer:
+              'This release covers QWERTY, Dvorak and AZERTY; additional layouts require extending the static physical-key tables.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

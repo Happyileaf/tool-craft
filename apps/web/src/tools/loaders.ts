@@ -488,4 +488,6 @@ export const toolLoaders: Record<
   'pwm-timer-calculator': () => import('./pwm-timer-calculator'),
   'one-rep-max-calculator': () => import('./one-rep-max-calculator'),
   'crockford-base32-codec': () => import('./crockford-base32-codec'),
+  'keyboard-layout-mistype-converter': () =>
+    import('./keyboard-layout-mistype-converter'),
 };
