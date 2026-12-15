@@ -417,7 +417,7 @@
 | 2026121508032806 | Dockerfile 生成器（基础镜像 / 多阶段构建 / 指令拼装与最佳实践校验） | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032806.md) |
 | 20261215200148 | 航空起降风分量计算器（侧风 / 顶风 / 顺风分解，跑道方位与风向夹角，E6B 风三角） | Web Tool | Exploration | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200148.md) |
 | 20261215200149 | PWM 脉宽调制参数计算器（频率 / 周期 / 占空比 / 高低电平时间 / 定时器分辨率位数互算） | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200149.md) |
-| 20261215200150 | 力量训练一次最大重量（1RM）估算器（Epley / Brzycki / Lombardi 多公式 + 负荷百分比训练表） | Web Tool | Exploration | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200150.md) |
+| 20261215200150 | 力量训练一次最大重量（1RM）估算器（Epley / Brzycki / Lombardi 多公式 + 负荷百分比训练表） | Web Tool | Exploration | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200150.md) |
 | 20261215200151 | Crockford Base32 通用编解码器（Douglas Crockford 字母表，含 check symbol 与易混字符归一化） | Web Tool | Existing Gap | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200151.md) |
 | 20261215200152 | 键盘布局误击文本转换器（QWERTY ↔ Dvorak / AZERTY 等布局，按物理键位还原“本想输入”的文本） | Web Tool | User Feedback | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200152.md) |
 

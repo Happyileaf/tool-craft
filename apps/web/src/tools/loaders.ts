@@ -486,4 +486,5 @@ export const toolLoaders: Record<
   'aviation-wind-component-calculator': () =>
     import('./aviation-wind-component-calculator'),
   'pwm-timer-calculator': () => import('./pwm-timer-calculator'),
+  'one-rep-max-calculator': () => import('./one-rep-max-calculator'),
 };

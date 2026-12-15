@@ -46462,6 +46462,91 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'one-rep-max-calculator',
+    name: '一次最大重量 1RM 估算器',
+    nameEn: 'One-Rep Max Calculator',
+    description:
+      '使用 Epley、Brzycki、Lombardi 与 Wathan 公式估算 1RM，并生成负荷百分比训练表。',
+    descriptionEn:
+      'Estimate one-rep max with Epley, Brzycki, Lombardi and Wathan formulas and generate percentage-based training tables.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/one-rep-max-calculator',
+    iconName: 'Calculator',
+    tags: ['力量训练', '1RM', 'Epley', 'Brzycki', '训练表', '健身'],
+    tagsEn: ['strength training', '1RM', 'Epley', 'Brzycki', 'training table', 'fitness'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '100 kg × 10 次',
+    doc: {
+      zh: {
+        whatIsIt:
+          '根据已完成的重量和重复次数，使用四种常见公式估算一次最大重量，并以选定 1RM 生成 50%–100% 负荷训练表。',
+        coreFeatures: [
+          'Epley、Brzycki、Lombardi、Wathan 四公式对照',
+          'kg/lb 单位换算',
+          '高次数低可信度提示',
+          '11 档负荷百分比训练表',
+        ],
+        howToUse: [
+          '输入一组已完成的重量和重复次数',
+          '选择重量单位并查看四个公式结果',
+          '参考下方训练表安排训练负荷',
+        ],
+        useCases: [
+          '估算深蹲、卧推、硬拉等动作的 1RM',
+          '将百分比训练计划换算为具体重量',
+          '比较不同 1RM 估算公式的差异',
+        ],
+        privacyNote: '训练重量仅在浏览器本地计算，不收集或上传健康数据。',
+        faqs: [
+          {
+            question: '为什么重复次数超过 12 次会显示警告？',
+            answer: '常见 1RM 公式主要依据低次数数据建立，高次数估算误差通常更大，因此仅降低可信度，不阻止计算。',
+          },
+          {
+            question: '应该采用哪个公式的结果？',
+            answer: '可将多公式均值作为参考；不同公式会因训练动作和个体差异产生偏差，不应替代专业指导。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Estimate one-rep max from a completed weight and rep count using four common formulas and build a 50%–100% load table.',
+        coreFeatures: [
+          'Side-by-side Epley, Brzycki, Lombardi and Wathan estimates',
+          'kg/lb conversion',
+          'Low-confidence warning for high rep counts',
+          'Eleven percentage-based training rows',
+        ],
+        howToUse: [
+          'Enter a completed weight and repetition count',
+          'Choose the weight unit and review all estimates',
+          'Use the training table to plan loads',
+        ],
+        useCases: [
+          'Estimating 1RM for squat, bench press and deadlift',
+          'Converting percentage-based plans into weights',
+          'Comparing common estimation formulas',
+        ],
+        privacyNote:
+          'Training weights are calculated locally in your browser; no health data is collected or uploaded.',
+        faqs: [
+          {
+            question: 'Why warn above 12 repetitions?',
+            answer:
+              'Common 1RM formulas are based mainly on low-rep data, so high-rep estimates are generally less reliable.',
+          },
+          {
+            question: 'Which formula should I use?',
+            answer:
+              'The average is a useful reference, but individual and exercise-specific differences mean it should not replace professional guidance.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
