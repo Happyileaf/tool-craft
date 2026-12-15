@@ -46086,6 +46086,112 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'css-xpath-converter',
+    name: 'CSS 选择器 XPath 双向转换器',
+    nameEn: 'CSS Selector ↔ XPath Converter',
+    description:
+      '在 CSS 选择器与 XPath 表达式之间双向转换，覆盖标签、#id、.class、层级组合器、属性选择器与结构伪类；遇到无法等价表达的语法时明确提示而非猜测，全部本地运算。',
+    descriptionEn:
+      'Convert between CSS selectors and XPath expressions in both directions, covering tags, #id, .class, combinators, attribute selectors and structural pseudo-classes, with explicit unsupported-syntax warnings and fully local processing.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/css-xpath-converter',
+    iconName: 'ArrowLeftRight',
+    tags: ['CSS', 'XPath', '选择器', '爬虫', '测试'],
+    tagsEn: ['CSS', 'XPath', 'Selector', 'Scraping', 'Testing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'CSS 选择器 XPath 双向转换器把可等价映射的 CSS 选择器子集与 XPath 表达式互转，覆盖标签、#id、.class、后代/子代组合器、属性选择器以及 first/last/nth-child 结构伪类；遇到无法保证语义等价的写法时显式给出不支持原因，绝不猜测产出错误结果。',
+        coreFeatures: [
+          'CSS 选择器转 XPath：// 与 / 层级、@id、class contains 谓词、属性条件、position() 结构谓词',
+          'XPath 回转 CSS：支持以 // 开头的相对路径与等价子集的反向映射',
+          '属性选择器覆盖存在判断、等值、包含、前缀与后缀（XPath 1.0 用 substring 实现后缀）',
+          '不支持语法显式拦截：非结构伪类、伪元素、兄弟组合器、XPath 轴与 text() 等',
+          '纯浏览器本地字符串处理，不连接服务器，不依赖任何第三方解析库',
+        ],
+        howToUse: [
+          '在顶部选择转换方向：CSS 选择器 → XPath 或 XPath → CSS 选择器',
+          '在左侧输入框粘贴表达式，结果区随输入实时更新',
+          '可点击示例按钮快速填充常见写法，对照学习两种语法的对应关系',
+          '转换失败时按提示移除或改写不支持的语法（如 :hover、::before、~ 组合器）',
+          '成功后点击复制按钮获取结果，用于爬虫、自动化测试或文档编写',
+        ],
+        useCases: [
+          '网页爬虫与自动化测试中在 CSS 定位与 XPath 定位之间切换',
+          '学习和对照 CSS 选择器与 XPath 的语义映射关系',
+          '排查定位表达式时验证两种写法是否等价',
+          '为只接受其中一种语法的工具或平台改写定位表达式',
+        ],
+        privacyNote:
+          '所有表达式仅在浏览器本地做词法分析与字符串拼装，不会上传或记录任何选择器内容。',
+        faqs: [
+          {
+            question: '为什么有些写法不能转换？',
+            answer:
+              '工具只处理在两种语法间语义严格等价的子集。:hover 等依赖交互状态的伪类、::before 等伪元素、~ 与 + 兄弟组合器以及 XPath 轴等无法用另一种语法无损表达，因此显式拦截，避免给出看似有效实则错误的结果。',
+          },
+          {
+            question: 'class 选择器为什么转成 contains 而不是 @class=？',
+            answer:
+              'class 属性可包含多个以空格分隔的类名，直接等值匹配会漏掉多类名元素。工具使用 contains(concat(\' \',normalize-space(@class),\' \'),\' x \') 形式，确保只匹配独立类名 token。',
+          },
+          {
+            question: '支持 XPath 1.0 还是 2.0？',
+            answer:
+              '输出兼容 XPath 1.0，因此后缀匹配 [a$=v] 用 substring 与 string-length 组合实现 ends-with 语义，可在浏览器 document.evaluate 等 1.0 环境直接运行。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The CSS Selector ↔ XPath Converter translates between a semantically equivalent subset of CSS selectors and XPath expressions, covering tags, #id, .class, descendant/child combinators, attribute selectors and first/last/nth-child structural pseudo-classes. Syntax that cannot be mapped losslessly is rejected with an explicit reason instead of a guessed result.',
+        coreFeatures: [
+          'CSS to XPath: // and / hierarchy, @id, class contains predicates, attribute conditions and position() structural predicates',
+          'XPath back to CSS: relative paths starting with // within the equivalent subset',
+          'Attribute selectors for existence, equality, contains, prefix and suffix (suffix via substring in XPath 1.0)',
+          'Explicit rejection of non-structural pseudo-classes, pseudo-elements, sibling combinators, XPath axes and text()',
+          'Pure in-browser string processing with no server connection or third-party parser dependency',
+        ],
+        howToUse: [
+          'Pick the direction at the top: CSS selector to XPath or XPath to CSS selector',
+          'Paste an expression in the left editor; the result area updates live as you type',
+          'Use the sample buttons to fill common patterns and compare the two syntaxes',
+          'On failure, follow the message to remove or rewrite unsupported syntax such as :hover, ::before or the tilde combinator',
+          'Copy the successful result for scraping, automated testing or documentation',
+        ],
+        useCases: [
+          'Switching between CSS and XPath locators in web scraping and test automation',
+          'Learning the semantic mapping between CSS selectors and XPath',
+          'Verifying whether two locator expressions are equivalent while debugging',
+          'Rewriting locators for tools or platforms that accept only one syntax',
+        ],
+        privacyNote:
+          'All expressions are tokenized and assembled locally in your browser; selector contents are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'Why are some constructs not convertible?',
+            answer:
+              'The tool only handles a strictly equivalent subset. Interaction-state pseudo-classes like :hover, pseudo-elements like ::before, sibling combinators (~ and +) and XPath axes have no lossless counterpart, so they are rejected explicitly rather than producing a plausible but wrong result.',
+          },
+          {
+            question: 'Why does a class selector become contains instead of @class=?',
+            answer:
+              'The class attribute may hold multiple space-separated tokens, so exact equality would miss elements with multiple classes. The contains(concat(\' \',normalize-space(@class),\' \'),\' x \') form matches only standalone class tokens.',
+          },
+          {
+            question: 'Is the output XPath 1.0 or 2.0?',
+            answer:
+              'Output is XPath 1.0 compatible, so suffix matching [a$=v] is expressed with substring and string-length instead of ends-with, running directly in 1.0 environments such as browser document.evaluate.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

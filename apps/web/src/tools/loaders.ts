@@ -481,4 +481,5 @@ export const toolLoaders: Record<
   'crontab-generator': () => import('./crontab-generator'),
   'redis-uri-codec': () => import('./redis-uri-codec'),
   'htaccess-generator': () => import('./htaccess-generator'),
+  'css-xpath-converter': () => import('./css-xpath-converter'),
 };
