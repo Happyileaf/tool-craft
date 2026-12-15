@@ -45770,6 +45770,534 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'crontab-generator',
+    name: 'crontab 文件生成器',
+    nameEn: 'Crontab File Generator',
+    description:
+      '以可视化表单逐行构建标准 5 段计划任务、@reboot 等特殊语法与环境变量，实时产出可直接安装的 crontab 文件，支持字段校验与现有 crontab 反向解析，全部本地运算。',
+    descriptionEn:
+      'Build standard 5-field cron jobs, @reboot-style special schedules and environment variables through a visual form, render an install-ready crontab file in real time, with field validation and reverse parsing, fully in your browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/crontab-generator',
+    iconName: 'ClockCircle',
+    tags: ['crontab', '定时任务', 'cron', 'Linux', '运维'],
+    tagsEn: ['crontab', 'Cron', 'Scheduled Task', 'Linux', 'DevOps'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'crontab 文件生成器把计划任务的时间字段、命令、注释与环境变量拆成可视化表单，实时拼装为符合 crontab(5) 规范、可直接写入 crontab -e 的纯文本文件，也能把已有 crontab 文本解析回结构化任务。',
+        coreFeatures: [
+          '可视化表单管理分/时/日/月/周五字段，支持列表、范围、步长与 MON-SUN/JAN-DEC 别名',
+          '支持 @reboot、@daily 等特殊时间语法，与标准 5 段任务混排',
+          '维护 SHELL、PATH 等环境变量段与任务注释，汇总为完整 crontab 文件',
+          '逐字段范围与语法实时校验，错误定位到具体任务和字段',
+          '粘贴现有 crontab 可反向解析回环境变量与任务列表，再生成语义等价',
+        ],
+        howToUse: [
+          '在「环境变量」区维护 SHELL、PATH 等 NAME=value 键值对，输出时会置于任务段之前',
+          '点击「新增任务」，用快捷粒度按钮或直接填写分/时/日/月/周五个字段，再输入命令与可选注释',
+          '需要开机执行等场景时把任务切换为 @reboot、@daily 等特殊语法',
+          '右侧实时预览完整 crontab，字段越界或命令为空会在对应任务标红并提示',
+          '切换到「解析现有 crontab」页签粘贴文本，可反向载入构建器继续编辑',
+        ],
+        useCases: [
+          '为备份、清理、监控脚本快速生成可靠的定时计划',
+          '统一管理多条 cron 任务与运行环境变量',
+          '把线上现有的 crontab 文件解析后核对、修改并重新导出',
+          '学习标准 5 段字段、范围、步长与特殊时间语法',
+        ],
+        privacyNote:
+          '所有任务与命令仅在浏览器本地拼装和校验，不会上传或发送到任何服务器。',
+        faqs: [
+          {
+            question: '它和已有的 cron 表达式解析器有什么区别？',
+            answer:
+              'cron-parser 是把单条表达式解析成未来执行时间（表达式 → 时间预览），本工具方向相反，是用表单构建并汇总整份 crontab 文件（含环境变量、注释、特殊语法与多行任务），还支持把现成文件反向解析回表单。',
+          },
+          {
+            question: '字段里可以写范围、列表和步长吗？',
+            answer:
+              '可以。支持逗号列表（0,15,30,45）、连字符范围（9-17）、斜杠步长（*/15、10-20/2）以及月份 JAN-DEC、星期 MON-SUN 别名，非法范围、越界值和零步长会被实时拦截。',
+          },
+          {
+            question: '生成的文件如何生效？',
+            answer:
+              '复制预览文本后执行 crontab -e 粘贴保存，或写入 /etc/cron.d 下的文件；环境变量段会作用于后续任务，注释仅用于说明不参与执行。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Crontab File Generator turns schedule fields, commands, comments and environment variables into a visual form and assembles a crontab(5)-compliant plain-text file ready for crontab -e, and can also parse an existing crontab back into structured jobs.',
+        coreFeatures: [
+          'Visual form for the five time fields with lists, ranges, steps and MON-SUN / JAN-DEC aliases',
+          'Special schedules such as @reboot and @daily mixed with standard five-field jobs',
+          'Environment variable section (SHELL, PATH) and comments assembled into one complete crontab file',
+          'Real-time per-field range and syntax validation with errors pinpointed to the exact job and field',
+          'Reverse parsing of an existing crontab into variables and jobs, then regenerating an equivalent file',
+        ],
+        howToUse: [
+          'Maintain NAME=value pairs such as SHELL and PATH in the environment variables area; they are emitted before the job section',
+          'Click Add Job, use the quick schedule buttons or fill the minute/hour/day/month/weekday fields, then enter the command and an optional comment',
+          'Switch a job to @reboot, @daily and similar special schedules for boot-time or shorthand timing',
+          'The right pane previews the full crontab live; out-of-range fields or empty commands are highlighted with a message',
+          'Open the parser tab and paste an existing crontab to load it back into the builder',
+        ],
+        useCases: [
+          'Generating reliable schedules for backup, cleanup and monitoring scripts',
+          'Managing multiple cron jobs and their runtime environment variables in one place',
+          'Parsing an online crontab, reviewing or editing it, and exporting again',
+          'Learning the standard five fields, ranges, steps and special schedule syntax',
+        ],
+        privacyNote:
+          'All jobs and commands are assembled and validated locally in your browser and are never uploaded or transmitted.',
+        faqs: [
+          {
+            question: 'How is this different from the existing cron expression parser?',
+            answer:
+              'The parser turns a single expression into future run times (expression to schedule preview). This tool works in the opposite direction, building and assembling an entire crontab file with environment variables, comments, special schedules and multiple jobs, and can parse an existing file back into the form.',
+          },
+          {
+            question: 'Can fields contain ranges, lists and steps?',
+            answer:
+              'Yes. Comma lists (0,15,30,45), hyphen ranges (9-17), slash steps (*/15, 10-20/2) and JAN-DEC / MON-SUN aliases are supported; invalid ranges, out-of-range values and zero steps are caught in real time.',
+          },
+          {
+            question: 'How do I activate the generated file?',
+            answer:
+              'Copy the preview and paste it into crontab -e, or save it under /etc/cron.d. Environment variables apply to the following jobs, while comments are descriptive only.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'redis-uri-codec',
+    name: 'Redis 连接 URI 构建与解析器',
+    nameEn: 'Redis Connection URI Builder & Parser',
+    description:
+      '在连接表单与 redis://、rediss:// 连接串之间双向转换，自动处理 userinfo 百分号编码、多主机节点、db 与 query 参数，并对端口、db、保留字符做合法性校验，全部本地运算。',
+    descriptionEn:
+      'Convert between a connection form and redis:// / rediss:// URIs, handling userinfo percent-encoding, multiple hosts, db and query parameters, with validation for ports, db and reserved characters, fully in your browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/redis-uri-codec',
+    iconName: 'Database',
+    tags: ['Redis', '连接串', 'URI', '百分号编码', '数据库'],
+    tagsEn: ['Redis', 'Connection String', 'URI', 'Percent-Encoding', 'Database'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Redis 连接 URI 构建与解析器在结构化连接参数（协议、主机、用户名密码、db、query）与 redis:// / rediss:// 连接串之间双向转换，自动对账号密码中的保留字符做 RFC 3986 百分号编码，并即时校验端口、db 序号与格式。',
+        coreFeatures: [
+          '表单到连接串：多主机节点、ACL 用户名密码、db 与任意 query 参数一键生成规范 URI',
+          '连接串到表单：粘贴 URI 拆解为逐字段结构，自动百分号解码',
+          '对 @ : / ? # 等保留字符自动编码，构建-解析往返保持原始密码不变',
+          '端口 0-65535、db 非负整数、协议与空主机等边界实时校验并定位',
+          '支持 redis 明文与 rediss TLS，以及哨兵/集群逗号分隔多节点',
+        ],
+        howToUse: [
+          '在「构建 URI」页签选择协议，填写用户名、密码、主机端口、db 与 query 参数',
+          '密码中的特殊字符无需手动转义，右侧实时展示编码后的规范连接串并可复制',
+          '需要多节点时点击「新增主机」，生成逗号分隔的 host:port 列表',
+          '切到「解析 URI」页签粘贴连接串，查看拆解结果与校验提示，可一键载入构建页签',
+        ],
+        useCases: [
+          '为应用配置、docker-compose 或云数据库生成正确的 Redis 连接串',
+          '排查含特殊字符密码导致的连接失败',
+          '解读哨兵/集群的多主机 URI 与 query 参数',
+          '校验拿到的连接串是否合法、字段是否完整',
+        ],
+        privacyNote:
+          '所有主机、凭据与连接串仅在浏览器本地参与编码、解码与校验，不会发起任何网络连接或上传。',
+        faqs: [
+          {
+            question: '密码里有 @、:、/ 等符号怎么办？',
+            answer:
+              '直接在密码框输入原文即可，工具会按 RFC 3986 自动百分号编码（如 @ 变为 %40），解析时再还原，保证往返一致，避免裸保留字符破坏 URI 结构。',
+          },
+          {
+            question: 'rediss 和 redis 有什么区别？',
+            answer:
+              'redis:// 是明文连接，rediss:// 表示基于 TLS 的加密连接；其余字段规则一致，按服务端是否启用 TLS 选择。',
+          },
+          {
+            question: '为什么要支持多个主机？',
+            answer:
+              'Redis 哨兵或集群部署的连接串会用逗号分隔多个 host:port（如 h1:6380,h2:6381），工具支持逐行维护这些节点并正确拼接。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Redis Connection URI Builder & Parser converts between structured connection parameters (scheme, hosts, credentials, db, query) and redis:// / rediss:// URIs, automatically applying RFC 3986 percent-encoding to userinfo and validating ports, db and format in real time.',
+        coreFeatures: [
+          'Form to URI: generate a canonical URI from multiple hosts, ACL credentials, db and arbitrary query parameters',
+          'URI to form: paste a URI to break it into fields with automatic percent-decoding',
+          'Reserved characters such as @ : / ? # are encoded automatically, preserving the original password across a build-parse round trip',
+          'Real-time validation for port 0-65535, non-negative db, scheme and empty hosts with precise messages',
+          'Supports plain redis and TLS rediss, plus comma-separated multi-host sentinel/cluster nodes',
+        ],
+        howToUse: [
+          'On the Build tab pick a scheme and fill in username, password, host/port, db and query parameters',
+          'Special characters in the password are escaped automatically; the canonical URI appears live on the right and can be copied',
+          'Click Add Host for multiple nodes to produce a comma-separated host:port list',
+          'Switch to the Parse tab, paste a URI, inspect the decoded fields and validation, then optionally load it back into the builder',
+        ],
+        useCases: [
+          'Generating correct Redis URIs for app config, docker-compose or managed databases',
+          'Debugging connection failures caused by special-character passwords',
+          'Reading multi-host sentinel/cluster URIs and their query parameters',
+          'Validating whether a received connection string is well-formed and complete',
+        ],
+        privacyNote:
+          'All hosts, credentials and URIs are encoded, decoded and validated locally in your browser; no network connection is made and nothing is uploaded.',
+        faqs: [
+          {
+            question: 'What if my password contains @, : or / ?',
+            answer:
+              'Just type the raw password in the field. The tool applies RFC 3986 percent-encoding (e.g. @ becomes %40) and decodes it on parsing, so a round trip keeps the original password intact without breaking URI structure.',
+          },
+          {
+            question: 'What is the difference between rediss and redis?',
+            answer:
+              'redis:// is a plaintext connection while rediss:// uses TLS encryption. Field rules are otherwise identical; choose based on whether the server enforces TLS.',
+          },
+          {
+            question: 'Why support multiple hosts?',
+            answer:
+              'Sentinel or cluster deployments list several host:port pairs separated by commas (e.g. h1:6380,h2:6381); the tool lets you maintain these nodes row by row and joins them correctly.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'htaccess-generator',
+    name: 'Apache .htaccess 配置片段生成器',
+    nameEn: 'Apache .htaccess Snippet Generator',
+    description:
+      '按场景勾选强制 HTTPS、www 规范化、301/302 跳转、静态资源缓存、安全响应头、目录选项与错误页，实时生成带分区注释与 IfModule 守卫的完整 .htaccess 文本，全部本地运算。',
+    descriptionEn:
+      'Pick scenarios such as HTTPS enforcement, www normalization, 301/302 redirects, static caching, security headers, directory options and error pages, and generate a complete annotated .htaccess file with IfModule guards in real time, fully in your browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/htaccess-generator',
+    iconName: 'FileProtect',
+    tags: ['.htaccess', 'Apache', '重写规则', '301 重定向', '运维'],
+    tagsEn: ['.htaccess', 'Apache', 'Rewrite', '301 Redirect', 'DevOps'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Apache .htaccess 配置片段生成器把高频服务器配置场景拆成可视化开关与表单，实时拼装为可直接放入文档根目录的 .htaccess 纯文本，自动添加分区注释、IfModule 兼容性守卫，并保证重写类规则只声明一次 RewriteEngine On。',
+        coreFeatures: [
+          '强制 HTTPS、www 加/去规范化与自定义 301/302 跳转的 mod_rewrite 规则',
+          '基于 mod_expires 的静态资源缓存，按 MIME 类型配置时长',
+          '基于 mod_headers 的安全响应头（nosniff、X-Frame-Options、Referrer-Policy）',
+          '目录浏览开关与 ErrorDocument 自定义错误页',
+          '域名、路径、状态码实时校验，重写引擎全文件只输出一次',
+        ],
+        howToUse: [
+          '在左侧按需要打开场景开关，www 规范化需填写不带协议和路径的裸域名',
+          '在跳转区逐条维护旧路径（须以 / 开头）、目标与 301/302 状态码',
+          '在缓存区选择 MIME 类型与 mod_expires 时长，在安全头区勾选响应头',
+          '右侧实时预览完整 .htaccess，存在非法输入时会暂停生成并列出错误',
+          '确认无误后复制文本，保存为站点根目录下的 .htaccess',
+        ],
+        useCases: [
+          '为 Apache 站点快速配置 HTTPS 强制跳转与域名规范化',
+          '页面迁移或改版时批量维护 301/302 重定向',
+          '为静态资源设置浏览器缓存、为站点补充基础安全响应头',
+          '关闭目录列举并配置友好的自定义错误页',
+        ],
+        privacyNote:
+          '所有域名、路径与规则仅在浏览器本地拼装为文本，不会连接服务器或上传任何配置。',
+        faqs: [
+          {
+            question: '生成的内容和安全头生成器有什么区别？',
+            answer:
+              '安全头生成器输出的是与服务器无关的 HTTP 响应头，本工具产出的是 Apache .htaccess 配置文件，把重写、缓存、目录选项和 mod_headers 头指令整合在同一文件并加好 IfModule 守卫。',
+          },
+          {
+            question: '为什么 RewriteEngine On 只出现一次？',
+            answer:
+              '多个重写片段共享同一个重写引擎，重复声明没有意义且容易混淆。工具把所有 mod_rewrite 规则合并到一个区块，统一在顶部声明一次 RewriteEngine On。',
+          },
+          {
+            question: 'Nginx 能用这个配置吗？',
+            answer:
+              '不能。.htaccess 是 Apache 的分布式配置文件，Nginx 使用 server/location 块且不支持 .htaccess；本工具仅面向 Apache 2.4。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Apache .htaccess Snippet Generator turns common server configuration scenarios into visual toggles and forms, assembling a ready-to-use .htaccess plain-text file with section comments and IfModule compatibility guards, while emitting RewriteEngine On exactly once.',
+        coreFeatures: [
+          'mod_rewrite rules for HTTPS enforcement, www add/remove normalization and custom 301/302 redirects',
+          'mod_expires static asset caching configured by MIME type',
+          'mod_headers security response headers (nosniff, X-Frame-Options, Referrer-Policy)',
+          'Directory listing toggle and ErrorDocument custom error pages',
+          'Real-time validation of domains, paths and status codes, with a single rewrite engine declaration',
+        ],
+        howToUse: [
+          'Enable the scenarios you need on the left; www normalization requires a bare domain without scheme or path',
+          'Maintain redirect rows with an old path (must start with /), target and 301/302 status',
+          'Choose MIME types and mod_expires durations for caching, and toggle security headers',
+          'The right pane previews the full .htaccess live and pauses generation with an error list on invalid input',
+          'Copy the result and save it as .htaccess in your site document root',
+        ],
+        useCases: [
+          'Quickly configuring HTTPS enforcement and domain normalization for Apache sites',
+          'Maintaining 301/302 redirects during page migrations or redesigns',
+          'Setting browser caching for static assets and adding baseline security headers',
+          'Disabling directory listing and configuring friendly custom error pages',
+        ],
+        privacyNote:
+          'All domains, paths and rules are assembled into text locally in your browser without connecting to a server or uploading configuration.',
+        faqs: [
+          {
+            question: 'How does this differ from the security headers generator?',
+            answer:
+              'The headers generator emits server-agnostic HTTP response headers, while this tool produces an Apache .htaccess file that combines rewrites, caching, directory options and mod_headers directives in one guarded file.',
+          },
+          {
+            question: 'Why does RewriteEngine On appear only once?',
+            answer:
+              'Multiple rewrite snippets share one rewrite engine, so repeating the declaration is redundant. The tool merges all mod_rewrite rules into a single block and declares RewriteEngine On once at the top.',
+          },
+          {
+            question: 'Does this work with Nginx?',
+            answer:
+              'No. .htaccess is an Apache distributed configuration file; Nginx uses server/location blocks and does not support .htaccess. This tool targets Apache 2.4 only.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'css-xpath-converter',
+    name: 'CSS 选择器 XPath 双向转换器',
+    nameEn: 'CSS Selector ↔ XPath Converter',
+    description:
+      '在 CSS 选择器与 XPath 表达式之间双向转换，覆盖标签、#id、.class、层级组合器、属性选择器与结构伪类；遇到无法等价表达的语法时明确提示而非猜测，全部本地运算。',
+    descriptionEn:
+      'Convert between CSS selectors and XPath expressions in both directions, covering tags, #id, .class, combinators, attribute selectors and structural pseudo-classes, with explicit unsupported-syntax warnings and fully local processing.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/css-xpath-converter',
+    iconName: 'ArrowLeftRight',
+    tags: ['CSS', 'XPath', '选择器', '爬虫', '测试'],
+    tagsEn: ['CSS', 'XPath', 'Selector', 'Scraping', 'Testing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'CSS 选择器 XPath 双向转换器把可等价映射的 CSS 选择器子集与 XPath 表达式互转，覆盖标签、#id、.class、后代/子代组合器、属性选择器以及 first/last/nth-child 结构伪类；遇到无法保证语义等价的写法时显式给出不支持原因，绝不猜测产出错误结果。',
+        coreFeatures: [
+          'CSS 选择器转 XPath：// 与 / 层级、@id、class contains 谓词、属性条件、position() 结构谓词',
+          'XPath 回转 CSS：支持以 // 开头的相对路径与等价子集的反向映射',
+          '属性选择器覆盖存在判断、等值、包含、前缀与后缀（XPath 1.0 用 substring 实现后缀）',
+          '不支持语法显式拦截：非结构伪类、伪元素、兄弟组合器、XPath 轴与 text() 等',
+          '纯浏览器本地字符串处理，不连接服务器，不依赖任何第三方解析库',
+        ],
+        howToUse: [
+          '在顶部选择转换方向：CSS 选择器 → XPath 或 XPath → CSS 选择器',
+          '在左侧输入框粘贴表达式，结果区随输入实时更新',
+          '可点击示例按钮快速填充常见写法，对照学习两种语法的对应关系',
+          '转换失败时按提示移除或改写不支持的语法（如 :hover、::before、~ 组合器）',
+          '成功后点击复制按钮获取结果，用于爬虫、自动化测试或文档编写',
+        ],
+        useCases: [
+          '网页爬虫与自动化测试中在 CSS 定位与 XPath 定位之间切换',
+          '学习和对照 CSS 选择器与 XPath 的语义映射关系',
+          '排查定位表达式时验证两种写法是否等价',
+          '为只接受其中一种语法的工具或平台改写定位表达式',
+        ],
+        privacyNote:
+          '所有表达式仅在浏览器本地做词法分析与字符串拼装，不会上传或记录任何选择器内容。',
+        faqs: [
+          {
+            question: '为什么有些写法不能转换？',
+            answer:
+              '工具只处理在两种语法间语义严格等价的子集。:hover 等依赖交互状态的伪类、::before 等伪元素、~ 与 + 兄弟组合器以及 XPath 轴等无法用另一种语法无损表达，因此显式拦截，避免给出看似有效实则错误的结果。',
+          },
+          {
+            question: 'class 选择器为什么转成 contains 而不是 @class=？',
+            answer:
+              'class 属性可包含多个以空格分隔的类名，直接等值匹配会漏掉多类名元素。工具使用 contains(concat(\' \',normalize-space(@class),\' \'),\' x \') 形式，确保只匹配独立类名 token。',
+          },
+          {
+            question: '支持 XPath 1.0 还是 2.0？',
+            answer:
+              '输出兼容 XPath 1.0，因此后缀匹配 [a$=v] 用 substring 与 string-length 组合实现 ends-with 语义，可在浏览器 document.evaluate 等 1.0 环境直接运行。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The CSS Selector ↔ XPath Converter translates between a semantically equivalent subset of CSS selectors and XPath expressions, covering tags, #id, .class, descendant/child combinators, attribute selectors and first/last/nth-child structural pseudo-classes. Syntax that cannot be mapped losslessly is rejected with an explicit reason instead of a guessed result.',
+        coreFeatures: [
+          'CSS to XPath: // and / hierarchy, @id, class contains predicates, attribute conditions and position() structural predicates',
+          'XPath back to CSS: relative paths starting with // within the equivalent subset',
+          'Attribute selectors for existence, equality, contains, prefix and suffix (suffix via substring in XPath 1.0)',
+          'Explicit rejection of non-structural pseudo-classes, pseudo-elements, sibling combinators, XPath axes and text()',
+          'Pure in-browser string processing with no server connection or third-party parser dependency',
+        ],
+        howToUse: [
+          'Pick the direction at the top: CSS selector to XPath or XPath to CSS selector',
+          'Paste an expression in the left editor; the result area updates live as you type',
+          'Use the sample buttons to fill common patterns and compare the two syntaxes',
+          'On failure, follow the message to remove or rewrite unsupported syntax such as :hover, ::before or the tilde combinator',
+          'Copy the successful result for scraping, automated testing or documentation',
+        ],
+        useCases: [
+          'Switching between CSS and XPath locators in web scraping and test automation',
+          'Learning the semantic mapping between CSS selectors and XPath',
+          'Verifying whether two locator expressions are equivalent while debugging',
+          'Rewriting locators for tools or platforms that accept only one syntax',
+        ],
+        privacyNote:
+          'All expressions are tokenized and assembled locally in your browser; selector contents are never uploaded or logged.',
+        faqs: [
+          {
+            question: 'Why are some constructs not convertible?',
+            answer:
+              'The tool only handles a strictly equivalent subset. Interaction-state pseudo-classes like :hover, pseudo-elements like ::before, sibling combinators (~ and +) and XPath axes have no lossless counterpart, so they are rejected explicitly rather than producing a plausible but wrong result.',
+          },
+          {
+            question: 'Why does a class selector become contains instead of @class=?',
+            answer:
+              'The class attribute may hold multiple space-separated tokens, so exact equality would miss elements with multiple classes. The contains(concat(\' \',normalize-space(@class),\' \'),\' x \') form matches only standalone class tokens.',
+          },
+          {
+            question: 'Is the output XPath 1.0 or 2.0?',
+            answer:
+              'Output is XPath 1.0 compatible, so suffix matching [a$=v] is expressed with substring and string-length instead of ends-with, running directly in 1.0 environments such as browser document.evaluate.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'http-etag-tool',
+    name: 'HTTP ETag 生成与条件请求判定器',
+    nameEn: 'HTTP ETag Generator & Conditional Request Checker',
+    description:
+      '本地生成强/弱 ETag（MD5、SHA-1、SHA-256），按 RFC 9110 判定 If-Match / If-None-Match（含通配符、多值、强弱比较），并计算 AWS S3 分段上传 ETag，全部纯浏览器运算。',
+    descriptionEn:
+      'Generate strong or weak ETags (MD5, SHA-1, SHA-256) locally, evaluate If-Match / If-None-Match per RFC 9110 including wildcard, multi-value and strong/weak comparison, and compute AWS S3 multipart upload ETags, all entirely in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/http-etag-tool',
+    iconName: 'Tag',
+    tags: ['HTTP', 'ETag', '缓存', '条件请求', 'S3'],
+    tagsEn: ['HTTP', 'ETag', 'Cache', 'Conditional Request', 'S3'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'HTTP ETag 生成与条件请求判定器把 ETag 验证器生成、条件请求头判定与 S3 分段 ETag 计算整合在一个本地工作台中：支持 MD5（内置纯函数实现）、SHA-1、SHA-256 三种摘要与强 / 弱两种验证器强度；按 RFC 9110 规则评估 If-Match 与 If-None-Match，覆盖通配符星号、逗号分隔多值以及强弱比较差异；并按 AWS S3 规则计算分段上传 ETag（MD5(各段 MD5 的二进制拼接) 后追加 -段数）。',
+        coreFeatures: [
+          'ETag 生成：MD5 / SHA-1 / SHA-256 摘要与强 "hex"、弱 W/"hex" 验证器，随输入实时更新',
+          '条件请求判定：If-Match 走强比较，If-None-Match 走弱比较，明确提示 304 / 412 语义',
+          '完整支持通配符 *（结合资源是否存在）与逗号分隔的多 ETag 列表，任一命中即匹配',
+          'S3 分段 ETag：多行分段或按固定字节切分，输出 hex-段数，单段退化为普通 MD5',
+          '内置零依赖 MD5 纯实现，所有摘要与判定均在浏览器本地完成，正文不出设备',
+        ],
+        howToUse: [
+          '在「ETag 生成」页粘贴响应正文，选择摘要算法与强 / 弱强度，复制完整 ETag 或裸摘要',
+          '在「条件请求判定」页填写资源当前 ETag 与请求头取值，切换 If-Match / If-None-Match 查看结论',
+          '可使用通配符 * 或多值列表示例，并按实际情况切换资源是否存在',
+          '在「S3 分段 ETag」页按每行一个分段输入，或给出完整正文与每段字节数自动切分',
+          '根据结果中的 HTTP 语义提示决定返回 200、304 Not Modified 或 412 Precondition Failed',
+        ],
+        useCases: [
+          '后端或网关开发时为静态资源、API 响应设计缓存与协商缓存策略',
+          '调试 304 Not Modified 与 412 Precondition Failed 的判定逻辑',
+          '核对 AWS S3 分段上传完成后返回的 ETag 是否符合本地预期',
+          '学习强验证器与弱验证器、强比较与弱比较的区别',
+        ],
+        privacyNote:
+          '所有正文仅在浏览器本地参与摘要计算，MD5 为内置纯函数实现，SHA 系列走浏览器 Web Crypto，工具不发起任何网络请求，也不记录输入内容。',
+        faqs: [
+          {
+            question: '强 ETag 和弱 ETag 有什么区别？',
+            answer:
+              '强 ETag（"hex"）要求资源字节级完全一致才能匹配，可用于 If-Match 与字节范围请求；弱 ETag（W/"hex"）只保证语义等价，允许空格、分块方式等字节差异，只能用于 If-None-Match 等弱比较场景。',
+          },
+          {
+            question: '为什么 If-Match 用强比较而 If-None-Match 用弱比较？',
+            answer:
+              'If-Match 常用于防止并发覆盖（如 PUT 乐观锁），必须确认字节级同一版本，因此 RFC 9110 规定采用强比较；If-None-Match 主要用于缓存再验证，只需判断语义是否变化，采用弱比较，弱验证器也能命中。',
+          },
+          {
+            question: 'S3 分段 ETag 为什么带 -段数 后缀？',
+            answer:
+              'S3 分段上传不直接对整个对象取 MD5，而是对每个分段单独 MD5，把这些 16 字节摘要二进制拼接后再取一次 MD5，并以 -分段数 结尾，因此无法用普通整文件 MD5 反推，分段大小或数量变化都会改变结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The HTTP ETag Generator & Conditional Request Checker combines validator generation, conditional header evaluation and S3 multipart ETag computation in one local workbench. It supports MD5 (a built-in pure implementation), SHA-1 and SHA-256 digests with strong or weak validators, evaluates If-Match and If-None-Match per RFC 9110 including the wildcard, comma-separated lists and strong versus weak comparison, and computes AWS S3 multipart ETags as MD5 of the binary concatenation of per-part MD5s plus a -part-count suffix.',
+        coreFeatures: [
+          'ETag generation: MD5 / SHA-1 / SHA-256 digests with strong "hex" or weak W/"hex" validators, updated live',
+          'Conditional evaluation: If-Match uses strong comparison, If-None-Match uses weak comparison, with explicit 304 / 412 guidance',
+          'Full support for the wildcard * (combined with resource existence) and multi-ETag lists where any match counts',
+          'S3 multipart ETag: one part per line or fixed byte-size splitting, output as hex-count; a single part degrades to plain MD5',
+          'Zero-dependency built-in MD5 with all hashing and evaluation performed locally in the browser',
+        ],
+        howToUse: [
+          'On the ETag Generation tab, paste the response body, pick the digest algorithm and strength, then copy the full ETag or raw digest',
+          'On the Conditional Request tab, fill the current resource ETag and header value, switch between If-Match and If-None-Match to see the verdict',
+          'Use the wildcard or multi-value samples and toggle resource existence as appropriate',
+          'On the S3 Multipart ETag tab, enter one part per line or provide the full body with a per-part byte size for automatic splitting',
+          'Follow the HTTP semantics in the result to decide between 200, 304 Not Modified and 412 Precondition Failed',
+        ],
+        useCases: [
+          'Designing cache and revalidation strategies for static assets and API responses in backends or gateways',
+          'Debugging 304 Not Modified and 412 Precondition Failed decision logic',
+          'Verifying the ETag returned after an AWS S3 multipart upload against local expectations',
+          'Learning the difference between strong and weak validators and comparisons',
+        ],
+        privacyNote:
+          'All bodies are hashed locally in the browser: MD5 runs as a built-in pure function while SHA variants use the browser Web Crypto API. The tool makes no network requests and never logs your input.',
+        faqs: [
+          {
+            question: 'What is the difference between a strong and a weak ETag?',
+            answer:
+              'A strong ETag ("hex") matches only when resources are byte-for-byte identical and can be used with If-Match and byte-range requests. A weak ETag (W/"hex") guarantees only semantic equivalence, allowing byte-level differences such as whitespace or chunking, and can only be used in weak-comparison scenarios such as If-None-Match.',
+          },
+          {
+            question: 'Why does If-Match use strong comparison while If-None-Match uses weak?',
+            answer:
+              'If-Match commonly guards against concurrent overwrites (e.g. optimistic-locking PUTs) and must confirm the exact same byte version, so RFC 9110 mandates strong comparison. If-None-Match mainly serves cache revalidation and only needs to know whether semantics changed, so it uses weak comparison and weak validators can match.',
+          },
+          {
+            question: 'Why does the S3 multipart ETag have a -part-count suffix?',
+            answer:
+              'S3 multipart uploads do not MD5 the whole object directly. Each part is hashed separately, the 16-byte digests are concatenated as binary and hashed once more, then suffixed with -part-count. It cannot be derived from a plain whole-file MD5, and changing part size or count changes the result.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

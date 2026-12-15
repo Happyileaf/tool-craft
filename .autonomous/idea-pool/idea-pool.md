@@ -406,13 +406,8 @@
 | 2026121408142402 | MBR / GPT 磁盘分区表结构只读解析器（扇区级字节布局、分区项与校验验证） | Web Tool | Exploration | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142402.md) |
 | 2026121408142403 | SVG 转 React JSX/TSX 组件转换器（属性 camelCase 化、样式与内联事件改写） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142403.md) |
 | 2026121408142404 | BIP-32 扩展公钥/私钥（xpub/xprv）解析与派生校验器（序列化字段拆解与校验和验证） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142404.md) |
-| 2026121420023701 | HTTP ETag 生成与条件请求判定器（强/弱验证器、If-Match/If-None-Match 匹配与 S3 分段 ETag） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121420023701.md) |
 | 2026121500012901 | 线缆电压降（Voltage Drop）计算器（DC / 单相 / 三相，含最小线径与最大敷设长度反算） | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121500012901.md) |
 | 2026121500012902 | 彩票中奖概率与期望收益计算器（可配置组合玩法、各奖级超几何概率与 EV，BigInt 精确计数） | Web Tool | Exploration | Pending | 2026-12-15 | - | [详情](./idea-details/2026121500012902.md) |
-| 2026121508032801 | CSS 选择器 ↔ XPath 表达式双向转换器 | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032801.md) |
-| 2026121508032802 | Apache .htaccess 配置片段生成器（重写规则 / 跳转 / 缓存 / 安全头） | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032802.md) |
-| 2026121508032803 | Redis 连接 URI（redis:// / rediss://）构建与解析器 | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032803.md) |
-| 2026121508032804 | crontab 文件生成器（多行计划任务 + 环境变量 + 标准/特殊时间语法） | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032804.md) |
 | 2026121508032805 | SSH config（~/.ssh/config）Host 片段生成器与解析器 | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032805.md) |
 | 2026121508032806 | Dockerfile 生成器（基础镜像 / 多阶段构建 / 指令拼装与最佳实践校验） | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032806.md) |
 
