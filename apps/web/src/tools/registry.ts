@@ -45980,6 +45980,112 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'htaccess-generator',
+    name: 'Apache .htaccess 配置片段生成器',
+    nameEn: 'Apache .htaccess Snippet Generator',
+    description:
+      '按场景勾选强制 HTTPS、www 规范化、301/302 跳转、静态资源缓存、安全响应头、目录选项与错误页，实时生成带分区注释与 IfModule 守卫的完整 .htaccess 文本，全部本地运算。',
+    descriptionEn:
+      'Pick scenarios such as HTTPS enforcement, www normalization, 301/302 redirects, static caching, security headers, directory options and error pages, and generate a complete annotated .htaccess file with IfModule guards in real time, fully in your browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/htaccess-generator',
+    iconName: 'FileProtect',
+    tags: ['.htaccess', 'Apache', '重写规则', '301 重定向', '运维'],
+    tagsEn: ['.htaccess', 'Apache', 'Rewrite', '301 Redirect', 'DevOps'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Apache .htaccess 配置片段生成器把高频服务器配置场景拆成可视化开关与表单，实时拼装为可直接放入文档根目录的 .htaccess 纯文本，自动添加分区注释、IfModule 兼容性守卫，并保证重写类规则只声明一次 RewriteEngine On。',
+        coreFeatures: [
+          '强制 HTTPS、www 加/去规范化与自定义 301/302 跳转的 mod_rewrite 规则',
+          '基于 mod_expires 的静态资源缓存，按 MIME 类型配置时长',
+          '基于 mod_headers 的安全响应头（nosniff、X-Frame-Options、Referrer-Policy）',
+          '目录浏览开关与 ErrorDocument 自定义错误页',
+          '域名、路径、状态码实时校验，重写引擎全文件只输出一次',
+        ],
+        howToUse: [
+          '在左侧按需要打开场景开关，www 规范化需填写不带协议和路径的裸域名',
+          '在跳转区逐条维护旧路径（须以 / 开头）、目标与 301/302 状态码',
+          '在缓存区选择 MIME 类型与 mod_expires 时长，在安全头区勾选响应头',
+          '右侧实时预览完整 .htaccess，存在非法输入时会暂停生成并列出错误',
+          '确认无误后复制文本，保存为站点根目录下的 .htaccess',
+        ],
+        useCases: [
+          '为 Apache 站点快速配置 HTTPS 强制跳转与域名规范化',
+          '页面迁移或改版时批量维护 301/302 重定向',
+          '为静态资源设置浏览器缓存、为站点补充基础安全响应头',
+          '关闭目录列举并配置友好的自定义错误页',
+        ],
+        privacyNote:
+          '所有域名、路径与规则仅在浏览器本地拼装为文本，不会连接服务器或上传任何配置。',
+        faqs: [
+          {
+            question: '生成的内容和安全头生成器有什么区别？',
+            answer:
+              '安全头生成器输出的是与服务器无关的 HTTP 响应头，本工具产出的是 Apache .htaccess 配置文件，把重写、缓存、目录选项和 mod_headers 头指令整合在同一文件并加好 IfModule 守卫。',
+          },
+          {
+            question: '为什么 RewriteEngine On 只出现一次？',
+            answer:
+              '多个重写片段共享同一个重写引擎，重复声明没有意义且容易混淆。工具把所有 mod_rewrite 规则合并到一个区块，统一在顶部声明一次 RewriteEngine On。',
+          },
+          {
+            question: 'Nginx 能用这个配置吗？',
+            answer:
+              '不能。.htaccess 是 Apache 的分布式配置文件，Nginx 使用 server/location 块且不支持 .htaccess；本工具仅面向 Apache 2.4。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Apache .htaccess Snippet Generator turns common server configuration scenarios into visual toggles and forms, assembling a ready-to-use .htaccess plain-text file with section comments and IfModule compatibility guards, while emitting RewriteEngine On exactly once.',
+        coreFeatures: [
+          'mod_rewrite rules for HTTPS enforcement, www add/remove normalization and custom 301/302 redirects',
+          'mod_expires static asset caching configured by MIME type',
+          'mod_headers security response headers (nosniff, X-Frame-Options, Referrer-Policy)',
+          'Directory listing toggle and ErrorDocument custom error pages',
+          'Real-time validation of domains, paths and status codes, with a single rewrite engine declaration',
+        ],
+        howToUse: [
+          'Enable the scenarios you need on the left; www normalization requires a bare domain without scheme or path',
+          'Maintain redirect rows with an old path (must start with /), target and 301/302 status',
+          'Choose MIME types and mod_expires durations for caching, and toggle security headers',
+          'The right pane previews the full .htaccess live and pauses generation with an error list on invalid input',
+          'Copy the result and save it as .htaccess in your site document root',
+        ],
+        useCases: [
+          'Quickly configuring HTTPS enforcement and domain normalization for Apache sites',
+          'Maintaining 301/302 redirects during page migrations or redesigns',
+          'Setting browser caching for static assets and adding baseline security headers',
+          'Disabling directory listing and configuring friendly custom error pages',
+        ],
+        privacyNote:
+          'All domains, paths and rules are assembled into text locally in your browser without connecting to a server or uploading configuration.',
+        faqs: [
+          {
+            question: 'How does this differ from the security headers generator?',
+            answer:
+              'The headers generator emits server-agnostic HTTP response headers, while this tool produces an Apache .htaccess file that combines rewrites, caching, directory options and mod_headers directives in one guarded file.',
+          },
+          {
+            question: 'Why does RewriteEngine On appear only once?',
+            answer:
+              'Multiple rewrite snippets share one rewrite engine, so repeating the declaration is redundant. The tool merges all mod_rewrite rules into a single block and declares RewriteEngine On once at the top.',
+          },
+          {
+            question: 'Does this work with Nginx?',
+            answer:
+              'No. .htaccess is an Apache distributed configuration file; Nginx uses server/location blocks and does not support .htaccess. This tool targets Apache 2.4 only.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

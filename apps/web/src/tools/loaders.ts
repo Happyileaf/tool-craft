@@ -480,4 +480,5 @@ export const toolLoaders: Record<
   'source-map-viewer': () => import('./source-map-viewer'),
   'crontab-generator': () => import('./crontab-generator'),
   'redis-uri-codec': () => import('./redis-uri-codec'),
+  'htaccess-generator': () => import('./htaccess-generator'),
 };
