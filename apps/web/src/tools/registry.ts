@@ -45876,6 +45876,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'redis-uri-codec',
+    name: 'Redis 连接 URI 构建与解析器',
+    nameEn: 'Redis Connection URI Builder & Parser',
+    description:
+      '在连接表单与 redis://、rediss:// 连接串之间双向转换，自动处理 userinfo 百分号编码、多主机节点、db 与 query 参数，并对端口、db、保留字符做合法性校验，全部本地运算。',
+    descriptionEn:
+      'Convert between a connection form and redis:// / rediss:// URIs, handling userinfo percent-encoding, multiple hosts, db and query parameters, with validation for ports, db and reserved characters, fully in your browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/redis-uri-codec',
+    iconName: 'Database',
+    tags: ['Redis', '连接串', 'URI', '百分号编码', '数据库'],
+    tagsEn: ['Redis', 'Connection String', 'URI', 'Percent-Encoding', 'Database'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Redis 连接 URI 构建与解析器在结构化连接参数（协议、主机、用户名密码、db、query）与 redis:// / rediss:// 连接串之间双向转换，自动对账号密码中的保留字符做 RFC 3986 百分号编码，并即时校验端口、db 序号与格式。',
+        coreFeatures: [
+          '表单到连接串：多主机节点、ACL 用户名密码、db 与任意 query 参数一键生成规范 URI',
+          '连接串到表单：粘贴 URI 拆解为逐字段结构，自动百分号解码',
+          '对 @ : / ? # 等保留字符自动编码，构建-解析往返保持原始密码不变',
+          '端口 0-65535、db 非负整数、协议与空主机等边界实时校验并定位',
+          '支持 redis 明文与 rediss TLS，以及哨兵/集群逗号分隔多节点',
+        ],
+        howToUse: [
+          '在「构建 URI」页签选择协议，填写用户名、密码、主机端口、db 与 query 参数',
+          '密码中的特殊字符无需手动转义，右侧实时展示编码后的规范连接串并可复制',
+          '需要多节点时点击「新增主机」，生成逗号分隔的 host:port 列表',
+          '切到「解析 URI」页签粘贴连接串，查看拆解结果与校验提示，可一键载入构建页签',
+        ],
+        useCases: [
+          '为应用配置、docker-compose 或云数据库生成正确的 Redis 连接串',
+          '排查含特殊字符密码导致的连接失败',
+          '解读哨兵/集群的多主机 URI 与 query 参数',
+          '校验拿到的连接串是否合法、字段是否完整',
+        ],
+        privacyNote:
+          '所有主机、凭据与连接串仅在浏览器本地参与编码、解码与校验，不会发起任何网络连接或上传。',
+        faqs: [
+          {
+            question: '密码里有 @、:、/ 等符号怎么办？',
+            answer:
+              '直接在密码框输入原文即可，工具会按 RFC 3986 自动百分号编码（如 @ 变为 %40），解析时再还原，保证往返一致，避免裸保留字符破坏 URI 结构。',
+          },
+          {
+            question: 'rediss 和 redis 有什么区别？',
+            answer:
+              'redis:// 是明文连接，rediss:// 表示基于 TLS 的加密连接；其余字段规则一致，按服务端是否启用 TLS 选择。',
+          },
+          {
+            question: '为什么要支持多个主机？',
+            answer:
+              'Redis 哨兵或集群部署的连接串会用逗号分隔多个 host:port（如 h1:6380,h2:6381），工具支持逐行维护这些节点并正确拼接。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Redis Connection URI Builder & Parser converts between structured connection parameters (scheme, hosts, credentials, db, query) and redis:// / rediss:// URIs, automatically applying RFC 3986 percent-encoding to userinfo and validating ports, db and format in real time.',
+        coreFeatures: [
+          'Form to URI: generate a canonical URI from multiple hosts, ACL credentials, db and arbitrary query parameters',
+          'URI to form: paste a URI to break it into fields with automatic percent-decoding',
+          'Reserved characters such as @ : / ? # are encoded automatically, preserving the original password across a build-parse round trip',
+          'Real-time validation for port 0-65535, non-negative db, scheme and empty hosts with precise messages',
+          'Supports plain redis and TLS rediss, plus comma-separated multi-host sentinel/cluster nodes',
+        ],
+        howToUse: [
+          'On the Build tab pick a scheme and fill in username, password, host/port, db and query parameters',
+          'Special characters in the password are escaped automatically; the canonical URI appears live on the right and can be copied',
+          'Click Add Host for multiple nodes to produce a comma-separated host:port list',
+          'Switch to the Parse tab, paste a URI, inspect the decoded fields and validation, then optionally load it back into the builder',
+        ],
+        useCases: [
+          'Generating correct Redis URIs for app config, docker-compose or managed databases',
+          'Debugging connection failures caused by special-character passwords',
+          'Reading multi-host sentinel/cluster URIs and their query parameters',
+          'Validating whether a received connection string is well-formed and complete',
+        ],
+        privacyNote:
+          'All hosts, credentials and URIs are encoded, decoded and validated locally in your browser; no network connection is made and nothing is uploaded.',
+        faqs: [
+          {
+            question: 'What if my password contains @, : or / ?',
+            answer:
+              'Just type the raw password in the field. The tool applies RFC 3986 percent-encoding (e.g. @ becomes %40) and decodes it on parsing, so a round trip keeps the original password intact without breaking URI structure.',
+          },
+          {
+            question: 'What is the difference between rediss and redis?',
+            answer:
+              'redis:// is a plaintext connection while rediss:// uses TLS encryption. Field rules are otherwise identical; choose based on whether the server enforces TLS.',
+          },
+          {
+            question: 'Why support multiple hosts?',
+            answer:
+              'Sentinel or cluster deployments list several host:port pairs separated by commas (e.g. h1:6380,h2:6381); the tool lets you maintain these nodes row by row and joins them correctly.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
