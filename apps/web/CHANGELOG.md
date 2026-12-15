@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-15 ：【Agent自主迭代】新增无量纲比率换算、三维立体几何、中英文标点规范化、变位词回文分析与溶液稀释换算 5 个数理/文本/化学工具
+## 2026-12-15 ：【Agent自主迭代】新增无量纲比率换算、三维立体几何、中英文标点规范化、变位词回文分析与溶液稀释换算 5 个数理/文本/化学工具；新增 crontab 生成、Redis URI 编解码、.htaccess 生成、CSS/XPath 互转与 HTTP ETag 判定 5 个开发工具
 
+- **新增**：crontab 定时任务生成器（crontab-generator）— 表单化构建标准 5 段（分时日月周，支持 */n、a-b 范围、逗号枚举、JAN-DEC/MON-SUN 别名）与 @reboot/@daily 等特殊时间语法，管理环境变量与注释，输出可直接安装的 crontab 文件并支持反向解析回结构化任务，逐字段范围/步长校验带行号错误，13 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Redis 连接 URI 编解码器（redis-uri-codec）— 在 redis://、rediss:// 与 redis-sentinel:// 多主机连接串和结构化配置（scheme、userinfo RFC3986 编解码、host:port、db、密码、sentinel master 与 query 参数预设）间双向构建解析，端口/DB/必填主机逐项校验，空密码与特殊字符正确百分号编码，16 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Apache .htaccess 文件生成器（htaccess-generator）— 勾选 HTTPS 强制跳转、www/非 www 归一化、301/302 重定向、目录索引、自定义错误页、缓存策略与安全响应头等场景拼装 Apache 2.4 配置，重写规则合并仅输出一次 RewriteEngine On，重定向来源/目标与开关组合实时校验，14 个 Vitest 用例，纯本地运算零依赖
+- **新增**：CSS 选择器 XPath 双向转换器（css-xpath-converter）— 标签/#id/.class（class 用 normalize-space contains 匹配独立 token）、后代/子代组合器、属性存在/等值/包含/前缀/后缀（XPath 1.0 用 substring 实现后缀）与 first/last/nth-child 结构谓词双向等价转换，非结构伪类、伪元素、兄弟组合器、XPath 轴与 text() 显式拦截不猜测，支持双向往返，14 个 Vitest 用例，纯本地运算零依赖
+- **新增**：HTTP ETag 生成与条件请求判定器（http-etag-tool）— 内置零依赖 RFC 1321 MD5 纯实现并结合 Web Crypto 生成 MD5/SHA-1/SHA-256 强（"hex"）弱（W/"hex"）ETag，按 RFC 9110 判定 If-Match（强比较）/If-None-Match（弱比较）含通配符 *、逗号分隔多值与资源存在性并提示 304/412 语义，另按 AWS S3 规则计算分段 ETag（MD5(各段 MD5 二进制拼接)-段数，单段退化普通 MD5），22 个 Vitest 用例，纯本地运算零依赖
 - **新增**：无量纲比率单位换算器（dimension-ratio-converter）— 以 10 的幂次为枢纽在百分比 %（10⁻²）、千分比 ‰（10⁻³）、基点 bp（10⁻⁴）、ppm（10⁻⁶）、ppb（10⁻⁹）、ppt（10⁻¹²）间一次输入给出全单位对照，并支持给定质量/体积总量按比率推导组分量，固定锚点（1% = 10000 ppm = 100 bp、250 ppm = 0.025%）与极端量级指数记数，16 个 Vitest 用例，纯本地运算零依赖
 - **新增**：三维立体几何计算器（solid-geometry-calculator）— 覆盖长方体、立方体、圆柱、圆锥、球、正四棱锥、正 n 棱柱（边数 3–20）与圆台八种几何体的体积、侧面积、底面积、总表面积及升/美制加仑容量（1000 cm³ = 1 L、1 L = 0.264172 gal），支持已知目标体积闭式反求高/棱长/半径，固定向量（r=1 球 V=4π/3、a=2 立方体 V=8/S=24、圆台 V=7π），27 个 Vitest 用例，纯本地运算零依赖
 - **新增**：中英文标点与排版规范化转换器（punctuation-normalizer）— 直引号开合状态机配对弯引号、---/-- 转 em/en dash 且不破坏连写词、连续点号折叠省略号、重复标点按句末白名单压缩、CJK 与拉丁/数字交界自动补空格、可选英文句首大写，六条规则独立开关并逐条统计替换次数，结果一键复制，22 个 Vitest 用例，纯本地运算零依赖
