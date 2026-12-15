@@ -46192,6 +46192,112 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'http-etag-tool',
+    name: 'HTTP ETag 生成与条件请求判定器',
+    nameEn: 'HTTP ETag Generator & Conditional Request Checker',
+    description:
+      '本地生成强/弱 ETag（MD5、SHA-1、SHA-256），按 RFC 9110 判定 If-Match / If-None-Match（含通配符、多值、强弱比较），并计算 AWS S3 分段上传 ETag，全部纯浏览器运算。',
+    descriptionEn:
+      'Generate strong or weak ETags (MD5, SHA-1, SHA-256) locally, evaluate If-Match / If-None-Match per RFC 9110 including wildcard, multi-value and strong/weak comparison, and compute AWS S3 multipart upload ETags, all entirely in the browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/http-etag-tool',
+    iconName: 'Tag',
+    tags: ['HTTP', 'ETag', '缓存', '条件请求', 'S3'],
+    tagsEn: ['HTTP', 'ETag', 'Cache', 'Conditional Request', 'S3'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'HTTP ETag 生成与条件请求判定器把 ETag 验证器生成、条件请求头判定与 S3 分段 ETag 计算整合在一个本地工作台中：支持 MD5（内置纯函数实现）、SHA-1、SHA-256 三种摘要与强 / 弱两种验证器强度；按 RFC 9110 规则评估 If-Match 与 If-None-Match，覆盖通配符星号、逗号分隔多值以及强弱比较差异；并按 AWS S3 规则计算分段上传 ETag（MD5(各段 MD5 的二进制拼接) 后追加 -段数）。',
+        coreFeatures: [
+          'ETag 生成：MD5 / SHA-1 / SHA-256 摘要与强 "hex"、弱 W/"hex" 验证器，随输入实时更新',
+          '条件请求判定：If-Match 走强比较，If-None-Match 走弱比较，明确提示 304 / 412 语义',
+          '完整支持通配符 *（结合资源是否存在）与逗号分隔的多 ETag 列表，任一命中即匹配',
+          'S3 分段 ETag：多行分段或按固定字节切分，输出 hex-段数，单段退化为普通 MD5',
+          '内置零依赖 MD5 纯实现，所有摘要与判定均在浏览器本地完成，正文不出设备',
+        ],
+        howToUse: [
+          '在「ETag 生成」页粘贴响应正文，选择摘要算法与强 / 弱强度，复制完整 ETag 或裸摘要',
+          '在「条件请求判定」页填写资源当前 ETag 与请求头取值，切换 If-Match / If-None-Match 查看结论',
+          '可使用通配符 * 或多值列表示例，并按实际情况切换资源是否存在',
+          '在「S3 分段 ETag」页按每行一个分段输入，或给出完整正文与每段字节数自动切分',
+          '根据结果中的 HTTP 语义提示决定返回 200、304 Not Modified 或 412 Precondition Failed',
+        ],
+        useCases: [
+          '后端或网关开发时为静态资源、API 响应设计缓存与协商缓存策略',
+          '调试 304 Not Modified 与 412 Precondition Failed 的判定逻辑',
+          '核对 AWS S3 分段上传完成后返回的 ETag 是否符合本地预期',
+          '学习强验证器与弱验证器、强比较与弱比较的区别',
+        ],
+        privacyNote:
+          '所有正文仅在浏览器本地参与摘要计算，MD5 为内置纯函数实现，SHA 系列走浏览器 Web Crypto，工具不发起任何网络请求，也不记录输入内容。',
+        faqs: [
+          {
+            question: '强 ETag 和弱 ETag 有什么区别？',
+            answer:
+              '强 ETag（"hex"）要求资源字节级完全一致才能匹配，可用于 If-Match 与字节范围请求；弱 ETag（W/"hex"）只保证语义等价，允许空格、分块方式等字节差异，只能用于 If-None-Match 等弱比较场景。',
+          },
+          {
+            question: '为什么 If-Match 用强比较而 If-None-Match 用弱比较？',
+            answer:
+              'If-Match 常用于防止并发覆盖（如 PUT 乐观锁），必须确认字节级同一版本，因此 RFC 9110 规定采用强比较；If-None-Match 主要用于缓存再验证，只需判断语义是否变化，采用弱比较，弱验证器也能命中。',
+          },
+          {
+            question: 'S3 分段 ETag 为什么带 -段数 后缀？',
+            answer:
+              'S3 分段上传不直接对整个对象取 MD5，而是对每个分段单独 MD5，把这些 16 字节摘要二进制拼接后再取一次 MD5，并以 -分段数 结尾，因此无法用普通整文件 MD5 反推，分段大小或数量变化都会改变结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The HTTP ETag Generator & Conditional Request Checker combines validator generation, conditional header evaluation and S3 multipart ETag computation in one local workbench. It supports MD5 (a built-in pure implementation), SHA-1 and SHA-256 digests with strong or weak validators, evaluates If-Match and If-None-Match per RFC 9110 including the wildcard, comma-separated lists and strong versus weak comparison, and computes AWS S3 multipart ETags as MD5 of the binary concatenation of per-part MD5s plus a -part-count suffix.',
+        coreFeatures: [
+          'ETag generation: MD5 / SHA-1 / SHA-256 digests with strong "hex" or weak W/"hex" validators, updated live',
+          'Conditional evaluation: If-Match uses strong comparison, If-None-Match uses weak comparison, with explicit 304 / 412 guidance',
+          'Full support for the wildcard * (combined with resource existence) and multi-ETag lists where any match counts',
+          'S3 multipart ETag: one part per line or fixed byte-size splitting, output as hex-count; a single part degrades to plain MD5',
+          'Zero-dependency built-in MD5 with all hashing and evaluation performed locally in the browser',
+        ],
+        howToUse: [
+          'On the ETag Generation tab, paste the response body, pick the digest algorithm and strength, then copy the full ETag or raw digest',
+          'On the Conditional Request tab, fill the current resource ETag and header value, switch between If-Match and If-None-Match to see the verdict',
+          'Use the wildcard or multi-value samples and toggle resource existence as appropriate',
+          'On the S3 Multipart ETag tab, enter one part per line or provide the full body with a per-part byte size for automatic splitting',
+          'Follow the HTTP semantics in the result to decide between 200, 304 Not Modified and 412 Precondition Failed',
+        ],
+        useCases: [
+          'Designing cache and revalidation strategies for static assets and API responses in backends or gateways',
+          'Debugging 304 Not Modified and 412 Precondition Failed decision logic',
+          'Verifying the ETag returned after an AWS S3 multipart upload against local expectations',
+          'Learning the difference between strong and weak validators and comparisons',
+        ],
+        privacyNote:
+          'All bodies are hashed locally in the browser: MD5 runs as a built-in pure function while SHA variants use the browser Web Crypto API. The tool makes no network requests and never logs your input.',
+        faqs: [
+          {
+            question: 'What is the difference between a strong and a weak ETag?',
+            answer:
+              'A strong ETag ("hex") matches only when resources are byte-for-byte identical and can be used with If-Match and byte-range requests. A weak ETag (W/"hex") guarantees only semantic equivalence, allowing byte-level differences such as whitespace or chunking, and can only be used in weak-comparison scenarios such as If-None-Match.',
+          },
+          {
+            question: 'Why does If-Match use strong comparison while If-None-Match uses weak?',
+            answer:
+              'If-Match commonly guards against concurrent overwrites (e.g. optimistic-locking PUTs) and must confirm the exact same byte version, so RFC 9110 mandates strong comparison. If-None-Match mainly serves cache revalidation and only needs to know whether semantics changed, so it uses weak comparison and weak validators can match.',
+          },
+          {
+            question: 'Why does the S3 multipart ETag have a -part-count suffix?',
+            answer:
+              'S3 multipart uploads do not MD5 the whole object directly. Each part is hashed separately, the 16-byte digests are concatenated as binary and hashed once more, then suffixed with -part-count. It cannot be derived from a plain whole-file MD5, and changing part size or count changes the result.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

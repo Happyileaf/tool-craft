@@ -482,4 +482,5 @@ export const toolLoaders: Record<
   'redis-uri-codec': () => import('./redis-uri-codec'),
   'htaccess-generator': () => import('./htaccess-generator'),
   'css-xpath-converter': () => import('./css-xpath-converter'),
+  'http-etag-tool': () => import('./http-etag-tool'),
 };
