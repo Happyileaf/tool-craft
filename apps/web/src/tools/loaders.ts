@@ -478,4 +478,9 @@ export const toolLoaders: Record<
   'hypothesis-test-calculator': () => import('./hypothesis-test-calculator'),
   'uart-frame-codec': () => import('./uart-frame-codec'),
   'source-map-viewer': () => import('./source-map-viewer'),
+  'css-xpath-converter': () => import('./css-xpath-converter'),
+  'htaccess-generator': () => import('./htaccess-generator'),
+  'redis-uri-codec': () => import('./redis-uri-codec'),
+  'crontab-generator': () => import('./crontab-generator'),
+  'ssh-config-codec': () => import('./ssh-config-codec'),
 };

@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-15 ：【Agent自主迭代】新增 CSS↔XPath 双向转换、.htaccess 生成、Redis URI 编解码、crontab 生成与 SSH config 编解码 5 个开发配置/代码工具
+
+- **新增**：CSS 选择器 ↔ XPath 双向转换器（css-xpath-converter）— 在标签、#id、.class、后代/子代/兄弟组合器、7 种属性运算与 first/last/nth-child 结构伪类子集间本地双向互转，方括号深度感知的 tokenizer 正确区分属性选择器内 `~=` 与兄弟组合器，逗号分组、伪元素、XPath 轴与 text() 等不可等价语法给明确报错，11 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Apache .htaccess 配置片段生成器（htaccess-generator）— 表单勾选拼装 HTTP→HTTPS 与 www 规范化、301/302 跳转、自定义错误文档、mod_deflate 压缩、mod_expires 缓存、安全响应头与访问控制，未启用模块不产出指令，空配置返回空串，8 个 Vitest 用例，纯本地运算零依赖
+- **新增**：Redis 连接 URI 构建与解析器（redis-uri-codec）— 双向处理 redis:// 与 rediss://，构建时对 userinfo 保留字符百分号编码、query 按 key 稳定排序、默认端口 6379，解析还原 scheme/主机/端口/db/账号与参数，非法 scheme、缺主机、端口/db 越界与未编码保留字符明确报错，含 round-trip 向量，10 个 Vitest 用例，纯本地运算零依赖
+- **新增**：crontab 文件生成器（crontab-generator）— 多任务卡片加环境变量列表拼装整份 crontab，五字段支持星号/逗号列表/范围/步长与 JAN–DEC、SUN–SAT 名称及 @reboot 等特殊字符串，按分 0–59、时 0–23、日 1–31、月 1–12、周 0–7 做字段级校验，禁用任务以 `# [已禁用]` 注释保留，9 个 Vitest 用例，纯本地运算零依赖
+- **新增**：SSH config 片段生成与解析器（ssh-config-codec）— 多 Host 卡片表单拼装 HostName、User、Port、IdentityFile、ProxyJump、IdentitiesOnly、StrictHostKeyChecking、ServerAliveInterval 与自定义指令，解析兼容 `key value` 与 `key=value` 两种写法且关键字大小写不敏感，块上方注释与未知指令原样保留支持 round-trip，缺 Host 与非整数端口等明确报错，10 个 Vitest 用例，纯本地运算零依赖且不发起任何 SSH 连接
+
 ## 2026-12-15 ：【Agent自主迭代】新增无量纲比率换算、三维立体几何、中英文标点规范化、变位词回文分析与溶液稀释换算 5 个数理/文本/化学工具
 
 - **新增**：无量纲比率单位换算器（dimension-ratio-converter）— 以 10 的幂次为枢纽在百分比 %（10⁻²）、千分比 ‰（10⁻³）、基点 bp（10⁻⁴）、ppm（10⁻⁶）、ppb（10⁻⁹）、ppt（10⁻¹²）间一次输入给出全单位对照，并支持给定质量/体积总量按比率推导组分量，固定锚点（1% = 10000 ppm = 100 bp、250 ppm = 0.025%）与极端量级指数记数，16 个 Vitest 用例，纯本地运算零依赖

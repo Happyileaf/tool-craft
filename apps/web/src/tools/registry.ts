@@ -1,5 +1,6 @@
 import { ToolCategoryEnum, ToolProcessingEnum } from './constants';
 import type { ToolMeta } from './types';
+import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -45765,6 +45766,526 @@ sqrt(area) + 2 * r`,
             question: 'How does Base64 VLQ differ from regular Base64?',
             answer:
               'It reuses the Base64 alphabet but with different semantics: each character uses only the low 5 bits for the value, the top bit is a continuation bit indicating more characters follow, and the lowest bit is the sign. It is a Source Map specific variable-length integer encoding, also distinct from varint/LEB128.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'css-xpath-converter',
+    name: 'CSS 选择器 ↔ XPath 双向转换器',
+    nameEn: 'CSS Selector ↔ XPath Converter',
+    description:
+      '在浏览器本地把常用 CSS 选择器与 XPath 表达式双向互转，覆盖标签、#id、.class、后代/子代组合器、属性选择器与 first/last/nth-child 结构伪类，对无法等价的语法给出明确报错而非错误结果。',
+    descriptionEn:
+      'Convert common CSS selectors to XPath and back entirely in the browser, covering tags, #id, .class, descendant/child combinators, attribute selectors, and first/last/nth-child structural pseudos, with explicit errors for syntax that has no equivalent.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/css-xpath-converter',
+    iconName: 'SwapOutlined',
+    tags: ['CSS', 'XPath', '选择器', '爬虫', '测试定位'],
+    tagsEn: ['CSS', 'XPath', 'Selector', 'Scraping', 'Test Locator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CSS_XPATH_SAMPLE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 CSS 选择器与 XPath 双向转换工具。它实现了两者可稳定等价的常用子集：标签与通配符、#id、.class（含多类）、空格后代与 > 子代组合器、七种属性选择器，以及 :first-child / :last-child / :nth-child() 结构伪类。对于伪元素、交互伪类、XPath 轴等无法一一对应的写法，会返回结构化错误说明，而不是猜测出一个语义错误的结果。',
+        coreFeatures: [
+          '双向转换：CSS → XPath 与 XPath → CSS 一键切换方向',
+          '完整覆盖常用可映射子集：标签、id、class、组合器、属性与结构伪类',
+          '属性运算符齐全：=、~=、^=、$=、*=、|= 与属性存在判断',
+          'nth-child 支持数字、odd/even 与 An+B 表达式',
+          '安全失败：不支持的语法返回可读原因与触发片段，杜绝错误结果',
+          '纯本地运算：不依赖 DOM 环境、不发起任何网络请求',
+        ],
+        howToUse: [
+          '用顶部开关选择转换方向（CSS→XPath 或 XPath→CSS）',
+          '在左侧输入框粘贴单条选择器或 XPath，右侧实时给出结果',
+          '结果可一键复制；出现黄色告警时按提示修正不支持的语法',
+          '点击「填入示例」可快速体验典型组合选择器的转换效果',
+        ],
+        useCases: [
+          '编写 Selenium / Playwright 定位器时在 CSS 与 XPath 间快速换算',
+          '爬虫与数据采集中把已知 CSS 规则翻译为 XPath 查询',
+          '学习 XPath 与 CSS 选择器对应关系，理解 class 归一化等实现细节',
+        ],
+        privacyNote:
+          '所有表达式仅在浏览器内存中做字符串规则转换，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么 :hover、::before 这类写法不能转换？',
+            answer:
+              ':hover 属于依赖交互状态的动态伪类，::before 是伪元素，XPath 只描述文档结构、无法表达渲染状态或生成内容，因此工具会明确报「不支持」而不是产生误导性结果。',
+          },
+          {
+            question: 'class 选择器为什么转成 contains(concat(...)) 这种长表达式？',
+            answer:
+              'HTML 的 class 属性是空格分隔的多值集合，.active 必须匹配 class="btn active" 这类情况，normalize-space 配合 concat 的写法是 XPath 中精确匹配「独立单词」的标准做法，避免子串误匹配。',
+          },
+          {
+            question: '支持逗号分隔的一组选择器吗？',
+            answer:
+              '当前一次只转换一条选择器。逗号分组在 XPath 中需要用 | 连接多个完整路径，语义组合复杂且易错，建议逐条转换以保证结果可靠。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local bidirectional converter between CSS selectors and XPath expressions. It implements the common subset that maps reliably between the two: tags and wildcard, #id, .class (including multiple classes), space-descendant and > child combinators, all seven attribute selector forms, and the :first-child / :last-child / :nth-child() structural pseudos. Syntax without a clean equivalent (pseudo-elements, interactive pseudos, XPath axes) produces a structured error instead of a misleading result.',
+        coreFeatures: [
+          'Bidirectional: switch between CSS → XPath and XPath → CSS',
+          'Covers the common mappable subset: tags, id, class, combinators, attributes, structural pseudos',
+          'All attribute operators: =, ~=, ^=, $=, *=, |= and attribute existence',
+          'nth-child accepts numbers, odd/even, and An+B expressions',
+          'Fail-safe: unsupported syntax returns a readable reason and the offending token, never a wrong result',
+          'Pure local computation with no DOM dependency and no network requests',
+        ],
+        howToUse: [
+          'Pick the direction with the top toggle (CSS→XPath or XPath→CSS)',
+          'Paste a single selector or XPath in the left box; the right side updates live',
+          'Copy the result with one click; if a warning appears, fix the unsupported syntax as hinted',
+          'Click "fill sample" to try a typical compound selector conversion',
+        ],
+        useCases: [
+          'Translate between CSS and XPath locators when writing Selenium / Playwright tests',
+          'Turn known CSS rules into XPath queries for scraping and data extraction',
+          'Learn how CSS selectors map to XPath, including class normalization details',
+        ],
+        privacyNote:
+          'All expressions are transformed with in-memory string rules in the browser and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Why can’t :hover or ::before be converted?',
+            answer:
+              ':hover is a dynamic interaction-state pseudo-class and ::before is a pseudo-element, while XPath only describes document structure and cannot express rendering state or generated content, so the tool reports "unsupported" rather than emitting a misleading expression.',
+          },
+          {
+            question: 'Why does a class selector become a long contains(concat(...)) expression?',
+            answer:
+              'The HTML class attribute is a space-separated set of values, so .active must also match class="btn active". The normalize-space plus concat pattern is the standard XPath idiom for matching a standalone token and avoids accidental substring matches.',
+          },
+          {
+            question: 'Do you support comma-separated selector groups?',
+            answer:
+              'Only one selector is converted at a time. Comma groups would require joining multiple full XPath paths with |, which is error-prone; convert them one by one to keep results reliable.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'htaccess-generator',
+    name: 'Apache .htaccess 配置片段生成器',
+    nameEn: 'Apache .htaccess Snippet Generator',
+    description:
+      '在浏览器本地用表单勾选拼装 .htaccess：HTTP→HTTPS 与 www 规范化、301/302 跳转、自定义错误文档、mod_deflate 压缩、mod_expires 缓存、安全响应头与访问控制，实时预览并复制，未启用模块不产出指令。',
+    descriptionEn:
+      'Assemble .htaccess snippets through a local form: HTTP to HTTPS and www normalization, 301/302 redirects, custom error documents, mod_deflate compression, mod_expires caching, security headers, and access control, with live preview and copy; disabled modules emit nothing.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/htaccess-generator',
+    iconName: 'FileTextOutlined',
+    tags: ['Apache', '.htaccess', '重写规则', '跳转', '安全头', '缓存'],
+    tagsEn: ['Apache', '.htaccess', 'Rewrite', 'Redirect', 'Security Headers', 'Caching'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'RewriteEngine On',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 Apache .htaccess 配置生成器。它把 HTTPS 强制跳转、www 规范化、单页 301/302 跳转、ErrorDocument 错误文档、mod_deflate Gzip 压缩、按扩展名的 mod_expires 浏览器缓存、HSTS 等安全响应头以及文件访问控制，整理成分区表单；勾选并填写后实时拼装出带注释分区的 .htaccess 文本，未启用的模块不会产生任何指令。',
+        coreFeatures: [
+          '跳转与规范化：HTTPS 强制、www 添加/去除、多条 301/302 RewriteRule',
+          '错误文档：自定义 404 等 ErrorDocument 路径',
+          '压缩缓存：mod_deflate Gzip 与按扩展名的 Cache-Control max-age',
+          '安全响应头：HSTS、X-Frame-Options、nosniff、Referrer-Policy、CSP',
+          '访问控制：对 .env、.htaccess 等敏感文件 Require all denied',
+          '稳定输出：纯字符串拼装、固定输入固定输出，非法字段跳过并提示',
+        ],
+        howToUse: [
+          '在左侧卡片勾选需要的模块并填写对应字段',
+          '右侧实时查看生成的 .htaccess，可一键复制到站点根目录',
+          '出现黄色告警时按提示修正空白来源、越界错误码或负缓存时长',
+          '不确定某模块时保持默认关闭，输出中不会包含该段指令',
+        ],
+        useCases: [
+          '为 Apache 站点快速配置 HTTPS 跳转与浏览器缓存策略',
+          '统一团队的安全响应头与敏感文件访问控制约定',
+          '生成页面迁移所需的 301/302 重写规则，避免手写语法错误',
+        ],
+        privacyNote:
+          '所有配置仅保存在浏览器内存并在本地拼装文本，不会上传到任何服务器，也不会接触真实站点文件。',
+        faqs: [
+          {
+            question: '生成的配置适用于 Nginx 吗？',
+            answer:
+              '不适用。输出的是 Apache 的 .htaccess 指令（RewriteRule、IfModule、Header 等），Nginx 使用不同的 server 块语法，需要改写后才能使用。',
+          },
+          {
+            question: '为什么某些模块没有出现在结果里？',
+            answer:
+              '只有被启用且字段合法的模块才会输出。未勾选开关、留空关键字段或填写了非法值（如负的缓存秒数、越界 HTTP 码）的片段会被跳过，并在右侧给出告警。',
+          },
+          {
+            question: 'RewriteRule 中的来源怎么写？',
+            answer:
+              '来源按 Apache 正则匹配 URL 路径，例如 ^/old$ 精确匹配 /old；目标可写站内路径或完整 https:// URL。301 表示永久跳转、302 表示临时跳转。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local Apache .htaccess generator. It turns HTTPS enforcement, www normalization, multiple 301/302 redirects, ErrorDocument pages, mod_deflate Gzip, extension-based mod_expires caching, security headers such as HSTS, and file access control into sectioned form controls. As you toggle and fill fields, it assembles commented .htaccess text live, and disabled modules never emit directives.',
+        coreFeatures: [
+          'Redirects and normalization: forced HTTPS, add/remove www, multiple 301/302 RewriteRules',
+          'Error documents: custom ErrorDocument paths such as 404',
+          'Compression and caching: mod_deflate Gzip and extension-based Cache-Control max-age',
+          'Security headers: HSTS, X-Frame-Options, nosniff, Referrer-Policy, CSP',
+          'Access control: Require all denied for sensitive files like .env and .htaccess',
+          'Deterministic output: pure string assembly with fixed input/output; invalid fields are skipped and flagged',
+        ],
+        howToUse: [
+          'Toggle the modules you need in the left cards and fill in their fields',
+          'Review the generated .htaccess on the right and copy it into your site root',
+          'When a yellow warning appears, fix blank sources, out-of-range codes, or negative cache times',
+          'Leave a module at its default off state and it will be absent from the output',
+        ],
+        useCases: [
+          'Quickly configure HTTPS redirects and browser caching for an Apache site',
+          'Standardize security headers and sensitive-file access control across a team',
+          'Produce 301/302 rewrite rules for page migrations without hand-written syntax errors',
+        ],
+        privacyNote:
+          'All settings stay in browser memory and are assembled locally into text; nothing is uploaded to a server or touches real site files.',
+        faqs: [
+          {
+            question: 'Does the generated config work on Nginx?',
+            answer:
+              'No. The output contains Apache .htaccess directives (RewriteRule, IfModule, Header, etc.). Nginx uses a different server-block syntax and the rules must be rewritten before use.',
+          },
+          {
+            question: 'Why are some modules missing from the result?',
+            answer:
+              'Only enabled modules with valid fields are emitted. Toggled-off switches, blank key fields, or invalid values (negative cache seconds, out-of-range HTTP codes) cause the snippet to be skipped, with a warning shown on the right.',
+          },
+          {
+            question: 'How do I write the source in a RewriteRule?',
+            answer:
+              'The source is an Apache regex matched against the URL path, e.g. ^/old$ matches /old exactly; the target can be an in-site path or a full https:// URL. 301 is a permanent redirect and 302 a temporary one.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'redis-uri-codec',
+    name: 'Redis 连接 URI 构建与解析器',
+    nameEn: 'Redis Connection URI Builder & Parser',
+    description:
+      '在浏览器本地双向处理 redis:// 与 rediss:// 连接串：表单构建时自动对用户名密码做百分号编码、query 稳定排序；粘贴 URI 则拆解为 scheme、主机、端口、db、账号与参数，并对非法 scheme、缺主机、端口/db 越界和未编码保留字符给出明确报错。',
+    descriptionEn:
+      'Build and parse redis:// and rediss:// connection strings locally. The builder percent-encodes credentials and sorts query params deterministically; pasting a URI breaks it into scheme, host, port, db, credentials and params, with clear errors for bad schemes, missing host, out-of-range port/db and unencoded reserved characters.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/redis-uri-codec',
+    iconName: 'DatabaseOutlined',
+    tags: ['Redis', '连接串', 'URI', '百分号编码', '配置'],
+    tagsEn: ['Redis', 'Connection String', 'URI', 'Percent-Encoding', 'Config'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'redis://default:s3cr%40et@redis.example.com:6379/0?timeout=5000',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 Redis 连接 URI 双向工具。构建侧通过表单收集 scheme（redis/rediss）、用户名、密码、主机、端口、db 与额外 query 参数，自动对 userinfo 中的 @ : / ? # 等保留字符做百分号编码，并让 query 按 key 排序以获得稳定输出；解析侧把连接串拆回逐字段卡片，校验 scheme、端口 1–65535、非负 db 以及未编码保留字符，全程不发起任何网络连接。',
+        coreFeatures: [
+          '双向处理：表单构建连接串，或粘贴 URI 拆解为结构化字段',
+          '自动百分号编码：密码含 @ : / ? # 等特殊字符也能安全表达',
+          '稳定输出：query 参数按 key 排序，固定输入得到固定结果',
+          '完整校验：非法 scheme、缺主机、端口/db 越界、未编码 @ 等明确报错',
+          'rediss TLS 与无用户名的 :password@ 形态均正确支持',
+          '纯本地运算：不连接 Redis、不上传任何凭据',
+        ],
+        howToUse: [
+          '在左上表单填写 scheme、主机、端口、账号密码与 db，结果实时显示在下方',
+          '额外 query 参数按每行 key=value 填写，留空的值不会输出',
+          '点击「复制 URI」获取可直接粘贴到客户端配置的连接串',
+          '在右侧文本框粘贴已有连接串，即可逐字段查看解析结果或错误原因',
+        ],
+        useCases: [
+          '为 ioredis、redis-py、Spring Data 等客户端快速拼装连接 URI',
+          '把含特殊字符的密码安全地编码进连接串，避免手写转义出错',
+          '排查线上连接串：拆解字段、定位未编码保留字符或越界端口',
+        ],
+        privacyNote:
+          '所有主机与凭据仅在浏览器内存中处理，不会连接任何 Redis 实例，也不会把连接串上传或记录到服务器。',
+        faqs: [
+          {
+            question: '为什么密码里的 @ 要变成 %40？',
+            answer:
+              '@ 在 URI 中用于分隔用户信息与主机，若密码原样包含 @ 会让解析器错误切分。百分号编码（@→%40、:→%3A 等）保证密码被当作一个完整数据段，解析时再还原。',
+          },
+          {
+            question: 'redis:// 和 rediss:// 有什么区别？',
+            answer:
+              'redis:// 是默认的明文连接（常用 6379），rediss:// 表示在 TLS/SSL 加密通道上通信，常用于云厂商托管 Redis。两者端口都可按需覆盖。',
+          },
+          {
+            question: '没有用户名只有密码怎么写？',
+            answer:
+              'Redis 6 之前的 ACL 只有密码，URI 写作 redis://:password@host:port，即冒号开头、用户名留空。本工具在用户名为空但填写密码时会自动生成这种形态。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local bidirectional tool for Redis connection URIs. The builder collects scheme (redis/rediss), username, password, host, port, db and extra query params through a form, percent-encoding reserved characters such as @ : / ? # in the userinfo and sorting query keys for deterministic output. The parser splits a URI back into field cards and validates scheme, port range 1–65535, non-negative db and unencoded reserved characters, all without any network connection.',
+        coreFeatures: [
+          'Bidirectional: build from a form or paste a URI to break it into structured fields',
+          'Automatic percent-encoding so passwords with @ : / ? # are expressed safely',
+          'Deterministic output: query params sorted by key for stable, reproducible results',
+          'Thorough validation: bad scheme, missing host, out-of-range port/db and unencoded @ raise clear errors',
+          'Supports rediss TLS and the username-less :password@ form',
+          'Pure local computation: never connects to Redis or uploads credentials',
+        ],
+        howToUse: [
+          'Fill scheme, host, port, credentials and db in the upper-left form; the result appears below live',
+          'Add extra query params as one key=value per line; blank values are omitted',
+          'Click "copy URI" to get a connection string ready for client configuration',
+          'Paste an existing connection string in the right box to inspect each field or the error reason',
+        ],
+        useCases: [
+          'Quickly assemble connection URIs for ioredis, redis-py, Spring Data and similar clients',
+          'Safely encode passwords containing special characters without hand-written escaping mistakes',
+          'Debug production connection strings by splitting fields and spotting unencoded chars or bad ports',
+        ],
+        privacyNote:
+          'Hosts and credentials are processed only in browser memory; the tool never connects to a Redis instance and never uploads or logs the connection string.',
+        faqs: [
+          {
+            question: 'Why does @ in a password become %40?',
+            answer:
+              '@ separates user information from the host in a URI. A literal @ in the password would break parsing, so percent-encoding (@→%40, :→%3A, etc.) keeps the password as one data segment that is restored when parsed.',
+          },
+          {
+            question: 'What is the difference between redis:// and rediss://?',
+            answer:
+              'redis:// is the default plaintext connection (typically port 6379), while rediss:// runs over a TLS/SSL encrypted channel, commonly used by cloud-managed Redis. Either port can be overridden as needed.',
+          },
+          {
+            question: 'How do I write a password without a username?',
+            answer:
+              'Pre-Redis-6 ACL only had a password, so the URI is redis://:password@host:port — a leading colon with an empty username. This tool emits that form automatically when a password is set without a username.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'crontab-generator',
+    name: 'crontab 文件生成器',
+    nameEn: 'crontab File Generator',
+    description:
+      '在浏览器本地用任务卡片与环境变量列表拼装完整 crontab 文件：支持五字段（星号/列表/范围/步长/星期月份名称）与 @reboot 等特殊字符串，实时校验字段越界和非法步长，禁用任务以注释保留。',
+    descriptionEn:
+      'Assemble a complete crontab file locally from task cards and an environment-variable list. Supports five-field schedules (wildcards, lists, ranges, steps, weekday/month names) and special strings like @reboot, with live validation of out-of-range fields and invalid steps; disabled tasks are kept as comments.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/crontab-generator',
+    iconName: 'ClockCircleOutlined',
+    tags: ['crontab', '定时任务', 'Linux', '运维', '计划任务'],
+    tagsEn: ['crontab', 'Cron', 'Scheduled Tasks', 'Linux', 'Ops'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '0 9 * * 1-5 /usr/bin/env bash /opt/jobs/backup.sh',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 crontab 文件级生成器。它围绕「环境变量 + 多条任务」组织表单：每条任务可编辑分、时、日、月、周五个字段（支持 *、逗号列表、- 范围、*/n 步长以及 JAN–DEC、SUN–SAT 名称），或改用 @reboot、@daily 等特殊字符串，并填写命令与注释。工具负责字段范围与语法校验、整份文件的稳定拼装；它不重复表达式解析器的工作，不计算下次运行时间。',
+        coreFeatures: [
+          '多任务 + 环境变量（SHELL/PATH/MAILTO 等）统一拼装为完整 crontab',
+          '五字段校验：范围（分 0–59、时 0–23、日 1–31、月 1–12、周 0–7）与列表/范围/步长',
+          '支持 @reboot、@hourly、@daily 等特殊字符串，启用后覆盖五字段',
+          '月份与星期名称大小写不敏感（JAN、MON–FRI 等）',
+          '禁用任务以 # [已禁用] 注释保留，空命令任务自动跳过',
+          '纯本地字符串规则，固定输入固定输出，零新依赖',
+        ],
+        howToUse: [
+          '在顶部维护 NAME=value 环境变量，不需要可留空',
+          '为每条任务选择标准五字段或特殊字符串，并填写命令与注释',
+          '字段下方出现红色提示时按范围修正（如分钟不能为 60、步长不能为 0）',
+          '右侧实时查看生成结果并复制，保存为文件后用 crontab filename 安装',
+        ],
+        useCases: [
+          '为 Linux 服务器批量编写备份、清理、巡检等计划任务',
+          '把团队零散的定时需求整理成带注释、可评审的 crontab 文件',
+          '在提交前校验五字段范围与名称，避免 cron 拒绝加载整份文件',
+        ],
+        privacyNote:
+          '所有命令与变量仅在浏览器内存中处理并拼装文本，不会被上传、执行或写入任何真实服务器。',
+        faqs: [
+          {
+            question: '它和已有的 cron 表达式解析器有什么区别？',
+            answer:
+              '表达式解析器聚焦单条五字段表达式、计算下次运行时间；本工具面向整份 crontab 文件，管理多条任务、环境变量、注释与禁用状态，并做字段级合法性校验，两者互补而非重复。',
+          },
+          {
+            question: '周字段里的 0 和 7 分别表示什么？',
+            answer:
+              '在标准 cron 中 0 和 7 都代表周日，1–6 依次为周一到周六。本工具允许 0–7，并接受 SUN–SAT 名称，内部按同一套范围校验。',
+          },
+          {
+            question: '禁用一条任务会直接删除吗？',
+            answer:
+              '不会。禁用的任务会以 # [已禁用] 前缀注释形式保留在输出中，既不会被 cron 执行，也保留了配置以便日后恢复；命令为空的任务则不会输出。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local, file-level crontab generator. It organizes the form around environment variables plus multiple tasks: each task edits the five fields minute, hour, day-of-month, month and day-of-week (supporting *, comma lists, - ranges, */n steps, and JAN–DEC / SUN–SAT names), or switches to special strings such as @reboot and @daily, along with a command and comment. The tool validates field ranges and syntax and assembles a stable file; it does not reimplement expression parsing or compute the next run time.',
+        coreFeatures: [
+          'Combine multiple tasks and env vars (SHELL/PATH/MAILTO) into one complete crontab',
+          'Five-field validation: ranges (0–59, 0–23, 1–31, 1–12, 0–7) with lists, ranges and steps',
+          'Special strings @reboot, @hourly, @daily and more override the five fields',
+          'Case-insensitive month and weekday names (JAN, MON–FRI, etc.)',
+          'Disabled tasks are kept as # [disabled] comments; empty-command tasks are omitted',
+          'Pure local string rules with deterministic output and no new dependencies',
+        ],
+        howToUse: [
+          'Maintain NAME=value environment variables at the top, or leave them empty',
+          'For each task choose the standard five fields or a special string, then add command and comment',
+          'When a red hint appears under a field, fix the range (e.g. minute cannot be 60, step cannot be 0)',
+          'Review the live result on the right, copy it, save to a file and install with crontab filename',
+        ],
+        useCases: [
+          'Author backup, cleanup and inspection scheduled tasks for Linux servers in bulk',
+          'Turn scattered scheduling needs into a commented, reviewable crontab file',
+          'Validate field ranges and names before committing, avoiding cron rejecting the whole file',
+        ],
+        privacyNote:
+          'All commands and variables are processed only in browser memory and assembled into text; nothing is uploaded, executed, or written to any real server.',
+        faqs: [
+          {
+            question: 'How is this different from the existing cron expression parser?',
+            answer:
+              'The parser focuses on a single five-field expression and computes the next run time, while this tool targets the whole crontab file — managing multiple tasks, environment variables, comments and disabled states with field-level validation. They complement rather than duplicate each other.',
+          },
+          {
+            question: 'What do 0 and 7 mean in the weekday field?',
+            answer:
+              'In standard cron both 0 and 7 mean Sunday, and 1–6 are Monday through Saturday. The tool accepts 0–7 and the SUN–SAT names, validating them against the same range.',
+          },
+          {
+            question: 'Does disabling a task delete it?',
+            answer:
+              'No. A disabled task stays in the output as a # [disabled] comment so cron will not run it but the configuration is preserved for later restoration; tasks with an empty command are omitted entirely.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ssh-config-codec',
+    name: 'SSH config 片段生成与解析器',
+    nameEn: 'SSH Config Snippet Builder & Parser',
+    description:
+      '在浏览器本地双向处理 OpenSSH ~/.ssh/config：用多 Host 卡片表单拼装 HostName、User、Port、IdentityFile、ProxyJump、IdentitiesOnly、StrictHostKeyChecking、ServerAliveInterval 与自定义指令；粘贴现有配置则解析回结构化字段，支持 key value 与 key=value 两种写法、大小写不敏感关键字，未知指令与块注释原样保留。',
+    descriptionEn:
+      'Work with OpenSSH ~/.ssh/config snippets both ways entirely in the browser. Build HostName, User, Port, IdentityFile, ProxyJump, IdentitiesOnly, StrictHostKeyChecking, ServerAliveInterval and custom directives from multi-Host form cards; paste an existing config to parse it back into structured fields, supporting both key value and key=value styles with case-insensitive keywords while preserving unknown directives and block comments.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ssh-config-codec',
+    iconName: 'KeyRound',
+    tags: ['SSH', 'config', '运维', '跳板机', '配置生成'],
+    tagsEn: ['SSH', 'config', 'Ops', 'Bastion', 'Config Generator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'Host prod\n  HostName 10.0.0.8\n  User deploy\n  Port 2222\n  IdentityFile ~/.ssh/id_ed25519',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 OpenSSH 客户端配置（~/.ssh/config）编解码器。左侧以多 Host 卡片维护每个主机别名及其常用指令，右侧实时拼出带两空格缩进、块间空行的标准片段；也可以把现有配置粘贴进解析框，拆解回结构化字段并一键载入编辑器继续修改。整个过程只做文本规则处理，不会发起任何真实 SSH 连接。',
+        coreFeatures: [
+          '多 Host 块表单：Host 模式支持通配符（如 *.internal），逐块编辑不互相覆盖',
+          '覆盖常用指令：HostName、User、Port、IdentityFile、ProxyJump、IdentitiesOnly、StrictHostKeyChecking、ServerAliveInterval',
+          '额外指令区保留 ForwardAgent、LocalForward 等未内置指令，生成时原样输出',
+          '解析器兼容 key value 与 key=value 两种分隔，关键字大小写不敏感',
+          '块上方注释与未知指令在解析后保留，生成-解析 round-trip 不丢信息',
+          '纯本地字符串规则，固定输入固定输出，零新依赖，不发起网络连接',
+        ],
+        howToUse: [
+          '在左侧填写每个 Host 的模式（必填）与需要的指令，留空字段不会出现在结果中',
+          '需要 ForwardAgent 等内置清单之外的指令时，在「额外指令」区按 key/value 添加',
+          '右侧实时查看生成片段，点击「复制」后粘贴到 ~/.ssh/config 即可',
+          '解析现有配置时粘贴到右下文本框，确认无误后点「载入到左侧编辑器」继续修改',
+        ],
+        useCases: [
+          '为多台服务器、跳板机（ProxyJump）统一整理可评审的 SSH 客户端配置',
+          '把散落在笔记里的连接参数转成带注释、可直接使用的 config 片段',
+          '在不接触真实主机的前提下解析、校对团队共享的 SSH 配置',
+        ],
+        privacyNote:
+          '所有主机别名、用户名、端口与密钥路径仅在浏览器内存中做文本拼装与解析，不会被上传，也不会尝试建立任何 SSH 或网络连接。',
+        faqs: [
+          {
+            question: '生成的片段怎么生效？',
+            answer:
+              '复制结果后追加到本机 ~/.ssh/config（Windows 为 C:\\Users\\<用户>\\.ssh\\config），保存后即可用 ssh <Host 模式> 直接连接，无需再手写 -i、-p 等参数。',
+          },
+          {
+            question: '为什么块内注释解析后没有保留？',
+            answer:
+              '解析器只把 Host 块上方的注释归入该块的 comments 并在重新生成时还原；块内部夹杂的注释会被忽略，而所有未知指令则通过 extra 完整保留，避免 round-trip 丢失实际生效的配置。',
+          },
+          {
+            question: '支持 Match 块或 Include 指令吗？',
+            answer:
+              '当前聚焦 Host 块这一最常用结构。Match、Include 等非 Host 块指令若出现在任何 Host 之前会直接报错提示；出现在 Host 块内时会作为未知指令收进 extra 原样保留，不做语义解释。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local encoder/decoder for OpenSSH client configuration (~/.ssh/config). The left side maintains each host alias and its common directives through multi-Host cards, while the right side assembles a standard snippet with two-space indentation and blank lines between blocks in real time. You can also paste an existing config into the parser to break it back into structured fields and load it into the editor for further changes. Only text rules are applied; no real SSH connection is ever opened.',
+        coreFeatures: [
+          'Multi-Host form cards: Host patterns support wildcards (e.g. *.internal), edited independently',
+          'Covers common directives: HostName, User, Port, IdentityFile, ProxyJump, IdentitiesOnly, StrictHostKeyChecking, ServerAliveInterval',
+          'An extra-directives area keeps non-built-in directives such as ForwardAgent and LocalForward, emitted verbatim',
+          'The parser accepts both key value and key=value styles with case-insensitive keywords',
+          'Block-top comments and unknown directives are preserved, keeping generate-parse round-trips lossless',
+          'Pure local string rules with deterministic output, no new dependencies and no network calls',
+        ],
+        howToUse: [
+          'Fill in each Host pattern (required) and the directives you need on the left; empty fields are omitted from the result',
+          'Add directives outside the built-in list (e.g. ForwardAgent) as key/value rows in the extra-directives area',
+          'Review the live snippet on the right, click Copy and paste it into ~/.ssh/config',
+          'To parse an existing config, paste it into the bottom-right box and click "Load into editor" once it looks correct',
+        ],
+        useCases: [
+          'Consolidate reviewable SSH client configuration for many servers and bastion hosts (ProxyJump)',
+          'Turn connection parameters scattered in notes into a commented, ready-to-use config snippet',
+          'Parse and check team-shared SSH config without touching any real host',
+        ],
+        privacyNote:
+          'Host aliases, usernames, ports and key paths are only assembled and parsed as text in browser memory. Nothing is uploaded and no SSH or network connection is attempted.',
+        faqs: [
+          {
+            question: 'How do I activate the generated snippet?',
+            answer:
+              'Copy the result and append it to ~/.ssh/config on your machine (C:\\Users\\<user>\\.ssh\\config on Windows). After saving, you can connect with ssh <Host pattern> without passing -i, -p and similar flags again.',
+          },
+          {
+            question: 'Why are comments inside a block not preserved?',
+            answer:
+              'The parser only attaches comments above a Host block to that block and restores them on regeneration. Comments interleaved inside a block are ignored, while every unknown directive is fully retained via extra so that effective configuration is never lost in a round-trip.',
+          },
+          {
+            question: 'Are Match blocks or the Include directive supported?',
+            answer:
+              'The current focus is the most common Host-block structure. Non-Host directives such as Match and Include raise an explicit error when they appear before any Host block; inside a Host block they are collected as unknown directives in extra and kept verbatim, without semantic interpretation.',
           },
         ],
       },
