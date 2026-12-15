@@ -46377,6 +46377,91 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'pwm-timer-calculator',
+    name: 'PWM 脉宽调制参数计算器',
+    nameEn: 'PWM Timer Calculator',
+    description:
+      '在定时器时钟、分辨率、ARR、CCR、频率和占空比之间互算，并展示实际误差与高低电平时间。',
+    descriptionEn:
+      'Convert timer clock, resolution, ARR, CCR, frequency and duty cycle, including rounding error and high/low timing.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/pwm-timer-calculator',
+    iconName: 'Timer',
+    tags: ['PWM', '定时器', '占空比', 'ARR', 'CCR', '嵌入式'],
+    tagsEn: ['PWM', 'timer', 'duty cycle', 'ARR', 'CCR', 'embedded'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1 MHz 时钟，8 位分辨率，1 kHz，50% 占空比',
+    doc: {
+      zh: {
+        whatIsIt:
+          '面向 MCU 定时器的 PWM 参数计算器，支持由目标频率和占空比推导 ARR/CCR，也支持由现有寄存器反推实际波形。',
+        coreFeatures: [
+          '正向和反向两种计算模式',
+          '自动与手动预分频器',
+          'ARR、CCR、占空比步进和取整误差',
+          '高电平与低电平持续时间',
+        ],
+        howToUse: [
+          '选择计算模式并输入定时器时钟',
+          '填写分辨率、频率、占空比或 ARR/CCR',
+          '查看寄存器值、实际误差和电平时间',
+        ],
+        useCases: [
+          'STM32 等 MCU 的定时器初始化',
+          '评估有限分辨率导致的 PWM 取整误差',
+          '解析已有 ARR/CCR 配置的实际占空比',
+        ],
+        privacyNote: '所有参数仅在浏览器本地计算，不会上传。',
+        faqs: [
+          {
+            question: '预分频输入的是寄存器值还是实际分频值？',
+            answer: '工具使用实际分频值；在 STM32 中通常等于 PSC 寄存器值加一。',
+          },
+          {
+            question: '为什么 100% 占空比可能显示略小于 100%？',
+            answer:
+              '向上计数模型中周期为 ARR+1 个 tick，CCR 最大为 ARR，因此最高可配置占空比为 ARR/(ARR+1)。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'An MCU-oriented PWM timer calculator that derives ARR/CCR from target timing or reconstructs waveform timing from existing registers.',
+        coreFeatures: [
+          'Forward and reverse calculation modes',
+          'Automatic or manual prescaler',
+          'ARR, CCR, duty-cycle step and rounding error',
+          'High and low signal duration',
+        ],
+        howToUse: [
+          'Choose a mode and enter the timer clock',
+          'Provide resolution, frequency and duty cycle, or ARR/CCR',
+          'Review registers, actual error and timing',
+        ],
+        useCases: [
+          'Initializing MCU timers such as STM32',
+          'Evaluating quantization error from limited resolution',
+          'Interpreting an existing ARR/CCR configuration',
+        ],
+        privacyNote: 'All parameters are calculated locally in your browser and never uploaded.',
+        faqs: [
+          {
+            question: 'Is the prescaler the register value or actual division?',
+            answer:
+              'The tool uses the actual division factor; on STM32 this is usually the PSC register value plus one.',
+          },
+          {
+            question: 'Why may 100% duty cycle display slightly below 100%?',
+            answer:
+              'In an up-counting model, the period has ARR+1 ticks while the maximum CCR is ARR, giving ARR/(ARR+1).',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

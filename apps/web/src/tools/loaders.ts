@@ -485,4 +485,5 @@ export const toolLoaders: Record<
   'ssh-config-codec': () => import('./ssh-config-codec'),
   'aviation-wind-component-calculator': () =>
     import('./aviation-wind-component-calculator'),
+  'pwm-timer-calculator': () => import('./pwm-timer-calculator'),
 };
