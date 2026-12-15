@@ -45770,6 +45770,112 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'crontab-generator',
+    name: 'crontab 文件生成器',
+    nameEn: 'Crontab File Generator',
+    description:
+      '以可视化表单逐行构建标准 5 段计划任务、@reboot 等特殊语法与环境变量，实时产出可直接安装的 crontab 文件，支持字段校验与现有 crontab 反向解析，全部本地运算。',
+    descriptionEn:
+      'Build standard 5-field cron jobs, @reboot-style special schedules and environment variables through a visual form, render an install-ready crontab file in real time, with field validation and reverse parsing, fully in your browser.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/crontab-generator',
+    iconName: 'ClockCircle',
+    tags: ['crontab', '定时任务', 'cron', 'Linux', '运维'],
+    tagsEn: ['crontab', 'Cron', 'Scheduled Task', 'Linux', 'DevOps'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          'crontab 文件生成器把计划任务的时间字段、命令、注释与环境变量拆成可视化表单，实时拼装为符合 crontab(5) 规范、可直接写入 crontab -e 的纯文本文件，也能把已有 crontab 文本解析回结构化任务。',
+        coreFeatures: [
+          '可视化表单管理分/时/日/月/周五字段，支持列表、范围、步长与 MON-SUN/JAN-DEC 别名',
+          '支持 @reboot、@daily 等特殊时间语法，与标准 5 段任务混排',
+          '维护 SHELL、PATH 等环境变量段与任务注释，汇总为完整 crontab 文件',
+          '逐字段范围与语法实时校验，错误定位到具体任务和字段',
+          '粘贴现有 crontab 可反向解析回环境变量与任务列表，再生成语义等价',
+        ],
+        howToUse: [
+          '在「环境变量」区维护 SHELL、PATH 等 NAME=value 键值对，输出时会置于任务段之前',
+          '点击「新增任务」，用快捷粒度按钮或直接填写分/时/日/月/周五个字段，再输入命令与可选注释',
+          '需要开机执行等场景时把任务切换为 @reboot、@daily 等特殊语法',
+          '右侧实时预览完整 crontab，字段越界或命令为空会在对应任务标红并提示',
+          '切换到「解析现有 crontab」页签粘贴文本，可反向载入构建器继续编辑',
+        ],
+        useCases: [
+          '为备份、清理、监控脚本快速生成可靠的定时计划',
+          '统一管理多条 cron 任务与运行环境变量',
+          '把线上现有的 crontab 文件解析后核对、修改并重新导出',
+          '学习标准 5 段字段、范围、步长与特殊时间语法',
+        ],
+        privacyNote:
+          '所有任务与命令仅在浏览器本地拼装和校验，不会上传或发送到任何服务器。',
+        faqs: [
+          {
+            question: '它和已有的 cron 表达式解析器有什么区别？',
+            answer:
+              'cron-parser 是把单条表达式解析成未来执行时间（表达式 → 时间预览），本工具方向相反，是用表单构建并汇总整份 crontab 文件（含环境变量、注释、特殊语法与多行任务），还支持把现成文件反向解析回表单。',
+          },
+          {
+            question: '字段里可以写范围、列表和步长吗？',
+            answer:
+              '可以。支持逗号列表（0,15,30,45）、连字符范围（9-17）、斜杠步长（*/15、10-20/2）以及月份 JAN-DEC、星期 MON-SUN 别名，非法范围、越界值和零步长会被实时拦截。',
+          },
+          {
+            question: '生成的文件如何生效？',
+            answer:
+              '复制预览文本后执行 crontab -e 粘贴保存，或写入 /etc/cron.d 下的文件；环境变量段会作用于后续任务，注释仅用于说明不参与执行。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Crontab File Generator turns schedule fields, commands, comments and environment variables into a visual form and assembles a crontab(5)-compliant plain-text file ready for crontab -e, and can also parse an existing crontab back into structured jobs.',
+        coreFeatures: [
+          'Visual form for the five time fields with lists, ranges, steps and MON-SUN / JAN-DEC aliases',
+          'Special schedules such as @reboot and @daily mixed with standard five-field jobs',
+          'Environment variable section (SHELL, PATH) and comments assembled into one complete crontab file',
+          'Real-time per-field range and syntax validation with errors pinpointed to the exact job and field',
+          'Reverse parsing of an existing crontab into variables and jobs, then regenerating an equivalent file',
+        ],
+        howToUse: [
+          'Maintain NAME=value pairs such as SHELL and PATH in the environment variables area; they are emitted before the job section',
+          'Click Add Job, use the quick schedule buttons or fill the minute/hour/day/month/weekday fields, then enter the command and an optional comment',
+          'Switch a job to @reboot, @daily and similar special schedules for boot-time or shorthand timing',
+          'The right pane previews the full crontab live; out-of-range fields or empty commands are highlighted with a message',
+          'Open the parser tab and paste an existing crontab to load it back into the builder',
+        ],
+        useCases: [
+          'Generating reliable schedules for backup, cleanup and monitoring scripts',
+          'Managing multiple cron jobs and their runtime environment variables in one place',
+          'Parsing an online crontab, reviewing or editing it, and exporting again',
+          'Learning the standard five fields, ranges, steps and special schedule syntax',
+        ],
+        privacyNote:
+          'All jobs and commands are assembled and validated locally in your browser and are never uploaded or transmitted.',
+        faqs: [
+          {
+            question: 'How is this different from the existing cron expression parser?',
+            answer:
+              'The parser turns a single expression into future run times (expression to schedule preview). This tool works in the opposite direction, building and assembling an entire crontab file with environment variables, comments, special schedules and multiple jobs, and can parse an existing file back into the form.',
+          },
+          {
+            question: 'Can fields contain ranges, lists and steps?',
+            answer:
+              'Yes. Comma lists (0,15,30,45), hyphen ranges (9-17), slash steps (*/15, 10-20/2) and JAN-DEC / MON-SUN aliases are supported; invalid ranges, out-of-range values and zero steps are caught in real time.',
+          },
+          {
+            question: 'How do I activate the generated file?',
+            answer:
+              'Copy the preview and paste it into crontab -e, or save it under /etc/cron.d. Environment variables apply to the following jobs, while comments are descriptive only.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
