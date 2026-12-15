@@ -482,4 +482,5 @@ export const toolLoaders: Record<
   'htaccess-generator': () => import('./htaccess-generator'),
   'redis-uri-codec': () => import('./redis-uri-codec'),
   'crontab-generator': () => import('./crontab-generator'),
+  'ssh-config-codec': () => import('./ssh-config-codec'),
 };

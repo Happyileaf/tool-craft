@@ -46187,6 +46187,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'ssh-config-codec',
+    name: 'SSH config 片段生成与解析器',
+    nameEn: 'SSH Config Snippet Builder & Parser',
+    description:
+      '在浏览器本地双向处理 OpenSSH ~/.ssh/config：用多 Host 卡片表单拼装 HostName、User、Port、IdentityFile、ProxyJump、IdentitiesOnly、StrictHostKeyChecking、ServerAliveInterval 与自定义指令；粘贴现有配置则解析回结构化字段，支持 key value 与 key=value 两种写法、大小写不敏感关键字，未知指令与块注释原样保留。',
+    descriptionEn:
+      'Work with OpenSSH ~/.ssh/config snippets both ways entirely in the browser. Build HostName, User, Port, IdentityFile, ProxyJump, IdentitiesOnly, StrictHostKeyChecking, ServerAliveInterval and custom directives from multi-Host form cards; paste an existing config to parse it back into structured fields, supporting both key value and key=value styles with case-insensitive keywords while preserving unknown directives and block comments.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ssh-config-codec',
+    iconName: 'KeyRound',
+    tags: ['SSH', 'config', '运维', '跳板机', '配置生成'],
+    tagsEn: ['SSH', 'config', 'Ops', 'Bastion', 'Config Generator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'Host prod\n  HostName 10.0.0.8\n  User deploy\n  Port 2222\n  IdentityFile ~/.ssh/id_ed25519',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 OpenSSH 客户端配置（~/.ssh/config）编解码器。左侧以多 Host 卡片维护每个主机别名及其常用指令，右侧实时拼出带两空格缩进、块间空行的标准片段；也可以把现有配置粘贴进解析框，拆解回结构化字段并一键载入编辑器继续修改。整个过程只做文本规则处理，不会发起任何真实 SSH 连接。',
+        coreFeatures: [
+          '多 Host 块表单：Host 模式支持通配符（如 *.internal），逐块编辑不互相覆盖',
+          '覆盖常用指令：HostName、User、Port、IdentityFile、ProxyJump、IdentitiesOnly、StrictHostKeyChecking、ServerAliveInterval',
+          '额外指令区保留 ForwardAgent、LocalForward 等未内置指令，生成时原样输出',
+          '解析器兼容 key value 与 key=value 两种分隔，关键字大小写不敏感',
+          '块上方注释与未知指令在解析后保留，生成-解析 round-trip 不丢信息',
+          '纯本地字符串规则，固定输入固定输出，零新依赖，不发起网络连接',
+        ],
+        howToUse: [
+          '在左侧填写每个 Host 的模式（必填）与需要的指令，留空字段不会出现在结果中',
+          '需要 ForwardAgent 等内置清单之外的指令时，在「额外指令」区按 key/value 添加',
+          '右侧实时查看生成片段，点击「复制」后粘贴到 ~/.ssh/config 即可',
+          '解析现有配置时粘贴到右下文本框，确认无误后点「载入到左侧编辑器」继续修改',
+        ],
+        useCases: [
+          '为多台服务器、跳板机（ProxyJump）统一整理可评审的 SSH 客户端配置',
+          '把散落在笔记里的连接参数转成带注释、可直接使用的 config 片段',
+          '在不接触真实主机的前提下解析、校对团队共享的 SSH 配置',
+        ],
+        privacyNote:
+          '所有主机别名、用户名、端口与密钥路径仅在浏览器内存中做文本拼装与解析，不会被上传，也不会尝试建立任何 SSH 或网络连接。',
+        faqs: [
+          {
+            question: '生成的片段怎么生效？',
+            answer:
+              '复制结果后追加到本机 ~/.ssh/config（Windows 为 C:\\Users\\<用户>\\.ssh\\config），保存后即可用 ssh <Host 模式> 直接连接，无需再手写 -i、-p 等参数。',
+          },
+          {
+            question: '为什么块内注释解析后没有保留？',
+            answer:
+              '解析器只把 Host 块上方的注释归入该块的 comments 并在重新生成时还原；块内部夹杂的注释会被忽略，而所有未知指令则通过 extra 完整保留，避免 round-trip 丢失实际生效的配置。',
+          },
+          {
+            question: '支持 Match 块或 Include 指令吗？',
+            answer:
+              '当前聚焦 Host 块这一最常用结构。Match、Include 等非 Host 块指令若出现在任何 Host 之前会直接报错提示；出现在 Host 块内时会作为未知指令收进 extra 原样保留，不做语义解释。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local encoder/decoder for OpenSSH client configuration (~/.ssh/config). The left side maintains each host alias and its common directives through multi-Host cards, while the right side assembles a standard snippet with two-space indentation and blank lines between blocks in real time. You can also paste an existing config into the parser to break it back into structured fields and load it into the editor for further changes. Only text rules are applied; no real SSH connection is ever opened.',
+        coreFeatures: [
+          'Multi-Host form cards: Host patterns support wildcards (e.g. *.internal), edited independently',
+          'Covers common directives: HostName, User, Port, IdentityFile, ProxyJump, IdentitiesOnly, StrictHostKeyChecking, ServerAliveInterval',
+          'An extra-directives area keeps non-built-in directives such as ForwardAgent and LocalForward, emitted verbatim',
+          'The parser accepts both key value and key=value styles with case-insensitive keywords',
+          'Block-top comments and unknown directives are preserved, keeping generate-parse round-trips lossless',
+          'Pure local string rules with deterministic output, no new dependencies and no network calls',
+        ],
+        howToUse: [
+          'Fill in each Host pattern (required) and the directives you need on the left; empty fields are omitted from the result',
+          'Add directives outside the built-in list (e.g. ForwardAgent) as key/value rows in the extra-directives area',
+          'Review the live snippet on the right, click Copy and paste it into ~/.ssh/config',
+          'To parse an existing config, paste it into the bottom-right box and click "Load into editor" once it looks correct',
+        ],
+        useCases: [
+          'Consolidate reviewable SSH client configuration for many servers and bastion hosts (ProxyJump)',
+          'Turn connection parameters scattered in notes into a commented, ready-to-use config snippet',
+          'Parse and check team-shared SSH config without touching any real host',
+        ],
+        privacyNote:
+          'Host aliases, usernames, ports and key paths are only assembled and parsed as text in browser memory. Nothing is uploaded and no SSH or network connection is attempted.',
+        faqs: [
+          {
+            question: 'How do I activate the generated snippet?',
+            answer:
+              'Copy the result and append it to ~/.ssh/config on your machine (C:\\Users\\<user>\\.ssh\\config on Windows). After saving, you can connect with ssh <Host pattern> without passing -i, -p and similar flags again.',
+          },
+          {
+            question: 'Why are comments inside a block not preserved?',
+            answer:
+              'The parser only attaches comments above a Host block to that block and restores them on regeneration. Comments interleaved inside a block are ignored, while every unknown directive is fully retained via extra so that effective configuration is never lost in a round-trip.',
+          },
+          {
+            question: 'Are Match blocks or the Include directive supported?',
+            answer:
+              'The current focus is the most common Host-block structure. Non-Host directives such as Match and Include raise an explicit error when they appear before any Host block; inside a Host block they are collected as unknown directives in extra and kept verbatim, without semantic interpretation.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

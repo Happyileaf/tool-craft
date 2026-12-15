@@ -413,6 +413,6 @@
 | 2026121508032802 | Apache .htaccess 配置片段生成器（重写规则 / 跳转 / 缓存 / 安全头） | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/2026121508032802.md) |
 | 2026121508032803 | Redis 连接 URI（redis:// / rediss://）构建与解析器 | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/2026121508032803.md) |
 | 2026121508032804 | crontab 文件生成器（多行计划任务 + 环境变量 + 标准/特殊时间语法） | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/2026121508032804.md) |
-| 2026121508032805 | SSH config（~/.ssh/config）Host 片段生成器与解析器 | Web Tool | Existing Gap | Claimed | 2026-12-15 | trae-agent | [详情](./idea-details/2026121508032805.md) |
+| 2026121508032805 | SSH config（~/.ssh/config）Host 片段生成器与解析器 | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/2026121508032805.md) |
 | 2026121508032806 | Dockerfile 生成器（基础镜像 / 多阶段构建 / 指令拼装与最佳实践校验） | Web Tool | Existing Gap | Pending | 2026-12-15 | - | [详情](./idea-details/2026121508032806.md) |
 
