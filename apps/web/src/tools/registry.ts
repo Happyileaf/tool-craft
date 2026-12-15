@@ -46291,6 +46291,92 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'aviation-wind-component-calculator',
+    name: '航空起降风分量计算器',
+    nameEn: 'Aviation Wind Component Calculator',
+    description:
+      '根据跑道磁方位、风向和风速分解侧风、顶风与顺风，同步评估反向跑道和侧风限制。',
+    descriptionEn:
+      'Resolve wind into crosswind, headwind and tailwind components for a runway and its reciprocal heading.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/aviation-wind-component-calculator',
+    iconName: 'Gauge',
+    tags: ['航空', '跑道', '侧风', '顶风', '顺风', 'E6B'],
+    tagsEn: ['aviation', 'runway', 'crosswind', 'headwind', 'tailwind', 'E6B'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '跑道 090°，风向 000°，风速 20 kt',
+    doc: {
+      zh: {
+        whatIsIt:
+          '将气象风向和风速相对跑道方向分解为侧风、顶风与顺风分量，并同步计算相差 180° 的反向跑道，支持可选侧风限制检查。',
+        coreFeatures: [
+          '主跑道与反向跑道双方向风分量',
+          '节、km/h、m/s 三种风速单位',
+          '左右侧风方向和侧风限制余量',
+          '跑道与风矢量示意、结果一键复制',
+        ],
+        howToUse: [
+          '输入跑道磁方位、气象风向和风速',
+          '选择风速单位，按需填写侧风限制',
+          '查看主跑道与反向跑道的侧风、顶顺风结果',
+        ],
+        useCases: [
+          '飞行训练中判断起降方向的风分量',
+          '比较主跑道和反向跑道的风条件',
+          '按飞机侧风限制检查当前风速是否超限',
+        ],
+        privacyNote: '所有输入和计算均在浏览器本地完成，不会上传飞行或气象信息。',
+        faqs: [
+          {
+            question: '风向是风吹来的方向还是吹向的方向？',
+            answer: '输入气象风向，即风从哪个方向吹来；北风使用 000°，东风使用 090°。',
+          },
+          {
+            question: '为什么同时显示反向跑道？',
+            answer:
+              '反向跑道相差 180°，顶顺风和左右侧风分量会反号，便于比较两个方向。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Resolve meteorological wind direction and speed into crosswind, headwind and tailwind components, with reciprocal-runway results and an optional crosswind limit check.',
+        coreFeatures: [
+          'Components for both the runway and its reciprocal',
+          'Knots, km/h and m/s wind-speed units',
+          'Left/right crosswind direction and limit margin',
+          'Runway diagram and one-click result copy',
+        ],
+        howToUse: [
+          'Enter the runway heading, wind direction and speed',
+          'Choose a wind-speed unit and optional crosswind limit',
+          'Review both runway directions',
+        ],
+        useCases: [
+          'Training for takeoff and landing wind assessment',
+          'Comparing opposite runway directions',
+          'Checking wind against an aircraft crosswind limit',
+        ],
+        privacyNote:
+          'All inputs and calculations stay in your browser; no flight or weather data is uploaded.',
+        faqs: [
+          {
+            question: 'Is wind direction where wind comes from or blows toward?',
+            answer:
+              'Use the meteorological direction the wind comes from: 000° for north wind and 090° for east wind.',
+          },
+          {
+            question: 'Why show the reciprocal runway?',
+            answer:
+              'The reciprocal differs by 180°, reversing headwind/tailwind and left/right crosswind signs for easy comparison.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -483,4 +483,6 @@ export const toolLoaders: Record<
   'redis-uri-codec': () => import('./redis-uri-codec'),
   'crontab-generator': () => import('./crontab-generator'),
   'ssh-config-codec': () => import('./ssh-config-codec'),
+  'aviation-wind-component-calculator': () =>
+    import('./aviation-wind-component-calculator'),
 };
