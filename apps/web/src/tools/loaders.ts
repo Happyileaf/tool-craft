@@ -478,4 +478,5 @@ export const toolLoaders: Record<
   'hypothesis-test-calculator': () => import('./hypothesis-test-calculator'),
   'uart-frame-codec': () => import('./uart-frame-codec'),
   'source-map-viewer': () => import('./source-map-viewer'),
+  'css-xpath-converter': () => import('./css-xpath-converter'),
 };

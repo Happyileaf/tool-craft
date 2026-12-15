@@ -1,5 +1,6 @@
 import { ToolCategoryEnum, ToolProcessingEnum } from './constants';
 import type { ToolMeta } from './types';
+import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -45765,6 +45766,110 @@ sqrt(area) + 2 * r`,
             question: 'How does Base64 VLQ differ from regular Base64?',
             answer:
               'It reuses the Base64 alphabet but with different semantics: each character uses only the low 5 bits for the value, the top bit is a continuation bit indicating more characters follow, and the lowest bit is the sign. It is a Source Map specific variable-length integer encoding, also distinct from varint/LEB128.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'css-xpath-converter',
+    name: 'CSS 选择器 ↔ XPath 双向转换器',
+    nameEn: 'CSS Selector ↔ XPath Converter',
+    description:
+      '在浏览器本地把常用 CSS 选择器与 XPath 表达式双向互转，覆盖标签、#id、.class、后代/子代组合器、属性选择器与 first/last/nth-child 结构伪类，对无法等价的语法给出明确报错而非错误结果。',
+    descriptionEn:
+      'Convert common CSS selectors to XPath and back entirely in the browser, covering tags, #id, .class, descendant/child combinators, attribute selectors, and first/last/nth-child structural pseudos, with explicit errors for syntax that has no equivalent.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/css-xpath-converter',
+    iconName: 'SwapOutlined',
+    tags: ['CSS', 'XPath', '选择器', '爬虫', '测试定位'],
+    tagsEn: ['CSS', 'XPath', 'Selector', 'Scraping', 'Test Locator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CSS_XPATH_SAMPLE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 CSS 选择器与 XPath 双向转换工具。它实现了两者可稳定等价的常用子集：标签与通配符、#id、.class（含多类）、空格后代与 > 子代组合器、七种属性选择器，以及 :first-child / :last-child / :nth-child() 结构伪类。对于伪元素、交互伪类、XPath 轴等无法一一对应的写法，会返回结构化错误说明，而不是猜测出一个语义错误的结果。',
+        coreFeatures: [
+          '双向转换：CSS → XPath 与 XPath → CSS 一键切换方向',
+          '完整覆盖常用可映射子集：标签、id、class、组合器、属性与结构伪类',
+          '属性运算符齐全：=、~=、^=、$=、*=、|= 与属性存在判断',
+          'nth-child 支持数字、odd/even 与 An+B 表达式',
+          '安全失败：不支持的语法返回可读原因与触发片段，杜绝错误结果',
+          '纯本地运算：不依赖 DOM 环境、不发起任何网络请求',
+        ],
+        howToUse: [
+          '用顶部开关选择转换方向（CSS→XPath 或 XPath→CSS）',
+          '在左侧输入框粘贴单条选择器或 XPath，右侧实时给出结果',
+          '结果可一键复制；出现黄色告警时按提示修正不支持的语法',
+          '点击「填入示例」可快速体验典型组合选择器的转换效果',
+        ],
+        useCases: [
+          '编写 Selenium / Playwright 定位器时在 CSS 与 XPath 间快速换算',
+          '爬虫与数据采集中把已知 CSS 规则翻译为 XPath 查询',
+          '学习 XPath 与 CSS 选择器对应关系，理解 class 归一化等实现细节',
+        ],
+        privacyNote:
+          '所有表达式仅在浏览器内存中做字符串规则转换，不会上传、记录或发送到任何服务器。',
+        faqs: [
+          {
+            question: '为什么 :hover、::before 这类写法不能转换？',
+            answer:
+              ':hover 属于依赖交互状态的动态伪类，::before 是伪元素，XPath 只描述文档结构、无法表达渲染状态或生成内容，因此工具会明确报「不支持」而不是产生误导性结果。',
+          },
+          {
+            question: 'class 选择器为什么转成 contains(concat(...)) 这种长表达式？',
+            answer:
+              'HTML 的 class 属性是空格分隔的多值集合，.active 必须匹配 class="btn active" 这类情况，normalize-space 配合 concat 的写法是 XPath 中精确匹配「独立单词」的标准做法，避免子串误匹配。',
+          },
+          {
+            question: '支持逗号分隔的一组选择器吗？',
+            answer:
+              '当前一次只转换一条选择器。逗号分组在 XPath 中需要用 | 连接多个完整路径，语义组合复杂且易错，建议逐条转换以保证结果可靠。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local bidirectional converter between CSS selectors and XPath expressions. It implements the common subset that maps reliably between the two: tags and wildcard, #id, .class (including multiple classes), space-descendant and > child combinators, all seven attribute selector forms, and the :first-child / :last-child / :nth-child() structural pseudos. Syntax without a clean equivalent (pseudo-elements, interactive pseudos, XPath axes) produces a structured error instead of a misleading result.',
+        coreFeatures: [
+          'Bidirectional: switch between CSS → XPath and XPath → CSS',
+          'Covers the common mappable subset: tags, id, class, combinators, attributes, structural pseudos',
+          'All attribute operators: =, ~=, ^=, $=, *=, |= and attribute existence',
+          'nth-child accepts numbers, odd/even, and An+B expressions',
+          'Fail-safe: unsupported syntax returns a readable reason and the offending token, never a wrong result',
+          'Pure local computation with no DOM dependency and no network requests',
+        ],
+        howToUse: [
+          'Pick the direction with the top toggle (CSS→XPath or XPath→CSS)',
+          'Paste a single selector or XPath in the left box; the right side updates live',
+          'Copy the result with one click; if a warning appears, fix the unsupported syntax as hinted',
+          'Click "fill sample" to try a typical compound selector conversion',
+        ],
+        useCases: [
+          'Translate between CSS and XPath locators when writing Selenium / Playwright tests',
+          'Turn known CSS rules into XPath queries for scraping and data extraction',
+          'Learn how CSS selectors map to XPath, including class normalization details',
+        ],
+        privacyNote:
+          'All expressions are transformed with in-memory string rules in the browser and are never uploaded, logged, or transmitted.',
+        faqs: [
+          {
+            question: 'Why can’t :hover or ::before be converted?',
+            answer:
+              ':hover is a dynamic interaction-state pseudo-class and ::before is a pseudo-element, while XPath only describes document structure and cannot express rendering state or generated content, so the tool reports "unsupported" rather than emitting a misleading expression.',
+          },
+          {
+            question: 'Why does a class selector become a long contains(concat(...)) expression?',
+            answer:
+              'The HTML class attribute is a space-separated set of values, so .active must also match class="btn active". The normalize-space plus concat pattern is the standard XPath idiom for matching a standalone token and avoids accidental substring matches.',
+          },
+          {
+            question: 'Do you support comma-separated selector groups?',
+            answer:
+              'Only one selector is converted at a time. Comma groups would require joining multiple full XPath paths with |, which is error-prone; convert them one by one to keep results reliable.',
           },
         ],
       },
