@@ -46083,6 +46083,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'crontab-generator',
+    name: 'crontab 文件生成器',
+    nameEn: 'crontab File Generator',
+    description:
+      '在浏览器本地用任务卡片与环境变量列表拼装完整 crontab 文件：支持五字段（星号/列表/范围/步长/星期月份名称）与 @reboot 等特殊字符串，实时校验字段越界和非法步长，禁用任务以注释保留。',
+    descriptionEn:
+      'Assemble a complete crontab file locally from task cards and an environment-variable list. Supports five-field schedules (wildcards, lists, ranges, steps, weekday/month names) and special strings like @reboot, with live validation of out-of-range fields and invalid steps; disabled tasks are kept as comments.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/crontab-generator',
+    iconName: 'ClockCircleOutlined',
+    tags: ['crontab', '定时任务', 'Linux', '运维', '计划任务'],
+    tagsEn: ['crontab', 'Cron', 'Scheduled Tasks', 'Linux', 'Ops'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '0 9 * * 1-5 /usr/bin/env bash /opt/jobs/backup.sh',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地运行的 crontab 文件级生成器。它围绕「环境变量 + 多条任务」组织表单：每条任务可编辑分、时、日、月、周五个字段（支持 *、逗号列表、- 范围、*/n 步长以及 JAN–DEC、SUN–SAT 名称），或改用 @reboot、@daily 等特殊字符串，并填写命令与注释。工具负责字段范围与语法校验、整份文件的稳定拼装；它不重复表达式解析器的工作，不计算下次运行时间。',
+        coreFeatures: [
+          '多任务 + 环境变量（SHELL/PATH/MAILTO 等）统一拼装为完整 crontab',
+          '五字段校验：范围（分 0–59、时 0–23、日 1–31、月 1–12、周 0–7）与列表/范围/步长',
+          '支持 @reboot、@hourly、@daily 等特殊字符串，启用后覆盖五字段',
+          '月份与星期名称大小写不敏感（JAN、MON–FRI 等）',
+          '禁用任务以 # [已禁用] 注释保留，空命令任务自动跳过',
+          '纯本地字符串规则，固定输入固定输出，零新依赖',
+        ],
+        howToUse: [
+          '在顶部维护 NAME=value 环境变量，不需要可留空',
+          '为每条任务选择标准五字段或特殊字符串，并填写命令与注释',
+          '字段下方出现红色提示时按范围修正（如分钟不能为 60、步长不能为 0）',
+          '右侧实时查看生成结果并复制，保存为文件后用 crontab filename 安装',
+        ],
+        useCases: [
+          '为 Linux 服务器批量编写备份、清理、巡检等计划任务',
+          '把团队零散的定时需求整理成带注释、可评审的 crontab 文件',
+          '在提交前校验五字段范围与名称，避免 cron 拒绝加载整份文件',
+        ],
+        privacyNote:
+          '所有命令与变量仅在浏览器内存中处理并拼装文本，不会被上传、执行或写入任何真实服务器。',
+        faqs: [
+          {
+            question: '它和已有的 cron 表达式解析器有什么区别？',
+            answer:
+              '表达式解析器聚焦单条五字段表达式、计算下次运行时间；本工具面向整份 crontab 文件，管理多条任务、环境变量、注释与禁用状态，并做字段级合法性校验，两者互补而非重复。',
+          },
+          {
+            question: '周字段里的 0 和 7 分别表示什么？',
+            answer:
+              '在标准 cron 中 0 和 7 都代表周日，1–6 依次为周一到周六。本工具允许 0–7，并接受 SUN–SAT 名称，内部按同一套范围校验。',
+          },
+          {
+            question: '禁用一条任务会直接删除吗？',
+            answer:
+              '不会。禁用的任务会以 # [已禁用] 前缀注释形式保留在输出中，既不会被 cron 执行，也保留了配置以便日后恢复；命令为空的任务则不会输出。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully browser-local, file-level crontab generator. It organizes the form around environment variables plus multiple tasks: each task edits the five fields minute, hour, day-of-month, month and day-of-week (supporting *, comma lists, - ranges, */n steps, and JAN–DEC / SUN–SAT names), or switches to special strings such as @reboot and @daily, along with a command and comment. The tool validates field ranges and syntax and assembles a stable file; it does not reimplement expression parsing or compute the next run time.',
+        coreFeatures: [
+          'Combine multiple tasks and env vars (SHELL/PATH/MAILTO) into one complete crontab',
+          'Five-field validation: ranges (0–59, 0–23, 1–31, 1–12, 0–7) with lists, ranges and steps',
+          'Special strings @reboot, @hourly, @daily and more override the five fields',
+          'Case-insensitive month and weekday names (JAN, MON–FRI, etc.)',
+          'Disabled tasks are kept as # [disabled] comments; empty-command tasks are omitted',
+          'Pure local string rules with deterministic output and no new dependencies',
+        ],
+        howToUse: [
+          'Maintain NAME=value environment variables at the top, or leave them empty',
+          'For each task choose the standard five fields or a special string, then add command and comment',
+          'When a red hint appears under a field, fix the range (e.g. minute cannot be 60, step cannot be 0)',
+          'Review the live result on the right, copy it, save to a file and install with crontab filename',
+        ],
+        useCases: [
+          'Author backup, cleanup and inspection scheduled tasks for Linux servers in bulk',
+          'Turn scattered scheduling needs into a commented, reviewable crontab file',
+          'Validate field ranges and names before committing, avoiding cron rejecting the whole file',
+        ],
+        privacyNote:
+          'All commands and variables are processed only in browser memory and assembled into text; nothing is uploaded, executed, or written to any real server.',
+        faqs: [
+          {
+            question: 'How is this different from the existing cron expression parser?',
+            answer:
+              'The parser focuses on a single five-field expression and computes the next run time, while this tool targets the whole crontab file — managing multiple tasks, environment variables, comments and disabled states with field-level validation. They complement rather than duplicate each other.',
+          },
+          {
+            question: 'What do 0 and 7 mean in the weekday field?',
+            answer:
+              'In standard cron both 0 and 7 mean Sunday, and 1–6 are Monday through Saturday. The tool accepts 0–7 and the SUN–SAT names, validating them against the same range.',
+          },
+          {
+            question: 'Does disabling a task delete it?',
+            answer:
+              'No. A disabled task stays in the output as a # [disabled] comment so cron will not run it but the configuration is preserved for later restoration; tasks with an empty command are omitted entirely.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
