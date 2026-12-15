@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121508032801 | CSS 选择器 ↔ XPath 表达式双向转换器 | Web Tool | Existing Gap | `css-xpath-converter` / [PR #309](https://github.com/Happyileaf/tool-craft/pull/309) | 2026-12-15 | [详情](./idea-details/2026121508032801.md) |
+| 2026121508032802 | Apache .htaccess 配置片段生成器（重写规则 / 跳转 / 缓存 / 安全头） | Web Tool | Existing Gap | `htaccess-generator` / [PR #309](https://github.com/Happyileaf/tool-craft/pull/309) | 2026-12-15 | [详情](./idea-details/2026121508032802.md) |
+| 2026121508032803 | Redis 连接 URI（redis:// / rediss://）构建与解析器 | Web Tool | Existing Gap | `redis-uri-codec` / [PR #309](https://github.com/Happyileaf/tool-craft/pull/309) | 2026-12-15 | [详情](./idea-details/2026121508032803.md) |
+| 2026121508032804 | crontab 文件生成器（多行计划任务 + 环境变量 + 标准/特殊时间语法） | Web Tool | Existing Gap | `crontab-generator` / [PR #309](https://github.com/Happyileaf/tool-craft/pull/309) | 2026-12-15 | [详情](./idea-details/2026121508032804.md) |
+| 2026121508032805 | SSH config（~/.ssh/config）Host 片段生成器与解析器 | Web Tool | Existing Gap | `ssh-config-codec` / [PR #309](https://github.com/Happyileaf/tool-craft/pull/309) | 2026-12-15 | [详情](./idea-details/2026121508032805.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
