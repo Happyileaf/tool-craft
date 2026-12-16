@@ -416,4 +416,11 @@
 | 2026121610004503 | CODEOWNERS 路径匹配与最终 Owner 查询器（批量路径 / 规则优先级 / 语法诊断） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004503.md) |
 | 2026121610004504 | HTTP Range 请求与 Content-Range 计算器（字节范围 / 后缀范围 / 206 与 416 判定） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004504.md) |
 | 2026121610004505 | .mailmap 提交作者身份归一化器（批量 Name / Email 映射 / 未匹配与冲突报告） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004505.md) |
+| 20261216122811 | 确定性工具 MCP Server（JSON / Base64 / Hash / UUID 等只读调用） | MCP | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122811.md) |
+| 20261216122812 | 图片压缩 API 密钥鉴权、配额限制与用量统计 | API | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122812.md) |
+| 20261216122813 | 多图片批量处理流水线（统一缩放 / 转码 / 重命名 / ZIP 导出） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122813.md) |
+| 20261216122814 | 本地 PDF 页面工具箱（合并 / 拆分 / 旋转 / 删除与排序） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122814.md) |
+| 20261216122815 | 图片 OCR 文字提取器（中英文识别 / 原文对照 / 文本导出） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122815.md) |
+| 20261216122816 | XLSX 工作簿查看与多 Sheet 转换器（CSV / JSON 导出） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122816.md) |
+| 20261216122817 | 正则调试配置分享链接（表达式 / Flags / 替换模板恢复） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122817.md) |
 
