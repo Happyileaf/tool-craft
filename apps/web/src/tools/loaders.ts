@@ -502,4 +502,5 @@ export const toolLoaders: Record<
   'http-range-calculator': () => import('./http-range-calculator'),
   'lcov-coverage-summary': () => import('./lcov-coverage-summary'),
   'sarif-result-aggregator': () => import('./sarif-result-aggregator'),
+  'npm-lockfile-analyzer': () => import('./npm-lockfile-analyzer'),
 };

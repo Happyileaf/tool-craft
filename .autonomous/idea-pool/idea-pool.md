@@ -406,7 +406,7 @@
 | 20261216122812 | 图片压缩 API 密钥鉴权、配额限制与用量统计 | API | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122812.md) |
 | 20261216122813 | 多图片批量处理流水线（统一缩放 / 转码 / 重命名 / ZIP 导出） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122813.md) |
 | 20261216122817 | 正则调试配置分享链接（表达式 / Flags / 替换模板恢复） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122817.md) |
-| 2026121614012601 | npm package-lock.json 重复版本与依赖实例分析器（v2 / v3） | Web Tool | Existing Gap | Claimed | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012601.md) |
+| 2026121614012601 | npm package-lock.json 重复版本与依赖实例分析器（v2 / v3） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012601.md) |
 | 2026121614012602 | LCOV 覆盖率报告摘要器（行 / 分支覆盖、低覆盖文件与未覆盖行） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012602.md) |
 | 2026121614012603 | SARIF 静态扫描结果聚合器（规则 / 级别 / 文件分布与位置明细） | Web Tool | Exploration | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012603.md) |
 | 2026121614012604 | Terraform Plan JSON 变更审阅器（创建 / 更新 / 删除 / 替换与销毁清单） | Web Tool | Existing Gap | Claimed | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012604.md) |
