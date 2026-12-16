@@ -5,6 +5,20 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 20261027020217 | CSS clip-path 可视化生成器 | Web Tool | Existing Gap | 评估 | 复杂度/局部重复未通过：自由控制点、circle/ellipse/inset 与双向坐标同步整体 L，且 polygon 预设/clip-path 输出与 css-shape-generator 局部重叠 | 2026-12-16 | [详情](./idea-details/20261027020217.md) |
+| 20261030200909 | MGRS 军用地形图坐标 ↔ WGS-84 经纬度编解码器 | Web Tool | External Reference | 评估 | 复杂度未通过：UTM 特例/格网边界/精度及无静态表要求使完整 MGRS 编解码为 L，超出本轮 S–M | 2026-12-16 | [详情](./idea-details/20261030200909.md) |
+| 20261031080659 | CBOR (RFC 8949) ↔ JSON 编解码器（含诊断记法与十六进制互转） | Web Tool | Existing Gap | 评估 | 复杂度未通过：主要类型/标签/浮点/indefinite/诊断/canonical/CTAP2 全量范围 L | 2026-12-16 | [详情](./idea-details/20261031080659.md) |
+| 20261102080702 | DNS 报文（message）线格式编码与解析器 | Web Tool | Existing Gap | 评估 | 复杂度未通过：名称压缩、EDNS0、多记录类型双向构造与边界使完整 DNS 报文编解码 L | 2026-12-16 | [详情](./idea-details/20261102080702.md) |
+| 20261102200312 | 原始 EML / MIME 邮件只读解析器（multipart 树与邮件头展示） | Web Tool | Existing Gap | 评估 | 复杂度未通过：multipart、编码头、正文附件与多字符集完整 MIME 解析 L | 2026-12-16 | [详情](./idea-details/20261102200312.md) |
+| 20261109020216 | 加权网格最短路径求解器（Dijkstra / A* 逐步演示） | Web Tool | Exploration | 评估 | 复杂度未通过：网格编辑、障碍/权重、对角、回放与路径状态整体 L | 2026-12-16 | [详情](./idea-details/20261109020216.md) |
+| 20261109020218 | IPv4 网络地址与二进制位掩码教学可视化器（逐位 AND 演算） | Web Tool | Exploration | 评估 | 查重未通过：cidr-subnet-calculator 已有地址/掩码二进制、网络/广播/主机计算，逐位 AND 仅展示增量，核心为真子集 | 2026-12-16 | [详情](./idea-details/20261109020218.md) |
+| 20261112200208 | 经典字符串模式匹配算法逐轮可视化器（KMP / BM / 暴力，next 表与坏字符好后缀表） | Web Tool | Existing Gap | 评估 | 复杂度未通过：KMP/BM/暴力的精确步骤、BM 好后缀和回放状态 L | 2026-12-16 | [详情](./idea-details/20261112200208.md) |
+| 20261114200453 | TLS ClientHello 解析器（SNI / 版本 / 密码套件与扩展明细） | Web Tool | Existing Gap | 评估 | 复杂度未通过：Record/Handshake、扩展清单、加密套件与畸形边界完整 ClientHello 解析 L | 2026-12-16 | [详情](./idea-details/20261114200453.md) |
+| 20261115080616 | MQTT 3.1.1 控制报文编解码器（CONNECT / PUBLISH / SUBSCRIBE 与 Remaining Length） | Web Tool | Existing Gap | 评估 | 复杂度未通过：多报文类型、QoS、遗嘱、Remaining Length 与双向校验整体 L | 2026-12-16 | [详情](./idea-details/20261115080616.md) |
+| 20261117020629 | PDF 结构解析器（对象 / xref / Trailer 查看器） | Web Tool | Existing Gap | 评估 | 复杂度未通过：对象/xref/trailer、增量更新、对象流及 xref stream 完整处理 L，xref stream 解压还涉及额外能力/依赖 | 2026-12-16 | [详情](./idea-details/20261117020629.md) |
+| 20261213080157 | 字体文件（TTF/OTF/WOFF/WOFF2）结构只读解析器 | Web Tool | Existing Gap | 评估 | 依赖/复杂度未通过：TTF/OTF/WOFF/WOFF2 多格式及关键表覆盖 L，WOFF2 Brotli 不能保证纯函数零依赖 | 2026-12-16 | [详情](./idea-details/20261213080157.md) |
+| 2026121310030601 | Argon2 密码哈希生成与校验器（RFC 9106） | Web Tool | Existing Gap | 评估 | 依赖/复杂度未通过：完整 Argon2id/i/d 与 PHC/参数/Worker 性能控制自研成本高，现成实现属新增运行时依赖 | 2026-12-16 | [详情](./idea-details/2026121310030601.md) |
+| 2026121310030602 | 地理空间数据格式互转器（GPX / KML / WKT / GeoJSON） | Web Tool | Existing Gap | 评估 | 复杂度未通过：GeoJSON/KML/WKT/GPX 全量几何、属性、命名空间及降级矩阵 L，完整 XML/WKT 解析无法可靠零依赖覆盖 | 2026-12-16 | [详情](./idea-details/2026121310030602.md) |
 | 20261114081201 | IPv4 子网掩码 ↔ 反掩码（Wildcard Mask）双向转换器 | Web Tool | Existing Gap | 评估 | 查重未通过：与已注册工具 cidr-subnet-calculator 实质重复，其 utils/subnet.ts L248/L279 已计算输出 wildcardMask，constants.ts L33 以「通配符掩码」展示，单测 L44 断言 255.255.255.0 → 0.0.0.255，并已校验子网掩码合法性；本条能力为其真子集，反向仅逐位取反 | 2026-11-15 | [详情](./idea-details/20261114081201.md) |
 | 20260928103002 | CSS prefixer | Web Tool | Exploration | 评估 | 依赖量与价值/可验收性未通过：正确前缀依赖持续更新的 caniuse 数据与属性规则表，零依赖静态表易陈旧误导，引入 autoprefixer/postcss 属大型重依赖；前缀集合随数据版本变化，验收用例不可固定；现代浏览器/构建链已普遍自动前缀 | 2026-10-21 | [详情](./idea-details/20260928103002.md) |
 | 20260928103003 | Regular expression generator | Web Tool | Existing Gap | 评估 | 可验收性/复杂度未通过：从开放自然语言生成正则无语义理解之外的确定性算法，纯函数只能覆盖少量模板句式，可用质量须依赖 LLM（违反本地运算红线）；开放输入的正确性无法用固定用例验收 | 2026-10-21 | [详情](./idea-details/20260928103003.md) |

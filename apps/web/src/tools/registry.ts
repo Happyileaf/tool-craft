@@ -22,6 +22,7 @@ import { DEFAULT_DISTRIBUTION as PROBABILITY_SAMPLE } from './probability-distri
 import { DEFAULT_BBCODE as BBCODE_SAMPLE } from './bbcode-html-converter/constants';
 import { DEFAULT_CONFIG as CSS_SHAPE_SAMPLE } from './css-shape-generator/constants';
 import { DEFAULT_TEXT as SHA3_KECCAK_SAMPLE } from './sha3-keccak-hash/constants';
+import { SAMPLE_ECHO_REQUEST as ICMP_ECHO_SAMPLE } from './icmp-echo-codec/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -46714,6 +46715,597 @@ sqrt(area) + 2 * r`,
             question: 'Are QWERTZ or other layouts supported?',
             answer:
               'This release covers QWERTY, Dvorak and AZERTY; additional layouts require extending the static physical-key tables.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'wav-riff-parser',
+    name: 'WAV/RIFF 结构解析器',
+    nameEn: 'WAV/RIFF Chunk Parser',
+    description:
+      '在浏览器本地只读解析 WAV 的 RIFF/WAVE 头、fmt 字段、data 大小与时长，并列出 chunk 偏移、对齐 pad、截断及越界诊断；不上传文件，不解码或播放音频。',
+    descriptionEn:
+      'Inspect WAV files locally with read-only parsing of RIFF/WAVE headers, fmt fields, data size and duration. List chunk offsets and diagnose padding, truncation and RIFF-boundary issues without uploading files or decoding and playing audio.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/wav-riff-parser',
+    iconName: 'Music',
+    tags: ['WAV', 'RIFF', '音频', 'chunk', 'fmt', 'data', '文件结构', '截断诊断'],
+    tagsEn: ['WAV', 'RIFF', 'audio', 'chunk', 'fmt', 'data', 'file structure', 'truncation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一个纯本地、只读的小端 RIFF/WAVE 结构查看器，可解析 fmt 基础字段、data 声明大小与估算时长，并展示其他 chunk 的边界、偏移、pad 和异常提示。它不做音频解码、播放或重编码，不支持 RIFX/RF64；结构提示不等于完整音频有效性保证。',
+        coreFeatures: [
+          '校验 RIFF/WAVE 标识，对照声明结束偏移与实际文件大小并提示尾部多余字节',
+          '按顺序列出 chunk ID、文件偏移、声明大小、数据区偏移和实际可读大小',
+          '展示 formatTag、声道数、采样率、字节率、块对齐和位深等 fmt 前 16 字节基础字段',
+          '根据首个 data chunk 的声明大小与 fmt byteRate 计算时长，byteRate 为零时明确提示',
+          '识别奇数长度 chunk 的 pad 偏移、非零 pad、pad 缺失及载荷截断',
+          '标记超出 RIFF 声明范围、chunk 头不完整、重复或顺序异常的 fmt/data；LIST、fact、JUNK 等仅跳过容器而不深入解码',
+        ],
+        howToUse: [
+          '点击选择或拖入 .wav/.wave 文件，也可以载入内置演示文件',
+          '先查看 RIFF 声明大小、错误和警告，了解文件是否存在截断或边界异常',
+          '在摘要与 fmt 表格中查看音频格式参数，以及按 data 声明大小计算的时长',
+          '在 chunk 列表中核对各段偏移、大小、实际可读范围、pad 与状态',
+        ],
+        useCases: [
+          '调试 WAV 文件头、fmt 参数或 data 长度是否符合预期',
+          '定位 LIST、fact、JUNK 等 chunk 的位置并核对奇数长度对齐',
+          '排查文件截断、缺失 pad、chunk 越出 RIFF 范围及时长异常',
+        ],
+        privacyNote:
+          '文件仅通过浏览器 ArrayBuffer 在当前设备内存中解析，不会上传到服务器，也不会修改原文件。',
+        faqs: [
+          {
+            question: '可以播放、试听或导出 WAV 音频吗？',
+            answer:
+              '不可以。本工具只读取容器和字段结构，不解码音频采样，也不提供播放、转码或导出功能。',
+          },
+          {
+            question: '为什么显示的时长可能与实际听起来不同？',
+            answer:
+              '时长按首个 data chunk 的声明大小除以 fmt byteRate 计算；data 截断、字节率不正确或存在特殊编码时，结果可能偏离实际可播放内容，截断时尤其可能高估。',
+          },
+          {
+            question: '支持 RIFX、RF64 或验证音频采样是否有效吗？',
+            answer:
+              '不支持 RIFX/RF64，仅支持小端 RIFF/WAVE。解析结果用于结构排查，结构提示不等于完整音频有效性保证，也不会逐帧验证采样数据。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local, read-only inspector for little-endian RIFF/WAVE structures. It parses the basic fmt fields, declared data size and estimated duration, and shows boundaries, offsets, padding and diagnostics for other chunks. It does not decode, play or re-encode audio, and it does not support RIFX/RF64; structural hints do not guarantee complete audio validity.',
+        coreFeatures: [
+          'Checks RIFF/WAVE identifiers and compares the declared end offset with actual file size, including trailing-byte warnings',
+          'Lists chunk IDs, file offsets, declared sizes, data offsets and actually readable sizes in sequence',
+          'Shows the first 16 bytes of basic fmt fields: formatTag, channels, sample rate, byte rate, block align and bits per sample',
+          'Calculates duration from the first data chunk declared size and fmt byteRate, with a warning when byteRate is zero',
+          'Detects pad offsets for odd-sized chunks, nonzero pad bytes, missing padding and truncated payloads',
+          'Flags chunks outside the declared RIFF range, incomplete chunk headers, and duplicate or out-of-order fmt/data; LIST, fact, JUNK and similar chunks are skipped as containers without deeper decoding',
+        ],
+        howToUse: [
+          'Choose or drop a .wav/.wave file, or load the built-in sample',
+          'Review the RIFF declaration, errors and warnings for truncation or boundary issues',
+          'Inspect the summary and fmt table for audio parameters and duration based on the declared data size',
+          'Use the chunk table to verify offsets, sizes, readable ranges, padding and status',
+        ],
+        useCases: [
+          'Debug WAV headers, fmt parameters and unexpected data lengths',
+          'Locate chunks such as LIST, fact and JUNK and verify odd-length alignment',
+          'Investigate truncation, missing padding, chunks beyond the RIFF boundary and duration anomalies',
+        ],
+        privacyNote:
+          'Files are parsed as ArrayBuffers in browser memory on your device only. They are never uploaded and the originals are not modified.',
+        faqs: [
+          {
+            question: 'Can I play, preview or export WAV audio?',
+            answer:
+              'No. This tool reads only container structures and fields. It does not decode audio samples or provide playback, transcoding or export.',
+          },
+          {
+            question: 'Why might the displayed duration differ from the audible duration?',
+            answer:
+              'Duration is calculated as the first data chunk declared size divided by fmt byteRate. Truncated data, an incorrect byte rate or special encodings can make it differ from playable content, and truncation can cause overestimation.',
+          },
+          {
+            question: 'Does it support RIFX/RF64 or validate audio samples?',
+            answer:
+              'No. Only little-endian RIFF/WAVE is supported, not RIFX/RF64. Results are structural diagnostics; structural hints do not guarantee complete audio validity, and sample data is not validated frame by frame.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'sqlite-header-parser',
+    name: 'SQLite 文件头解析器',
+    nameEn: 'SQLite Header Parser',
+    description:
+      '在浏览器本地只读解析 SQLite 数据库前 100 字节，查看 magic、页大小、读写版本、文本编码、schema、计数与 SQLite 版本等字段及偏移；不读取表、索引或记录，也不验证整库完整性。',
+    descriptionEn:
+      'Inspect the first 100 bytes of a SQLite database locally in your browser. View magic, page size, read/write versions, text encoding, schema metadata, counters and SQLite version with byte offsets. No tables, indexes or records are read, and whole-database integrity is not validated.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sqlite-header-parser',
+    iconName: 'HardDrive',
+    tags: ['SQLite', '数据库', '文件头', 'pageSize', '文本编码', '版本', '偏移', '只读'],
+    tagsEn: [
+      'SQLite',
+      'database',
+      'header',
+      'pageSize',
+      'text encoding',
+      'version',
+      'offset',
+      'read-only',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一个纯本地、只读的 SQLite database header 查看器，仅读取并解释偏移 0–99 的 100 字节，按基础信息、schema/存储/编码、版本与计数分组展示字段、字节偏移、原始值和含义。它不会读取 B-tree、表、索引、视图或记录，也不会核对实际文件长度、空闲页内容、校验和或整库完整性；不能用于浏览、查询、导出、修复或恢复数据库。',
+        coreFeatures: [
+          '严格检查前 16 字节 magic（含结尾 NUL）与至少 100 字节的长度；文件过短或签名不符时明确报错',
+          '按偏移展示 pageSize、读写版本、每页保留空间、载荷比例、变更计数、数据库页数、freelist、schema、缓存、文本编码、用户版本、应用 ID 与 SQLite 版本等主要字段',
+          '正确解释 pageSize 原始值 1 表示 65536 字节，同时保留原始值；其他非 512–32768 的 2 次幂取值会给出告警',
+          '说明 readVersion/writeVersion 的 1 表示传统回滚日志、2 表示 WAL；textEncoding 的 1、2、3 分别表示 UTF-8、UTF-16le、UTF-16be，并对异常值告警',
+          '解读 schemaFormat、incrementalVacuum、versionValidFor 与 sqliteVersionNumber，并将 SQLite 版本号整数换算为 major.minor.patch',
+          '提供内置 100 字节演示头、字段 JSON 复制与非致命警告；演示头仅用于展示，不是完整数据库',
+        ],
+        howToUse: [
+          '点击「选择 .db / .sqlite / .sqlite3 文件」选择本地文件，或点击「载入演示头」查看示例',
+          '确认界面显示的实际读取字节数；文件不足 100 字节或 magic 不匹配时，先根据错误提示判断',
+          '在基础信息、schema/存储/编码、版本与计数三组表格中核对偏移、原始值、解析值和字段含义，并查看警告',
+          '需要留存或进一步处理时，点击「复制字段 JSON」导出当前头部字段与警告；该 JSON 不包含任何表记录',
+        ],
+        useCases: [
+          '开发调试时核对 SQLite 文件签名、页大小、文本编码、schema 格式、应用 ID 与版本元数据',
+          '初步筛查文件是否过短、是否缺少 SQLite magic，或头部关键参数是否存在异常',
+          '学习 SQLite database header 的字节布局、大端整数、特殊页大小编码与版本字段含义',
+        ],
+        privacyNote:
+          '文件仅通过 slice(0, 100) 读取前 100 字节并在当前浏览器内存中解析，不会上传到服务器，也不会读取后续数据库页或修改原文件。',
+        faqs: [
+          {
+            question: '可以浏览表、执行 SQL、导出记录或修复数据库吗？',
+            answer:
+              '不可以。本工具只解释文件头前 100 字节，不读取表、索引、视图、B-tree 或记录，也不提供 SQL 查询、数据导出、数据库修复或恢复功能。',
+          },
+          {
+            question: '头部能解析是否代表整个数据库完整且可以正常打开？',
+            answer:
+              '不代表。解析成功只说明所读取的头部长度和 magic 等检查通过；工具不读取后续页，不核对数据库页数与实际文件长度，也不验证 B-tree、freelist、schema SQL、校验和或记录内容，因此不能验证整库完整性或保证数据库可正常打开。',
+          },
+          {
+            question: 'pageSize、文本编码和版本相关字段分别是什么意思？',
+            answer:
+              'pageSize 字段以大端 16 位整数存储，原始值 1 是表示 65536 字节的特殊编码，其他合法值为 512–32768 的 2 次幂。textEncoding：1=UTF-8、2=UTF-16le、3=UTF-16be。readVersion/writeVersion：1=传统回滚日志，2=WAL。schemaFormat 是 schema 格式编号，0 表示空或未初始化，已知范围为 1–4；userVersion 和 applicationId 由应用自行定义；versionValidFor 指示 sqliteVersionNumber 对应的文件变更计数；sqliteVersionNumber 可换算为 SQLite 版本，例如 3046001 对应 3.46.1。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local, read-only viewer for the SQLite database header. It reads and explains only the 100 bytes at offsets 0–99, grouping fields into basic information, schema/storage/encoding, and versions/counters with offsets, raw values and meanings. It does not read B-trees, tables, indexes, views or records, and it does not compare actual file length or validate free-page contents, checksums or whole-database integrity. It cannot browse, query, export, repair or recover databases.',
+        coreFeatures: [
+          'Strictly checks the 16-byte magic, including its trailing NUL, and the minimum length of 100 bytes, with clear errors for short files or a mismatched signature',
+          'Shows major fields with offsets: pageSize, read/write versions, reserved space, payload fractions, change counters, database pages, freelist, schema, cache, text encoding, user version, application ID and SQLite version',
+          'Interprets the raw pageSize value 1 as 65536 bytes while preserving the raw value, and warns for other values outside the powers of two from 512 to 32768',
+          'Explains that readVersion/writeVersion use 1 for rollback journaling and 2 for WAL, and that textEncoding 1, 2 and 3 mean UTF-8, UTF-16le and UTF-16be respectively, with warnings for invalid values',
+          'Decodes schemaFormat, incrementalVacuum, versionValidFor and sqliteVersionNumber, converting the SQLite version integer into major.minor.patch',
+          'Includes a built-in 100-byte sample header, JSON copy for parsed fields and non-fatal warnings; the sample is for demonstration only and is not a complete database',
+        ],
+        howToUse: [
+          'Click "Choose .db / .sqlite / .sqlite3 file" to select a local file, or click "Load sample header" to view the built-in example',
+          'Check the actual number of bytes read; if the file is shorter than 100 bytes or the magic does not match, start with the displayed error',
+          'Review offsets, raw values, parsed values and meanings in the three tables for basic fields, schema/storage/encoding, and versions/counters, and check any warnings',
+          'Click "Copy fields JSON" to copy the current header fields and warnings for notes or further processing; the JSON contains no table records',
+        ],
+        useCases: [
+          'Verifying SQLite signatures, page sizes, text encodings, schema formats, application IDs and version metadata during development and debugging',
+          'Performing an initial check for truncated files, missing SQLite magic or suspicious header parameters',
+          'Learning the SQLite database header layout, big-endian integers, special page-size encoding and meanings of version-related fields',
+        ],
+        privacyNote:
+          'Only the first 100 bytes are read with slice(0, 100) and parsed in browser memory on your device. Nothing is uploaded, later database pages are not read, and the original file is not modified.',
+        faqs: [
+          {
+            question: 'Can I browse tables, run SQL, export records or repair a database?',
+            answer:
+              'No. This tool explains only the first 100 bytes of the file header. It does not read tables, indexes, views, B-trees or records, and it provides no SQL queries, data export, database repair or recovery features.',
+          },
+          {
+            question:
+              'Does a successful header parse mean the whole database is intact and can be opened?',
+            answer:
+              'No. Successful parsing only means the bytes read and checks such as length and magic passed. The tool does not read later pages, compare the declared page count with the actual file length, or validate B-trees, freelists, schema SQL, checksums or record contents. It therefore cannot verify whole-database integrity or guarantee that the database opens correctly.',
+          },
+          {
+            question: 'What do pageSize, text encoding and version-related fields mean?',
+            answer:
+              'pageSize is a big-endian 16-bit field. The raw value 1 is a special encoding for 65536 bytes; other valid values are powers of two from 512 to 32768. textEncoding: 1=UTF-8, 2=UTF-16le, 3=UTF-16be. readVersion/writeVersion: 1=legacy rollback journal, 2=WAL. schemaFormat is the schema format number: 0 means empty or uninitialized, and the known range is 1–4. userVersion and applicationId are defined by the application. versionValidFor indicates the file change counter to which sqliteVersionNumber corresponds. sqliteVersionNumber can be converted to a SQLite release; for example, 3046001 means 3.46.1.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'icmp-echo-codec',
+    name: 'ICMPv4 Echo 报文编解码器',
+    nameEn: 'ICMPv4 Echo Codec',
+    description:
+      '在浏览器本地构建与解析完整 ICMPv4 Echo Request / Reply 报文体，支持 Identifier、Sequence、Hex 载荷、字段偏移及 RFC 1071 校验和验证；不含 IPv4 头，不发送 ping，不支持其他 ICMP 类型的专用解析或 IPv6。',
+    descriptionEn:
+      'Build and parse complete ICMPv4 Echo Request/Reply message bodies locally in the browser, with identifier, sequence, hex payloads, byte offsets and RFC 1071 checksum validation. IPv4 headers are excluded; no ping is sent, and dedicated handling for other ICMP types or IPv6 is not provided.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/icmp-echo-codec',
+    iconName: 'ArrowLeftRight',
+    tags: [
+      'ICMPv4',
+      'Echo Request',
+      'Echo Reply',
+      'Ping',
+      'RFC 1071',
+      '校验和',
+      '报文解析',
+      'Hex',
+    ],
+    tagsEn: [
+      'ICMPv4',
+      'Echo Request',
+      'Echo Reply',
+      'Ping',
+      'RFC 1071',
+      'Checksum',
+      'Packet Parser',
+      'Hex',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: ICMP_ECHO_SAMPLE.replace(/\s/g, ''),
+    doc: {
+      zh: {
+        whatIsIt:
+          'ICMPv4 Echo 报文编解码器是一款纯浏览器本地的协议教学与调试工具，按 RFC 792 构建和解析 Echo Request（Type 8）与 Echo Reply（Type 0），覆盖 8 字节固定头及可变 Data。输入和输出均为完整 ICMP 报文体，从 Type 字节开始，不包含 IPv4 头、IPv6 头、以太网帧或其他封装；校验和按 RFC 1071 对整个 ICMP 报文做 16 位反码求和，奇数字节时末尾补 0x00。本工具不发送 ping，不创建 socket，也不发起任何网络请求；不支持构建或专门解析其他 ICMP 类型，也不支持 IPv6 / ICMPv6。对于其他 Type，解析器仅提供通用头部字段和警告，不解释该类型特有的后续结构。',
+        coreFeatures: [
+          'Echo Request / Reply 双向构造：选择 Type 8 或 0，Code 固定为 0，Identifier 与 Sequence 按大端 16 位整数写入，允许 0–65535',
+          '灵活的 Hex 载荷输入：可留空，允许空格、换行和 0x 前缀；严格校验非法字符与奇数个十六进制数字，不自动补零，也不提供文本载荷转换',
+          'RFC 1071 自动校验和：对包含 Type、Code、Identifier、Sequence 和 Data 的完整 ICMP 报文计算并填入 Checksum；奇数长度按高字节补零参与求和',
+          '校验和复核与重算：解析时分别显示报文携带值和清零校验和字段后的重算值，并明确标记通过或失败；关闭自动校验和时构造结果写入 0000 并给出警告',
+          '逐字段偏移表：从 ICMP 报文体偏移 0 开始列出 Type、Code、Checksum、Identifier、Sequence 和 Data 的位置、长度与值，并统计总字节数',
+          '严格输入诊断与非致命警告：拒绝不足 8 字节、非法 Hex 和奇数数字；对非零 Echo Code、错误校验和及非 Echo Type 给出提示',
+          '便捷复制与往返验证：构造结果可复制空格分隔或连续 Hex，一键送入解析器，也可将 Echo 解析结果回填到构造器',
+        ],
+        howToUse: [
+          '在构造器中选择 Echo Request 或 Echo Reply，填写 Identifier、Sequence 和可选的 Payload Hex；需要有效校验和时保持自动计算开启',
+          '查看生成的完整 ICMP 报文、Checksum、总长度与字段偏移，复制空格分隔或连续 Hex，或点击「送到解析器验证」',
+          '在解析器中粘贴从 Type 字节开始的完整 ICMP 报文体 Hex（不含 IPv4 头），可使用连续字符、空白或 0x 前缀，也可载入 Request / Reply 示例',
+          '核对 Type、Code、Identifier、Sequence、载荷、重算校验和及警告；需要继续修改时点击「用解析结果填充构造器」',
+        ],
+        useCases: [
+          '在计算机网络课程中讲解 ICMPv4 Echo 的字段布局、大端序号以及 RFC 1071 反码求和规则',
+          '将抓包中已剥离 IPv4 头的 ICMP 报文体与字段偏移表逐字节对照，定位 Identifier、Sequence、载荷或校验和异常',
+          '为协议程序和单元测试准备确定的 Echo Request / Reply 十六进制向量，并验证奇数长度载荷等校验和边界',
+        ],
+        privacyNote:
+          '所有 Hex 解析、字段构建和校验和计算均在当前浏览器中本地完成，不会上传报文或载荷，不连接目标主机，也不使用 socket；工具不会把输入写入服务器。',
+        faqs: [
+          {
+            question: '这个工具会真正发送 ping 或探测目标主机吗？',
+            answer:
+              '不会。它只对 ICMP 报文体进行十六进制构建、解析和校验和计算，不发送 ICMP Echo Request，不接收 Echo Reply，也不执行 socket、ping 命令或任何网络请求，因此不能用来测试主机连通性或测量延迟。',
+          },
+          {
+            question: '可以直接粘贴完整 IPv4 包、以太网帧或 IPv6 报文吗？',
+            answer:
+              '不可以直接粘贴这些封装。输入必须是从 Type 字段开始的完整 ICMPv4 报文体，需先自行移除 IPv4 头及更外层封装；工具不会自动识别或剥离 IPv4 头。IPv6 / ICMPv6 不在支持范围内，也不能把 IPv6 报文当作 ICMPv4 Echo 处理。',
+          },
+          {
+            question: '支持目标不可达、超时等其他 ICMP 类型吗？',
+            answer:
+              '不支持构建或专门解析其他 ICMP 类型。粘贴其他 Type 且长度至少为 8 字节时，解析器会展示通用 Type、Code、Checksum、偏移 4–7 的原始字节和 Data，并警告不能将偏移 4–7 解释为 Identifier / Sequence；它不会解析该类型特有的网关地址、原报文片段等结构。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'ICMPv4 Echo Codec is a fully in-browser tool for protocol learning and debugging. Per RFC 792, it builds and parses Echo Request (Type 8) and Echo Reply (Type 0) messages with an 8-byte fixed header and variable Data. Input and output are complete ICMP message bodies starting at the Type byte, without an IPv4 header, IPv6 header, Ethernet frame or other encapsulation. The checksum uses the RFC 1071 16-bit ones-complement sum over the entire ICMP message, padding an odd final byte with 0x00. This tool does not send ping, create sockets or make network requests. It does not support building or type-specific parsing for other ICMP types, and it does not support IPv6/ICMPv6. For other types, the parser only shows generic header fields and warnings without interpreting their type-specific structures.',
+        coreFeatures: [
+          'Bidirectional Echo Request/Reply construction: select Type 8 or 0 with Code fixed at 0; Identifier and Sequence are written as big-endian 16-bit integers from 0 to 65535',
+          'Flexible hex payload input: leave it empty or use whitespace and 0x prefixes; invalid characters and odd digit counts are rejected without implicit zero-padding, and text-payload conversion is not provided',
+          'Automatic RFC 1071 checksum: computes and fills Checksum over the complete ICMP message, including Type, Code, Identifier, Sequence and Data; odd-length input is padded with a zero high byte for summation',
+          'Checksum verification and recomputation: parsed messages show the transmitted value and the value recomputed with the checksum field zeroed, with explicit pass/fail status; disabling automatic checksum writes 0000 and displays a warning',
+          'Per-field offset table: lists the position, length and value of Type, Code, Checksum, Identifier, Sequence and Data from offset 0 of the ICMP body, together with total message length',
+          'Strict diagnostics and non-fatal warnings: rejects messages shorter than 8 bytes, invalid hex and odd digit counts; warns about nonzero Echo Code, invalid checksum and non-Echo types',
+          'Copy and round-trip workflows: copy spaced or compact hex from built output, send it to the parser in one click, or populate the builder from a parsed Echo message',
+        ],
+        howToUse: [
+          'In the builder, choose Echo Request or Echo Reply, enter Identifier, Sequence and optional Payload Hex; keep automatic checksum enabled when a valid checksum is required',
+          'Review the complete ICMP message, checksum, total length and field offsets, then copy spaced or compact hex or click "Send to parser for verification"',
+          'Paste a complete ICMP message body starting at the Type byte and excluding the IPv4 header into the parser; continuous hex, whitespace and 0x prefixes are accepted, and Request/Reply samples are available',
+          'Check Type, Code, Identifier, Sequence, payload, recomputed checksum and warnings; click "Fill builder from parsed result" when you want to make further changes',
+        ],
+        useCases: [
+          'Teaching ICMPv4 Echo field layout, big-endian sequence values and the RFC 1071 ones-complement sum in networking courses',
+          'Comparing an ICMP body extracted from a packet capture byte by byte with the offset table to locate unexpected identifier, sequence, payload or checksum values',
+          'Preparing deterministic Echo Request/Reply hex vectors for protocol implementations and unit tests, including odd-length payload checksum edge cases',
+        ],
+        privacyNote:
+          'All hex parsing, field construction and checksum calculation happen locally in your current browser. Messages and payloads are not uploaded, no target host is contacted, no socket is used, and the tool does not write inputs to a server.',
+        faqs: [
+          {
+            question: 'Does this tool actually send ping packets or probe a target host?',
+            answer:
+              'No. It only builds and parses ICMP message bodies as hex and calculates checksums. It does not send Echo Requests, receive Echo Replies, invoke sockets or ping commands, or make any network request, so it cannot test host reachability or measure latency.',
+          },
+          {
+            question: 'Can I paste a complete IPv4 packet, Ethernet frame or IPv6 message directly?',
+            answer:
+              'Not directly. Input must be a complete ICMPv4 message body starting at the Type field, so you must remove the IPv4 header and any outer encapsulation yourself; the tool does not detect or strip IPv4 headers. IPv6/ICMPv6 is unsupported, and IPv6 messages cannot be treated as ICMPv4 Echo.',
+          },
+          {
+            question: 'Are other ICMP types such as Destination Unreachable or Time Exceeded supported?',
+            answer:
+              'Building and type-specific parsing for other ICMP types are unsupported. For another Type with at least 8 bytes, the parser displays generic Type, Code and Checksum, the raw bytes at offsets 4–7 and Data, and warns that offsets 4–7 cannot be interpreted as Identifier/Sequence. It does not decode type-specific structures such as gateway addresses or embedded original-packet fragments.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ipfs-cid-inspector',
+    name: 'IPFS CID 解析与格式转换',
+    nameEn: 'IPFS CID Inspector',
+    description:
+      '在浏览器本地解析 CIDv0/CIDv1，检查 multibase、version、content codec、multihash 算法、摘要长度与十六进制内容，并在常见 multibase 表示间转换；不访问 IPFS 网络。',
+    descriptionEn:
+      'Parse CIDv0/CIDv1 locally in your browser, inspect multibase, version, content codec, multihash algorithm, digest length and hex, and convert between common multibase representations without contacting IPFS.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/ipfs-cid-inspector',
+    iconName: 'Fingerprint',
+    tags: [
+      'IPFS',
+      'CID',
+      'CIDv0',
+      'CIDv1',
+      'Multibase',
+      'Multihash',
+      'Base32',
+      'Base58BTC',
+    ],
+    tagsEn: [
+      'IPFS',
+      'CID',
+      'CIDv0',
+      'CIDv1',
+      'Multibase',
+      'Multihash',
+      'Base32',
+      'Base58BTC',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi',
+    doc: {
+      zh: {
+        whatIsIt:
+          'IPFS CID 解析与格式转换工具用于拆解内容标识符的二进制结构。它支持 Qm 开头的 CIDv0，以及带 b、B、z、f、F multibase 前缀的 CIDv1，逐段展示版本、content codec、multihash 算法代码、摘要长度、摘要 Hex 和完整原始字节，并可在 base32lower、base32upper、base58btc、base16lower、base16upper 之间重新编码同一 CIDv1。CIDv0 隐含 dag-pb 与 sha2-256；只有 CIDv1 同时满足 dag-pb (0x70)、sha2-256 (0x12) 和 32 字节摘要时才能转换为 CIDv0。工具只做确定性字节解析与编码，不连接 IPFS 网关或节点，不按 CID 获取内容，也不验证 PIN、文件可访问性或内容实际哈希。',
+        coreFeatures: [
+          '严格解析 CIDv0 的 46 字符 Base58BTC 表示，校验 34 字节长度、sha2-256 算法和 32 字节摘要，并标注隐式 dag-pb codec',
+          '解析 CIDv1 的 multibase 前缀、unsigned-varint 版本与 codec、multihash 算法和摘要长度，完整消费输入以发现截断、声明长度不符和尾部多余字节',
+          '支持 b/base32lower、B/base32upper、z/base58btc、f/base16lower、F/base16upper，检查对应字符集、大小写、非法字符及 Base32 非零尾随位',
+          '展示各字段的代码、名称、偏移或原始 Hex，未知 multicodec 保留数值代码而不猜测含义，便于调试新或少见的编码',
+          '同一 CIDv1 可切换五种 multibase 输出；CIDv0 转 CIDv1 时显式补入版本 01 与 dag-pb codec 70，不改变原有 multihash',
+          '提供 CIDv1 → CIDv0 受限转换，逐项检查 dag-pb、sha2-256 和 32 字节摘要条件；不满足时给出具体原因而不是生成无效 CIDv0',
+          '内置常见 CIDv0、CIDv1 及 raw codec + identity multihash 示例，支持复制解析结果和转换后的字符串',
+        ],
+        howToUse: [
+          '粘贴完整 CID 到输入框，不要包含 ipfs://、网关 URL 或前后多余说明文字；也可点击示例按钮载入 CIDv0、常见 CIDv1 或 identity 演示',
+          '在解析结果中核对 multibase、版本、content codec、multihash 算法、摘要长度与摘要 Hex；错误信息会指出截断、长度或字符问题',
+          '在编码与版本转换区选择目标 multibase，复制同一 CIDv1 的不同文本表示，或查看 CIDv0 转为 CIDv1 的结果',
+          '需要 CIDv1 转 CIDv0 时查看是否满足 dag-pb + sha2-256/32 限制；若工具拒绝转换，根据列出的 codec、算法或长度原因调整输入',
+        ],
+        useCases: [
+          '调试 IPFS 网关、固定服务或内容寻址数据中的 CID，定位版本、编码、codec 或 multihash 摘要不一致',
+          '在 Base32、Base58BTC 与 Base16 表示之间转换同一 CID，用于文档、测试向量和不同系统的字符串兼容处理',
+          '学习 CIDv0/v1、multibase、unsigned-varint、multicodec 与 multihash 的分层二进制结构',
+        ],
+        privacyNote:
+          'CID 解析、解码和重新编码全部在当前浏览器本地完成，不会上传输入，也不会请求 IPFS 节点、网关或任何后端服务；工具不会根据 CID 下载或定位实际内容。',
+        faqs: [
+          {
+            question: '为什么有些 CIDv1 不能转换成 CIDv0？',
+            answer:
+              'CIDv0 的语义固定为 dag-pb content codec 加 sha2-256 的 32 字节 multihash。只有同时满足这些条件的 CIDv1 才能无损转换；raw codec、identity multihash、其他哈希算法或不同摘要长度的 CIDv1 不能通过简单换字符串变成合法 CIDv0，工具会明确列出不满足的条件。',
+          },
+          {
+            question: '解析成功是否代表 CID 指向的文件存在或内容完整？',
+            answer:
+              '不代表。解析成功只说明字符串和二进制结构符合当前工具检查的 CID 格式。工具不连接 IPFS 网络，不查找 provider、不获取 block，也不重新计算所引用内容的哈希，因此无法判断文件是否存在、是否已固定、是否可访问或实际内容是否匹配摘要。',
+          },
+          {
+            question: '支持哪些 multibase 前缀，为什么不支持所有 multibase？',
+            answer:
+              '当前支持 CIDv1 常见的 b、B、z、f、F 五种前缀，分别对应 base32lower、base32upper、base58btc、base16lower 和 base16upper；CIDv0 使用隐式 Base58BTC，没有 multibase 前缀。其他 multibase、CIDv0 之外的版本或未覆盖的完整 multicodec 注册表不在本工具范围内；未知代码会显示数值，但不会获得未经确认的名称。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'IPFS CID Inspector decodes the binary structure of content identifiers. It supports CIDv0 beginning with Qm and CIDv1 with b, B, z, f or F multibase prefixes. It displays the version, content codec, multihash algorithm code, digest length, digest hex and complete raw bytes, and can re-encode the same CIDv1 as base32lower, base32upper, base58btc, base16lower or base16upper. CIDv0 implicitly means dag-pb with sha2-256; a CIDv1 can be converted to CIDv0 only when it uses dag-pb (0x70), sha2-256 (0x12) and a 32-byte digest. All parsing and encoding are deterministic and local. The tool does not contact an IPFS gateway or node, fetch content by CID, verify pins or check availability or the actual content hash.',
+        coreFeatures: [
+          'Strictly parses the 46-character Base58BTC representation of CIDv0, verifying 34 decoded bytes, sha2-256 and a 32-byte digest while labeling the implicit dag-pb codec',
+          'Parses the CIDv1 multibase prefix, unsigned-varint version and codec, multihash algorithm and digest length, consuming the full input to detect truncation, declared-length mismatches and trailing bytes',
+          'Supports b/base32lower, B/base32upper, z/base58btc, f/base16lower and F/base16upper with charset, case, invalid-character and non-zero Base32 trailing-bit checks',
+          'Shows field codes, names, offsets or raw hex; unknown multicodecs retain their numeric codes instead of receiving guessed names, which helps when debugging new or uncommon codecs',
+          'Re-encodes the same CIDv1 in five multibase representations; CIDv0-to-v1 conversion explicitly adds version 01 and dag-pb codec 70 while preserving the original multihash',
+          'Provides restricted CIDv1-to-v0 conversion that checks dag-pb, sha2-256 and 32-byte digest requirements and reports each failed condition instead of producing an invalid CIDv0',
+          'Includes common CIDv0 and CIDv1 samples plus a raw-codec identity-multihash example, with copy actions for parsed data and converted strings',
+        ],
+        howToUse: [
+          'Paste the complete CID without an ipfs:// scheme, gateway URL or surrounding prose, or load a CIDv0, common CIDv1 or identity example',
+          'Review multibase, version, content codec, multihash algorithm, digest length and digest hex in the parsed result; errors identify truncation, length or character problems',
+          'Choose a target multibase in the encoding and version conversion area to copy another textual representation of the same CIDv1, or inspect the CIDv1 result converted from CIDv0',
+          'For CIDv1-to-v0 conversion, check the dag-pb + sha2-256/32 requirements; if conversion is rejected, use the reported codec, algorithm or length reasons to correct the input',
+        ],
+        useCases: [
+          'Debug CIDs from IPFS gateways, pinning services or content-addressed data and locate version, encoding, codec or multihash digest mismatches',
+          'Convert the same CID among Base32, Base58BTC and Base16 representations for documentation, test vectors and interoperability between systems',
+          'Learn the layered binary layout of CIDv0/v1, multibase, unsigned-varint, multicodec and multihash',
+        ],
+        privacyNote:
+          'All CID decoding, parsing and re-encoding happen locally in your current browser. Inputs are not uploaded, and no IPFS node, gateway or backend service is contacted; the tool does not download or locate content by CID.',
+        faqs: [
+          {
+            question: 'Why can some CIDv1 values not be converted to CIDv0?',
+            answer:
+              'CIDv0 has fixed semantics: dag-pb content codec and a sha2-256 multihash with a 32-byte digest. Only CIDv1 values satisfying all these conditions can be converted losslessly. Raw codecs, identity multihashes, other hash algorithms or different digest lengths cannot become valid CIDv0 merely by changing the text encoding. The tool lists every failed condition.',
+          },
+          {
+            question: 'Does a successful parse mean the referenced file exists or its content is intact?',
+            answer:
+              'No. Successful parsing only means that the string and binary structure passed the CID checks implemented here. The tool does not join the IPFS network, find providers, fetch blocks or rehash referenced content, so it cannot determine whether a file exists, is pinned, is available or matches its digest.',
+          },
+          {
+            question: 'Which multibase prefixes are supported, and why not every multibase?',
+            answer:
+              'The tool supports five common CIDv1 prefixes: b, B, z, f and F for base32lower, base32upper, base58btc, base16lower and base16upper. CIDv0 uses implicit Base58BTC and has no multibase prefix. Other multibases, other CID versions and the complete multicodec registry are outside scope; unknown numeric codes are displayed without a confirmed name.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'etag-conditionals',
+    name: 'ETag 生成与条件请求判定',
+    nameEn: 'ETag & Conditional Request Lab',
+    description:
+      '在浏览器本地为 UTF-8 文本或文件计算 MD5/SHA-1/SHA-256 与强/弱 ETag，模拟 If-Match、If-None-Match 的多值匹配、优先级及 200/304/412 判定，并支持 S3 multipart 分段 ETag 计算。',
+    descriptionEn:
+      'Compute MD5/SHA-1/SHA-256 and strong/weak ETags for UTF-8 text or local files in your browser. Simulate If-Match and If-None-Match list matching, precedence and 200/304/412 decisions, with S3 multipart ETag support.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/etag-conditionals',
+    iconName: 'Tags',
+    tags: [
+      'ETag',
+      'HTTP 缓存',
+      'If-Match',
+      'If-None-Match',
+      '304',
+      '412',
+      'S3 Multipart',
+      'MD5',
+    ],
+    tagsEn: [
+      'ETag',
+      'HTTP caching',
+      'If-Match',
+      'If-None-Match',
+      '304',
+      '412',
+      'S3 Multipart',
+      'MD5',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'abc',
+    doc: {
+      zh: {
+        whatIsIt:
+          'ETag 生成与条件请求判定工具把内容摘要、HTTP 验证器和条件请求结果放在同一工作台。你可以对 UTF-8 文本或本地文件计算 MD5、SHA-1、SHA-256，生成带双引号的强 ETag 或 W/ 前缀的弱 ETag；也可以按 S3 分段上传规则，将每个分段的原始 16 字节 MD5 拼接后再计算 MD5，并输出“摘要-分段数”形式。条件请求区支持当前资源 ETag、If-Match、If-None-Match 与 HTTP 方法，解析 *、W/、多值列表和不透明标签，按 RFC 9110 的强弱比较、方法差异及 If-Match 优先规则给出继续处理、304 或 412 的建议。它不发送 HTTP 请求，也不保存服务端资源状态，不实现 If-Modified-Since、完整缓存新鲜度或真实 S3 上传。',
+        coreFeatures: [
+          '对文本 UTF-8 字节或本地文件计算 MD5、SHA-1、SHA-256，使用已知摘要向量验证，并显示字节长度与文件大小',
+          '由摘要生成 "\"hex\"" 强验证器和 "W/\"hex\"" 弱验证器，可一键将结果设为当前资源 ETag 或复制到请求头',
+          'S3 multipart 模式按 5/8/16 MiB 分段，先求每段 16 字节二进制 MD5，再对拼接结果求 MD5，输出带分段数量后缀的 ETag',
+          '解析 If-Match / If-None-Match 的 *、逗号分隔实体标签、W/ 前缀及双引号不透明值，拒绝空标签、未闭合引号和非法字符',
+          '区分强比较与弱比较：If-Match 使用强比较，If-None-Match 使用弱比较，并正确处理 * 对资源是否存在的语义',
+          '先评估 If-Match：失败直接建议 412，通过后继续评估 If-None-Match；后者命中时 GET/HEAD 建议 304，其他方法建议 412，未命中或无条件时继续处理',
+          '提供 304、412 与条件优先级示例及每一步匹配说明；大文件超过 100 MiB 提示一次性读入内存的风险，但不设置固定大小上限',
+        ],
+        howToUse: [
+          '选择“文本 UTF-8”或“本地文件”，输入 Body 或拖入文件；普通模式选择 MD5、SHA-1 或 SHA-256，查看生成的强弱 ETag。文件只在本机读取',
+          '需要模拟 S3 分段上传时开启 S3 multipart，选择 5/8/16 MiB 分段大小；此时仅使用 MD5，并按实际分段数生成“hex-N”形式的结果',
+          '把生成的 ETag 用作当前资源验证器，或直接粘贴当前 ETag、If-Match、If-None-Match；选择请求方法后查看强/弱匹配过程和建议状态',
+          '使用 304、412、优先级预设快速复现典型场景；将结果复制到自己的 HTTP 调试工具或测试用例中，实际响应仍由服务端根据真实资源状态决定',
+        ],
+        useCases: [
+          '调试浏览器缓存、CDN 或 API 条件请求，理解为什么 If-None-Match 在 GET 上返回 304，而在 PUT 等方法上返回 412',
+          '检查乐观锁和并发写入中的 If-Match 强校验，以及 If-Match 通过或失败时 If-None-Match 的后续评估顺序',
+          '核对 AWS S3 分段上传对象的 ETag 计算方式，区分普通对象 MD5 与“MD5(各段二进制 MD5 拼接)-分段数”',
+        ],
+        privacyNote:
+          '文本与文件只在当前浏览器内处理，MD5 为本地实现，SHA-1/SHA-256 使用 Web Crypto，不会上传 Body、文件或请求头，也不会发送任何 HTTP 请求。大文件会一次性读入内存并在主线程计算，工具会对超过 100 MiB 的文件显示内存与卡顿提示。',
+        faqs: [
+          {
+            question: '为什么生成的 SHA-256 ETag 与 S3 控制台上的 ETag 不一样？',
+            answer:
+              'ETag 的不透明值由服务端生成，并不保证等于内容 MD5 或其他通用摘要；本工具只是按所选摘要规则计算可用于实验的验证器。普通 S3 对象常见 MD5 ETag，但加密、特殊上传或其他服务可能采用不同规则。开启 S3 multipart 后，工具按分段上传的常见规则计算“各段 MD5 二进制拼接后的 MD5-段数”，它不是把每段的十六进制字符串直接拼接。',
+          },
+          {
+            question: 'If-Match 和 If-None-Match 同时存在时先看哪一个？',
+            answer:
+              '按 RFC 9110 的优先级，服务端先评估 If-Match；只有它不存在或通过时才继续评估 If-None-Match。因此 If-Match 失败会直接得到 412，即使 If-None-Match 看起来匹配。若 If-Match 通过，本工具再按 If-None-Match 的弱比较和请求方法判断 304、412 或继续处理。',
+          },
+          {
+            question: '这个工具会实际发送条件请求或验证我的服务器吗？',
+            answer:
+              '不会。它只在本地根据你提供的当前资源 ETag、请求方法和请求头模拟判定，不发起网络请求，也不知道服务器上的真实资源是否存在或已变化。建议的 200/304/412 是条件请求评估结果，不是对真实 HTTP 响应的观测，也不包含 If-Modified-Since 或缓存新鲜度计算。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'ETag & Conditional Request Lab combines content digests, HTTP validators and conditional decisions in one workspace. Compute MD5, SHA-1 or SHA-256 for UTF-8 text or local files and generate strong quoted ETags or weak W/-prefixed ETags. For S3 multipart uploads, concatenate the raw 16-byte MD5 digest of each part, hash the concatenation with MD5 and append the part count. The conditional panel accepts the current resource ETag, If-Match, If-None-Match and an HTTP method. It parses *, W/, lists and opaque tags, then applies RFC 9110 strong/weak comparison, method-dependent behavior and If-Match precedence to suggest continue, 304 or 412. It sends no HTTP requests, stores no server-side resource state and does not implement If-Modified-Since, full cache freshness or an actual S3 upload.',
+        coreFeatures: [
+          'Computes MD5, SHA-1 and SHA-256 over UTF-8 text bytes or local files, checked against known digest vectors, with byte length and file size display',
+          'Creates strong "\"hex\"" and weak "W/\"hex\"" validators from a digest and lets you use the result as the current resource ETag or copy it into request headers',
+          'In S3 multipart mode, splits data into 5/8/16 MiB parts, computes each raw 16-byte binary MD5, hashes their concatenation with MD5 and emits an ETag with the part-count suffix',
+          'Parses If-Match / If-None-Match wildcard *, comma-separated entity tags, W/ prefixes and quoted opaque values, rejecting empty tags, unterminated quotes and invalid characters',
+          'Distinguishes strong and weak comparison: If-Match uses strong comparison while If-None-Match uses weak comparison, with correct wildcard semantics for resource existence',
+          'Evaluates If-Match before If-None-Match; an If-None-Match match suggests 304 for GET/HEAD and 412 for other methods, while no match or no condition continues processing',
+          'Provides 304, 412 and precedence presets with step-by-step match explanations; files over 100 MiB warn about the risks of in-memory loading without imposing a fixed size cap',
+        ],
+        howToUse: [
+          'Choose UTF-8 text or a local file, enter a Body or drop a file, then select MD5, SHA-1 or SHA-256 in normal mode to inspect strong and weak ETags. Files are read only on your device',
+          'To simulate S3 multipart uploads, enable S3 multipart and choose a 5/8/16 MiB part size. Only MD5 is used, and the result follows the hex-N format for the actual part count',
+          'Use the generated ETag as the current resource validator or paste the current ETag, If-Match and If-None-Match directly; select the request method to inspect comparisons and the suggested status',
+          'Load the 304, 412 or precedence presets to reproduce common cases and copy results into an HTTP client or tests. A real response still depends on actual resource state at the server',
+        ],
+        useCases: [
+          'Debug browser caching, CDNs and conditional APIs, including why If-None-Match yields 304 for GET but 412 for methods such as PUT',
+          'Check optimistic locking and concurrent-write protection with If-Match strong validation, including when If-None-Match is evaluated or skipped',
+          'Verify ETags for S3 multipart objects and distinguish ordinary object MD5 from MD5 over concatenated raw per-part MD5 values followed by the part count',
+        ],
+        privacyNote:
+          'Text and files are processed only in the current browser. MD5 is implemented locally and SHA-1/SHA-256 use Web Crypto. Body data, files and header values are not uploaded, and no HTTP requests are sent. Large files are read fully into memory and hashed on the main thread; files over 100 MiB trigger a memory and responsiveness warning.',
+        faqs: [
+          {
+            question: 'Why does my SHA-256 ETag differ from the ETag shown by S3?',
+            answer:
+              'An ETag opaque value is generated by the server and is not guaranteed to equal the content MD5 or another general digest. This tool computes selectable digests for experiments. Ordinary S3 objects often have MD5 ETags, but encryption, special upload paths or other services may use different schemes. In S3 multipart mode it implements the common rule: MD5 over concatenated raw binary per-part MD5 values, followed by a dash and the part count. It does not concatenate each part’s hexadecimal string.',
+          },
+          {
+            question: 'Which condition is evaluated first when If-Match and If-None-Match are both present?',
+            answer:
+              'Under RFC 9110 precedence, the server evaluates If-Match first and evaluates If-None-Match only when If-Match is absent or passes. A failed If-Match therefore produces 412 even if If-None-Match appears to match. If If-Match passes, the tool applies If-None-Match weak comparison and the request method to decide 304, 412 or continue.',
+          },
+          {
+            question: 'Does this tool send conditional requests or verify my server?',
+            answer:
+              'No. It only simulates decisions locally from the current resource ETag, method and header values you provide. It sends no network request and does not know whether a real server resource exists or has changed. The suggested 200/304/412 result is a conditional evaluation, not an observed HTTP response, and excludes If-Modified-Since and cache freshness calculations.',
           },
         ],
       },

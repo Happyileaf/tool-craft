@@ -1,0 +1,168 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1280px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.mono {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field label,
+.label {
+  display: block;
+  margin-bottom: 4px;
+  color: rgb(107 114 128);
+  font-size: 13px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(55 65 81);
+  font-size: 13px;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.resultItem {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgb(249 250 251);
+}
+
+.value {
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.hexBlock {
+  max-height: 180px;
+  margin: 12px 0 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+  background: rgb(249 250 251);
+  color: rgb(55 65 81);
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.checksumRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.layout {
+  margin-top: 14px;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.layoutHeader,
+.layoutRow {
+  display: grid;
+  grid-template-columns: 48px 48px minmax(140px, 1.2fr) minmax(130px, 1.3fr);
+  gap: 10px;
+  min-width: 450px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+.layoutHeader {
+  background: rgb(243 244 246);
+  color: rgb(75 85 99);
+  font-weight: 600;
+}
+
+.layoutRow {
+  border-top: 1px solid rgb(243 244 246);
+  color: rgb(55 65 81);
+}
+
+.layoutRow span {
+  word-break: break-all;
+}
+
+.hint {
+  color: rgb(107 114 128);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hint p {
+  margin: 0 0 8px;
+}
+
+.hint p:last-child {
+  margin-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}

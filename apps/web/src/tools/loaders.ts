@@ -490,4 +490,9 @@ export const toolLoaders: Record<
   'crockford-base32-codec': () => import('./crockford-base32-codec'),
   'keyboard-layout-mistype-converter': () =>
     import('./keyboard-layout-mistype-converter'),
+  'wav-riff-parser': () => import('./wav-riff-parser'),
+  'sqlite-header-parser': () => import('./sqlite-header-parser'),
+  'icmp-echo-codec': () => import('./icmp-echo-codec'),
+  'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
+  'etag-conditionals': () => import('./etag-conditionals'),
 };

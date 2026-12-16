@@ -1,0 +1,98 @@
+.container {
+  padding: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  min-width: 0;
+}
+
+.mono {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  font-size: 13px;
+}
+
+.breakAll {
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sampleBar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.byteNote {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.outputList {
+  margin-top: 12px;
+}
+
+.outputRow {
+  display: grid;
+  grid-template-columns: minmax(180px, 230px) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(229 231 235);
+}
+
+.outputRow:last-child {
+  border-bottom: none;
+}
+
+.outputLabel {
+  padding-top: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.outputMain {
+  min-width: 0;
+}
+
+.outputValue {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgb(245 245 245);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  font-size: 13px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding: 12px;
+  }
+
+  .outputRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .outputLabel {
+    padding-top: 0;
+  }
+}

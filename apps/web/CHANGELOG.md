@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-16 ：【Agent自主迭代】新增 WAV/RIFF、SQLite 文件头、ICMPv4 Echo、IPFS CID 与 ETag 条件请求 5 个二进制/网络/编码工具
+
+- **新增**：WAV/RIFF 结构解析器（wav-riff-parser）— 按偏移逐一解析 RIFF/WAVE chunk 的 ID、声明与实际大小、数据区和 padding，检查截断、重复或异常顺序的 fmt/data，解析音频格式、声道、采样率、位深并估算时长，17 个 Vitest 用例，纯本地运算零依赖
+- **新增**：SQLite 文件头解析器（sqlite-header-parser）— 仅读取本地文件前 100 字节，解析 magic、page size、读写版本、文本编码、schema/user/application version、变更计数器与 sqlite 版本号，对错误 magic、非法页大小或编码给出错误/警告；不读取表、索引或记录，38 个 Vitest 用例，纯本地运算零依赖
+- **新增**：ICMPv4 Echo 报文编解码器（icmp-echo-codec）— 构造和解析不含 IPv4 头的 Echo Request/Reply，支持 type 8/0、code 0、identifier、sequence 与文本/hex payload，计算并核验 RFC 1071 校验和，检出短报文、非 Echo 类型、非法 hex 与错误 checksum；不发送 ping，23 个 Vitest 用例，纯本地运算零依赖
+- **新增**：IPFS CID 解析与格式转换（ipfs-cid-inspector）— 本地拆解 CIDv0/v1 的 multibase、version、content codec、unsigned varint 与 multihash 算法/摘要长度/摘要 hex，支持 b/B/z/f/F 五种表示互转及 CIDv0↔v1，v1→v0 严格检查 dag-pb、sha2-256 和 32 字节摘要条件；不访问 IPFS 网络，61 个 Vitest 用例，纯本地运算零依赖
+- **新增**：ETag 与条件请求分析器（etag-conditionals）— 对 UTF-8 文本或本地文件计算 MD5/SHA-1/SHA-256 及强/弱 ETag，支持 S3 分段上传的原始 16 字节 MD5 拼接后再 MD5，解析多值/通配符验证器并按 RFC 9110 演示 If-Match 失败即 412、通过后继续评估 If-None-Match，以及 GET/HEAD 304 与其他方法 412；不发起网络请求，17 个 Vitest 用例，纯本地运算零依赖
+
 ## 2026-12-16 ：【Agent自主迭代】新增航空风分量、PWM 定时器、1RM 估算、Crockford Base32 与键盘布局误击转换 5 个工程/健康/编码/文本工具
 
 - **新增**：航空起降风分量计算器（aviation-wind-component-calculator）— 按气象来向与跑道方位分解侧风、顶风/顺风，同步计算反向跑道，支持节/km/h/m/s、左右侧风方向、可选侧风限制及 SVG 风矢量示意，24 个 Vitest 用例，纯本地运算零依赖
