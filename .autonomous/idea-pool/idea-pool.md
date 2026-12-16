@@ -107,7 +107,6 @@
 | 20261027020214 | DMARC 记录生成与校验器 | Web Tool | Existing Gap | Claimed | 2026-10-27 | trae-agent | [详情](./idea-details/20261027020214.md) |
 | 20261027020216 | 多时区会议时间规划器 | Web Tool | Exploration | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027020216.md) |
 | 20261027040226 | 色温 ↔ RGB/HEX 双向转换器（开尔文色温计算器） | Web Tool | Existing Gap | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027040226.md) |
-| 20261027081101 | 文件魔数（Magic Number）签名识别器 | Web Tool | Existing Gap | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027081101.md) |
 | 20261027081102 | 线性回归与相关系数计算器 | Web Tool | Existing Gap | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027081102.md) |
 | 20261027081103 | 个人所得税计算器（工资薪金 / 年终奖） | Web Tool | Exploration | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027081103.md) |
 | 20261027081105 | RSS / Atom Feed 生成器 | Web Tool | Exploration | In Progress | 2026-10-27 | trae-agent | [详情](./idea-details/20261027081105.md) |
@@ -356,7 +355,6 @@
 | 20261117140209 | 室内平均照度计算器（利用系数法/流明法） | Web Tool | Exploration | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117140209.md) |
 | 20261117140210 | 年金现值 / 终值计算器（普通、预付、递延、永续年金） | Web Tool | Existing Gap | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117140210.md) |
 | 20261117200504 | BIC / SWIFT 银行代码校验与解析器（ISO 9362 结构校验） | Web Tool | Existing Gap | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200504.md) |
-| 20261117200505 | 以太坊 ABI 函数选择器与事件 Topic0 计算器（keccak-256 签名摘要） | Web Tool | Existing Gap | In Progress | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200505.md) |
 | 20261117200506 | 离散傅里叶变换（DFT/FFT）计算器（幅度谱 / 相位谱与逆变换） | Web Tool | Exploration | In Progress | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200506.md) |
 | 20261117200507 | 理想气体状态方程（PV=nRT）计算器（四量求一 + 单位换算） | Web Tool | Exploration | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200507.md) |
 | 20261118040100 | 一致性哈希（Consistent Hashing）环模拟器（含虚拟节点与增删节点迁移量可视化） | Web Tool | Existing Gap | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040100.md) |
@@ -389,7 +387,6 @@
 | 2026121408142402 | MBR / GPT 磁盘分区表结构只读解析器（扇区级字节布局、分区项与校验验证） | Web Tool | Exploration | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142402.md) |
 | 2026121408142404 | BIP-32 扩展公钥/私钥（xpub/xprv）解析与派生校验器（序列化字段拆解与校验和验证） | Web Tool | Existing Gap | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142404.md) |
 | 2026121420023701 | HTTP ETag 生成与条件请求判定器（强/弱验证器、If-Match/If-None-Match 匹配与 S3 分段 ETag） | Web Tool | Existing Gap | In Progress | 2026-12-14 | trae-agent | [详情](./idea-details/2026121420023701.md) |
-| 2026121500012901 | 线缆电压降（Voltage Drop）计算器（DC / 单相 / 三相，含最小线径与最大敷设长度反算） | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/2026121500012901.md) |
 | 2026121500012902 | 彩票中奖概率与期望收益计算器（可配置组合玩法、各奖级超几何概率与 EV，BigInt 精确计数） | Web Tool | Exploration | Pending | 2026-12-15 | - | [详情](./idea-details/2026121500012902.md) |
 | 2026121508032801 | CSS 选择器 ↔ XPath 表达式双向转换器 | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/2026121508032801.md) |
 | 2026121508032802 | Apache .htaccess 配置片段生成器（重写规则 / 跳转 / 缓存 / 安全头） | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/2026121508032802.md) |
@@ -403,12 +400,10 @@
 | 20261215200151 | Crockford Base32 通用编解码器（Douglas Crockford 字母表，含 check symbol 与易混字符归一化） | Web Tool | Existing Gap | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200151.md) |
 | 20261215200152 | 键盘布局误击文本转换器（QWERTY ↔ Dvorak / AZERTY 等布局，按物理键位还原“本想输入”的文本） | Web Tool | User Feedback | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200152.md) |
 | 2026121602010501 | 重复文件查找器（多文件哈希分组与可释放空间统计） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010501.md) |
-| 2026121602010502 | 批量 URL 跟踪参数清理器（utm / gclid / fbclid 规则与逐项差异报告） | Web Tool | Exploration | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121602010502.md) |
 | 2026121602010503 | 基于主键的 CSV 行级差异对比器（新增 / 删除 / 字段修改与顺序无关对齐） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010503.md) |
 | 2026121602010504 | CSV 数据画像与质量检查表（缺失率 / 唯一值 / 类型推测 / 重复行 / 异常列数） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010504.md) |
 | 2026121602010505 | YAML 转 JSON 列表与对象数组解析修复（消除列表项静默丢弃） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010505.md) |
 | 2026121610004503 | CODEOWNERS 路径匹配与最终 Owner 查询器（批量路径 / 规则优先级 / 语法诊断） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004503.md) |
-| 2026121610004504 | HTTP Range 请求与 Content-Range 计算器（字节范围 / 后缀范围 / 206 与 416 判定） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121610004504.md) |
 | 2026121610004505 | .mailmap 提交作者身份归一化器（批量 Name / Email 映射 / 未匹配与冲突报告） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004505.md) |
 | 20261216122811 | 确定性工具 MCP Server（JSON / Base64 / Hash / UUID 等只读调用） | MCP | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122811.md) |
 | 20261216122812 | 图片压缩 API 密钥鉴权、配额限制与用量统计 | API | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122812.md) |

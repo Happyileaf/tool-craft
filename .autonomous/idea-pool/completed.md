@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261027081101 | 文件魔数（Magic Number）签名识别器 | Web Tool | Existing Gap | `magic-file-identifier` / [PR #317](https://github.com/Happyileaf/tool-craft/pull/317) | 2026-12-16 | [详情](./idea-details/20261027081101.md) |
+| 20261117200505 | 以太坊 ABI 函数选择器与事件 Topic0 计算器（keccak-256 签名摘要） | Web Tool | Existing Gap | `abi-selector-topic0` / [PR #317](https://github.com/Happyileaf/tool-craft/pull/317) | 2026-12-16 | [详情](./idea-details/20261117200505.md) |
+| 2026121500012901 | 线缆电压降（Voltage Drop）计算器（DC / 单相 / 三相，含最小线径与最大敷设长度反算） | Web Tool | Existing Gap | `voltage-drop-calculator` / [PR #317](https://github.com/Happyileaf/tool-craft/pull/317) | 2026-12-16 | [详情](./idea-details/2026121500012901.md) |
+| 2026121602010502 | 批量 URL 跟踪参数清理器（utm / gclid / fbclid 规则与逐项差异报告） | Web Tool | Exploration | `url-tracking-cleaner` / [PR #317](https://github.com/Happyileaf/tool-craft/pull/317) | 2026-12-16 | [详情](./idea-details/2026121602010502.md) |
+| 2026121610004504 | HTTP Range 请求与 Content-Range 计算器（字节范围 / 后缀范围 / 206 与 416 判定） | Web Tool | Existing Gap | `http-range-calculator` / [PR #317](https://github.com/Happyileaf/tool-craft/pull/317) | 2026-12-16 | [详情](./idea-details/2026121610004504.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
