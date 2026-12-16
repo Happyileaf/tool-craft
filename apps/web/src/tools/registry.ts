@@ -46719,6 +46719,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'wav-riff-parser',
+    name: 'WAV/RIFF 结构解析器',
+    nameEn: 'WAV/RIFF Chunk Parser',
+    description:
+      '在浏览器本地只读解析 WAV 的 RIFF/WAVE 头、fmt 字段、data 大小与时长，并列出 chunk 偏移、对齐 pad、截断及越界诊断；不上传文件，不解码或播放音频。',
+    descriptionEn:
+      'Inspect WAV files locally with read-only parsing of RIFF/WAVE headers, fmt fields, data size and duration. List chunk offsets and diagnose padding, truncation and RIFF-boundary issues without uploading files or decoding and playing audio.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/wav-riff-parser',
+    iconName: 'Music',
+    tags: ['WAV', 'RIFF', '音频', 'chunk', 'fmt', 'data', '文件结构', '截断诊断'],
+    tagsEn: ['WAV', 'RIFF', 'audio', 'chunk', 'fmt', 'data', 'file structure', 'truncation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一个纯本地、只读的小端 RIFF/WAVE 结构查看器，可解析 fmt 基础字段、data 声明大小与估算时长，并展示其他 chunk 的边界、偏移、pad 和异常提示。它不做音频解码、播放或重编码，不支持 RIFX/RF64；结构提示不等于完整音频有效性保证。',
+        coreFeatures: [
+          '校验 RIFF/WAVE 标识，对照声明结束偏移与实际文件大小并提示尾部多余字节',
+          '按顺序列出 chunk ID、文件偏移、声明大小、数据区偏移和实际可读大小',
+          '展示 formatTag、声道数、采样率、字节率、块对齐和位深等 fmt 前 16 字节基础字段',
+          '根据首个 data chunk 的声明大小与 fmt byteRate 计算时长，byteRate 为零时明确提示',
+          '识别奇数长度 chunk 的 pad 偏移、非零 pad、pad 缺失及载荷截断',
+          '标记超出 RIFF 声明范围、chunk 头不完整、重复或顺序异常的 fmt/data；LIST、fact、JUNK 等仅跳过容器而不深入解码',
+        ],
+        howToUse: [
+          '点击选择或拖入 .wav/.wave 文件，也可以载入内置演示文件',
+          '先查看 RIFF 声明大小、错误和警告，了解文件是否存在截断或边界异常',
+          '在摘要与 fmt 表格中查看音频格式参数，以及按 data 声明大小计算的时长',
+          '在 chunk 列表中核对各段偏移、大小、实际可读范围、pad 与状态',
+        ],
+        useCases: [
+          '调试 WAV 文件头、fmt 参数或 data 长度是否符合预期',
+          '定位 LIST、fact、JUNK 等 chunk 的位置并核对奇数长度对齐',
+          '排查文件截断、缺失 pad、chunk 越出 RIFF 范围及时长异常',
+        ],
+        privacyNote:
+          '文件仅通过浏览器 ArrayBuffer 在当前设备内存中解析，不会上传到服务器，也不会修改原文件。',
+        faqs: [
+          {
+            question: '可以播放、试听或导出 WAV 音频吗？',
+            answer:
+              '不可以。本工具只读取容器和字段结构，不解码音频采样，也不提供播放、转码或导出功能。',
+          },
+          {
+            question: '为什么显示的时长可能与实际听起来不同？',
+            answer:
+              '时长按首个 data chunk 的声明大小除以 fmt byteRate 计算；data 截断、字节率不正确或存在特殊编码时，结果可能偏离实际可播放内容，截断时尤其可能高估。',
+          },
+          {
+            question: '支持 RIFX、RF64 或验证音频采样是否有效吗？',
+            answer:
+              '不支持 RIFX/RF64，仅支持小端 RIFF/WAVE。解析结果用于结构排查，结构提示不等于完整音频有效性保证，也不会逐帧验证采样数据。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local, read-only inspector for little-endian RIFF/WAVE structures. It parses the basic fmt fields, declared data size and estimated duration, and shows boundaries, offsets, padding and diagnostics for other chunks. It does not decode, play or re-encode audio, and it does not support RIFX/RF64; structural hints do not guarantee complete audio validity.',
+        coreFeatures: [
+          'Checks RIFF/WAVE identifiers and compares the declared end offset with actual file size, including trailing-byte warnings',
+          'Lists chunk IDs, file offsets, declared sizes, data offsets and actually readable sizes in sequence',
+          'Shows the first 16 bytes of basic fmt fields: formatTag, channels, sample rate, byte rate, block align and bits per sample',
+          'Calculates duration from the first data chunk declared size and fmt byteRate, with a warning when byteRate is zero',
+          'Detects pad offsets for odd-sized chunks, nonzero pad bytes, missing padding and truncated payloads',
+          'Flags chunks outside the declared RIFF range, incomplete chunk headers, and duplicate or out-of-order fmt/data; LIST, fact, JUNK and similar chunks are skipped as containers without deeper decoding',
+        ],
+        howToUse: [
+          'Choose or drop a .wav/.wave file, or load the built-in sample',
+          'Review the RIFF declaration, errors and warnings for truncation or boundary issues',
+          'Inspect the summary and fmt table for audio parameters and duration based on the declared data size',
+          'Use the chunk table to verify offsets, sizes, readable ranges, padding and status',
+        ],
+        useCases: [
+          'Debug WAV headers, fmt parameters and unexpected data lengths',
+          'Locate chunks such as LIST, fact and JUNK and verify odd-length alignment',
+          'Investigate truncation, missing padding, chunks beyond the RIFF boundary and duration anomalies',
+        ],
+        privacyNote:
+          'Files are parsed as ArrayBuffers in browser memory on your device only. They are never uploaded and the originals are not modified.',
+        faqs: [
+          {
+            question: 'Can I play, preview or export WAV audio?',
+            answer:
+              'No. This tool reads only container structures and fields. It does not decode audio samples or provide playback, transcoding or export.',
+          },
+          {
+            question: 'Why might the displayed duration differ from the audible duration?',
+            answer:
+              'Duration is calculated as the first data chunk declared size divided by fmt byteRate. Truncated data, an incorrect byte rate or special encodings can make it differ from playable content, and truncation can cause overestimation.',
+          },
+          {
+            question: 'Does it support RIFX/RF64 or validate audio samples?',
+            answer:
+              'No. Only little-endian RIFF/WAVE is supported, not RIFX/RF64. Results are structural diagnostics; structural hints do not guarantee complete audio validity, and sample data is not validated frame by frame.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
