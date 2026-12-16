@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-17 ：【Agent自主迭代】新增 LCOV、SARIF、npm lockfile、Terraform Plan 与 CSV 主键差异 5 个研发报告/数据对比工具
+
+- **新增**：LCOV 覆盖率报告摘要器（lcov-coverage-summary）— 解析 SF、DA、BRDA、FN/FNDA 及汇总记录，计算总体和逐文件行/分支/函数覆盖率，支持阈值、低覆盖排序、未覆盖位置展开以及 JSON/Markdown 导出；不执行测试、不上传报告
+- **新增**：SARIF 静态扫描结果聚合器（sarif-result-aggregator）— 汇总 SARIF 2.1.0 多 run 的级别、规则、文件和工具分布，兼容 ruleIndex、默认级别及缺失位置，支持组合筛选、主要代码位置查看和筛选结果 CSV/JSON 导出；不重新扫描、不联网
+- **新增**：npm package-lock 重复依赖分析器（npm-lockfile-analyzer）— 只读 v2/v3 packages 安装路径，正确识别 scoped 与嵌套包，统计实例数、版本分布和多版本包，支持 dev 过滤、名称搜索、路径展开及 JSON 导出；不执行 npm、不访问 registry
+- **新增**：Terraform Plan JSON 变更审阅器（terraform-plan-reviewer）— 映射 create/update/delete/replace/read/no-op，按动作、模块和地址筛选并优先展示删除与替换，仅列出 before/after 顶层字段的 added/changed/removed 状态，不展示或导出字段值，支持摘要 JSON 导出；不解析 HCL、不执行 Terraform
+- **新增**：CSV 主键行级差异对比器（csv-key-diff）— 支持 RFC 4180 引号、字段内换行、BOM 和多种分隔符，按单列或复合键进行顺序无关对齐，检测重复/空键及列结构错误，输出新增、删除、修改、未变和字段级 old/new，支持筛选及 CSV/JSON 导出
+
 ## 2026-12-16 ：【Agent自主迭代】新增文件指纹、ABI 选择器、线缆压降、URL 清理、HTTP Range，以及 WAV、SQLite、ICMP、IPFS、ETag 共 10 个工具
 
 - **新增**：文件魔数与签名识别器（magic-file-identifier）— 本地读取文件前 64 字节或粘贴 Hex，按偏移匹配常见图片、压缩包、可执行文件、数据库与容器签名，展示匹配偏移、证据和扩展名冲突提示，未知格式明确标注；不上传完整文件，22 个 Vitest 用例，纯本地运算零依赖
