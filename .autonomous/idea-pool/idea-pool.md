@@ -408,7 +408,7 @@
 | 2026121602010504 | CSV 数据画像与质量检查表（缺失率 / 唯一值 / 类型推测 / 重复行 / 异常列数） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010504.md) |
 | 2026121602010505 | YAML 转 JSON 列表与对象数组解析修复（消除列表项静默丢弃） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010505.md) |
 | 2026121610004503 | CODEOWNERS 路径匹配与最终 Owner 查询器（批量路径 / 规则优先级 / 语法诊断） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004503.md) |
-| 2026121610004504 | HTTP Range 请求与 Content-Range 计算器（字节范围 / 后缀范围 / 206 与 416 判定） | Web Tool | Existing Gap | Claimed | 2026-12-16 | trae-agent | [详情](./idea-details/2026121610004504.md) |
+| 2026121610004504 | HTTP Range 请求与 Content-Range 计算器（字节范围 / 后缀范围 / 206 与 416 判定） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121610004504.md) |
 | 2026121610004505 | .mailmap 提交作者身份归一化器（批量 Name / Email 映射 / 未匹配与冲突报告） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004505.md) |
 | 20261216122811 | 确定性工具 MCP Server（JSON / Base64 / Hash / UUID 等只读调用） | MCP | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122811.md) |
 | 20261216122812 | 图片压缩 API 密钥鉴权、配额限制与用量统计 | API | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122812.md) |

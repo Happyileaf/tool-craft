@@ -499,4 +499,5 @@ export const toolLoaders: Record<
   'abi-selector-topic0': () => import('./abi-selector-topic0'),
   'voltage-drop-calculator': () => import('./voltage-drop-calculator'),
   'url-tracking-cleaner': () => import('./url-tracking-cleaner'),
+  'http-range-calculator': () => import('./http-range-calculator'),
 };
