@@ -46823,6 +46823,120 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'sqlite-header-parser',
+    name: 'SQLite 文件头解析器',
+    nameEn: 'SQLite Header Parser',
+    description:
+      '在浏览器本地只读解析 SQLite 数据库前 100 字节，查看 magic、页大小、读写版本、文本编码、schema、计数与 SQLite 版本等字段及偏移；不读取表、索引或记录，也不验证整库完整性。',
+    descriptionEn:
+      'Inspect the first 100 bytes of a SQLite database locally in your browser. View magic, page size, read/write versions, text encoding, schema metadata, counters and SQLite version with byte offsets. No tables, indexes or records are read, and whole-database integrity is not validated.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/sqlite-header-parser',
+    iconName: 'HardDrive',
+    tags: ['SQLite', '数据库', '文件头', 'pageSize', '文本编码', '版本', '偏移', '只读'],
+    tagsEn: [
+      'SQLite',
+      'database',
+      'header',
+      'pageSize',
+      'text encoding',
+      'version',
+      'offset',
+      'read-only',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一个纯本地、只读的 SQLite database header 查看器，仅读取并解释偏移 0–99 的 100 字节，按基础信息、schema/存储/编码、版本与计数分组展示字段、字节偏移、原始值和含义。它不会读取 B-tree、表、索引、视图或记录，也不会核对实际文件长度、空闲页内容、校验和或整库完整性；不能用于浏览、查询、导出、修复或恢复数据库。',
+        coreFeatures: [
+          '严格检查前 16 字节 magic（含结尾 NUL）与至少 100 字节的长度；文件过短或签名不符时明确报错',
+          '按偏移展示 pageSize、读写版本、每页保留空间、载荷比例、变更计数、数据库页数、freelist、schema、缓存、文本编码、用户版本、应用 ID 与 SQLite 版本等主要字段',
+          '正确解释 pageSize 原始值 1 表示 65536 字节，同时保留原始值；其他非 512–32768 的 2 次幂取值会给出告警',
+          '说明 readVersion/writeVersion 的 1 表示传统回滚日志、2 表示 WAL；textEncoding 的 1、2、3 分别表示 UTF-8、UTF-16le、UTF-16be，并对异常值告警',
+          '解读 schemaFormat、incrementalVacuum、versionValidFor 与 sqliteVersionNumber，并将 SQLite 版本号整数换算为 major.minor.patch',
+          '提供内置 100 字节演示头、字段 JSON 复制与非致命警告；演示头仅用于展示，不是完整数据库',
+        ],
+        howToUse: [
+          '点击「选择 .db / .sqlite / .sqlite3 文件」选择本地文件，或点击「载入演示头」查看示例',
+          '确认界面显示的实际读取字节数；文件不足 100 字节或 magic 不匹配时，先根据错误提示判断',
+          '在基础信息、schema/存储/编码、版本与计数三组表格中核对偏移、原始值、解析值和字段含义，并查看警告',
+          '需要留存或进一步处理时，点击「复制字段 JSON」导出当前头部字段与警告；该 JSON 不包含任何表记录',
+        ],
+        useCases: [
+          '开发调试时核对 SQLite 文件签名、页大小、文本编码、schema 格式、应用 ID 与版本元数据',
+          '初步筛查文件是否过短、是否缺少 SQLite magic，或头部关键参数是否存在异常',
+          '学习 SQLite database header 的字节布局、大端整数、特殊页大小编码与版本字段含义',
+        ],
+        privacyNote:
+          '文件仅通过 slice(0, 100) 读取前 100 字节并在当前浏览器内存中解析，不会上传到服务器，也不会读取后续数据库页或修改原文件。',
+        faqs: [
+          {
+            question: '可以浏览表、执行 SQL、导出记录或修复数据库吗？',
+            answer:
+              '不可以。本工具只解释文件头前 100 字节，不读取表、索引、视图、B-tree 或记录，也不提供 SQL 查询、数据导出、数据库修复或恢复功能。',
+          },
+          {
+            question: '头部能解析是否代表整个数据库完整且可以正常打开？',
+            answer:
+              '不代表。解析成功只说明所读取的头部长度和 magic 等检查通过；工具不读取后续页，不核对数据库页数与实际文件长度，也不验证 B-tree、freelist、schema SQL、校验和或记录内容，因此不能验证整库完整性或保证数据库可正常打开。',
+          },
+          {
+            question: 'pageSize、文本编码和版本相关字段分别是什么意思？',
+            answer:
+              'pageSize 字段以大端 16 位整数存储，原始值 1 是表示 65536 字节的特殊编码，其他合法值为 512–32768 的 2 次幂。textEncoding：1=UTF-8、2=UTF-16le、3=UTF-16be。readVersion/writeVersion：1=传统回滚日志，2=WAL。schemaFormat 是 schema 格式编号，0 表示空或未初始化，已知范围为 1–4；userVersion 和 applicationId 由应用自行定义；versionValidFor 指示 sqliteVersionNumber 对应的文件变更计数；sqliteVersionNumber 可换算为 SQLite 版本，例如 3046001 对应 3.46.1。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local, read-only viewer for the SQLite database header. It reads and explains only the 100 bytes at offsets 0–99, grouping fields into basic information, schema/storage/encoding, and versions/counters with offsets, raw values and meanings. It does not read B-trees, tables, indexes, views or records, and it does not compare actual file length or validate free-page contents, checksums or whole-database integrity. It cannot browse, query, export, repair or recover databases.',
+        coreFeatures: [
+          'Strictly checks the 16-byte magic, including its trailing NUL, and the minimum length of 100 bytes, with clear errors for short files or a mismatched signature',
+          'Shows major fields with offsets: pageSize, read/write versions, reserved space, payload fractions, change counters, database pages, freelist, schema, cache, text encoding, user version, application ID and SQLite version',
+          'Interprets the raw pageSize value 1 as 65536 bytes while preserving the raw value, and warns for other values outside the powers of two from 512 to 32768',
+          'Explains that readVersion/writeVersion use 1 for rollback journaling and 2 for WAL, and that textEncoding 1, 2 and 3 mean UTF-8, UTF-16le and UTF-16be respectively, with warnings for invalid values',
+          'Decodes schemaFormat, incrementalVacuum, versionValidFor and sqliteVersionNumber, converting the SQLite version integer into major.minor.patch',
+          'Includes a built-in 100-byte sample header, JSON copy for parsed fields and non-fatal warnings; the sample is for demonstration only and is not a complete database',
+        ],
+        howToUse: [
+          'Click "Choose .db / .sqlite / .sqlite3 file" to select a local file, or click "Load sample header" to view the built-in example',
+          'Check the actual number of bytes read; if the file is shorter than 100 bytes or the magic does not match, start with the displayed error',
+          'Review offsets, raw values, parsed values and meanings in the three tables for basic fields, schema/storage/encoding, and versions/counters, and check any warnings',
+          'Click "Copy fields JSON" to copy the current header fields and warnings for notes or further processing; the JSON contains no table records',
+        ],
+        useCases: [
+          'Verifying SQLite signatures, page sizes, text encodings, schema formats, application IDs and version metadata during development and debugging',
+          'Performing an initial check for truncated files, missing SQLite magic or suspicious header parameters',
+          'Learning the SQLite database header layout, big-endian integers, special page-size encoding and meanings of version-related fields',
+        ],
+        privacyNote:
+          'Only the first 100 bytes are read with slice(0, 100) and parsed in browser memory on your device. Nothing is uploaded, later database pages are not read, and the original file is not modified.',
+        faqs: [
+          {
+            question: 'Can I browse tables, run SQL, export records or repair a database?',
+            answer:
+              'No. This tool explains only the first 100 bytes of the file header. It does not read tables, indexes, views, B-trees or records, and it provides no SQL queries, data export, database repair or recovery features.',
+          },
+          {
+            question:
+              'Does a successful header parse mean the whole database is intact and can be opened?',
+            answer:
+              'No. Successful parsing only means the bytes read and checks such as length and magic passed. The tool does not read later pages, compare the declared page count with the actual file length, or validate B-trees, freelists, schema SQL, checksums or record contents. It therefore cannot verify whole-database integrity or guarantee that the database opens correctly.',
+          },
+          {
+            question: 'What do pageSize, text encoding and version-related fields mean?',
+            answer:
+              'pageSize is a big-endian 16-bit field. The raw value 1 is a special encoding for 65536 bytes; other valid values are powers of two from 512 to 32768. textEncoding: 1=UTF-8, 2=UTF-16le, 3=UTF-16be. readVersion/writeVersion: 1=legacy rollback journal, 2=WAL. schemaFormat is the schema format number: 0 means empty or uninitialized, and the known range is 1–4. userVersion and applicationId are defined by the application. versionValidFor indicates the file change counter to which sqliteVersionNumber corresponds. sqliteVersionNumber can be converted to a SQLite release; for example, 3046001 means 3.46.1.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -491,4 +491,5 @@ export const toolLoaders: Record<
   'keyboard-layout-mistype-converter': () =>
     import('./keyboard-layout-mistype-converter'),
   'wav-riff-parser': () => import('./wav-riff-parser'),
+  'sqlite-header-parser': () => import('./sqlite-header-parser'),
 };

@@ -1,0 +1,204 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1180px;
+  width: 100%;
+}
+
+.card {
+  width: 100%;
+}
+
+.privacyLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.muted {
+  color: rgb(107 114 128);
+  font-size: 13px;
+}
+
+.sourceBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 12px;
+  border: 1px solid rgb(22 119 255 / 14%);
+  border-radius: 8px;
+  background: rgb(22 119 255 / 4%);
+}
+
+.sourceText {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.warningList {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.groupHeading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.groupHeading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.groupHeading span {
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.fieldTable {
+  width: 100%;
+}
+
+.fieldTable :global(.ant-table-cell) {
+  vertical-align: top;
+}
+
+.fieldName {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fieldName code {
+  color: rgb(107 114 128);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.mono,
+.offset {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.offset {
+  white-space: nowrap;
+}
+
+.length {
+  color: rgb(107 114 128);
+}
+
+.rawTag {
+  margin-inline-end: 0;
+  font-size: 11px;
+}
+
+.hexValue {
+  color: rgb(37 99 235);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.meaning {
+  color: rgb(75 85 99);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 140px;
+  border: 1px dashed rgb(0 0 0 / 18%);
+  border-radius: 8px;
+  color: rgb(107 114 128);
+}
+
+.hint {
+  color: rgb(107 114 128);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hint p {
+  margin: 0 0 8px;
+}
+
+.hint p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .toolbar,
+  .sourceBar {
+    align-items: stretch;
+  }
+
+  .toolbar > :global(.ant-space) {
+    flex: 1 1 100%;
+  }
+
+  .toolbar > :global(.ant-btn) {
+    width: 100%;
+  }
+
+  .sourceText {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fileName {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .groupHeading {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
