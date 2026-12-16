@@ -500,4 +500,5 @@ export const toolLoaders: Record<
   'voltage-drop-calculator': () => import('./voltage-drop-calculator'),
   'url-tracking-cleaner': () => import('./url-tracking-cleaner'),
   'http-range-calculator': () => import('./http-range-calculator'),
+  'lcov-coverage-summary': () => import('./lcov-coverage-summary'),
 };
