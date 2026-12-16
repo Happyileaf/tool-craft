@@ -493,4 +493,5 @@ export const toolLoaders: Record<
   'wav-riff-parser': () => import('./wav-riff-parser'),
   'sqlite-header-parser': () => import('./sqlite-header-parser'),
   'icmp-echo-codec': () => import('./icmp-echo-codec'),
+  'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
 };

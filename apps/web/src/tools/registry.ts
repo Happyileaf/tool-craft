@@ -47062,6 +47062,131 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'ipfs-cid-inspector',
+    name: 'IPFS CID 解析与格式转换',
+    nameEn: 'IPFS CID Inspector',
+    description:
+      '在浏览器本地解析 CIDv0/CIDv1，检查 multibase、version、content codec、multihash 算法、摘要长度与十六进制内容，并在常见 multibase 表示间转换；不访问 IPFS 网络。',
+    descriptionEn:
+      'Parse CIDv0/CIDv1 locally in your browser, inspect multibase, version, content codec, multihash algorithm, digest length and hex, and convert between common multibase representations without contacting IPFS.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/ipfs-cid-inspector',
+    iconName: 'Fingerprint',
+    tags: [
+      'IPFS',
+      'CID',
+      'CIDv0',
+      'CIDv1',
+      'Multibase',
+      'Multihash',
+      'Base32',
+      'Base58BTC',
+    ],
+    tagsEn: [
+      'IPFS',
+      'CID',
+      'CIDv0',
+      'CIDv1',
+      'Multibase',
+      'Multihash',
+      'Base32',
+      'Base58BTC',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi',
+    doc: {
+      zh: {
+        whatIsIt:
+          'IPFS CID 解析与格式转换工具用于拆解内容标识符的二进制结构。它支持 Qm 开头的 CIDv0，以及带 b、B、z、f、F multibase 前缀的 CIDv1，逐段展示版本、content codec、multihash 算法代码、摘要长度、摘要 Hex 和完整原始字节，并可在 base32lower、base32upper、base58btc、base16lower、base16upper 之间重新编码同一 CIDv1。CIDv0 隐含 dag-pb 与 sha2-256；只有 CIDv1 同时满足 dag-pb (0x70)、sha2-256 (0x12) 和 32 字节摘要时才能转换为 CIDv0。工具只做确定性字节解析与编码，不连接 IPFS 网关或节点，不按 CID 获取内容，也不验证 PIN、文件可访问性或内容实际哈希。',
+        coreFeatures: [
+          '严格解析 CIDv0 的 46 字符 Base58BTC 表示，校验 34 字节长度、sha2-256 算法和 32 字节摘要，并标注隐式 dag-pb codec',
+          '解析 CIDv1 的 multibase 前缀、unsigned-varint 版本与 codec、multihash 算法和摘要长度，完整消费输入以发现截断、声明长度不符和尾部多余字节',
+          '支持 b/base32lower、B/base32upper、z/base58btc、f/base16lower、F/base16upper，检查对应字符集、大小写、非法字符及 Base32 非零尾随位',
+          '展示各字段的代码、名称、偏移或原始 Hex，未知 multicodec 保留数值代码而不猜测含义，便于调试新或少见的编码',
+          '同一 CIDv1 可切换五种 multibase 输出；CIDv0 转 CIDv1 时显式补入版本 01 与 dag-pb codec 70，不改变原有 multihash',
+          '提供 CIDv1 → CIDv0 受限转换，逐项检查 dag-pb、sha2-256 和 32 字节摘要条件；不满足时给出具体原因而不是生成无效 CIDv0',
+          '内置常见 CIDv0、CIDv1 及 raw codec + identity multihash 示例，支持复制解析结果和转换后的字符串',
+        ],
+        howToUse: [
+          '粘贴完整 CID 到输入框，不要包含 ipfs://、网关 URL 或前后多余说明文字；也可点击示例按钮载入 CIDv0、常见 CIDv1 或 identity 演示',
+          '在解析结果中核对 multibase、版本、content codec、multihash 算法、摘要长度与摘要 Hex；错误信息会指出截断、长度或字符问题',
+          '在编码与版本转换区选择目标 multibase，复制同一 CIDv1 的不同文本表示，或查看 CIDv0 转为 CIDv1 的结果',
+          '需要 CIDv1 转 CIDv0 时查看是否满足 dag-pb + sha2-256/32 限制；若工具拒绝转换，根据列出的 codec、算法或长度原因调整输入',
+        ],
+        useCases: [
+          '调试 IPFS 网关、固定服务或内容寻址数据中的 CID，定位版本、编码、codec 或 multihash 摘要不一致',
+          '在 Base32、Base58BTC 与 Base16 表示之间转换同一 CID，用于文档、测试向量和不同系统的字符串兼容处理',
+          '学习 CIDv0/v1、multibase、unsigned-varint、multicodec 与 multihash 的分层二进制结构',
+        ],
+        privacyNote:
+          'CID 解析、解码和重新编码全部在当前浏览器本地完成，不会上传输入，也不会请求 IPFS 节点、网关或任何后端服务；工具不会根据 CID 下载或定位实际内容。',
+        faqs: [
+          {
+            question: '为什么有些 CIDv1 不能转换成 CIDv0？',
+            answer:
+              'CIDv0 的语义固定为 dag-pb content codec 加 sha2-256 的 32 字节 multihash。只有同时满足这些条件的 CIDv1 才能无损转换；raw codec、identity multihash、其他哈希算法或不同摘要长度的 CIDv1 不能通过简单换字符串变成合法 CIDv0，工具会明确列出不满足的条件。',
+          },
+          {
+            question: '解析成功是否代表 CID 指向的文件存在或内容完整？',
+            answer:
+              '不代表。解析成功只说明字符串和二进制结构符合当前工具检查的 CID 格式。工具不连接 IPFS 网络，不查找 provider、不获取 block，也不重新计算所引用内容的哈希，因此无法判断文件是否存在、是否已固定、是否可访问或实际内容是否匹配摘要。',
+          },
+          {
+            question: '支持哪些 multibase 前缀，为什么不支持所有 multibase？',
+            answer:
+              '当前支持 CIDv1 常见的 b、B、z、f、F 五种前缀，分别对应 base32lower、base32upper、base58btc、base16lower 和 base16upper；CIDv0 使用隐式 Base58BTC，没有 multibase 前缀。其他 multibase、CIDv0 之外的版本或未覆盖的完整 multicodec 注册表不在本工具范围内；未知代码会显示数值，但不会获得未经确认的名称。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'IPFS CID Inspector decodes the binary structure of content identifiers. It supports CIDv0 beginning with Qm and CIDv1 with b, B, z, f or F multibase prefixes. It displays the version, content codec, multihash algorithm code, digest length, digest hex and complete raw bytes, and can re-encode the same CIDv1 as base32lower, base32upper, base58btc, base16lower or base16upper. CIDv0 implicitly means dag-pb with sha2-256; a CIDv1 can be converted to CIDv0 only when it uses dag-pb (0x70), sha2-256 (0x12) and a 32-byte digest. All parsing and encoding are deterministic and local. The tool does not contact an IPFS gateway or node, fetch content by CID, verify pins or check availability or the actual content hash.',
+        coreFeatures: [
+          'Strictly parses the 46-character Base58BTC representation of CIDv0, verifying 34 decoded bytes, sha2-256 and a 32-byte digest while labeling the implicit dag-pb codec',
+          'Parses the CIDv1 multibase prefix, unsigned-varint version and codec, multihash algorithm and digest length, consuming the full input to detect truncation, declared-length mismatches and trailing bytes',
+          'Supports b/base32lower, B/base32upper, z/base58btc, f/base16lower and F/base16upper with charset, case, invalid-character and non-zero Base32 trailing-bit checks',
+          'Shows field codes, names, offsets or raw hex; unknown multicodecs retain their numeric codes instead of receiving guessed names, which helps when debugging new or uncommon codecs',
+          'Re-encodes the same CIDv1 in five multibase representations; CIDv0-to-v1 conversion explicitly adds version 01 and dag-pb codec 70 while preserving the original multihash',
+          'Provides restricted CIDv1-to-v0 conversion that checks dag-pb, sha2-256 and 32-byte digest requirements and reports each failed condition instead of producing an invalid CIDv0',
+          'Includes common CIDv0 and CIDv1 samples plus a raw-codec identity-multihash example, with copy actions for parsed data and converted strings',
+        ],
+        howToUse: [
+          'Paste the complete CID without an ipfs:// scheme, gateway URL or surrounding prose, or load a CIDv0, common CIDv1 or identity example',
+          'Review multibase, version, content codec, multihash algorithm, digest length and digest hex in the parsed result; errors identify truncation, length or character problems',
+          'Choose a target multibase in the encoding and version conversion area to copy another textual representation of the same CIDv1, or inspect the CIDv1 result converted from CIDv0',
+          'For CIDv1-to-v0 conversion, check the dag-pb + sha2-256/32 requirements; if conversion is rejected, use the reported codec, algorithm or length reasons to correct the input',
+        ],
+        useCases: [
+          'Debug CIDs from IPFS gateways, pinning services or content-addressed data and locate version, encoding, codec or multihash digest mismatches',
+          'Convert the same CID among Base32, Base58BTC and Base16 representations for documentation, test vectors and interoperability between systems',
+          'Learn the layered binary layout of CIDv0/v1, multibase, unsigned-varint, multicodec and multihash',
+        ],
+        privacyNote:
+          'All CID decoding, parsing and re-encoding happen locally in your current browser. Inputs are not uploaded, and no IPFS node, gateway or backend service is contacted; the tool does not download or locate content by CID.',
+        faqs: [
+          {
+            question: 'Why can some CIDv1 values not be converted to CIDv0?',
+            answer:
+              'CIDv0 has fixed semantics: dag-pb content codec and a sha2-256 multihash with a 32-byte digest. Only CIDv1 values satisfying all these conditions can be converted losslessly. Raw codecs, identity multihashes, other hash algorithms or different digest lengths cannot become valid CIDv0 merely by changing the text encoding. The tool lists every failed condition.',
+          },
+          {
+            question: 'Does a successful parse mean the referenced file exists or its content is intact?',
+            answer:
+              'No. Successful parsing only means that the string and binary structure passed the CID checks implemented here. The tool does not join the IPFS network, find providers, fetch blocks or rehash referenced content, so it cannot determine whether a file exists, is pinned, is available or matches its digest.',
+          },
+          {
+            question: 'Which multibase prefixes are supported, and why not every multibase?',
+            answer:
+              'The tool supports five common CIDv1 prefixes: b, B, z, f and F for base32lower, base32upper, base58btc, base16lower and base16upper. CIDv0 uses implicit Base58BTC and has no multibase prefix. Other multibases, other CID versions and the complete multicodec registry are outside scope; unknown numeric codes are displayed without a confirmed name.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
