@@ -430,4 +430,8 @@
 | 20261217002502 | OpenAPI 3.x 端点与操作清单生成器（路径 / 方法 / 参数 / 状态码 / 导出） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002502.md) |
 | 20261217002503 | DNS 区域文件记录解析与校验器（BIND 格式 / 常见记录 / 错误定位） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002503.md) |
 | 20261217002504 | JSON 格式化器重复对象键检测与定位增强（原始文本扫描 / JSON Pointer / 行列号） | Web Tool | Improvement | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002504.md) |
+| 2026121702010801 | 字幕时间轴质量检查器（重叠 / 时长异常 / 阅读速度 / 序号连续性） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121702010801.md) |
+| 2026121702010802 | Prometheus / OpenMetrics 指标基数分析器（序列数 / 标签取值 / 高基数标签） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121702010802.md) |
+| 2026121702010803 | JUnit XML 测试报告汇总器（失败用例 / 套件耗时 / 多报告合并） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121702010803.md) |
+| 2026121702010804 | 多图精灵图打包器（自动排布 / 间距留白 / PNG 与坐标 JSON 导出） | Web Tool | Exploration | Pending | 2026-12-17 | - | [详情](./idea-details/2026121702010804.md) |
 
