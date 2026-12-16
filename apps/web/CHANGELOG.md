@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-16 ：【Agent自主迭代】新增 WAV/RIFF、SQLite 文件头、ICMPv4 Echo、IPFS CID 与 ETag 条件请求 5 个二进制/网络/编码工具
+## 2026-12-16 ：【Agent自主迭代】新增文件指纹、ABI 选择器、线缆压降、URL 清理、HTTP Range，以及 WAV、SQLite、ICMP、IPFS、ETag 共 10 个工具
 
+- **新增**：文件魔数与签名识别器（magic-file-identifier）— 本地读取文件前 64 字节或粘贴 Hex，按偏移匹配常见图片、压缩包、可执行文件、数据库与容器签名，展示匹配偏移、证据和扩展名冲突提示，未知格式明确标注；不上传完整文件，22 个 Vitest 用例，纯本地运算零依赖
+- **新增**：EVM ABI 函数选择器与 Topic0 计算器（abi-selector-topic0）— 复用本地 Keccak-256 实现，支持函数/事件签名、数组与 tuple/components 规范化及 ABI JSON 批量处理，输出 canonical signature、4 字节 selector 与 32 字节 Topic0，覆盖 transfer 与 Transfer 标准向量，23 个 Vitest 用例，纯本地运算零依赖
+- **新增**：线缆电压降计算器（voltage-drop-calculator）— 支持 DC、单相和三相的铜铝线路压降、末端电压与百分比计算，提供 20/75/90°C 电阻率温度修正，并可按目标压降反算最小截面、按截面反算最大长度及建议标准规格；明确三相平衡、单位功率因数与忽略电抗的适用假设，25 个 Vitest 用例，纯本地运算零依赖
+- **新增**：批量 URL 跟踪参数清理器（url-tracking-cleaner）— 逐行处理绝对 HTTP(S) URL，内置 utm_* 与常见广告点击参数规则，支持自定义精确键/前缀、可选 ref 与 fragment 清理、清理后去重、逐行错误及删除项报告，支持复制和 CSV 导出，14 个 Vitest 用例，纯本地运算零依赖
+- **新增**：HTTP Range 与 Content-Range 计算器（http-range-calculator）— 按 RFC 9110 计算 bytes=start-end、start- 与 -suffix 三类单段范围，处理终点截断、空资源、206/416 判定及响应头生成，并支持 Content-Range 反向校验；明确拒绝多区间请求，53 个 Vitest 用例，纯本地运算零依赖
 - **新增**：WAV/RIFF 结构解析器（wav-riff-parser）— 按偏移逐一解析 RIFF/WAVE chunk 的 ID、声明与实际大小、数据区和 padding，检查截断、重复或异常顺序的 fmt/data，解析音频格式、声道、采样率、位深并估算时长，17 个 Vitest 用例，纯本地运算零依赖
 - **新增**：SQLite 文件头解析器（sqlite-header-parser）— 仅读取本地文件前 100 字节，解析 magic、page size、读写版本、文本编码、schema/user/application version、变更计数器与 sqlite 版本号，对错误 magic、非法页大小或编码给出错误/警告；不读取表、索引或记录，38 个 Vitest 用例，纯本地运算零依赖
 - **新增**：ICMPv4 Echo 报文编解码器（icmp-echo-codec）— 构造和解析不含 IPv4 头的 Echo Request/Reply，支持 type 8/0、code 0、identifier、sequence 与文本/hex payload，计算并核验 RFC 1071 校验和，检出短报文、非 Echo 类型、非法 hex 与错误 checksum；不发送 ping，23 个 Vitest 用例，纯本地运算零依赖

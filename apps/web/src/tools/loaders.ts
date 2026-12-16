@@ -495,4 +495,9 @@ export const toolLoaders: Record<
   'icmp-echo-codec': () => import('./icmp-echo-codec'),
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
   'etag-conditionals': () => import('./etag-conditionals'),
+  'magic-file-identifier': () => import('./magic-file-identifier'),
+  'abi-selector-topic0': () => import('./abi-selector-topic0'),
+  'voltage-drop-calculator': () => import('./voltage-drop-calculator'),
+  'url-tracking-cleaner': () => import('./url-tracking-cleaner'),
+  'http-range-calculator': () => import('./http-range-calculator'),
 };
