@@ -22,6 +22,7 @@ import { DEFAULT_DISTRIBUTION as PROBABILITY_SAMPLE } from './probability-distri
 import { DEFAULT_BBCODE as BBCODE_SAMPLE } from './bbcode-html-converter/constants';
 import { DEFAULT_CONFIG as CSS_SHAPE_SAMPLE } from './css-shape-generator/constants';
 import { DEFAULT_TEXT as SHA3_KECCAK_SAMPLE } from './sha3-keccak-hash/constants';
+import { SAMPLE_ECHO_REQUEST as ICMP_ECHO_SAMPLE } from './icmp-echo-codec/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -46932,6 +46933,130 @@ sqrt(area) + 2 * r`,
             question: 'What do pageSize, text encoding and version-related fields mean?',
             answer:
               'pageSize is a big-endian 16-bit field. The raw value 1 is a special encoding for 65536 bytes; other valid values are powers of two from 512 to 32768. textEncoding: 1=UTF-8, 2=UTF-16le, 3=UTF-16be. readVersion/writeVersion: 1=legacy rollback journal, 2=WAL. schemaFormat is the schema format number: 0 means empty or uninitialized, and the known range is 1–4. userVersion and applicationId are defined by the application. versionValidFor indicates the file change counter to which sqliteVersionNumber corresponds. sqliteVersionNumber can be converted to a SQLite release; for example, 3046001 means 3.46.1.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'icmp-echo-codec',
+    name: 'ICMPv4 Echo 报文编解码器',
+    nameEn: 'ICMPv4 Echo Codec',
+    description:
+      '在浏览器本地构建与解析完整 ICMPv4 Echo Request / Reply 报文体，支持 Identifier、Sequence、Hex 载荷、字段偏移及 RFC 1071 校验和验证；不含 IPv4 头，不发送 ping，不支持其他 ICMP 类型的专用解析或 IPv6。',
+    descriptionEn:
+      'Build and parse complete ICMPv4 Echo Request/Reply message bodies locally in the browser, with identifier, sequence, hex payloads, byte offsets and RFC 1071 checksum validation. IPv4 headers are excluded; no ping is sent, and dedicated handling for other ICMP types or IPv6 is not provided.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/icmp-echo-codec',
+    iconName: 'ArrowLeftRight',
+    tags: [
+      'ICMPv4',
+      'Echo Request',
+      'Echo Reply',
+      'Ping',
+      'RFC 1071',
+      '校验和',
+      '报文解析',
+      'Hex',
+    ],
+    tagsEn: [
+      'ICMPv4',
+      'Echo Request',
+      'Echo Reply',
+      'Ping',
+      'RFC 1071',
+      'Checksum',
+      'Packet Parser',
+      'Hex',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: ICMP_ECHO_SAMPLE.replace(/\s/g, ''),
+    doc: {
+      zh: {
+        whatIsIt:
+          'ICMPv4 Echo 报文编解码器是一款纯浏览器本地的协议教学与调试工具，按 RFC 792 构建和解析 Echo Request（Type 8）与 Echo Reply（Type 0），覆盖 8 字节固定头及可变 Data。输入和输出均为完整 ICMP 报文体，从 Type 字节开始，不包含 IPv4 头、IPv6 头、以太网帧或其他封装；校验和按 RFC 1071 对整个 ICMP 报文做 16 位反码求和，奇数字节时末尾补 0x00。本工具不发送 ping，不创建 socket，也不发起任何网络请求；不支持构建或专门解析其他 ICMP 类型，也不支持 IPv6 / ICMPv6。对于其他 Type，解析器仅提供通用头部字段和警告，不解释该类型特有的后续结构。',
+        coreFeatures: [
+          'Echo Request / Reply 双向构造：选择 Type 8 或 0，Code 固定为 0，Identifier 与 Sequence 按大端 16 位整数写入，允许 0–65535',
+          '灵活的 Hex 载荷输入：可留空，允许空格、换行和 0x 前缀；严格校验非法字符与奇数个十六进制数字，不自动补零，也不提供文本载荷转换',
+          'RFC 1071 自动校验和：对包含 Type、Code、Identifier、Sequence 和 Data 的完整 ICMP 报文计算并填入 Checksum；奇数长度按高字节补零参与求和',
+          '校验和复核与重算：解析时分别显示报文携带值和清零校验和字段后的重算值，并明确标记通过或失败；关闭自动校验和时构造结果写入 0000 并给出警告',
+          '逐字段偏移表：从 ICMP 报文体偏移 0 开始列出 Type、Code、Checksum、Identifier、Sequence 和 Data 的位置、长度与值，并统计总字节数',
+          '严格输入诊断与非致命警告：拒绝不足 8 字节、非法 Hex 和奇数数字；对非零 Echo Code、错误校验和及非 Echo Type 给出提示',
+          '便捷复制与往返验证：构造结果可复制空格分隔或连续 Hex，一键送入解析器，也可将 Echo 解析结果回填到构造器',
+        ],
+        howToUse: [
+          '在构造器中选择 Echo Request 或 Echo Reply，填写 Identifier、Sequence 和可选的 Payload Hex；需要有效校验和时保持自动计算开启',
+          '查看生成的完整 ICMP 报文、Checksum、总长度与字段偏移，复制空格分隔或连续 Hex，或点击「送到解析器验证」',
+          '在解析器中粘贴从 Type 字节开始的完整 ICMP 报文体 Hex（不含 IPv4 头），可使用连续字符、空白或 0x 前缀，也可载入 Request / Reply 示例',
+          '核对 Type、Code、Identifier、Sequence、载荷、重算校验和及警告；需要继续修改时点击「用解析结果填充构造器」',
+        ],
+        useCases: [
+          '在计算机网络课程中讲解 ICMPv4 Echo 的字段布局、大端序号以及 RFC 1071 反码求和规则',
+          '将抓包中已剥离 IPv4 头的 ICMP 报文体与字段偏移表逐字节对照，定位 Identifier、Sequence、载荷或校验和异常',
+          '为协议程序和单元测试准备确定的 Echo Request / Reply 十六进制向量，并验证奇数长度载荷等校验和边界',
+        ],
+        privacyNote:
+          '所有 Hex 解析、字段构建和校验和计算均在当前浏览器中本地完成，不会上传报文或载荷，不连接目标主机，也不使用 socket；工具不会把输入写入服务器。',
+        faqs: [
+          {
+            question: '这个工具会真正发送 ping 或探测目标主机吗？',
+            answer:
+              '不会。它只对 ICMP 报文体进行十六进制构建、解析和校验和计算，不发送 ICMP Echo Request，不接收 Echo Reply，也不执行 socket、ping 命令或任何网络请求，因此不能用来测试主机连通性或测量延迟。',
+          },
+          {
+            question: '可以直接粘贴完整 IPv4 包、以太网帧或 IPv6 报文吗？',
+            answer:
+              '不可以直接粘贴这些封装。输入必须是从 Type 字段开始的完整 ICMPv4 报文体，需先自行移除 IPv4 头及更外层封装；工具不会自动识别或剥离 IPv4 头。IPv6 / ICMPv6 不在支持范围内，也不能把 IPv6 报文当作 ICMPv4 Echo 处理。',
+          },
+          {
+            question: '支持目标不可达、超时等其他 ICMP 类型吗？',
+            answer:
+              '不支持构建或专门解析其他 ICMP 类型。粘贴其他 Type 且长度至少为 8 字节时，解析器会展示通用 Type、Code、Checksum、偏移 4–7 的原始字节和 Data，并警告不能将偏移 4–7 解释为 Identifier / Sequence；它不会解析该类型特有的网关地址、原报文片段等结构。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'ICMPv4 Echo Codec is a fully in-browser tool for protocol learning and debugging. Per RFC 792, it builds and parses Echo Request (Type 8) and Echo Reply (Type 0) messages with an 8-byte fixed header and variable Data. Input and output are complete ICMP message bodies starting at the Type byte, without an IPv4 header, IPv6 header, Ethernet frame or other encapsulation. The checksum uses the RFC 1071 16-bit ones-complement sum over the entire ICMP message, padding an odd final byte with 0x00. This tool does not send ping, create sockets or make network requests. It does not support building or type-specific parsing for other ICMP types, and it does not support IPv6/ICMPv6. For other types, the parser only shows generic header fields and warnings without interpreting their type-specific structures.',
+        coreFeatures: [
+          'Bidirectional Echo Request/Reply construction: select Type 8 or 0 with Code fixed at 0; Identifier and Sequence are written as big-endian 16-bit integers from 0 to 65535',
+          'Flexible hex payload input: leave it empty or use whitespace and 0x prefixes; invalid characters and odd digit counts are rejected without implicit zero-padding, and text-payload conversion is not provided',
+          'Automatic RFC 1071 checksum: computes and fills Checksum over the complete ICMP message, including Type, Code, Identifier, Sequence and Data; odd-length input is padded with a zero high byte for summation',
+          'Checksum verification and recomputation: parsed messages show the transmitted value and the value recomputed with the checksum field zeroed, with explicit pass/fail status; disabling automatic checksum writes 0000 and displays a warning',
+          'Per-field offset table: lists the position, length and value of Type, Code, Checksum, Identifier, Sequence and Data from offset 0 of the ICMP body, together with total message length',
+          'Strict diagnostics and non-fatal warnings: rejects messages shorter than 8 bytes, invalid hex and odd digit counts; warns about nonzero Echo Code, invalid checksum and non-Echo types',
+          'Copy and round-trip workflows: copy spaced or compact hex from built output, send it to the parser in one click, or populate the builder from a parsed Echo message',
+        ],
+        howToUse: [
+          'In the builder, choose Echo Request or Echo Reply, enter Identifier, Sequence and optional Payload Hex; keep automatic checksum enabled when a valid checksum is required',
+          'Review the complete ICMP message, checksum, total length and field offsets, then copy spaced or compact hex or click "Send to parser for verification"',
+          'Paste a complete ICMP message body starting at the Type byte and excluding the IPv4 header into the parser; continuous hex, whitespace and 0x prefixes are accepted, and Request/Reply samples are available',
+          'Check Type, Code, Identifier, Sequence, payload, recomputed checksum and warnings; click "Fill builder from parsed result" when you want to make further changes',
+        ],
+        useCases: [
+          'Teaching ICMPv4 Echo field layout, big-endian sequence values and the RFC 1071 ones-complement sum in networking courses',
+          'Comparing an ICMP body extracted from a packet capture byte by byte with the offset table to locate unexpected identifier, sequence, payload or checksum values',
+          'Preparing deterministic Echo Request/Reply hex vectors for protocol implementations and unit tests, including odd-length payload checksum edge cases',
+        ],
+        privacyNote:
+          'All hex parsing, field construction and checksum calculation happen locally in your current browser. Messages and payloads are not uploaded, no target host is contacted, no socket is used, and the tool does not write inputs to a server.',
+        faqs: [
+          {
+            question: 'Does this tool actually send ping packets or probe a target host?',
+            answer:
+              'No. It only builds and parses ICMP message bodies as hex and calculates checksums. It does not send Echo Requests, receive Echo Replies, invoke sockets or ping commands, or make any network request, so it cannot test host reachability or measure latency.',
+          },
+          {
+            question: 'Can I paste a complete IPv4 packet, Ethernet frame or IPv6 message directly?',
+            answer:
+              'Not directly. Input must be a complete ICMPv4 message body starting at the Type field, so you must remove the IPv4 header and any outer encapsulation yourself; the tool does not detect or strip IPv4 headers. IPv6/ICMPv6 is unsupported, and IPv6 messages cannot be treated as ICMPv4 Echo.',
+          },
+          {
+            question: 'Are other ICMP types such as Destination Unreachable or Time Exceeded supported?',
+            answer:
+              'Building and type-specific parsing for other ICMP types are unsupported. For another Type with at least 8 bytes, the parser displays generic Type, Code and Checksum, the raw bytes at offsets 4–7 and Data, and warns that offsets 4–7 cannot be interpreted as Identifier/Sequence. It does not decode type-specific structures such as gateway addresses or embedded original-packet fragments.',
           },
         ],
       },

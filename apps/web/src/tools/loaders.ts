@@ -492,4 +492,5 @@ export const toolLoaders: Record<
     import('./keyboard-layout-mistype-converter'),
   'wav-riff-parser': () => import('./wav-riff-parser'),
   'sqlite-header-parser': () => import('./sqlite-header-parser'),
+  'icmp-echo-codec': () => import('./icmp-echo-codec'),
 };
