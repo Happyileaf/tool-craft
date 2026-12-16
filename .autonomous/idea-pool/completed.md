@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261031201036 | WAV（RIFF）音频文件头与 chunk 解析器 | Web Tool | Existing Gap | `wav-riff-parser` / [PR #313](https://github.com/Happyileaf/tool-craft/pull/313) | 2026-12-16 | [详情](./idea-details/20261031201036.md) |
+| 20261031201037 | SQLite 数据库文件头解析器（前 100 字节只读） | Web Tool | Existing Gap | `sqlite-header-parser` / [PR #313](https://github.com/Happyileaf/tool-craft/pull/313) | 2026-12-16 | [详情](./idea-details/20261031201037.md) |
+| 20261107200155 | ICMPv4 Echo（Ping）报文构建与十六进制解析器 | Web Tool | External Reference | `icmp-echo-codec` / [PR #313](https://github.com/Happyileaf/tool-craft/pull/313) | 2026-12-16 | [详情](./idea-details/20261107200155.md) |
+| 20261104020116 | IPFS CID 解析器与格式转换器（CIDv0/CIDv1、multibase 与 multihash 拆解） | Web Tool | Existing Gap | `ipfs-cid-inspector` / [PR #313](https://github.com/Happyileaf/tool-craft/pull/313) | 2026-12-16 | [详情](./idea-details/20261104020116.md) |
+| 2026121420023701 | HTTP ETag 生成与条件请求判定器（强/弱验证器、If-Match/If-None-Match 匹配与 S3 分段 ETag） | Web Tool | Existing Gap | `etag-conditionals` / [PR #313](https://github.com/Happyileaf/tool-craft/pull/313) | 2026-12-16 | [详情](./idea-details/2026121420023701.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
