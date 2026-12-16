@@ -503,4 +503,5 @@ export const toolLoaders: Record<
   'lcov-coverage-summary': () => import('./lcov-coverage-summary'),
   'sarif-result-aggregator': () => import('./sarif-result-aggregator'),
   'npm-lockfile-analyzer': () => import('./npm-lockfile-analyzer'),
+  'terraform-plan-reviewer': () => import('./terraform-plan-reviewer'),
 };
