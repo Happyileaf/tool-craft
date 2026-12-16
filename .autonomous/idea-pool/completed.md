@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121614012602 | LCOV 覆盖率报告摘要器（行 / 分支覆盖、低覆盖文件与未覆盖行） | Web Tool | Existing Gap | `lcov-coverage-summary` / [PR #321](https://github.com/Happyileaf/tool-craft/pull/321) | 2026-12-17 | [详情](./idea-details/2026121614012602.md) |
+| 2026121614012603 | SARIF 静态扫描结果聚合器（规则 / 级别 / 文件分布与位置明细） | Web Tool | Exploration | `sarif-result-aggregator` / [PR #321](https://github.com/Happyileaf/tool-craft/pull/321) | 2026-12-17 | [详情](./idea-details/2026121614012603.md) |
+| 2026121614012601 | npm package-lock.json 重复版本与依赖实例分析器（v2 / v3） | Web Tool | Existing Gap | `npm-lockfile-analyzer` / [PR #321](https://github.com/Happyileaf/tool-craft/pull/321) | 2026-12-17 | [详情](./idea-details/2026121614012601.md) |
+| 2026121614012604 | Terraform Plan JSON 变更审阅器（创建 / 更新 / 删除 / 替换与销毁清单） | Web Tool | Existing Gap | `terraform-plan-reviewer` / [PR #321](https://github.com/Happyileaf/tool-craft/pull/321) | 2026-12-17 | [详情](./idea-details/2026121614012604.md) |
+| 2026121602010503 | 基于主键的 CSV 行级差异对比器（新增 / 删除 / 字段修改与顺序无关对齐） | Web Tool | Existing Gap | `csv-key-diff` / [PR #321](https://github.com/Happyileaf/tool-craft/pull/321) | 2026-12-17 | [详情](./idea-details/2026121602010503.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
