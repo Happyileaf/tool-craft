@@ -496,4 +496,5 @@ export const toolLoaders: Record<
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
   'etag-conditionals': () => import('./etag-conditionals'),
   'magic-file-identifier': () => import('./magic-file-identifier'),
+  'abi-selector-topic0': () => import('./abi-selector-topic0'),
 };
