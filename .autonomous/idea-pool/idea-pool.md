@@ -164,14 +164,12 @@
 | 20261031080655 | ZIP 归档结构解析器（只读列目录与元数据展示） | Web Tool | Exploration | Pending | 2026-10-31 | | [详情](./idea-details/20261031080655.md) |
 | 20261031080656 | MRZ 机读旅行证件校验器（TD1 / TD2 / TD3 护照机读码校验） | Web Tool | External Reference | Claimed | 2026-10-31 | trae-agent | [详情](./idea-details/20261031080656.md) |
 | 20261031080657 | AA 分账计算器（多人费用分摊与最小转账结算） | Web Tool | Exploration | In Progress | 2026-10-31 | trae-agent | [详情](./idea-details/20261031080657.md) |
-| 20261031080660 | 数独（Sudoku）求解器与题目生成器（9×9，含多解/无解检测） | Web Tool | Exploration | Pending | 2026-10-31 | | [详情](./idea-details/20261031080660.md) |
 | 20261031140456 | PNG 文件 chunk 结构解析器（IHDR / IDAT / IEND 等） | Web Tool | Existing Gap | Pending | 2026-10-31 | | [详情](./idea-details/20261031140456.md) |
 | 20261031140457 | TAR 归档结构解析器（512 字节头与文件目录树展示） | Web Tool | Existing Gap | Pending | 2026-10-31 | | [详情](./idea-details/20261031140457.md) |
 | 20261031140458 | 四元数 ↔ 欧拉角 ↔ 旋转矩阵互转器 | Web Tool | Exploration | In Progress | 2026-10-31 | trae-agent | [详情](./idea-details/20261031140458.md) |
 | 20261031140459 | 英文文本可读性评分器（Flesch Reading Ease / Grade Level） | Web Tool | Exploration | In Progress | 2026-10-31 | trae-agent | [详情](./idea-details/20261031140459.md) |
 | 20261031201036 | WAV（RIFF）音频文件头与 chunk 解析器 | Web Tool | Existing Gap | In Progress | 2026-10-31 | trae-agent | [详情](./idea-details/20261031201036.md) |
 | 20261031201037 | SQLite 数据库文件头解析器（前 100 字节只读） | Web Tool | Existing Gap | In Progress | 2026-10-31 | trae-agent | [详情](./idea-details/20261031201037.md) |
-| 20261031201038 | 无 schema 的 Protobuf 线格式原始解码器 | Web Tool | Existing Gap | Pending | 2026-10-31 | | [详情](./idea-details/20261031201038.md) |
 | 20261031201039 | 定点数 Qm.n / Q 格式转换与运算可视化器 | Web Tool | Existing Gap | Claimed | 2026-10-31 | trae-agent | [详情](./idea-details/20261031201039.md) |
 | 20261031201040 | HTTP Digest 认证响应计算器（RFC 2617 / RFC 7616） | Web Tool | Existing Gap | In Progress | 2026-10-31 | trae-agent | [详情](./idea-details/20261031201040.md) |
 | 20261101020825 | MP4 / ISO-BMFF atom（box）结构解析器（只读树） | Web Tool | Existing Gap | Pending | 2026-11-01 | | [详情](./idea-details/20261101020825.md) |
@@ -272,7 +270,6 @@
 | 20261108140204 | 调查抽样样本量与误差范围计算器（Cochran 公式 + 有限总体校正 FPC，正反双向） | Web Tool | External Reference | In Progress | 2026-11-08 | trae-agent | [详情](./idea-details/20261108140204.md) |
 | 20261108200229 | Bloom Filter 交互式模拟器（多哈希策略 / 假阳性率可视化） | Web Tool | Existing Gap | Pending | 2026-11-08 | | [详情](./idea-details/20261108200229.md) |
 | 20261108200230 | Hamming(7,4) 编解码与纠错演示器（含 syndrome 定位可视化） | Web Tool | Existing Gap | In Progress | 2026-11-08 | trae-agent | [详情](./idea-details/20261108200230.md) |
-| 20261108200231 | LRU / LFU 缓存淘汰策略模拟器（命中率对比与淘汰过程回放） | Web Tool | Existing Gap | Pending | 2026-11-08 | | [详情](./idea-details/20261108200231.md) |
 | 20261108200232 | Cron 表达式 → systemd OnCalendar 定时器表达式双向转换器 | Web Tool | Existing Gap | In Progress | 2026-11-08 | trae-agent | [详情](./idea-details/20261108200232.md) |
 | 20261108200233 | 预产期与孕周计算器（末次月经 / 排卵日双模式 + 孕周时间线） | Web Tool | Exploration | In Progress | 2026-11-08 | trae-agent | [详情](./idea-details/20261108200233.md) |
 | 20261109020214 | APR 实际年利率计算器（EAR 等效年费率与贷款成本对比） | Web Tool | Existing Gap | Claimed | 2026-11-09 | trae-agent | [详情](./idea-details/20261109020214.md) |
@@ -332,7 +329,6 @@
 | 20261115140205 | 视频 / 音频码率与文件大小估算器（分辨率 / 帧率 / 编码器 / 时长互算） | Web Tool | Exploration | Claimed | 2026-11-15 | trae-agent | [详情](./idea-details/20261115140205.md) |
 | 20261116020445 | Windows ↔ POSIX 路径转换器（WSL 盘符映射 / UNC / 分隔符归一） | Web Tool | Existing Gap | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116020445.md) |
 | 20261116020446 | JSON → C++ struct / class 生成器（std::optional / std::vector 推断） | Web Tool | Existing Gap | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116020446.md) |
-| 20261116020447 | 排序算法逐步可视化器（冒泡 / 选择 / 插入 / 归并 / 快排） | Web Tool | Exploration | Pending | 2026-11-16 | | [详情](./idea-details/20261116020447.md) |
 | 20261116020448 | 字节序转换器（大端 / 小端整数编解码与字节重排） | Web Tool | Exploration | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116020448.md) |
 | 20261116020449 | Shell 命令参数引用与转义器（POSIX sh / CMD / PowerShell） | Web Tool | Existing Gap | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116020449.md) |
 | 20261116081908 | 纸张尺寸与 DPI 像素换算器（ISO A/B/C 与 Letter/Legal；mm/in ↔ px） | Web Tool | Existing Gap | Claimed | 2026-11-16 | trae-agent | [详情](./idea-details/20261116081908.md) |
@@ -360,7 +356,6 @@
 | 20261117200506 | 离散傅里叶变换（DFT/FFT）计算器（幅度谱 / 相位谱与逆变换） | Web Tool | Exploration | In Progress | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200506.md) |
 | 20261117200507 | 理想气体状态方程（PV=nRT）计算器（四量求一 + 单位换算） | Web Tool | Exploration | Claimed | 2026-11-17 | trae-agent | [详情](./idea-details/20261117200507.md) |
 | 20261118040100 | 一致性哈希（Consistent Hashing）环模拟器（含虚拟节点与增删节点迁移量可视化） | Web Tool | Existing Gap | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040100.md) |
-| 20261118040101 | 限流算法交互式模拟器（令牌桶 / 漏桶 / 固定窗口 / 滑动窗口 / 滑动日志） | Web Tool | Exploration | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040101.md) |
 | 20261118040102 | DNS CAA 记录生成与校验器（RFC 8659/8658，issue/issuewild/iodef 标签与多值语法） | Web Tool | Existing Gap | Claimed | 2026-11-18 | trae-agent | [详情](./idea-details/20261118040102.md) |
 | 20261118040103 | UART 串行帧编解码与波特率时序计算器（起始/数据/校验/停止位，含位时序波形） | Web Tool | Existing Gap | In Progress | 2026-11-18 | trae-agent | [详情](./idea-details/20261118040103.md) |
 | 20261118040104 | Merkle 默克尔树构造与审计路径验证器（含根哈希、Merkle Proof 生成与逐层校验可视化） | Web Tool | Exploration | Pending | 2026-11-18 | - | [详情](./idea-details/20261118040104.md) |
@@ -378,12 +373,9 @@
 | 20261213020358 | 定积分数值计算器（自适应 Simpson / 梯形 / Gauss 求积，含收敛误差估计） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020358.md) |
 | 20261213020359 | 贝叶斯定理概率更新计算器（先验 / 似然 / 证据 → 后验，含全概率展开与多假设对比） | Web Tool | Exploration | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020359.md) |
 | 20261213020360 | 线性电阻电路节点电压法求解器（导纳矩阵 G·V=I 自动列方程，含多节点教学视图） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020360.md) |
-| 20261213020361 | WebP（RIFF/VP8/VP8L）文件结构只读解析器（chunk 树、帧参数与元数据字节布局查看） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213020361.md) |
 | 20261213020362 | 水溶液 pH 与缓冲溶液计算器（强酸强碱 / 弱酸弱碱 / Henderson–Hasselbalch，含稀释与滴定节点） | Web Tool | Exploration | Claimed | 2026-12-13 | trae-agent（feat/tool-development-20261213060324-trae-agent） | [详情](./idea-details/20261213020362.md) |
 | 20261213080158 | USB 描述符（Device/Configuration/Interface/Endpoint/HID）只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/20261213080158.md) |
 | 2026121314055301 | 射频功率单位换算器（dBm / dBW / W / mW 互转，含级联增益与衰减加减） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055301.md) |
-| 2026121314055302 | IPv6 数据报（含扩展首部链）只读解析与构造预览器（RFC 8200） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055302.md) |
-| 2026121314055303 | scrypt 密码哈希生成与校验器（RFC 7914，N/r/p 参数与盐完全本地计算） | Web Tool | Existing Gap | Pending | 2026-12-13 | - | [详情](./idea-details/2026121314055303.md) |
 | 2026121314055304 | IPv4 组播地址 → 以太网组播 MAC 映射计算器（RFC 1112，含反向与边界校验） | Web Tool | Existing Gap | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055304.md) |
 | 2026121314055305 | BGP AS 路径表示法转换器（ASN 2 字节/4 字节、AS_SEQUENCE/AS_SET、ASDOT/ASPLAIN 互转） | Web Tool | Exploration | Claimed | 2026-12-13 | trae-agent | [详情](./idea-details/2026121314055305.md) |
 | 2026121408142402 | MBR / GPT 磁盘分区表结构只读解析器（扇区级字节布局、分区项与校验验证） | Web Tool | Exploration | Pending | 2026-12-14 | - | [详情](./idea-details/2026121408142402.md) |
@@ -404,7 +396,7 @@
 | 20261215200152 | 键盘布局误击文本转换器（QWERTY ↔ Dvorak / AZERTY 等布局，按物理键位还原“本想输入”的文本） | Web Tool | User Feedback | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200152.md) |
 | 2026121602010501 | 重复文件查找器（多文件哈希分组与可释放空间统计） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010501.md) |
 | 2026121602010502 | 批量 URL 跟踪参数清理器（utm / gclid / fbclid 规则与逐项差异报告） | Web Tool | Exploration | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121602010502.md) |
-| 2026121602010503 | 基于主键的 CSV 行级差异对比器（新增 / 删除 / 字段修改与顺序无关对齐） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010503.md) |
+| 2026121602010503 | 基于主键的 CSV 行级差异对比器（新增 / 删除 / 字段修改与顺序无关对齐） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121602010503.md) |
 | 2026121602010504 | CSV 数据画像与质量检查表（缺失率 / 唯一值 / 类型推测 / 重复行 / 异常列数） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010504.md) |
 | 2026121602010505 | YAML 转 JSON 列表与对象数组解析修复（消除列表项静默丢弃） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010505.md) |
 | 2026121610004503 | CODEOWNERS 路径匹配与最终 Owner 查询器（批量路径 / 规则优先级 / 语法诊断） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004503.md) |
@@ -414,10 +406,10 @@
 | 20261216122812 | 图片压缩 API 密钥鉴权、配额限制与用量统计 | API | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122812.md) |
 | 20261216122813 | 多图片批量处理流水线（统一缩放 / 转码 / 重命名 / ZIP 导出） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122813.md) |
 | 20261216122817 | 正则调试配置分享链接（表达式 / Flags / 替换模板恢复） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/20261216122817.md) |
-| 2026121614012601 | npm package-lock.json 重复版本与依赖实例分析器（v2 / v3） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012601.md) |
-| 2026121614012602 | LCOV 覆盖率报告摘要器（行 / 分支覆盖、低覆盖文件与未覆盖行） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012602.md) |
-| 2026121614012603 | SARIF 静态扫描结果聚合器（规则 / 级别 / 文件分布与位置明细） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012603.md) |
-| 2026121614012604 | Terraform Plan JSON 变更审阅器（创建 / 更新 / 删除 / 替换与销毁清单） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012604.md) |
+| 2026121614012601 | npm package-lock.json 重复版本与依赖实例分析器（v2 / v3） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012601.md) |
+| 2026121614012602 | LCOV 覆盖率报告摘要器（行 / 分支覆盖、低覆盖文件与未覆盖行） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012602.md) |
+| 2026121614012603 | SARIF 静态扫描结果聚合器（规则 / 级别 / 文件分布与位置明细） | Web Tool | Exploration | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012603.md) |
+| 2026121614012604 | Terraform Plan JSON 变更审阅器（创建 / 更新 / 删除 / 替换与销毁清单） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121614012604.md) |
 | 2026121614012605 | 浏览器目录占用与大文件分析器（所选目录 / 层级汇总 / 类型分布） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012605.md) |
 | 2026121614012606 | 双图片像素差异与视觉回归检查器（容差 / 差异遮罩 / PNG 导出） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012606.md) |
 | 2026121614012607 | WAV 首尾静音裁剪器（PCM 阈值检测 / 试听 / 本地导出） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012607.md) |

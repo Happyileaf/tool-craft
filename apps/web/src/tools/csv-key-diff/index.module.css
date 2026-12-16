@@ -1,0 +1,290 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.title {
+  color: rgb(17 24 39);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.subtitle {
+  margin-top: 5px;
+  color: rgb(107 114 128);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inputGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.inputPanel {
+  min-width: 0;
+  padding: 12px;
+  background: rgb(249 250 251 / 70%);
+  border: 1px solid rgb(229 231 235);
+  border-radius: 10px;
+}
+
+.inputHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.inputLabel {
+  color: rgb(55 65 81);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.textArea {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.inputMeta {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  gap: 4px;
+  margin-top: 8px;
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.optionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.optionLabel {
+  flex: 0 0 190px;
+  padding-top: 5px;
+  color: rgb(75 85 99);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.columnSelect {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert {
+  margin-top: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 16px 18px;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
+  border-radius: 10px;
+}
+
+.statCard::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: rgb(156 163 175);
+  content: '';
+}
+
+.statCard[data-status='added']::before {
+  background: rgb(34 197 94);
+}
+
+.statCard[data-status='removed']::before {
+  background: rgb(239 68 68);
+}
+
+.statCard[data-status='modified']::before {
+  background: rgb(249 115 22);
+}
+
+.statCard[data-status='unchanged']::before {
+  background: rgb(148 163 184);
+}
+
+.statLabel {
+  color: rgb(75 85 99);
+  font-size: 13px;
+}
+
+.statCount {
+  color: rgb(17 24 39);
+  font-size: 26px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.searchInput {
+  width: min(300px, 100%);
+}
+
+.filterSummary {
+  margin-bottom: 10px;
+  color: rgb(107 114 128);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.diffTable {
+  width: 100%;
+}
+
+.rowKey {
+  color: rgb(31 41 55);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lineInfo {
+  margin-top: 3px;
+  color: rgb(156 163 175);
+  font-size: 11px;
+}
+
+.fieldName {
+  color: rgb(55 65 81);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.oldValue,
+.newValue {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.oldValue {
+  color: rgb(185 28 28);
+}
+
+.newValue {
+  color: rgb(21 128 61);
+}
+
+.muted {
+  color: rgb(156 163 175);
+}
+
+.hint {
+  padding: 0 4px;
+  color: rgb(107 114 128);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .inputGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .optionRow {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .optionLabel {
+    flex: none;
+    padding-top: 0;
+  }
+
+  .columnSelect {
+    width: 100%;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .toolbar,
+  .filterBar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .searchInput {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .title,
+  .statCount,
+  .rowKey {
+    color: rgb(243 244 246);
+  }
+
+  .inputPanel,
+  .statCard {
+    background: rgb(17 24 39 / 60%);
+    border-color: rgb(55 65 81);
+  }
+
+  .inputLabel,
+  .optionLabel,
+  .fieldName {
+    color: rgb(209 213 219);
+  }
+
+  .oldValue {
+    color: rgb(248 113 113);
+  }
+
+  .newValue {
+    color: rgb(74 222 128);
+  }
+}

@@ -5,6 +5,14 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 20261031080660 | 数独（Sudoku）求解器与题目生成器（9×9，含多解/无解检测） | Web Tool | Exploration | 评估 | 复杂度未通过：求解/多解统计、终盘生成、对称挖洞、难度控制与唯一解保证整体 L | 2026-12-17 | [详情](./idea-details/20261031080660.md) |
+| 20261031201038 | 无 schema 的 Protobuf 线格式原始解码器 | Web Tool | Existing Gap | 评估 | 复杂度/范围可验收性未通过：length-delimited 无法唯一判定嵌套消息/字符串/bytes/packed，叠加递归解析与反向构造整体 L、验收预期不唯一 | 2026-12-17 | [详情](./idea-details/20261031201038.md) |
+| 20261108200231 | LRU / LFU 缓存淘汰策略模拟器（命中率对比与淘汰过程回放） | Web Tool | Existing Gap | 评估 | 复杂度未通过：Zipf 生成、LRU/LFU 双策略、同步回放、容量扫描双曲线及污染案例/频次衰减整体 L | 2026-12-17 | [详情](./idea-details/20261108200231.md) |
+| 20261116020447 | 排序算法逐步可视化器（冒泡 / 选择 / 插入 / 归并 / 快排） | Web Tool | Exploration | 评估 | 复杂度未通过：五算法、正倒退/调速、递归与分区边界及多算法统计对比整体 L | 2026-12-17 | [详情](./idea-details/20261116020447.md) |
+| 20261118040101 | 限流算法交互式模拟器（令牌桶 / 漏桶 / 固定窗口 / 滑动窗口 / 滑动日志） | Web Tool | Exploration | 评估 | 复杂度未通过：五算法、流量生成、逐 tick 回放、统计指标与时间轴泳道图整体 L | 2026-12-17 | [详情](./idea-details/20261118040101.md) |
+| 20261213020361 | WebP（RIFF/VP8/VP8L）文件结构只读解析器（chunk 树、帧参数与元数据字节布局查看） | Web Tool | Existing Gap | 评估 | 复杂度未通过：RIFF、VP8/VP8L 位域、VP8X 与动画/元数据多 chunk 完整层级解析整体 L | 2026-12-17 | [详情](./idea-details/20261213020361.md) |
+| 2026121314055302 | IPv6 数据报（含扩展首部链）只读解析与构造预览器（RFC 8200） | Web Tool | Existing Gap | 评估 | 复杂度/范围可验收性未通过：基本头、多扩展头/选项、分段与反向构造整体 L；ESP 无 SA/密钥不能解码加密负载，完整验收不唯一 | 2026-12-17 | [详情](./idea-details/2026121314055302.md) |
+| 2026121314055303 | scrypt 密码哈希生成与校验器（RFC 7914，N/r/p 参数与盐完全本地计算） | Web Tool | Existing Gap | 评估 | 依赖/复杂度未通过：Web Crypto 无 scrypt，零依赖需完整 Salsa20/8、ROMix、PBKDF2 及内存参数/Worker 处理，生成、PHC 与校验整体 L | 2026-12-17 | [详情](./idea-details/2026121314055303.md) |
 | 20261027020217 | CSS clip-path 可视化生成器 | Web Tool | Existing Gap | 评估 | 复杂度/局部重复未通过：自由控制点、circle/ellipse/inset 与双向坐标同步整体 L，且 polygon 预设/clip-path 输出与 css-shape-generator 局部重叠 | 2026-12-16 | [详情](./idea-details/20261027020217.md) |
 | 20261030200909 | MGRS 军用地形图坐标 ↔ WGS-84 经纬度编解码器 | Web Tool | External Reference | 评估 | 复杂度未通过：UTM 特例/格网边界/精度及无静态表要求使完整 MGRS 编解码为 L，超出本轮 S–M | 2026-12-16 | [详情](./idea-details/20261030200909.md) |
 | 20261031080659 | CBOR (RFC 8949) ↔ JSON 编解码器（含诊断记法与十六进制互转） | Web Tool | Existing Gap | 评估 | 复杂度未通过：主要类型/标签/浮点/indefinite/诊断/canonical/CTAP2 全量范围 L | 2026-12-16 | [详情](./idea-details/20261031080659.md) |
