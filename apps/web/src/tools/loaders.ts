@@ -495,4 +495,5 @@ export const toolLoaders: Record<
   'icmp-echo-codec': () => import('./icmp-echo-codec'),
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
   'etag-conditionals': () => import('./etag-conditionals'),
+  'magic-file-identifier': () => import('./magic-file-identifier'),
 };

@@ -16,7 +16,6 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import type { ToolComponentProps } from '../loaders';
 import { HEADER_READ_BYTES } from './constants';
 import {
   compareFileNameExtension,
@@ -147,7 +146,7 @@ function MatchCard({
   );
 }
 
-const MagicFileIdentifier: FC<ToolComponentProps> = () => {
+const MagicFileIdentifier: FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<InputMode>('file');
   const [hexInput, setHexInput] = useState('');
