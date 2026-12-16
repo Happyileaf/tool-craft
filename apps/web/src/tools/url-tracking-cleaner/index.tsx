@@ -11,7 +11,6 @@ import {
   Trash2,
 } from 'lucide-react';
 import { copyToClipboard } from '@/lib/utils';
-import type { ToolComponentProps } from '../loaders';
 import {
   DEFAULT_TRACKING_KEYS,
   DEFAULT_TRACKING_PREFIXES,
@@ -25,6 +24,10 @@ const secondaryButtonClass =
 const primaryButtonClass =
   'inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-600 bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50';
 
+interface UrlTrackingCleanerProps {
+  defaultInput?: string;
+}
+
 /**
  * 批量 URL 跟踪参数清理器：逐行解析绝对 URL，按内置及自定义规则移除
  * 查询参数与可选的 fragment 参数，并展示每行差异、错误及 CSV 导出。
@@ -33,7 +36,7 @@ const primaryButtonClass =
  * @param props.defaultInput - 可选的默认 URL 列表
  * @returns URL 清理工具界面
  */
-export default function UrlTrackingCleaner({ defaultInput }: ToolComponentProps) {
+export default function UrlTrackingCleaner({ defaultInput }: UrlTrackingCleanerProps) {
   const [input, setInput] = useState(defaultInput ?? '');
   const [customKeys, setCustomKeys] = useState('');
   const [customPrefixes, setCustomPrefixes] = useState('');

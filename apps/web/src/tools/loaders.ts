@@ -498,4 +498,5 @@ export const toolLoaders: Record<
   'magic-file-identifier': () => import('./magic-file-identifier'),
   'abi-selector-topic0': () => import('./abi-selector-topic0'),
   'voltage-drop-calculator': () => import('./voltage-drop-calculator'),
+  'url-tracking-cleaner': () => import('./url-tracking-cleaner'),
 };
