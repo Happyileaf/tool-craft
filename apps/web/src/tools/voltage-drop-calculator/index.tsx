@@ -186,17 +186,12 @@ const VoltageDropCalculator: React.FC<ToolComponentProps> = () => {
   const areaMm2 = parseNumeric(form.areaMm2);
   const maxDropPercent = parseNumeric(form.maxDropPercent);
 
-  const result = React.useMemo(() => {
-    if (mode === 'area') {
-      return calculateMinimumArea({ ...common, lengthM, maxDropPercent });
-    }
-    if (mode === 'length') {
-      return calculateMaximumLength({ ...common, areaMm2, maxDropPercent });
-    }
-    return calculateVoltageDrop({ ...common, lengthM, areaMm2 });
-    // common 每次渲染均重新构造，因此直接依赖原始表单与模式。
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, form]);
+  const result =
+    mode === 'area'
+      ? calculateMinimumArea({ ...common, lengthM, maxDropPercent })
+      : mode === 'length'
+        ? calculateMaximumLength({ ...common, areaMm2, maxDropPercent })
+        : calculateVoltageDrop({ ...common, lengthM, areaMm2 });
 
   const fieldErrors: VoltageFieldErrors = result.ok ? {} : (result.fieldErrors ?? {});
   const activeSystem = SYSTEM_OPTIONS.find((item) => item.value === form.system);
@@ -512,15 +507,12 @@ const VoltageDropCalculator: React.FC<ToolComponentProps> = () => {
                 </dl>
                 <div className="mt-4 space-y-2">
                   {[
-                    ['常见公制', result.metricRecommendation],
-                    ['AWG', result.awgRecommendation],
-                  ].map(([label, recommendation]) => {
-                    const size = recommendation as
-                      | NonNullable<typeof result.metricRecommendation>
-                      | null;
+                    { key: 'metric', label: '常见公制', size: result.metricRecommendation },
+                    { key: 'awg', label: 'AWG', size: result.awgRecommendation },
+                  ].map(({ key, label, size }) => {
                     return (
                       <div
-                        key={label as string}
+                        key={key}
                         className="flex items-center justify-between gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-2.5 text-xs"
                       >
                         <span className="text-slate-400">{label}最小建议</span>

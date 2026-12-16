@@ -497,4 +497,5 @@ export const toolLoaders: Record<
   'etag-conditionals': () => import('./etag-conditionals'),
   'magic-file-identifier': () => import('./magic-file-identifier'),
   'abi-selector-topic0': () => import('./abi-selector-topic0'),
+  'voltage-drop-calculator': () => import('./voltage-drop-calculator'),
 };

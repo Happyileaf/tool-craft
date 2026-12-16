@@ -145,7 +145,7 @@ type ValidationResult =
   | (CalculationBase & {
       voltageV: number;
       currentA: number;
-      lengthM: number;
+      lengthM: number | null;
       areaMm2: number | null;
       maxDropPercent: number | null;
     })
@@ -211,7 +211,8 @@ function isFinitePositive(value: number): boolean {
 
 /** 统一边界校验，并解析相制、材料与温度系数 */
 function validateInputs(
-  input: CommonVoltageInputs & {
+  input: CircuitInputs & {
+    lengthM?: NumericInput;
     areaMm2?: NumericInput;
     maxDropPercent?: NumericInput;
   },
@@ -234,7 +235,7 @@ function validateInputs(
     errors.material = '请选择有效的导体材料：铜或铝';
   }
 
-  const temperature = input.temperature ?? 20;
+  const temperature = input.temperature === undefined ? 20 : input.temperature;
   const temperatureOption = TEMPERATURE_OPTIONS.find(
     (item) => item.value === temperature,
   );
@@ -364,8 +365,8 @@ export function calculateVoltageDrop(
   if (!base.ok) {
     return base;
   }
-  if (base.areaMm2 === null) {
-    return invalid('请填写有效的导体截面积', { areaMm2: '请填写导体截面积' });
+  if (base.areaMm2 === null || base.lengthM === null) {
+    return invalid('请完整填写导体截面积和敷设长度');
   }
 
   const voltageDropV =
@@ -404,10 +405,8 @@ export function calculateMinimumArea(
   if (!base.ok) {
     return base;
   }
-  if (base.maxDropPercent === null) {
-    return invalid('请填写有效的允许压降百分比', {
-      maxDropPercent: '请填写允许压降百分比',
-    });
+  if (base.maxDropPercent === null || base.lengthM === null) {
+    return invalid('请完整填写敷设长度和允许压降百分比');
   }
 
   const allowedDropV = base.voltageV * (base.maxDropPercent / 100);
