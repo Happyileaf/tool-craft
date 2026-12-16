@@ -421,4 +421,8 @@
 | 2026121614012605 | 浏览器目录占用与大文件分析器（所选目录 / 层级汇总 / 类型分布） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012605.md) |
 | 2026121614012606 | 双图片像素差异与视觉回归检查器（容差 / 差异遮罩 / PNG 导出） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012606.md) |
 | 2026121614012607 | WAV 首尾静音裁剪器（PCM 阈值检测 / 试听 / 本地导出） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121614012607.md) |
+| 2026121622015101 | .gitignore 路径命中与最终忽略状态调试器（规则优先级 / 取反回溯 / 命中链） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015101.md) |
+| 2026121622015102 | Nginx location 匹配优先级推演器（精确 / 前缀 / 正则与命中顺序） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015102.md) |
+| 2026121622015103 | npm audit 报告摘要与依赖修复优先级视图（漏洞等级 / 依赖链 / 修复方式） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015103.md) |
+| 2026121622015104 | Webhook 验签失败诊断器（原始请求体 / 时间戳 / 平台签名规则） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015104.md) |
 
