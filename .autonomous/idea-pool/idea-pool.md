@@ -426,4 +426,9 @@
 | 2026121702010802 | Prometheus / OpenMetrics 指标基数分析器（序列数 / 标签取值 / 高基数标签） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121702010802.md) |
 | 2026121702010803 | JUnit XML 测试报告汇总器（失败用例 / 套件耗时 / 多报告合并） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121702010803.md) |
 | 2026121702010804 | 多图精灵图打包器（自动排布 / 间距留白 / PNG 与坐标 JSON 导出） | Web Tool | Exploration | Pending | 2026-12-17 | - | [详情](./idea-details/2026121702010804.md) |
+| 2026121704012401 | GitHub Actions Matrix 组合展开器（include / exclude / 组合清单） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012401.md) |
+| 2026121704012402 | TypeScript paths 别名解析与匹配调试器（baseUrl / patterns / 命中过程） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012402.md) |
+| 2026121704012403 | Kubernetes 工作负载 requests / limits 汇总器（副本维度 / QoS / 缺失项） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012403.md) |
+| 2026121704012404 | PostgreSQL EXPLAIN JSON 计划分析器（节点耗时 / 行数偏差 / 扫描与连接分布） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012404.md) |
+| 2026121704012405 | Docker history 镜像层分析器（层大小 / 构建指令 / 大层排行） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012405.md) |
 
