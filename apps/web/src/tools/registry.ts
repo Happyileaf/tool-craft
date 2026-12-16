@@ -47187,6 +47187,130 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'etag-conditionals',
+    name: 'ETag 生成与条件请求判定',
+    nameEn: 'ETag & Conditional Request Lab',
+    description:
+      '在浏览器本地为 UTF-8 文本或文件计算 MD5/SHA-1/SHA-256 与强/弱 ETag，模拟 If-Match、If-None-Match 的多值匹配、优先级及 200/304/412 判定，并支持 S3 multipart 分段 ETag 计算。',
+    descriptionEn:
+      'Compute MD5/SHA-1/SHA-256 and strong/weak ETags for UTF-8 text or local files in your browser. Simulate If-Match and If-None-Match list matching, precedence and 200/304/412 decisions, with S3 multipart ETag support.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/etag-conditionals',
+    iconName: 'Tags',
+    tags: [
+      'ETag',
+      'HTTP 缓存',
+      'If-Match',
+      'If-None-Match',
+      '304',
+      '412',
+      'S3 Multipart',
+      'MD5',
+    ],
+    tagsEn: [
+      'ETag',
+      'HTTP caching',
+      'If-Match',
+      'If-None-Match',
+      '304',
+      '412',
+      'S3 Multipart',
+      'MD5',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'abc',
+    doc: {
+      zh: {
+        whatIsIt:
+          'ETag 生成与条件请求判定工具把内容摘要、HTTP 验证器和条件请求结果放在同一工作台。你可以对 UTF-8 文本或本地文件计算 MD5、SHA-1、SHA-256，生成带双引号的强 ETag 或 W/ 前缀的弱 ETag；也可以按 S3 分段上传规则，将每个分段的原始 16 字节 MD5 拼接后再计算 MD5，并输出“摘要-分段数”形式。条件请求区支持当前资源 ETag、If-Match、If-None-Match 与 HTTP 方法，解析 *、W/、多值列表和不透明标签，按 RFC 9110 的强弱比较、方法差异及 If-Match 优先规则给出继续处理、304 或 412 的建议。它不发送 HTTP 请求，也不保存服务端资源状态，不实现 If-Modified-Since、完整缓存新鲜度或真实 S3 上传。',
+        coreFeatures: [
+          '对文本 UTF-8 字节或本地文件计算 MD5、SHA-1、SHA-256，使用已知摘要向量验证，并显示字节长度与文件大小',
+          '由摘要生成 "\"hex\"" 强验证器和 "W/\"hex\"" 弱验证器，可一键将结果设为当前资源 ETag 或复制到请求头',
+          'S3 multipart 模式按 5/8/16 MiB 分段，先求每段 16 字节二进制 MD5，再对拼接结果求 MD5，输出带分段数量后缀的 ETag',
+          '解析 If-Match / If-None-Match 的 *、逗号分隔实体标签、W/ 前缀及双引号不透明值，拒绝空标签、未闭合引号和非法字符',
+          '区分强比较与弱比较：If-Match 使用强比较，If-None-Match 使用弱比较，并正确处理 * 对资源是否存在的语义',
+          '先评估 If-Match：失败直接建议 412，通过后继续评估 If-None-Match；后者命中时 GET/HEAD 建议 304，其他方法建议 412，未命中或无条件时继续处理',
+          '提供 304、412 与条件优先级示例及每一步匹配说明；大文件超过 100 MiB 提示一次性读入内存的风险，但不设置固定大小上限',
+        ],
+        howToUse: [
+          '选择“文本 UTF-8”或“本地文件”，输入 Body 或拖入文件；普通模式选择 MD5、SHA-1 或 SHA-256，查看生成的强弱 ETag。文件只在本机读取',
+          '需要模拟 S3 分段上传时开启 S3 multipart，选择 5/8/16 MiB 分段大小；此时仅使用 MD5，并按实际分段数生成“hex-N”形式的结果',
+          '把生成的 ETag 用作当前资源验证器，或直接粘贴当前 ETag、If-Match、If-None-Match；选择请求方法后查看强/弱匹配过程和建议状态',
+          '使用 304、412、优先级预设快速复现典型场景；将结果复制到自己的 HTTP 调试工具或测试用例中，实际响应仍由服务端根据真实资源状态决定',
+        ],
+        useCases: [
+          '调试浏览器缓存、CDN 或 API 条件请求，理解为什么 If-None-Match 在 GET 上返回 304，而在 PUT 等方法上返回 412',
+          '检查乐观锁和并发写入中的 If-Match 强校验，以及 If-Match 通过或失败时 If-None-Match 的后续评估顺序',
+          '核对 AWS S3 分段上传对象的 ETag 计算方式，区分普通对象 MD5 与“MD5(各段二进制 MD5 拼接)-分段数”',
+        ],
+        privacyNote:
+          '文本与文件只在当前浏览器内处理，MD5 为本地实现，SHA-1/SHA-256 使用 Web Crypto，不会上传 Body、文件或请求头，也不会发送任何 HTTP 请求。大文件会一次性读入内存并在主线程计算，工具会对超过 100 MiB 的文件显示内存与卡顿提示。',
+        faqs: [
+          {
+            question: '为什么生成的 SHA-256 ETag 与 S3 控制台上的 ETag 不一样？',
+            answer:
+              'ETag 的不透明值由服务端生成，并不保证等于内容 MD5 或其他通用摘要；本工具只是按所选摘要规则计算可用于实验的验证器。普通 S3 对象常见 MD5 ETag，但加密、特殊上传或其他服务可能采用不同规则。开启 S3 multipart 后，工具按分段上传的常见规则计算“各段 MD5 二进制拼接后的 MD5-段数”，它不是把每段的十六进制字符串直接拼接。',
+          },
+          {
+            question: 'If-Match 和 If-None-Match 同时存在时先看哪一个？',
+            answer:
+              '按 RFC 9110 的优先级，服务端先评估 If-Match；只有它不存在或通过时才继续评估 If-None-Match。因此 If-Match 失败会直接得到 412，即使 If-None-Match 看起来匹配。若 If-Match 通过，本工具再按 If-None-Match 的弱比较和请求方法判断 304、412 或继续处理。',
+          },
+          {
+            question: '这个工具会实际发送条件请求或验证我的服务器吗？',
+            answer:
+              '不会。它只在本地根据你提供的当前资源 ETag、请求方法和请求头模拟判定，不发起网络请求，也不知道服务器上的真实资源是否存在或已变化。建议的 200/304/412 是条件请求评估结果，不是对真实 HTTP 响应的观测，也不包含 If-Modified-Since 或缓存新鲜度计算。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'ETag & Conditional Request Lab combines content digests, HTTP validators and conditional decisions in one workspace. Compute MD5, SHA-1 or SHA-256 for UTF-8 text or local files and generate strong quoted ETags or weak W/-prefixed ETags. For S3 multipart uploads, concatenate the raw 16-byte MD5 digest of each part, hash the concatenation with MD5 and append the part count. The conditional panel accepts the current resource ETag, If-Match, If-None-Match and an HTTP method. It parses *, W/, lists and opaque tags, then applies RFC 9110 strong/weak comparison, method-dependent behavior and If-Match precedence to suggest continue, 304 or 412. It sends no HTTP requests, stores no server-side resource state and does not implement If-Modified-Since, full cache freshness or an actual S3 upload.',
+        coreFeatures: [
+          'Computes MD5, SHA-1 and SHA-256 over UTF-8 text bytes or local files, checked against known digest vectors, with byte length and file size display',
+          'Creates strong "\"hex\"" and weak "W/\"hex\"" validators from a digest and lets you use the result as the current resource ETag or copy it into request headers',
+          'In S3 multipart mode, splits data into 5/8/16 MiB parts, computes each raw 16-byte binary MD5, hashes their concatenation with MD5 and emits an ETag with the part-count suffix',
+          'Parses If-Match / If-None-Match wildcard *, comma-separated entity tags, W/ prefixes and quoted opaque values, rejecting empty tags, unterminated quotes and invalid characters',
+          'Distinguishes strong and weak comparison: If-Match uses strong comparison while If-None-Match uses weak comparison, with correct wildcard semantics for resource existence',
+          'Evaluates If-Match before If-None-Match; an If-None-Match match suggests 304 for GET/HEAD and 412 for other methods, while no match or no condition continues processing',
+          'Provides 304, 412 and precedence presets with step-by-step match explanations; files over 100 MiB warn about the risks of in-memory loading without imposing a fixed size cap',
+        ],
+        howToUse: [
+          'Choose UTF-8 text or a local file, enter a Body or drop a file, then select MD5, SHA-1 or SHA-256 in normal mode to inspect strong and weak ETags. Files are read only on your device',
+          'To simulate S3 multipart uploads, enable S3 multipart and choose a 5/8/16 MiB part size. Only MD5 is used, and the result follows the hex-N format for the actual part count',
+          'Use the generated ETag as the current resource validator or paste the current ETag, If-Match and If-None-Match directly; select the request method to inspect comparisons and the suggested status',
+          'Load the 304, 412 or precedence presets to reproduce common cases and copy results into an HTTP client or tests. A real response still depends on actual resource state at the server',
+        ],
+        useCases: [
+          'Debug browser caching, CDNs and conditional APIs, including why If-None-Match yields 304 for GET but 412 for methods such as PUT',
+          'Check optimistic locking and concurrent-write protection with If-Match strong validation, including when If-None-Match is evaluated or skipped',
+          'Verify ETags for S3 multipart objects and distinguish ordinary object MD5 from MD5 over concatenated raw per-part MD5 values followed by the part count',
+        ],
+        privacyNote:
+          'Text and files are processed only in the current browser. MD5 is implemented locally and SHA-1/SHA-256 use Web Crypto. Body data, files and header values are not uploaded, and no HTTP requests are sent. Large files are read fully into memory and hashed on the main thread; files over 100 MiB trigger a memory and responsiveness warning.',
+        faqs: [
+          {
+            question: 'Why does my SHA-256 ETag differ from the ETag shown by S3?',
+            answer:
+              'An ETag opaque value is generated by the server and is not guaranteed to equal the content MD5 or another general digest. This tool computes selectable digests for experiments. Ordinary S3 objects often have MD5 ETags, but encryption, special upload paths or other services may use different schemes. In S3 multipart mode it implements the common rule: MD5 over concatenated raw binary per-part MD5 values, followed by a dash and the part count. It does not concatenate each part’s hexadecimal string.',
+          },
+          {
+            question: 'Which condition is evaluated first when If-Match and If-None-Match are both present?',
+            answer:
+              'Under RFC 9110 precedence, the server evaluates If-Match first and evaluates If-None-Match only when If-Match is absent or passes. A failed If-Match therefore produces 412 even if If-None-Match appears to match. If If-Match passes, the tool applies If-None-Match weak comparison and the request method to decide 304, 412 or continue.',
+          },
+          {
+            question: 'Does this tool send conditional requests or verify my server?',
+            answer:
+              'No. It only simulates decisions locally from the current resource ETag, method and header values you provide. It sends no network request and does not know whether a real server resource exists or has changed. The suggested 200/304/412 result is a conditional evaluation, not an observed HTTP response, and excludes If-Modified-Since and cache freshness calculations.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

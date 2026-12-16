@@ -494,4 +494,5 @@ export const toolLoaders: Record<
   'sqlite-header-parser': () => import('./sqlite-header-parser'),
   'icmp-echo-codec': () => import('./icmp-echo-codec'),
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
+  'etag-conditionals': () => import('./etag-conditionals'),
 };
