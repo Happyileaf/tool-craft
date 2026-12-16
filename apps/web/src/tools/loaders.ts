@@ -505,4 +505,6 @@ export const toolLoaders: Record<
   'npm-lockfile-analyzer': () => import('./npm-lockfile-analyzer'),
   'terraform-plan-reviewer': () => import('./terraform-plan-reviewer'),
   'csv-key-diff': () => import('./csv-key-diff'),
+  'oci-image-reference-parser': () => import('./oci-image-reference-parser'),
+  'ts-paths-resolver': () => import('./ts-paths-resolver'),
 };

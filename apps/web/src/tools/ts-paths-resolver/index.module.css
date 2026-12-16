@@ -1,0 +1,56 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor {
+  min-height: 360px;
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 13px;
+}
+
+.moduleInput {
+  font-family: var(--font-mono, monospace);
+}
+
+.matchCard {
+  border-left: 3px solid var(--ant-color-border, #d9d9d9);
+}
+
+.best {
+  border-left-color: var(--ant-color-success, #52c41a);
+}
+
+.candidate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+}
+
+.candidate:first-child {
+  border-top: 0;
+}
+
+.path {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono, monospace);
+}
+
+.mono {
+  font-family: var(--font-mono, monospace);
+}

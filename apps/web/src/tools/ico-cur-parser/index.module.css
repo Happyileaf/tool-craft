@@ -1,0 +1,153 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mono {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: 12px;
+}
+
+.privacy {
+  margin-bottom: 16px;
+}
+
+.dropzone {
+  border: 2px dashed rgb(209 213 219);
+  border-radius: 10px;
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  background: rgb(249 250 251);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.dropzone:hover,
+.dragging {
+  border-color: rgb(22 119 255);
+  background: rgb(240 247 255);
+}
+
+.dropzone:focus-visible {
+  outline: 2px solid rgb(22 119 255);
+  outline-offset: 3px;
+}
+
+.dragging {
+  border-style: solid;
+}
+
+.uploadIcon {
+  color: rgb(107 114 128);
+  font-size: 40px;
+}
+
+.dropTitle {
+  margin: 12px 0 6px;
+  color: rgb(31 41 55);
+  font-size: 15px;
+}
+
+.dropHint {
+  display: block;
+  font-size: 12px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.fileBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(243 244 246);
+}
+
+.errorMeta {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.warningList {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.headerHex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: rgb(249 250 251);
+}
+
+.headerHex code,
+.hexBlock code {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.entryTable {
+  margin-top: 4px;
+}
+
+.entryDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 8px 8px;
+}
+
+.hexBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid rgb(238 240 243);
+  border-radius: 6px;
+  background: rgb(249 250 251);
+}
+
+.hexLabel {
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.kindHint {
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .dropzone {
+    padding: 24px 12px;
+  }
+
+  .fileBar {
+    align-items: flex-start;
+  }
+}
