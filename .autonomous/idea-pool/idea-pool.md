@@ -396,7 +396,7 @@
 | 20261215200152 | 键盘布局误击文本转换器（QWERTY ↔ Dvorak / AZERTY 等布局，按物理键位还原“本想输入”的文本） | Web Tool | User Feedback | In Progress | 2026-12-15 | trae-agent | [详情](./idea-details/20261215200152.md) |
 | 2026121602010501 | 重复文件查找器（多文件哈希分组与可释放空间统计） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010501.md) |
 | 2026121602010502 | 批量 URL 跟踪参数清理器（utm / gclid / fbclid 规则与逐项差异报告） | Web Tool | Exploration | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121602010502.md) |
-| 2026121602010503 | 基于主键的 CSV 行级差异对比器（新增 / 删除 / 字段修改与顺序无关对齐） | Web Tool | Existing Gap | Claimed | 2026-12-16 | trae-agent | [详情](./idea-details/2026121602010503.md) |
+| 2026121602010503 | 基于主键的 CSV 行级差异对比器（新增 / 删除 / 字段修改与顺序无关对齐） | Web Tool | Existing Gap | In Progress | 2026-12-16 | trae-agent | [详情](./idea-details/2026121602010503.md) |
 | 2026121602010504 | CSV 数据画像与质量检查表（缺失率 / 唯一值 / 类型推测 / 重复行 / 异常列数） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010504.md) |
 | 2026121602010505 | YAML 转 JSON 列表与对象数组解析修复（消除列表项静默丢弃） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010505.md) |
 | 2026121610004503 | CODEOWNERS 路径匹配与最终 Owner 查询器（批量路径 / 规则优先级 / 语法诊断） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004503.md) |

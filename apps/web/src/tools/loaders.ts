@@ -504,4 +504,5 @@ export const toolLoaders: Record<
   'sarif-result-aggregator': () => import('./sarif-result-aggregator'),
   'npm-lockfile-analyzer': () => import('./npm-lockfile-analyzer'),
   'terraform-plan-reviewer': () => import('./terraform-plan-reviewer'),
+  'csv-key-diff': () => import('./csv-key-diff'),
 };
