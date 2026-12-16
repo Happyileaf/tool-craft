@@ -411,4 +411,9 @@
 | 2026121602010503 | 基于主键的 CSV 行级差异对比器（新增 / 删除 / 字段修改与顺序无关对齐） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010503.md) |
 | 2026121602010504 | CSV 数据画像与质量检查表（缺失率 / 唯一值 / 类型推测 / 重复行 / 异常列数） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010504.md) |
 | 2026121602010505 | YAML 转 JSON 列表与对象数组解析修复（消除列表项静默丢弃） | Web Tool | Improvement | Pending | 2026-12-16 | - | [详情](./idea-details/2026121602010505.md) |
+| 2026121610004501 | OpenAPI 文档兼容性差异分析器（路径 / 参数 / 请求响应 Schema 语义变更） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004501.md) |
+| 2026121610004502 | GitHub Actions 工作流静态安全审计器（危险触发器 / 权限 / 不可信输入 / Action 固定） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004502.md) |
+| 2026121610004503 | CODEOWNERS 路径匹配与最终 Owner 查询器（批量路径 / 规则优先级 / 语法诊断） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004503.md) |
+| 2026121610004504 | HTTP Range 请求与 Content-Range 计算器（字节范围 / 后缀范围 / 206 与 416 判定） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004504.md) |
+| 2026121610004505 | .mailmap 提交作者身份归一化器（批量 Name / Email 映射 / 未匹配与冲突报告） | Web Tool | Exploration | Pending | 2026-12-16 | - | [详情](./idea-details/2026121610004505.md) |
 
