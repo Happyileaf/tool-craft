@@ -48185,6 +48185,511 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'tsconfig-paths-debugger',
+    name: 'TypeScript paths 别名调试器',
+    nameEn: 'TypeScript Paths Alias Debugger',
+    description:
+      '粘贴单份 tsconfig 的 baseUrl 与 paths，输入 import，查看最佳 pattern、星号捕获、全部候选替换路径及未命中原因。',
+    descriptionEn:
+      'Paste baseUrl and paths from one tsconfig, enter an import, and inspect the best pattern, wildcard capture, every candidate replacement and miss reasons.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/tsconfig-paths-debugger',
+    iconName: 'FileCode',
+    tags: ['TypeScript', 'tsconfig', 'paths', 'baseUrl', '路径别名', '模块解析'],
+    tagsEn: ['TypeScript', 'tsconfig', 'paths', 'baseUrl', 'path alias', 'module resolution'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'TypeScript paths 别名调试器用于排查模块导入为什么没有按预期映射。它读取当前配置中的 compilerOptions.baseUrl 和 compilerOptions.paths，对输入的模块说明符执行精确匹配、最长前缀选择与 * 捕获，并按配置顺序列出全部替换候选。工具只做路径字符串计算，不访问文件系统，也不判断候选文件是否真实存在。',
+        coreFeatures: [
+          '支持带注释和尾逗号的 JSONC 配置，并校验 baseUrl、paths、pattern 与替换数组结构',
+          '精确 paths 键优先，其余模式按最长匹配前缀选择；同长度时保留配置中的声明顺序',
+          '展示星号捕获值、最佳匹配 pattern、每个 replacement 的替换结果及 baseUrl 拼接路径',
+          '列出其他可匹配 pattern 和未命中原因，便于定位别名被覆盖、顺序错误或 baseUrl 缺失',
+        ],
+        howToUse: [
+          '粘贴 tsconfig.json 或仅包含 compilerOptions 的配置片段，工具会即时解析',
+          '选择示例 import 或输入待排查的模块说明符，例如 @components/Button',
+          '查看最佳匹配、星号捕获和按顺序排列的候选路径',
+          '复制所需路径；若配置含 extends，请将实际生效的 baseUrl 与 paths 展开后再粘贴',
+        ],
+        useCases: [
+          '排查新增的 @/* 别名为什么解析到了另一个目录',
+          '确认精确别名 @utils 与通配别名 @utils/* 的优先级',
+          '核对 monorepo 中同一个 paths pattern 的多个 fallback 候选顺序',
+          '在不启动 TypeScript 编译或访问仓库文件的情况下解释路径映射过程',
+        ],
+        privacyNote:
+          '配置与 import 仅在当前浏览器标签页内解析，不会上传，也不会发起模块解析或文件系统请求。',
+        faqs: [
+          {
+            question: '为什么工具显示候选路径，但项目仍然报找不到模块？',
+            answer:
+              '本工具只计算 paths 替换和 baseUrl 拼接，不检查文件是否存在，也不模拟 TypeScript 的扩展名、index 文件或 package exports 解析。请继续核对候选路径对应的真实文件及编辑器使用的 tsconfig。',
+          },
+          {
+            question: '支持 extends 继承的配置吗？',
+            answer:
+              '当前只分析粘贴的这一份配置，不读取或合并 extends 指向的文件。请先把继承后实际生效的 compilerOptions.baseUrl 和 paths 展开到输入中。',
+          },
+          {
+            question: '多个 * 的 pattern 如何处理？',
+            answer:
+              '为避免产生歧义，工具会明确报告包含多个星号的 pattern 无效，而不会猜测捕获和替换规则。请将模式限定为至多一个 *。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'TypeScript Paths Alias Debugger explains why a module import does not map as expected. It reads compilerOptions.baseUrl and compilerOptions.paths from the current configuration, applies exact matching, longest-prefix selection and * capture, and lists every replacement candidate in declaration order. It performs path-string arithmetic only; it never accesses the filesystem or checks whether a candidate exists.',
+        coreFeatures: [
+          'Parses JSONC with comments and trailing commas and validates baseUrl, paths, patterns and replacement arrays',
+          'Prioritizes exact keys, then the longest matching prefix while preserving declaration order for ties',
+          'Shows the wildcard capture, winning pattern, replacement result and baseUrl-joined path for every candidate',
+          'Lists other matching patterns and miss reasons to expose overrides, ordering issues and missing baseUrl settings',
+        ],
+        howToUse: [
+          'Paste tsconfig.json or a fragment containing compilerOptions; parsing happens immediately',
+          'Choose a sample import or enter a module specifier such as @components/Button',
+          'Inspect the winning match, wildcard capture and ordered candidate paths',
+          'Copy a path when needed; expand inherited baseUrl and paths before pasting if your configuration uses extends',
+        ],
+        useCases: [
+          'Diagnose why a new @/* alias resolves to an unexpected directory',
+          'Verify precedence between an exact @utils alias and the wildcard @utils/* pattern',
+          'Check fallback order for multiple replacements under one monorepo paths pattern',
+          'Explain path mapping without starting a TypeScript build or reading repository files',
+        ],
+        privacyNote:
+          'Your configuration and imports are parsed only in the current browser tab. Nothing is uploaded, and no module resolution or filesystem request is made.',
+        faqs: [
+          {
+            question: 'Why does the tool show a candidate path while TypeScript still cannot find the module?',
+            answer:
+              'This tool only performs paths replacement and baseUrl joining. It does not check file existence or emulate extension, index-file and package exports resolution. Verify that a real file exists at the candidate and that your editor is using this tsconfig.',
+          },
+          {
+            question: 'Does it support extends?',
+            answer:
+              'No. It analyzes only the pasted configuration and does not load inherited files. Expand the effective compilerOptions.baseUrl and paths into the input first.',
+          },
+          {
+            question: 'How are patterns with multiple * characters handled?',
+            answer:
+              'The tool reports such a pattern as invalid instead of guessing capture semantics. Limit each pattern to at most one *.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: '3d-print-cost-calculator',
+    name: '3D 打印成本估算器',
+    nameEn: '3D Printing Cost Calculator',
+    description:
+      '按耗材克数与单价、打印时长、功率、电价和损耗估算单件及批量 3D 打印成本，所有计算在本地完成。',
+    descriptionEn:
+      'Estimate unit and batch 3D printing cost from filament weight and price, print time, power draw, electricity rate and waste, locally in your browser.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/3d-print-cost-calculator',
+    iconName: 'Calculator',
+    tags: ['3D 打印', '耗材', '电费', '成本', '批量', '损耗'],
+    tagsEn: ['3D printing', 'filament', 'electricity', 'cost', 'batch', 'waste'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '3D 打印成本估算器把单件耗材、打印耗电、损耗和数量放在同一个计算模型中。输入切片软件常见的耗材克数、预计时长以及打印机平均功率，即可查看每件材料成本、电费、总成本和批量报价参考。它不读取 G-code，也不假设特定材料或机型。',
+        coreFeatures: [
+          '材料费按克数、元/kg 单价和损耗率计算，损耗计入材料采购量',
+          '电费按打印小时、平均功率和电价独立计算，便于区分耗材与能源成本',
+          '同时展示单件材料、单件电费、单件合计、批量总成本和总耗材金额',
+          '对空值、非数字、负数、越界值和非整数批量给出明确错误，不输出误导性结果',
+        ],
+        howToUse: [
+          '填写切片软件估算的单件耗材克数与打印时长',
+          '输入耗材每千克价格、打印机平均功率和当地电价',
+          '设置损耗率与批量数量；没有损耗时填 0，不计算电费时可将功率或时长设为 0',
+          '核对单件与批量结果，并按需复制成本摘要',
+        ],
+        useCases: [
+          '为一次 3D 打印任务快速核算材料和用电成本',
+          '比较不同填充率、材料单价或打印时长对报价的影响',
+          '估算小批量订单的总直接成本',
+          '在出售打印件前区分材料、电费与数量带来的成本变化',
+        ],
+        privacyNote:
+          '所有输入仅用于当前页面内的本地计算，不上传打印任务、价格或其他数据。',
+        faqs: [
+          {
+            question: '损耗率如何计入价格？',
+            answer:
+              '材料成本 = 克数 ÷ 1000 × 元/kg ×（1 + 损耗率 ÷ 100）。因此 10% 损耗会使材料成本在净重基础上增加十分之一。',
+          },
+          {
+            question: '电费是否包含打印机预热和待机？',
+            answer:
+              '只有填写的打印时长与平均功率参与估算。若需计入预热、调平或待机，请把这些消耗折算到平均功率或总时长中；本工具不读取实际功耗曲线。',
+          },
+          {
+            question: '批量数量会重复计算损耗吗？',
+            answer:
+              '先计算一件已含损耗的成本，再乘以整数批量，因此每件采用相同损耗比例。本模型不额外计算批量开机的固定损耗。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          '3D Printing Cost Calculator combines filament, electricity, waste and quantity in one direct-cost model. Enter the filament weight and estimated time from your slicer plus the average printer power to inspect material cost, energy cost, total per unit and batch totals. It does not parse G-code or assume a specific material or machine.',
+        coreFeatures: [
+          'Calculates material cost from grams, price per kilogram and waste allowance',
+          'Computes electricity separately from print hours, average power and energy tariff',
+          'Shows material, electricity and total per unit along with batch material and overall totals',
+          'Reports invalid, missing, negative or out-of-range values instead of producing misleading estimates',
+        ],
+        howToUse: [
+          'Enter the per-unit filament grams and print time estimated by your slicer',
+          'Fill in filament price per kilogram, average printer power and electricity rate',
+          'Set waste percentage and batch quantity; use zero waste or zero power/time when appropriate',
+          'Review unit and batch figures and copy the cost summary if needed',
+        ],
+        useCases: [
+          'Estimate filament and electricity cost for a print job',
+          'Compare how infill, material prices or print duration affect pricing',
+          'Calculate direct cost for a small production batch',
+          'Separate material, energy and quantity effects before quoting a printed part',
+        ],
+        privacyNote:
+          'Inputs are used only for calculations in the current page. Print jobs, prices and other data are not uploaded.',
+        faqs: [
+          {
+            question: 'How is waste included?',
+            answer:
+              'Material cost = grams ÷ 1000 × price per kg × (1 + waste ÷ 100). At 10%, the material allowance is one tenth of the net weight.',
+          },
+          {
+            question: 'Does electricity include preheating and standby?',
+            answer:
+              'Only the entered print hours and average power are used. Fold preheating, leveling or standby consumption into those values if you want them included; actual power curves are not measured.',
+          },
+          {
+            question: 'Is waste applied repeatedly for a batch?',
+            answer:
+              'The waste-adjusted unit cost is multiplied by the integer quantity, so every unit uses the same percentage. No additional fixed startup waste is added.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'image-histogram-analyzer',
+    name: '图像直方图分析器',
+    nameEn: 'Image Histogram Analyzer',
+    description:
+      '在本地读取图片，查看 RGB 与亮度直方图、通道均值、标准差、中位数及黑白场和欠曝/过曝比例。',
+    descriptionEn:
+      'Inspect RGB and luminance histograms, channel mean, standard deviation, median, clipping and under/overexposure ratios locally.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/image-histogram-analyzer',
+    iconName: 'Barcode',
+    tags: ['图片', '直方图', '曝光', 'RGB', '亮度', '通道统计'],
+    tagsEn: ['image', 'histogram', 'exposure', 'RGB', 'luminance', 'channel statistics'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '图像直方图分析器把本地图片解码为像素数据，统计 R、G、B 和加权亮度在 0–255 各级的分布，并给出均值、总体标准差、中位数与曝光参考比例。它适合在调色、检查扫描件或对比曝光时快速判断像素是否集中在暗部、亮部或两端裁切。图片不会上传。',
+        coreFeatures: [
+          '提供 RGB 叠加、单通道和亮度直方图，可切换对数纵轴观察低频次分布',
+          '统计各通道像素数、均值、总体标准差和由直方图累计频数求得的中位数',
+          '分别统计严格 0/255 裁切、近黑 ≤5/近白 ≥250，以及亮度低于 16 和高于 240 的比例',
+          '透明像素单独计数，alpha=0 不参与颜色统计；限制文件大小和解码像素数以避免浏览器过载',
+        ],
+        howToUse: [
+          '选择或拖入 PNG、JPEG、WebP、GIF、AVIF 图片，具体解码支持取决于浏览器',
+          '在预览旁选择 RGB、R、G、B 或亮度视图，按需开启对数纵轴',
+          '查看通道统计表和暗部、亮部、欠曝、过曝指标',
+          '更换图片即可重新分析；超大文件或无法解码的图片会显示明确错误',
+        ],
+        useCases: [
+          '检查照片是否存在大面积死黑、高光溢出或曝光过度',
+          '比较调整前后的 RGB 与亮度分布变化',
+          '判断扫描件或导出图片是否偏暗、偏亮或对比度不足',
+          '从像素层面了解图片通道统计，而不是只提取少数主色',
+        ],
+        privacyNote:
+          '图片仅在当前浏览器中通过 Canvas 解码和统计，不上传服务器，也不会保存到远端。',
+        faqs: [
+          {
+            question: '亮度和中位数如何计算？',
+            answer:
+              '亮度使用 0.2126R + 0.7152G + 0.0722B；中位数由 256 个亮度/通道 bin 的累计频数计算，偶数个像素时取中间两个 bin 的平均值。标准差为总体标准差。',
+          },
+          {
+            question: '透明像素会参与统计吗？',
+            answer:
+              'alpha=0 的完全透明像素不参与颜色和亮度统计，并会单独显示数量；半透明像素保留其原始 RGB，不与白色或黑色背景合成。',
+          },
+          {
+            question: '欠曝和过曝比例等于专业曝光判定吗？',
+            answer:
+              '不等于。这里只按固定亮度阈值计算像素比例，不识别场景主体、肤色或 HDR 高光细节，应结合图片预览和实际用途判断。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Image Histogram Analyzer decodes a local image into pixels and plots R, G, B and weighted luminance distributions across 0–255. It reports mean, population standard deviation, median and exposure ratios to help identify shadows, highlights or clipping while color grading and inspecting scans. Images are never uploaded.',
+        coreFeatures: [
+          'Shows RGB overlay, individual channels and luminance histograms with an optional logarithmic Y axis',
+          'Reports pixel count, mean, population standard deviation and cumulative-bin median for each channel',
+          'Measures strict 0/255 clipping, near-black ≤5 / near-white ≥250 and luminance below 16 or above 240',
+          'Counts transparent pixels separately and excludes alpha=0; file-size and decoded-pixel limits protect the browser',
+        ],
+        howToUse: [
+          'Select or drop a PNG, JPEG, WebP, GIF or AVIF image; decoding support depends on your browser',
+          'Choose RGB, R, G, B or luminance view and enable logarithmic scale when useful',
+          'Review channel statistics and shadow, highlight, underexposure and overexposure indicators',
+          'Load another image at any time; oversized or undecodable files produce a clear error',
+        ],
+        useCases: [
+          'Check photos for blocked shadows, blown highlights or excessive exposure',
+          'Compare RGB and luminance distributions before and after adjustments',
+          'Determine whether a scan or exported image is too dark, bright or low in contrast',
+          'Inspect detailed channel statistics rather than extracting only a few dominant colors',
+        ],
+        privacyNote:
+          'Images are decoded and analyzed with Canvas in the current browser only. They are not uploaded or stored remotely.',
+        faqs: [
+          {
+            question: 'How are luminance and median calculated?',
+            answer:
+              'Luminance uses 0.2126R + 0.7152G + 0.0722B. Median comes from cumulative frequencies in the 256 bins; for an even pixel count it averages the two middle bins. Standard deviation is the population standard deviation.',
+          },
+          {
+            question: 'Are transparent pixels included?',
+            answer:
+              'Pixels with alpha=0 are excluded from color and luminance statistics and counted separately. Semi-transparent pixels retain their original RGB without compositing onto a white or black background.',
+          },
+          {
+            question: 'Do the exposure ratios provide a professional exposure verdict?',
+            answer:
+              'No. They are pixel ratios under fixed luminance thresholds and do not recognize subjects, skin tones or HDR highlight detail. Use them together with the preview and the intended output.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'systemd-service-generator',
+    name: 'systemd Service 生成器',
+    nameEn: 'systemd Service Generator',
+    description:
+      '通过中文表单生成 Unit、Service 与 Install 配置，覆盖启动命令、依赖、重启策略、环境变量和基础加固，并处理危险换行与转义。',
+    descriptionEn:
+      'Generate Unit, Service and Install configuration from a guided form, including commands, dependencies, restart policy, environment variables and basic hardening with injection checks.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/systemd-service-generator',
+    iconName: 'ScrollText',
+    tags: ['systemd', 'service', 'Linux', '守护进程', 'Unit', '开机自启'],
+    tagsEn: ['systemd', 'service', 'Linux', 'daemon', 'Unit', 'autostart'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'systemd Service 生成器把常见服务配置整理为可复制、可下载的 .service 文本。它覆盖 Description、依赖、启动与停止命令、运行用户、工作目录、重启策略、环境变量、EnvironmentFile、WantedBy 以及两个基础加固开关。工具只做单向文本生成和基础安全检查，不连接 systemd，也不验证真实主机上的路径与指令。',
+        coreFeatures: [
+          '实时生成 [Unit]、[Service] 和可选 [Install] 区块，支持多选依赖与多项环境配置',
+          '命令参数逐项保留空格并按 systemd 双引号规则转义，也可直接解析带引号的命令字符串',
+          '拒绝 CR/LF/NUL 指令注入，校验环境变量名、RestartSec、必填启动命令与枚举值',
+          '对反斜杠、百分号和引号进行转义，避免输入被误解为 specifier 或破坏命令行结构',
+        ],
+        howToUse: [
+          '填写服务描述、启动命令和参数；参数中的空格会作为同一个 argv 保留',
+          '按需填写 After/Wants、运行用户、用户组、工作目录与停止命令',
+          '选择重启策略并设置 RestartSec，添加环境变量或 EnvironmentFile',
+          '选择 WantedBy 和可选加固项，检查预览后复制或下载 .service 文件，并由管理员审核后部署',
+        ],
+        useCases: [
+          '为 Node.js、Python、Go 或其他常驻程序创建基础 systemd 单元',
+          '统一团队服务的重启策略、运行用户和环境变量写法',
+          '把已有的启动命令快速转换为可审阅的 Unit 文本',
+          '在不登录服务器的情况下草拟开机自启服务配置',
+        ],
+        privacyNote:
+          '所有表单内容仅在当前浏览器中转换为文本，不会发送到服务器，也不会执行命令或连接 systemd。',
+        faqs: [
+          {
+            question: '生成后可以直接启动服务吗？',
+            answer:
+              '生成结果只是基础草稿。请由管理员核对可执行文件的绝对路径、权限、用户、端口、环境文件和发行版的 systemd 版本，再放入系统单元目录并执行 daemon-reload、enable 和 start 等操作。',
+          },
+          {
+            question: '工具会校验所有 systemd 指令吗？',
+            answer:
+              '不会。它只校验本表单涉及的必填项、枚举、时间格式、环境变量名和危险控制字符，不验证指令在目标 systemd 版本上是否可用，也不替代 systemd-analyze verify。',
+          },
+          {
+            question: '为什么百分号和反斜杠被双写？',
+            answer:
+              '这是为了把用户输入按字面内容输出，降低 % specifier 展开和反斜杠转义带来的歧义。若你确实需要 systemd specifier，请在理解目标语义后由管理员手动调整。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'systemd Service Generator turns common service settings into copyable and downloadable .service text. It covers Description, dependencies, ExecStart/ExecStop, user, working directory, restart policy, environment variables, EnvironmentFile, WantedBy and two basic hardening switches. It performs one-way text generation and basic safety checks only; it does not connect to systemd or validate paths on a real host.',
+        coreFeatures: [
+          'Generates [Unit], [Service] and optional [Install] blocks live with multi-value dependencies and environment entries',
+          'Preserves spaces per command argument and applies systemd-compatible quoting; also parses quoted command strings',
+          'Rejects CR/LF/NUL injection and validates environment names, RestartSec, required ExecStart and enum values',
+          'Escapes backslashes, percent signs and quotes to reduce specifier expansion and command-line ambiguity',
+        ],
+        howToUse: [
+          'Enter a description, executable and arguments; spaces in one argument remain part of that argv item',
+          'Optionally set After/Wants, User, Group, WorkingDirectory and ExecStop',
+          'Choose a restart policy and RestartSec, then add environment variables or EnvironmentFile entries',
+          'Select WantedBy and optional hardening, review the preview, then copy or download the .service file for administrator review',
+        ],
+        useCases: [
+          'Create a baseline systemd unit for Node.js, Python, Go or other long-running programs',
+          'Standardize restart, user and environment declarations across a team',
+          'Convert an existing launch command into reviewable Unit text',
+          'Draft an autostart service without signing in to a server',
+        ],
+        privacyNote:
+          'Form content is transformed only in the current browser. It is not sent to a server, and no commands are executed or systemd connection made.',
+        faqs: [
+          {
+            question: 'Can I start the service directly from the generated file?',
+            answer:
+              'Treat the output as a draft. An administrator should verify absolute executable paths, permissions, user, ports, environment files and the systemd version, then install it and use daemon-reload, enable and start as appropriate.',
+          },
+          {
+            question: 'Does it validate every systemd directive?',
+            answer:
+              'No. It checks only required fields, enums, time syntax, environment names and dangerous control characters used by this form. It does not prove that a directive works on the target version or replace systemd-analyze verify.',
+          },
+          {
+            question: 'Why are percent signs and backslashes doubled?',
+            answer:
+              'This preserves the entered text literally and reduces ambiguity from % specifiers and backslash escaping. If you intentionally need systemd specifiers, an administrator should understand the target semantics and adjust the unit manually.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'json-nested-csv-exporter',
+    name: '嵌套 JSON → CSV 导出器',
+    nameEn: 'Nested JSON to CSV Exporter',
+    description:
+      '将嵌套对象展开为点路径列，把对象数组展开为数据行并处理多数组组合，汇总异构键后生成可下载的 RFC 4180 CSV。',
+    descriptionEn:
+      'Flatten nested objects into dot-path columns, expand object arrays into rows, combine multiple arrays and export heterogeneous records as RFC 4180 CSV.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/json-nested-csv-exporter',
+    iconName: 'Table2',
+    tags: ['JSON', 'CSV', '嵌套数据', '数组展开', '数据导出', 'RFC 4180'],
+    tagsEn: ['JSON', 'CSV', 'nested data', 'array flattening', 'data export', 'RFC 4180'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '嵌套 JSON → CSV 导出器面向带有对象和对象数组的 API 响应，而不只是扁平键值 JSON。它把嵌套对象转换成点路径列，把非空对象数组逐项展开并复制外层字段；同一记录中的多个对象数组按声明顺序形成笛卡尔组合。最后对所有数据行的列名取并集，正确转义逗号、引号和换行，并在浏览器中下载。',
+        coreFeatures: [
+          '支持根对象数组，自动识别 data/items/list/records，也可填写任意点路径选择记录数组',
+          '嵌套对象使用如 profile.address.city 的列名；对象数组展开为多行，列路径不保留数组下标',
+          '多个对象数组形成笛卡尔积；标量数组、混合数组、空数组和空对象保留为紧凑 JSON 单元格',
+          '异构记录取所有键的首次出现顺序作为表头，缺失值与 null 为空；支持分号、Tab 和 UTF-8 BOM',
+        ],
+        howToUse: [
+          '粘贴对象数组或包含记录数组的 JSON；自动识别失败时填写 data.items 等实际路径',
+          '检查来源路径、主记录数、展开行数和列数，确认对象数组的行展开符合预期',
+          '选择逗号、分号或 Tab；需要 Excel 正确识别中文时可开启 UTF-8 BOM',
+          '复制或下载 CSV；若超过行数、单元格或文本长度上限，请缩小输入，工具不会静默截断',
+        ],
+        useCases: [
+          '把订单及其商品明细展开为可在表格软件中筛选的数据行',
+          '导出 API 返回的嵌套用户资料、地址和标签字段',
+          '合并字段不完全一致的记录，并用统一表头保留所有出现过的列',
+          '在数据清洗前把 JSON 响应转换为 CSV，而不是编写一次性脚本',
+        ],
+        privacyNote:
+          'JSON 解析、展开和 CSV 生成均在当前浏览器中完成，不会上传接口响应或导出数据。',
+        faqs: [
+          {
+            question: '对象数组和普通标量数组的处理有什么不同？',
+            answer:
+              '非空且每一项都是对象的数组会展开为多行，例如 orders.sku；标量数组、同时含标量和对象的混合数组、空数组则整体序列化为 JSON 字符串，避免猜测拆分语义。',
+          },
+          {
+            question: '多个对象数组为什么会产生笛卡尔积？',
+            answer:
+              '当同一记录中有多个彼此没有关联键的对象数组时，工具无法判断它们的对应关系，因此按字段遍历顺序组合所有可能项。若需要按键关联，请先在上游整理数据。',
+          },
+          {
+            question: '为什么提示列路径冲突？',
+            answer:
+              '如果同一条记录同时含有字面键 "a.b" 和嵌套对象 a.b，两者会生成相同列名。请先重命名其中一个字段，以避免数据被错误覆盖。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Nested JSON to CSV Exporter handles API responses containing objects and object arrays, not only flat key-value JSON. It turns nested objects into dot-path columns and expands non-empty object arrays into rows while copying outer fields. Multiple object arrays in one record form a Cartesian combination in declaration order. The union of all row keys becomes the header, and commas, quotes and line breaks are escaped correctly for browser download.',
+        coreFeatures: [
+          'Accepts a root object array, auto-detects data/items/list/records or uses an explicit dot path',
+          'Uses columns such as profile.address.city; object arrays become rows without array indexes in paths',
+          'Combines multiple object arrays as a Cartesian product; scalar, mixed and empty arrays and empty objects remain compact JSON cells',
+          'Builds a first-seen union header for heterogeneous records with empty missing/null values; supports semicolon, Tab and UTF-8 BOM',
+        ],
+        howToUse: [
+          'Paste an object array or JSON containing a record array; enter a path such as data.items if auto-detection fails',
+          'Check the source path, input records, expanded rows and column count',
+          'Choose comma, semicolon or Tab and enable UTF-8 BOM when Excel needs help detecting Chinese text',
+          'Copy or download the CSV. Reduce the input if a row, cell or text limit is exceeded; nothing is silently truncated',
+        ],
+        useCases: [
+          'Expand orders and their line items into filterable spreadsheet rows',
+          'Export nested profile, address and tag fields from API responses',
+          'Combine records with different fields while preserving every column that appears',
+          'Convert JSON responses to CSV for data cleaning without a one-off script',
+        ],
+        privacyNote:
+          'JSON parsing, expansion and CSV generation happen entirely in the current browser. API responses and exported data are not uploaded.',
+        faqs: [
+          {
+            question: 'How do object arrays differ from scalar arrays?',
+            answer:
+              'A non-empty array whose items are all objects expands into rows with paths such as orders.sku. Scalar arrays, mixed arrays containing scalars and objects, and empty arrays are serialized as JSON strings so the tool does not invent a splitting rule.',
+          },
+          {
+            question: 'Why do multiple object arrays produce a Cartesian product?',
+            answer:
+              'Without a shared relationship key, the tool cannot know how items from separate arrays correspond. It therefore combines every possibility in field traversal order. Join the data upstream first if keyed relationships are required.',
+          },
+          {
+            question: 'Why do I see a column-path conflict?',
+            answer:
+              'A literal key "a.b" and a nested object a.b in the same record produce the same column name. Rename one of the fields first to prevent one value from overwriting another.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

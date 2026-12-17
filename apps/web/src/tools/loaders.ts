@@ -510,4 +510,9 @@ export const toolLoaders: Record<
   'dependabot-config-generator': () => import('./dependabot-config-generator'),
   'paint-coverage-calculator': () => import('./paint-coverage-calculator'),
   'robots-txt-match-debugger': () => import('./robots-txt-match-debugger'),
+  'tsconfig-paths-debugger': () => import('./tsconfig-paths-debugger'),
+  '3d-print-cost-calculator': () => import('./3d-print-cost-calculator'),
+  'image-histogram-analyzer': () => import('./image-histogram-analyzer'),
+  'systemd-service-generator': () => import('./systemd-service-generator'),
+  'json-nested-csv-exporter': () => import('./json-nested-csv-exporter'),
 };

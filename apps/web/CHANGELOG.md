@@ -4,7 +4,7 @@
 
 ## 日志
 
-## 2026-12-17 ：【Agent自主迭代】新增 LCOV、SARIF、npm lockfile、Terraform Plan、CSV 主键差异，以及 OCI 镜像引用、.npmrc、Dependabot、涂料用量和 robots.txt 调试共 10 个研发/计算工具
+## 2026-12-17 ：【Agent自主迭代】新增 LCOV、SARIF、npm lockfile、Terraform Plan、CSV 主键差异、OCI 镜像引用、.npmrc、Dependabot、涂料用量、robots.txt 调试，以及 TS paths、3D 打印成本、图像直方图、systemd 和嵌套 JSON CSV 共 15 个研发/计算/图像工具
 
 - **新增**：LCOV 覆盖率报告摘要器（lcov-coverage-summary）— 解析 SF、DA、BRDA、FN/FNDA 及汇总记录，计算总体和逐文件行/分支/函数覆盖率，支持阈值、低覆盖排序、未覆盖位置展开以及 JSON/Markdown 导出；不执行测试、不上传报告
 - **新增**：SARIF 静态扫描结果聚合器（sarif-result-aggregator）— 汇总 SARIF 2.1.0 多 run 的级别、规则、文件和工具分布，兼容 ruleIndex、默认级别及缺失位置，支持组合筛选、主要代码位置查看和筛选结果 CSV/JSON 导出；不重新扫描、不联网
@@ -16,6 +16,11 @@
 - **新增**：Dependabot 最小配置生成器（dependabot-config-generator）— 通过多个 npm 与 GitHub Actions 更新项生成 version: 2 YAML，配置目录、daily/weekly/monthly 频率和 1–100 的 PR 上限，校验必填目录与重复 ecosystem/directory；不扫描在线仓库
 - **新增**：涂料与乳胶漆用量计算器（paint-coverage-calculator）— 按房间尺寸、墙面/天花板模式、多个洞口、遍数、涂布率和损耗计算施工面积与采购升数，按桶容量向上取整并可估算材料成本；对浮点边界和超面积洞口给出明确校验
 - **新增**：robots.txt 匹配调试器（robots-txt-match-debugger）— 解析 User-agent 分组及 Allow/Disallow，按具体 UA 最长前缀、规则路径长度和等长 Allow 优先判定完整 URL 或 path?query，支持 *、结尾 $ 与命中规则链展示；不抓取目标站点
+- **新增**：TypeScript paths 别名调试器（tsconfig-paths-debugger）— 解析单份 JSONC tsconfig 的 baseUrl/paths，按精确键、最长前缀和声明顺序解释模块匹配，展示星号捕获、全部 replacement 候选、baseUrl 拼接及未命中原因；不读取文件系统、不处理 extends，20 个 Vitest 用例，纯本地零依赖
+- **新增**：3D 打印成本估算器（3d-print-cost-calculator）— 按耗材克数、元/kg 单价、打印时长、平均功率、电价、损耗率和整数批量计算材料、电费、单件及批量总成本，提供非法数值和边界校验，35 个 Vitest 用例，纯本地零依赖
+- **新增**：图像直方图分析器（image-histogram-analyzer）— 本地 Canvas 解码图片，统计 RGB/亮度 256 级分布、均值、总体标准差、中位数、黑白场和欠曝/过曝比例，支持单通道及对数纵轴，透明像素单独计数并限制文件与像素规模，6 个 Vitest 用例，不上传图片
+- **新增**：systemd Service 生成器（systemd-service-generator）— 通过表单生成 Unit/Service/Install 文本，覆盖依赖、命令、用户目录、重启策略、环境变量、WantedBy 和基础加固，校验环境变量名并拒绝 CR/LF/NUL，处理参数引用及 %/反斜杠转义；不执行命令或连接 systemd，16 个 Vitest 用例
+- **新增**：嵌套 JSON → CSV 导出器（json-nested-csv-exporter）— 点路径展开嵌套对象，对象数组逐项复制外层字段，多数组按声明顺序形成笛卡尔积，异构键取并集表头，标量/混合数组保留 JSON 单元格，支持 RFC 4180 转义、分隔符和 BOM，带多重展开上限，23 个 Vitest 用例，纯本地零依赖
 
 ## 2026-12-16 ：【Agent自主迭代】新增文件指纹、ABI 选择器、线缆压降、URL 清理、HTTP Range，以及 WAV、SQLite、ICMP、IPFS、ETag 共 10 个工具
 

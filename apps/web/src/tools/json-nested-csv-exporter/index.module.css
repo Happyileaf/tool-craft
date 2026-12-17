@@ -1,0 +1,133 @@
+.container {
+  padding: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.optionGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+
+.optionItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.55));
+  font-size: 12px;
+}
+
+.switchOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.45));
+  font-size: 12px;
+}
+
+.stats > span {
+  margin-left: auto;
+}
+
+.error {
+  margin-bottom: 12px;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.card {
+  min-width: 0;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 316px;
+  padding: 24px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.45));
+  text-align: center;
+}
+
+.hint {
+  margin-top: 14px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.55));
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.hint p {
+  margin: 0 0 6px;
+}
+
+.hint p:last-child {
+  margin-bottom: 0;
+}
+
+.hint code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--color-fill-quaternary, rgba(0, 0, 0, 0.04));
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .stats > span {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+
+  .toolbar,
+  .optionGroup {
+    width: 100%;
+  }
+
+  .optionItem {
+    flex: 1 1 180px;
+  }
+
+  .optionItem :global(.ant-select),
+  .optionItem :global(.ant-select-auto-complete) {
+    width: 100% !important;
+  }
+
+  .switchOption {
+    width: 100%;
+  }
+}

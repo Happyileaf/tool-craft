@@ -5,6 +5,11 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 20261101020826 | MP3 ID3v2 标签解析器与剥离器 | Web Tool | Existing Gap | 评估 | 范围可控未通过：ID3v2.2/2.3/2.4、多帧、四种文本编码、APIC/COMM、v1 与剥离/下载叠加使首轮达 L；应拆分后重新入池。 | 2026-12-17 | [详情](./idea-details/20261101020826.md) |
+| 20261109200620 | 标准 MIDI 文件（SMF）结构只读解析器（MThd/MTrk 块、轨道事件与 running status 展示） | Web Tool | Existing Gap | 评估 | 复杂度未通过：running status、多轨事件、Meta、系统专属事件及速度/拍号轨迹同时覆盖，首轮达 L；建议拆为单轨块和原始事件解析。 | 2026-12-17 | [详情](./idea-details/20261109200620.md) |
+| 2026121602010505 | YAML 转 JSON 列表与对象数组解析修复（消除列表项静默丢弃） | Web Tool | Improvement | 评估 | 产品定位未通过：明确修复现有 yaml-to-json 解析器，属于已有工具缺陷修复，不是本 SOP 允许的独立新 Web Tool。 | 2026-12-17 | [详情](./idea-details/2026121602010505.md) |
+| 20261216122817 | 正则调试配置分享链接（表达式 / Flags / 替换模板恢复） | Web Tool | Improvement | 评估 | 产品定位未通过：为现有 regex-tester 增加配置编码、链接恢复与校验，属于已有工具增强，不应另建重复的正则测试工具。 | 2026-12-17 | [详情](./idea-details/20261216122817.md) |
+| 20261217002504 | JSON 格式化器重复对象键检测与定位增强（原始文本扫描 / JSON Pointer / 行列号） | Web Tool | Improvement | 评估 | 产品定位未通过：验收明确要求增强现有 json-formatter 的重复键检测并保持格式化主流程，不是独立新工具。 | 2026-12-17 | [详情](./idea-details/20261217002504.md) |
 | 20261107200157 | Markdown 表格 ↔ CSV / JSON / HTML / LaTeX 多向转换器 | Web Tool | Existing Gap | 评估 | 实现复杂度：按描述需完整支持五种来源解析与五种目标渲染，尤其任意 HTML table 的结构/实体、LaTeX 列规格与特殊字符、GFM/CSV 转义及往返一致性，整体达到 L，非本轮 S–M；可另提“CSV/JSON/GFM → HTML/LaTeX 导出”的 M 条目。 | 2026-12-17 | [详情](./idea-details/20261107200157.md) |
 | 20261031080660 | 数独（Sudoku）求解器与题目生成器（9×9，含多解/无解检测） | Web Tool | Exploration | 评估 | 复杂度未通过：求解/多解统计、终盘生成、对称挖洞、难度控制与唯一解保证整体 L | 2026-12-17 | [详情](./idea-details/20261031080660.md) |
 | 20261031201038 | 无 schema 的 Protobuf 线格式原始解码器 | Web Tool | Existing Gap | 评估 | 复杂度/范围可验收性未通过：length-delimited 无法唯一判定嵌套消息/字符串/bytes/packed，叠加递归解析与反向构造整体 L、验收预期不唯一 | 2026-12-17 | [详情](./idea-details/20261031201038.md) |
