@@ -416,8 +416,6 @@
 | 2026121622015102 | Nginx location 匹配优先级推演器（精确 / 前缀 / 正则与命中顺序） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015102.md) |
 | 2026121622015103 | npm audit 报告摘要与依赖修复优先级视图（漏洞等级 / 依赖链 / 修复方式） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015103.md) |
 | 2026121622015104 | Webhook 验签失败诊断器（原始请求体 / 时间戳 / 平台签名规则） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015104.md) |
-| 20261217002500 | OCI / Docker 镜像引用解析与规范化器（Registry / Repository / Tag / Digest） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/20261217002500.md) |
-| 20261217002501 | robots.txt User-Agent 与 URL 匹配调试器（规则优先级 / 命中链 / 抓取允许判定） | Web Tool | Improvement | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/20261217002501.md) |
 | 20261217002502 | OpenAPI 3.x 端点与操作清单生成器（路径 / 方法 / 参数 / 状态码 / 导出） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002502.md) |
 | 20261217002503 | DNS 区域文件记录解析与校验器（BIND 格式 / 常见记录 / 错误定位） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002503.md) |
 | 20261217002504 | JSON 格式化器重复对象键检测与定位增强（原始文本扫描 / JSON Pointer / 行列号） | Web Tool | Improvement | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002504.md) |
@@ -434,10 +432,7 @@
 | 2026121706012102 | OTLP Trace 瀑布与关键路径分析器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012102.md) |
 | 2026121706012103 | SPDX 许可证表达式解析与依赖策略检查器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012103.md) |
 | 2026121706012104 | Node.js package exports 条件解析模拟器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012104.md) |
-| 2026121706012105 | 涂料与乳胶漆用量估算器（洞口扣除 / 遍数 / 包装规格） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121706012105.md) |
 | 2026121708014201 | 工具目录只读检索 API（关键词 / 分类 / 工具元数据） | API | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121708014201.md) |
-| 2026121708014202 | .npmrc 常用配置生成器（registry / scope / 安装策略） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121708014202.md) |
-| 2026121708014203 | Dependabot 最小配置生成器（npm 与 GitHub Actions） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121708014203.md) |
 | 2026121708014204 | 图片等比缩放与居中裁剪 API（contain / cover） | API | Improvement | Pending | 2026-12-17 | - | [详情](./idea-details/2026121708014204.md) |
 | 2026121710041401 | HTTP/1.1 chunked 传输编码帧解析与构造器（chunk-size / extensions / trailers） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121710041401.md) |
 | 2026121710041402 | 3D 打印成本与预计耗材估算器（材料 / 电费 / 损耗） | Web Tool | Exploration | Pending | 2026-12-17 | - | [详情](./idea-details/2026121710041402.md) |

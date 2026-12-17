@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261217002500 | OCI / Docker 镜像引用解析与规范化器（Registry / Repository / Tag / Digest） | Web Tool | Existing Gap | `oci-image-reference-parser` / [PR #326](https://github.com/Happyileaf/tool-craft/pull/326) | 2026-12-17 | [详情](./idea-details/20261217002500.md) |
+| 20261217002501 | robots.txt User-Agent 与 URL 匹配调试器（规则优先级 / 命中链 / 抓取允许判定） | Web Tool | Improvement | `robots-txt-match-debugger` / [PR #326](https://github.com/Happyileaf/tool-craft/pull/326) | 2026-12-17 | [详情](./idea-details/20261217002501.md) |
+| 2026121706012105 | 涂料与乳胶漆用量估算器（洞口扣除 / 遍数 / 包装规格） | Web Tool | Existing Gap | `paint-coverage-calculator` / [PR #326](https://github.com/Happyileaf/tool-craft/pull/326) | 2026-12-17 | [详情](./idea-details/2026121706012105.md) |
+| 2026121708014202 | .npmrc 常用配置生成器（registry / scope / 安装策略） | Web Tool | Existing Gap | `npmrc-config-generator` / [PR #326](https://github.com/Happyileaf/tool-craft/pull/326) | 2026-12-17 | [详情](./idea-details/2026121708014202.md) |
+| 2026121708014203 | Dependabot 最小配置生成器（npm 与 GitHub Actions） | Web Tool | Existing Gap | `dependabot-config-generator` / [PR #326](https://github.com/Happyileaf/tool-craft/pull/326) | 2026-12-17 | [详情](./idea-details/2026121708014203.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
