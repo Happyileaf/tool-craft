@@ -511,4 +511,5 @@ export const toolLoaders: Record<
   'paint-coverage-calculator': () => import('./paint-coverage-calculator'),
   'robots-txt-match-debugger': () => import('./robots-txt-match-debugger'),
   'tsconfig-paths-debugger': () => import('./tsconfig-paths-debugger'),
+  '3d-print-cost-calculator': () => import('./3d-print-cost-calculator'),
 };

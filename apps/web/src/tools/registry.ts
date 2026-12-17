@@ -48286,6 +48286,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: '3d-print-cost-calculator',
+    name: '3D 打印成本估算器',
+    nameEn: '3D Printing Cost Calculator',
+    description:
+      '按耗材克数与单价、打印时长、功率、电价和损耗估算单件及批量 3D 打印成本，所有计算在本地完成。',
+    descriptionEn:
+      'Estimate unit and batch 3D printing cost from filament weight and price, print time, power draw, electricity rate and waste, locally in your browser.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/3d-print-cost-calculator',
+    iconName: 'Calculator',
+    tags: ['3D 打印', '耗材', '电费', '成本', '批量', '损耗'],
+    tagsEn: ['3D printing', 'filament', 'electricity', 'cost', 'batch', 'waste'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '3D 打印成本估算器把单件耗材、打印耗电、损耗和数量放在同一个计算模型中。输入切片软件常见的耗材克数、预计时长以及打印机平均功率，即可查看每件材料成本、电费、总成本和批量报价参考。它不读取 G-code，也不假设特定材料或机型。',
+        coreFeatures: [
+          '材料费按克数、元/kg 单价和损耗率计算，损耗计入材料采购量',
+          '电费按打印小时、平均功率和电价独立计算，便于区分耗材与能源成本',
+          '同时展示单件材料、单件电费、单件合计、批量总成本和总耗材金额',
+          '对空值、非数字、负数、越界值和非整数批量给出明确错误，不输出误导性结果',
+        ],
+        howToUse: [
+          '填写切片软件估算的单件耗材克数与打印时长',
+          '输入耗材每千克价格、打印机平均功率和当地电价',
+          '设置损耗率与批量数量；没有损耗时填 0，不计算电费时可将功率或时长设为 0',
+          '核对单件与批量结果，并按需复制成本摘要',
+        ],
+        useCases: [
+          '为一次 3D 打印任务快速核算材料和用电成本',
+          '比较不同填充率、材料单价或打印时长对报价的影响',
+          '估算小批量订单的总直接成本',
+          '在出售打印件前区分材料、电费与数量带来的成本变化',
+        ],
+        privacyNote:
+          '所有输入仅用于当前页面内的本地计算，不上传打印任务、价格或其他数据。',
+        faqs: [
+          {
+            question: '损耗率如何计入价格？',
+            answer:
+              '材料成本 = 克数 ÷ 1000 × 元/kg ×（1 + 损耗率 ÷ 100）。因此 10% 损耗会使材料成本在净重基础上增加十分之一。',
+          },
+          {
+            question: '电费是否包含打印机预热和待机？',
+            answer:
+              '只有填写的打印时长与平均功率参与估算。若需计入预热、调平或待机，请把这些消耗折算到平均功率或总时长中；本工具不读取实际功耗曲线。',
+          },
+          {
+            question: '批量数量会重复计算损耗吗？',
+            answer:
+              '先计算一件已含损耗的成本，再乘以整数批量，因此每件采用相同损耗比例。本模型不额外计算批量开机的固定损耗。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          '3D Printing Cost Calculator combines filament, electricity, waste and quantity in one direct-cost model. Enter the filament weight and estimated time from your slicer plus the average printer power to inspect material cost, energy cost, total per unit and batch totals. It does not parse G-code or assume a specific material or machine.',
+        coreFeatures: [
+          'Calculates material cost from grams, price per kilogram and waste allowance',
+          'Computes electricity separately from print hours, average power and energy tariff',
+          'Shows material, electricity and total per unit along with batch material and overall totals',
+          'Reports invalid, missing, negative or out-of-range values instead of producing misleading estimates',
+        ],
+        howToUse: [
+          'Enter the per-unit filament grams and print time estimated by your slicer',
+          'Fill in filament price per kilogram, average printer power and electricity rate',
+          'Set waste percentage and batch quantity; use zero waste or zero power/time when appropriate',
+          'Review unit and batch figures and copy the cost summary if needed',
+        ],
+        useCases: [
+          'Estimate filament and electricity cost for a print job',
+          'Compare how infill, material prices or print duration affect pricing',
+          'Calculate direct cost for a small production batch',
+          'Separate material, energy and quantity effects before quoting a printed part',
+        ],
+        privacyNote:
+          'Inputs are used only for calculations in the current page. Print jobs, prices and other data are not uploaded.',
+        faqs: [
+          {
+            question: 'How is waste included?',
+            answer:
+              'Material cost = grams ÷ 1000 × price per kg × (1 + waste ÷ 100). At 10%, the material allowance is one tenth of the net weight.',
+          },
+          {
+            question: 'Does electricity include preheating and standby?',
+            answer:
+              'Only the entered print hours and average power are used. Fold preheating, leveling or standby consumption into those values if you want them included; actual power curves are not measured.',
+          },
+          {
+            question: 'Is waste applied repeatedly for a batch?',
+            answer:
+              'The waste-adjusted unit cost is multiplied by the integer quantity, so every unit uses the same percentage. No additional fixed startup waste is added.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
