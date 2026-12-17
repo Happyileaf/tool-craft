@@ -1,0 +1,352 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 2px 0;
+}
+
+.eyebrow {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.intro :global(.ant-typography) {
+  max-width: 860px;
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.container :global(.ant-card-head-wrapper) {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.editor {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.inputMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metricCard {
+  min-width: 0;
+  overflow: hidden;
+  border-color: rgb(148 163 184 / 24%);
+  background: linear-gradient(145deg, rgb(248 250 252 / 90%), rgb(255 255 255 / 100%));
+}
+
+.metricCard :global(.ant-card-body) {
+  padding: 17px 18px;
+}
+
+.metricLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.metricValue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.metricValue strong {
+  color: #0f172a;
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.metricValue strong.durationMetric {
+  font-size: clamp(20px, 2.1vw, 27px);
+  white-space: nowrap;
+}
+
+.metricValue span {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.failureText,
+.failureLocation {
+  color: #cf1322;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 210px auto;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid rgb(148 163 184 / 20%);
+  border-radius: 10px;
+  background: rgb(148 163 184 / 5%);
+}
+
+.searchControl,
+.conclusionControl {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.searchControl label,
+.conclusionControl label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.conclusionControl :global(.ant-select) {
+  width: 100%;
+}
+
+.jobNameCell,
+.stepNameCell,
+.slowestName {
+  display: flex;
+  min-width: 0;
+}
+
+.jobNameCell {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.jobName,
+.stepName,
+.slowestName > span {
+  max-width: 100%;
+  color: #1e293b;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.jobNameCell small,
+.slowestName small {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.stepNameCell {
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.stepNumber {
+  flex: 0 0 auto;
+  min-width: 23px;
+  padding: 0 6px;
+  border: 1px solid rgb(148 163 184 / 28%);
+  border-radius: 5px;
+  background: rgb(248 250 252 / 90%);
+  color: #64748b;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  text-align: center;
+}
+
+.stepName {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.stackedTimes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.timeValue {
+  color: #475569;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.duration {
+  color: #0f172a;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.unknown,
+.noFailure {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.failureLocation {
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.failedRow > td {
+  background: rgb(255 77 79 / 4%) !important;
+}
+
+.failedRow:hover > td {
+  background: rgb(255 77 79 / 8%) !important;
+}
+
+.stepDetails {
+  padding: 2px 4px 6px;
+}
+
+.stepDetails :global(.ant-table) {
+  border: 1px solid rgb(148 163 184 / 16%);
+  border-radius: 8px;
+}
+
+.rank {
+  color: #64748b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.slowestName {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slowestName > span {
+  font-size: 13px;
+}
+
+.exportBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.exportBar > span {
+  flex: 1 1 390px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1080px) {
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) 180px;
+  }
+
+  .toolbar > :global(.ant-btn) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 620px) {
+  .container {
+    gap: 14px;
+  }
+
+  .intro :global(.ant-typography) {
+    font-size: 13px;
+  }
+
+  .metricGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .metricCard :global(.ant-card-body) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+  }
+
+  .metricLabel {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+  }
+
+  .metricValue {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .metricValue strong,
+  .metricValue strong.durationMetric {
+    font-size: 22px;
+  }
+
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .toolbar > :global(.ant-btn) {
+    grid-column: auto;
+  }
+
+  .exportBar :global(.ant-space) {
+    width: 100%;
+  }
+}

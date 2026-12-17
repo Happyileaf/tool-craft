@@ -49464,6 +49464,212 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'github-actions-run-timing',
+    name: 'GitHub Actions Run 耗时分析器',
+    nameEn: 'GitHub Actions Run Timing Analyzer',
+    description:
+      '粘贴单次 workflow run 的 jobs API JSON，分析 job 与 step 的起止时间、持续秒数、结论和失败位置，支持搜索、结论筛选、最慢排行及 CSV/JSON 导出。',
+    descriptionEn:
+      'Paste a single workflow run jobs API JSON to inspect job and step timestamps, duration seconds, conclusions, and failure locations, with search, outcome filters, slowest-step ranking, and CSV/JSON export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/github-actions-run-timing',
+    iconName: 'Clock',
+    tags: ['GitHub Actions', 'workflow', '耗时分析', '失败定位', 'CI 调试', 'CSV 导出', '本地处理'],
+    tagsEn: [
+      'GitHub Actions',
+      'workflow',
+      'timing analysis',
+      'failure location',
+      'CI debugging',
+      'CSV export',
+      'local processing',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 1001,
+      "name": "Build & Test",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T02:00:00Z",
+      "completed_at": "2026-12-18T02:02:15Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:00Z",
+          "completed_at": "2026-12-18T02:00:05Z"
+        },
+        {
+          "number": 2,
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:05Z",
+          "completed_at": "2026-12-18T02:00:20Z"
+        },
+        {
+          "number": 3,
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:20Z",
+          "completed_at": "2026-12-18T02:01:10Z"
+        },
+        {
+          "number": 4,
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:01:10Z",
+          "completed_at": "2026-12-18T02:02:10Z"
+        },
+        {
+          "number": 5,
+          "name": "Upload coverage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Lint",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-18T02:00:10Z",
+      "completed_at": "2026-12-18T02:00:40Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:10Z",
+          "completed_at": "2026-12-18T02:00:15Z"
+        },
+        {
+          "number": 2,
+          "name": "Run linter",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-18T02:00:15Z",
+          "completed_at": "2026-12-18T02:00:40Z"
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "Deploy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": null,
+      "completed_at": null,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Deploy preview",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    }
+  ]
+}`,
+    doc: {
+      zh: {
+        whatIsIt:
+          'GitHub Actions Run 耗时分析器用于查看一次 workflow run 已导出的 jobs API 数据。它接受顶层为 { jobs: [...] } 的对象或直接为 jobs 数组，按 job 和 step 展示名称、状态、结论、原始起止时间、持续秒数与失败位置，并汇总成功、失败、跳过数量和可计算的 job 耗时。工具只在浏览器中解析这些 JSON 数据，不请求 GitHub，也不解析 workflow YAML 或运行日志。',
+        coreFeatures: [
+          '解析 jobs 对象或数组，使用 Date.parse 计算起止时间差；缺失端点显示未知，非法时间和倒置时间给出具体 job/step 路径错误',
+          '展示 job 与 step 的开始、结束、持续秒数、状态结论和失败位置，区分失败 step 与未找到失败 step 的 Job 级失败',
+          '提供 job/step 名称及 step 编号搜索、结论筛选和最慢 step 前 10 名排行，支持展开或收起 job 明细',
+          '汇总 job、step、成功、失败、跳过和已知耗时，将当前筛选结果复制或下载为 CSV 与 JSON，导出不受表格分页限制',
+        ],
+        howToUse: [
+          '粘贴单次 run 的 jobs API JSON，或点击「打开 .json 文件」选择本地导出文件；也可点击「载入示例」快速体验',
+          '查看顶部摘要和最慢 step 排行，在 Jobs 表格中展开某个 job，查看其 steps 明细、原始时间与失败位置',
+          '输入 job/step 名称或 step 编号并选择结论以缩小范围；仅按名称搜索且命中 job 时可查看其全部 step，组合结论后 step 需同时满足两个条件',
+          '点击复制或下载 CSV/JSON 保存当前筛选结果；CSV 每个可见 step 一行，没有可见 step 的 job 保留一行，JSON 包含筛选条件和汇总',
+        ],
+        useCases: [
+          '一次 CI 运行变慢后，根据已导出的 jobs 与 steps 时间快速找出耗时最长的环节',
+          '排查失败 run 时定位具体失败 step；当 job 失败但没有失败 step 时识别 Job 级失败或缺失明细',
+          '将筛选后的耗时和结论整理成 CSV 表格或 JSON 报告，用于构建复盘、趋势整理或团队共享',
+        ],
+        privacyNote:
+          '所有 JSON 解析、时间计算、筛选和报告生成均在当前浏览器页面主线程完成，不会调用 GitHub API、上传文件内容或写入服务器数据库。复制与下载由浏览器本地执行；刷新或关闭页面后，当前输入和筛选状态不会被工具持久保存。',
+        faqs: [
+          {
+            question: '需要提供哪种 GitHub API 数据？',
+            answer:
+              '提供单次 workflow run 的 jobs 列表响应即可，顶层可以是包含 jobs 数组的对象，也可以直接粘贴 jobs 数组。若响应包含 steps，工具会进一步分析 step；不会根据 job 自动请求额外的 steps 或日志。',
+          },
+          {
+            question: '为什么有些耗时显示未知？',
+            answer:
+              'started_at 或 completed_at 缺失、为 null 时，工具无法计算完整区间，因此持续时间显示未知，也不会按 0 参与最慢排行。若字段存在但不是有效时间，或结束时间早于开始时间，整次解析会停止并指出对应字段路径，避免生成 NaN 或负数。',
+          },
+          {
+            question: 'Job 耗时合计是整个 workflow run 的墙钟时间吗？',
+            answer:
+              '不是。它只把具有完整起止时间的 job 耗时做算术求和，没有扣除并行执行的重叠时间，也排除无法计算的 job，因此不能代表 run 从开始到结束的实际墙钟时长。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'GitHub Actions Run Timing Analyzer inspects exported jobs API data from one workflow run. It accepts either an object shaped as { jobs: [...] } or a direct jobs array. For each job and step it shows names, statuses, conclusions, raw start and completion timestamps, duration seconds, and failure locations, while summarizing successful, failed, and skipped records and computable job durations. All JSON parsing happens in the browser; the tool does not contact GitHub or parse workflow YAML or run logs.',
+        coreFeatures: [
+          'Parse a jobs object or array and calculate elapsed time with Date.parse; missing endpoints show unknown, while invalid or reversed timestamps identify the exact job/step path',
+          'Show job and step start, completion, duration seconds, outcome, and failure location, distinguishing failed steps from job-level failure without an identified failed step',
+          'Search job/step names and step numbers, filter by conclusion, rank the top 10 slowest steps, and expand or collapse job details',
+          'Summarize jobs, steps, successes, failures, skips, and known durations; copy or download the current filtered view as CSV or JSON without table-pagination limits',
+        ],
+        howToUse: [
+          'Paste the jobs API JSON for one run, click Open .json file to choose a local export, or click Load Sample to try the tool immediately',
+          'Review the summary and slowest-step ranking, then expand a job in the Jobs table to inspect its steps, raw timestamps, and failure location',
+          'Search job/step names or step numbers and choose a conclusion. A matching job name shows all its steps during name-only search; with a conclusion filter, steps must match both conditions',
+          'Copy or download CSV/JSON for the current filtered results. CSV has one row per visible step and retains jobs with no visible steps; JSON includes active filters and summary counts',
+        ],
+        useCases: [
+          'After a slow CI run, use exported job and step timings to quickly identify the longest-running stages',
+          'Locate a failed step in a failing run, or recognize a job-level failure when no failed step or step details are available',
+          'Turn filtered durations and conclusions into a CSV table or JSON report for build retrospectives, trend organization, or team sharing',
+        ],
+        privacyNote:
+          'All JSON parsing, time calculations, filtering, and report generation run on the main thread in your current browser page. The tool does not call the GitHub API, upload file contents, or write to a server database. Copy and download actions are local, and the tool does not persist your input or filters after the page is refreshed or closed.',
+        faqs: [
+          {
+            question: 'Which GitHub API response should I provide?',
+            answer:
+              'Provide the jobs listing response for a single workflow run, either as an object containing a jobs array or as the jobs array itself. When jobs include steps, the tool analyzes them too. It never fetches additional steps or logs for a job.',
+          },
+          {
+            question: 'Why are some durations shown as unknown?',
+            answer:
+              'If started_at or completed_at is missing or null, the complete interval cannot be calculated, so duration is unknown and is not treated as zero in the slowest ranking. If a supplied value is invalid or completion precedes start, parsing stops and identifies the field path instead of producing NaN or negative durations.',
+          },
+          {
+            question: 'Is the total job duration the wall-clock duration of the workflow run?',
+            answer:
+              'No. It is an arithmetic sum of durations from jobs with complete timestamps, excluding jobs whose duration cannot be calculated. It does not subtract overlap between parallel jobs and therefore does not represent the actual start-to-finish wall-clock time of the run.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -520,4 +520,5 @@ export const toolLoaders: Record<
   'openapi-endpoint-inventory': () => import('./openapi-endpoint-inventory'),
   'npm-audit-summary': () => import('./npm-audit-summary'),
   'codeowners-owner-lookup': () => import('./codeowners-owner-lookup'),
+  'github-actions-run-timing': () => import('./github-actions-run-timing'),
 };
