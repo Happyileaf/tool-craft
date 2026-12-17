@@ -89,6 +89,43 @@
   min-width: 0;
 }
 
+.fileNameInput {
+  max-width: 360px;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+}
+
+.installCommands {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.commandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--ant-color-fill-quaternary, rgb(249 250 251));
+  border: 1px solid var(--ant-color-border-secondary, rgb(229 231 235));
+  border-radius: 6px;
+}
+
+.commandRow code {
+  min-width: 0;
+  overflow-x: auto;
+  color: var(--ant-color-text, rgb(31 41 55));
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.commandRow :global(.ant-btn) {
+  flex: none;
+}
+
 .argumentRow,
 .fileRow {
   display: grid;

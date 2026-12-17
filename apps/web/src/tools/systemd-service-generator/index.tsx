@@ -2,7 +2,16 @@
 
 import React from "react";
 import type { ToolComponentProps } from "../loaders";
-import { Alert, Button, Card, Checkbox, Input, Select, message } from "antd";
+import {
+  Alert,
+  AutoComplete,
+  Button,
+  Card,
+  Checkbox,
+  Input,
+  Select,
+  message,
+} from "antd";
 import {
   CopyOutlined,
   DeleteOutlined,
@@ -12,7 +21,10 @@ import {
 } from "@ant-design/icons";
 import { copyToClipboard } from "@/lib/utils";
 import {
+  DEFAULT_SERVICE_FILE_NAME,
+  REQUIRED_BY_OPTIONS,
   RESTART_OPTIONS,
+  STANDARD_OUTPUT_OPTIONS,
   TYPE_OPTIONS,
   UNIT_TARGET_OPTIONS,
   WANTED_BY_OPTIONS,
@@ -20,10 +32,12 @@ import {
   createSampleConfig,
 } from "./constants";
 import {
+  buildInstallCommands,
   generateUnit,
   validateConfig,
+  validateServiceFileName,
+  type CompleteSystemdFormState,
   type ExecCommand,
-  type SystemdFormState,
 } from "./utils/systemd";
 import styles from "./index.module.css";
 
@@ -121,15 +135,12 @@ const CommandFields: React.FC<CommandFieldsProps> = ({
   );
 };
 
-function serviceFileName(executable: string): string {
-  const base = executable.trim().split(/[\\/]/).pop() || "service";
-  const safe = base.replace(/[^A-Za-z0-9_.-]+/g, "-").replace(/^-+|-+$/g, "");
-  return `${safe || "service"}.service`;
-}
-
 const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
-  const [form, setForm] = React.useState<SystemdFormState>(() =>
+  const [form, setForm] = React.useState<CompleteSystemdFormState>(() =>
     createSampleConfig(),
+  );
+  const [serviceFileName, setServiceFileName] = React.useState(
+    DEFAULT_SERVICE_FILE_NAME,
   );
 
   const errors = React.useMemo(() => validateConfig(form), [form]);
@@ -137,16 +148,26 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
     () => (errors.length === 0 ? generateUnit(form) : ""),
     [form, errors],
   );
+  const fileNameErrors = React.useMemo(
+    () => validateServiceFileName(serviceFileName),
+    [serviceFileName],
+  );
+  const installCommands = React.useMemo(
+    () => buildInstallCommands(serviceFileName),
+    [serviceFileName],
+  );
 
-  const update = <K extends keyof SystemdFormState>(
+  const update = <K extends keyof CompleteSystemdFormState>(
     key: K,
-    value: SystemdFormState[K],
+    value: CompleteSystemdFormState[K],
   ) => {
     setForm((previous) => ({ ...previous, [key]: value }));
   };
 
-  const updateCommand = (key: "execStart" | "execStop", value: ExecCommand) =>
-    update(key, value);
+  const updateCommand = (
+    key: "execStart" | "execStop" | "execReload",
+    value: ExecCommand,
+  ) => update(key, value);
 
   const updateEnvironment = (
     index: number,
@@ -170,24 +191,29 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
     );
   };
 
-  const copy = async () => {
-    if (!unit) return;
+  const copyText = async (text: string, successMessage: string) => {
+    if (!text) return;
     try {
-      await copyToClipboard(unit);
-      message.success("Unit 文本已复制");
+      await copyToClipboard(text);
+      message.success(successMessage);
     } catch {
-      message.error("复制失败，请在预览框中手动选择并复制");
+      message.error("复制失败，请手动选择并复制");
     }
   };
 
+  const copy = () => copyText(unit, "Unit 文本已复制");
+
+  const copyInstallCommand = (command: string) =>
+    copyText(command, "命令已复制");
+
   const download = () => {
-    if (!unit) return;
+    if (!unit || fileNameErrors.length > 0) return;
     const url = URL.createObjectURL(
       new Blob([unit], { type: "text/plain;charset=utf-8" }),
     );
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = serviceFileName(form.execStart.executable);
+    anchor.download = serviceFileName;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -263,6 +289,19 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
                   placeholder="network-online.target"
                 />
               </Field>
+              <Field
+                label="Requires 强依赖"
+                hint="可选；多个 unit 会合并到同一行，依赖启动失败可能影响本服务。"
+              >
+                <Select
+                  mode="tags"
+                  value={form.requires}
+                  onChange={(value) => update("requires", value)}
+                  options={UNIT_TARGET_OPTIONS}
+                  tokenSeparators={[",", " "]}
+                  placeholder="network.target"
+                />
+              </Field>
             </div>
           </Card>
 
@@ -327,15 +366,36 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
                   argumentLabel="停止"
                 />
               </Field>
+              <Field label="ExecReload 重载命令（可选）" full>
+                <CommandFields
+                  value={form.execReload}
+                  onChange={(value) => updateCommand("execReload", value)}
+                  executablePlaceholder="留空则不生成 ExecReload，例如 /bin/kill"
+                  argumentLabel="重载"
+                />
+              </Field>
               <Field
                 label="RestartSec 重启间隔"
                 hint="例如 5、100ms、1min 30s；仅检查基础格式。"
-                full
               >
                 <Input
                   value={form.restartSec}
                   onChange={(event) => update("restartSec", event.target.value)}
                   placeholder="5s"
+                />
+              </Field>
+              <Field
+                label="StandardOutput 标准日志输出"
+                hint="可选择常用值或输入单个合法值；留空不设置。自定义文件可用 file:/var/log/app.log 等形式。"
+              >
+                <AutoComplete
+                  value={form.standardOutput}
+                  onChange={(value) => update("standardOutput", value)}
+                  options={STANDARD_OUTPUT_OPTIONS.filter(
+                    (option) => option.value !== "",
+                  )}
+                  placeholder="默认（通常为 journal）"
+                  allowClear
                 />
               </Field>
             </div>
@@ -449,14 +509,26 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
             <div className={styles.grid}>
               <Field
                 label="WantedBy 安装目标"
-                full
-                hint="留空则省略 [Install]；启用开机自启通常选择 multi-user.target。"
+                hint="启用开机自启通常选择 multi-user.target。"
               >
                 <Select
                   mode="tags"
                   value={form.wantedBy}
                   onChange={(value) => update("wantedBy", value)}
                   options={WANTED_BY_OPTIONS}
+                  tokenSeparators={[",", " "]}
+                  placeholder="multi-user.target"
+                />
+              </Field>
+              <Field
+                label="RequiredBy 必需安装目标"
+                hint="与 WantedBy 可同时输出；留空则省略对应指令。"
+              >
+                <Select
+                  mode="tags"
+                  value={form.requiredBy}
+                  onChange={(value) => update("requiredBy", value)}
+                  options={REQUIRED_BY_OPTIONS}
                   tokenSeparators={[",", " "]}
                   placeholder="multi-user.target"
                 />
@@ -484,6 +556,70 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
               </div>
             </div>
           </Card>
+
+          <Card title="安装与启用命令提示">
+            <div className={styles.stack}>
+              <Field
+                label="服务文件名"
+                hint={
+                  fileNameErrors[0] ??
+                  "默认 example.service；只能填写当前目录下的单个安全文件名。"
+                }
+              >
+                <Input
+                  value={serviceFileName}
+                  onChange={(event) => setServiceFileName(event.target.value)}
+                  placeholder="example.service"
+                  aria-label="服务文件名"
+                  aria-invalid={fileNameErrors.length > 0}
+                  status={fileNameErrors.length > 0 ? "error" : undefined}
+                  className={styles.fileNameInput}
+                />
+              </Field>
+              <span className={styles.fieldHint}>
+                请先将下载的 Unit 文件复制到管理员确认的系统单元目录（例如
+                /etc/systemd/system/）。以下命令仅供复制，通常需要 root 或
+                sudo 权限；本工具不会执行任何命令。
+              </span>
+              {installCommands ? (
+                <div className={styles.installCommands}>
+                  <div className={styles.commandRow}>
+                    <code>{installCommands.daemonReload}</code>
+                    <Button
+                      size="small"
+                      icon={<CopyOutlined />}
+                      aria-label="复制 daemon-reload 命令"
+                      onClick={() =>
+                        copyInstallCommand(installCommands.daemonReload)
+                      }
+                    >
+                      复制
+                    </Button>
+                  </div>
+                  <div className={styles.commandRow}>
+                    <code>{installCommands.enableNow}</code>
+                    <Button
+                      size="small"
+                      icon={<CopyOutlined />}
+                      aria-label="复制 enable --now 命令"
+                      onClick={() =>
+                        copyInstallCommand(installCommands.enableNow)
+                      }
+                    >
+                      复制
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Alert
+                  type="error"
+                  showIcon
+                  message="服务文件名不合法，暂不生成安装命令"
+                  description={fileNameErrors.join("；")}
+                />
+              )}
+            </div>
+          </Card>
         </div>
 
         <div className={styles.previewColumn}>
@@ -504,7 +640,7 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
                   size="small"
                   type="primary"
                   icon={<DownloadOutlined />}
-                  disabled={!unit}
+                  disabled={!unit || fileNameErrors.length > 0}
                   onClick={download}
                 >
                   下载 .service
@@ -538,7 +674,10 @@ const SystemdServiceGenerator: React.FC<ToolComponentProps> = () => {
               autoSize={{ minRows: 24, maxRows: 36 }}
             />
             <div className={styles.previewFooter}>
-              下载文件名：{serviceFileName(form.execStart.executable)}
+              下载文件名：
+              {fileNameErrors.length === 0
+                ? serviceFileName
+                : "请先修正服务文件名"}
               <br />
               转义仅保证文本结构安全，不代表服务可启动或已通过 systemd 校验。
             </div>

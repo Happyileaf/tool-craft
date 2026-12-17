@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  STANDARD_OUTPUT_VALUES,
+  buildInstallCommands,
   escapeSystemdText,
   generateUnit,
   quoteExecArgument,
   splitCommandLine,
   validateConfig,
+  validateServiceFileName,
   type SystemdServiceConfig,
 } from "./systemd";
 
@@ -125,6 +128,107 @@ describe("generateUnit 固定配置", () => {
     );
     expect(output).toContain("After=network-online.target redis.service");
     expect(output).toContain("WantedBy=multi-user.target graphical.target");
+  });
+
+  it("输出 Requires、ExecReload、StandardOutput 和 RequiredBy", () => {
+    const output = generateUnit(
+      validConfig({
+        requires: ["postgresql.service", "redis.service"],
+        execReload: '/bin/kill -HUP "main process"',
+        standardOutput: "journal+console",
+        wantedBy: ["multi-user.target"],
+        requiredBy: ["graphical.target"],
+      }),
+    );
+
+    expect(output).toContain(
+      "Requires=postgresql.service redis.service",
+    );
+    expect(output).toContain(
+      'ExecReload=/bin/kill -HUP "main process"',
+    );
+    expect(output).toContain("StandardOutput=journal+console");
+    expect(output).toContain("[Install]");
+    expect(output).toContain(
+      ["WantedBy=multi-user.target", "RequiredBy=graphical.target"].join("\n"),
+    );
+  });
+
+  it("新增字段缺省或为空时全部省略，且不产生空 Install 区块", () => {
+    const output = generateUnit(
+      validConfig({
+        requires: [],
+        execReload: { executable: "", args: [""] },
+        standardOutput: "   ",
+        wantedBy: [],
+        requiredBy: [],
+      }),
+    );
+
+    expect(output).not.toContain("Requires=");
+    expect(output).not.toContain("ExecReload=");
+    expect(output).not.toContain("StandardOutput=");
+    expect(output).not.toContain("RequiredBy=");
+    expect(output).not.toContain("[Install]");
+  });
+
+  it("StandardOutput 支持常用值和单个自定义值，并拒绝未知或多值输入", () => {
+    for (const value of STANDARD_OUTPUT_VALUES) {
+      expect(
+        generateUnit(validConfig({ standardOutput: value })),
+      ).toContain(`StandardOutput=${value}`);
+    }
+    expect(
+      generateUnit(
+        validConfig({ standardOutput: "append:/var/log/demo.log" }),
+      ),
+    ).toContain("StandardOutput=append:/var/log/demo.log");
+    expect(
+      generateUnit(
+        validConfig({ standardOutput: "append:/var/log/demo app.log" }),
+      ),
+    ).toContain('StandardOutput="append:/var/log/demo app.log"');
+
+    expect(
+      validateConfig(validConfig({ standardOutput: "sometimes" })).join(),
+    ).toMatch(/StandardOutput/);
+    expect(
+      validateConfig(validConfig({ standardOutput: "journal null" })).join(),
+    ).toMatch(/StandardOutput/);
+  });
+});
+
+describe("安装文件名与命令", () => {
+  it("接受默认及常见安全 .service 文件名并生成两条安装命令", () => {
+    for (const fileName of [
+      "example.service",
+      "my-app_2.service",
+      "demo@1.service",
+    ]) {
+      expect(validateServiceFileName(fileName)).toEqual([]);
+    }
+
+    expect(buildInstallCommands("example.service")).toEqual({
+      daemonReload: "systemctl daemon-reload",
+      enableNow: "systemctl enable --now example.service",
+    });
+  });
+
+  it.each([
+    "",
+    "   ",
+    "../evil.service",
+    "/etc/systemd/system/evil.service",
+    "evil.service\nExecStart=/bin/evil",
+    "evil.service\r",
+    "evil.service\0",
+    "evil",
+    "evil.txt",
+    ".service",
+    "evil;reboot.service",
+  ])("拒绝不安全或不匹配的服务文件名：%j", (fileName) => {
+    expect(validateServiceFileName(fileName).length).toBeGreaterThan(0);
+    expect(buildInstallCommands(fileName)).toBeNull();
   });
 });
 
@@ -253,12 +357,19 @@ describe("配置校验", () => {
   it.each([
     ["Description", { description: "x\nWants=evil.service" }],
     ["After", { after: ["network.target\nWants=evil.service"] }],
+    ["Requires", { requires: "network.target\rWants=evil.service" }],
+    ["RequiredBy", { requiredBy: ["multi-user.target\nWantedBy=evil"] }],
+    ["StandardOutput", { standardOutput: "journal\nExecStart=/bin/evil" }],
     ["WorkingDirectory", { workingDirectory: "/tmp\nExecStart=/bin/evil" }],
     ["EnvironmentFile", { environmentFiles: "/etc/env\nExecStart=/bin/evil" }],
     ["ExecStart", { execStart: "/bin/app\nExecStart=/bin/evil" }],
     [
       "ExecStop",
       { execStop: { executable: "/bin/stop\nPrivateTmp=false", args: [] } },
+    ],
+    [
+      "ExecReload",
+      { execReload: ["/bin/reload\nExecStart=/bin/evil"] },
     ],
   ])("拒绝 %s 中的换行指令注入", (field, overrides) => {
     const errors = validateConfig(validConfig(overrides));

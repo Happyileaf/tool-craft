@@ -26,6 +26,19 @@ export const RESTART_POLICIES = [
 ] as const;
 export type RestartPolicy = (typeof RESTART_POLICIES)[number];
 
+export const STANDARD_OUTPUT_VALUES = [
+  "journal",
+  "journal+console",
+  "null",
+  "inherit",
+  "syslog",
+  "syslog+console",
+  "tty",
+  "console",
+  "kmsg",
+  "kmsg+console",
+] as const;
+
 export interface EnvironmentVariable {
   name: string;
   value: string;
@@ -45,22 +58,26 @@ export interface SystemdServiceConfig {
   description?: string;
   after?: string | readonly string[];
   wants?: string | readonly string[];
+  requires?: string | readonly string[];
   type?: ServiceType | "";
   user?: string;
   group?: string;
   workingDirectory?: string;
   execStart?: ExecCommandInput;
   execStop?: ExecCommandInput;
+  execReload?: ExecCommandInput;
   restart?: RestartPolicy | "";
   restartSec?: string | number;
+  standardOutput?: string;
   environment?: EnvironmentInput;
   environmentFiles?: string | readonly string[];
   wantedBy?: string | readonly string[];
+  requiredBy?: string | readonly string[];
   noNewPrivileges?: boolean;
   privateTmp?: boolean;
 }
 
-/** 界面使用的完整表单状态，避免在组件中处理 undefined 集合。 */
+/** 原有表单状态；新增配置在基接口中均保持可选。 */
 export interface SystemdFormState extends SystemdServiceConfig {
   description: string;
   after: string[];
@@ -80,21 +97,33 @@ export interface SystemdFormState extends SystemdServiceConfig {
   privateTmp: boolean;
 }
 
+/** 页面内部始终初始化全部新增字段；外部仍可按旧表单结构构造 SystemdFormState。 */
+export interface CompleteSystemdFormState extends SystemdFormState {
+  requires: string[];
+  execReload: ExecCommand;
+  standardOutput: string;
+  requiredBy: string[];
+}
+
 interface NormalizedConfig {
   description: string;
   after: string[];
   wants: string[];
+  requires: string[];
   type: string;
   user: string;
   group: string;
   workingDirectory: string;
   execStart: ExecCommand | null;
   execStop: ExecCommand | null;
+  execReload: ExecCommand | null;
   restart: string;
   restartSec: string;
+  standardOutput: string;
   environment: EnvironmentVariable[];
   environmentFiles: string[];
   wantedBy: string[];
+  requiredBy: string[];
   noNewPrivileges: boolean;
   privateTmp: boolean;
 }
@@ -102,6 +131,10 @@ interface NormalizedConfig {
 const ENV_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const FORBIDDEN_TEXT_PATTERN = /[\r\n\0]/;
 const RESTART_SEC_TOKEN_PATTERN = /^(?:\d+(?:\.\d*)?|\.\d+)[A-Za-zµ]*$/;
+const STANDARD_OUTPUT_FILE_PATTERN = /^(?:file|append|truncate):\S.*$/;
+const STANDARD_OUTPUT_FD_PATTERN = /^(?:fd|socket)(?::[A-Za-z0-9_.-]+)?$/;
+const SERVICE_FILE_NAME_PATTERN = /^[A-Za-z0-9@][A-Za-z0-9_.@-]*\.service$/;
+const SERVICE_FILE_NAME_MAX_LENGTH = 255;
 
 function text(value: string | number | undefined): string {
   return value === undefined ? "" : String(value);
@@ -295,7 +328,9 @@ export function validateConfig(config: SystemdServiceConfig): string[] {
   for (const [field, value] of [
     ["After", config.after],
     ["Wants", config.wants],
+    ["Requires", config.requires],
     ["WantedBy", config.wantedBy],
+    ["RequiredBy", config.requiredBy],
   ] as const) {
     for (const entry of asArray(value)) {
       if (FORBIDDEN_TEXT_PATTERN.test(entry)) {
@@ -325,6 +360,22 @@ export function validateConfig(config: SystemdServiceConfig): string[] {
     add(`Restart 必须是 ${RESTART_POLICIES.join(" / ")} 之一`);
   }
 
+  checkSingleLine("StandardOutput", config.standardOutput);
+  const standardOutput = trimmed(config.standardOutput);
+  if (standardOutput !== "") {
+    const isKnownValue = (
+      STANDARD_OUTPUT_VALUES as readonly string[]
+    ).includes(standardOutput);
+    const isCustomValue =
+      STANDARD_OUTPUT_FILE_PATTERN.test(standardOutput) ||
+      STANDARD_OUTPUT_FD_PATTERN.test(standardOutput);
+    if (!isKnownValue && !isCustomValue) {
+      add(
+        "StandardOutput 必须是 journal、journal+console、null、inherit、syslog 等单值，或 file:/path、append:/path、truncate:/path、fd[:name]、socket[:name]",
+      );
+    }
+  }
+
   const restartSec = trimmed(config.restartSec);
   if (restartSec !== "") {
     const tokens = restartSec.split(/\s+/);
@@ -334,7 +385,7 @@ export function validateConfig(config: SystemdServiceConfig): string[] {
   }
 
   const validateCommand = (
-    field: "ExecStart" | "ExecStop",
+    field: "ExecStart" | "ExecStop" | "ExecReload",
     input: ExecCommandInput | undefined,
     required: boolean,
   ) => {
@@ -392,6 +443,7 @@ export function validateConfig(config: SystemdServiceConfig): string[] {
 
   validateCommand("ExecStart", config.execStart, true);
   validateCommand("ExecStop", config.execStop, false);
+  validateCommand("ExecReload", config.execReload, false);
 
   normalizeEnvironment(config.environment).forEach((env, index) => {
     const label = `第 ${index + 1} 个环境变量`;
@@ -416,22 +468,62 @@ export function validateConfig(config: SystemdServiceConfig): string[] {
 /** validateConfig 的语义化别名。 */
 export const validateUnitConfig = validateConfig;
 
+/** 安装命令只接受当前目录下的单个安全 .service 文件名，不接受路径或空白。 */
+export function validateServiceFileName(fileName: string): string[] {
+  if (fileName.length === 0) {
+    return ["服务文件名不能为空"];
+  }
+  if (FORBIDDEN_TEXT_PATTERN.test(fileName)) {
+    return ["服务文件名不能包含换行、回车或 NUL 字符"];
+  }
+  if (fileName.length > SERVICE_FILE_NAME_MAX_LENGTH) {
+    return [`服务文件名不能超过 ${SERVICE_FILE_NAME_MAX_LENGTH} 个字符`];
+  }
+  if (
+    fileName === "." ||
+    fileName === ".." ||
+    !SERVICE_FILE_NAME_PATTERN.test(fileName)
+  ) {
+    return [
+      "服务文件名只能包含字母、数字、点、下划线、连字符和 @，且必须以 .service 结尾，不能包含路径或空白",
+    ];
+  }
+  return [];
+}
+
+/** 仅生成供管理员复制的命令；调用方不得在本工具内执行。 */
+export function buildInstallCommands(
+  fileName: string,
+): { daemonReload: string; enableNow: string } | null {
+  if (validateServiceFileName(fileName).length > 0) {
+    return null;
+  }
+  return {
+    daemonReload: "systemctl daemon-reload",
+    enableNow: `systemctl enable --now ${fileName}`,
+  };
+}
+
 function normalize(config: SystemdServiceConfig): NormalizedConfig {
   return {
     description: trimmed(config.description),
     after: unitList(config.after),
     wants: unitList(config.wants),
+    requires: unitList(config.requires),
     type: trimmed(config.type),
     user: trimmed(config.user),
     group: trimmed(config.group),
     workingDirectory: trimmed(config.workingDirectory),
     execStart: normalizeCommand(config.execStart),
     execStop: normalizeCommand(config.execStop),
+    execReload: normalizeCommand(config.execReload),
     restart: trimmed(config.restart),
     restartSec: trimmed(config.restartSec),
+    standardOutput: trimmed(config.standardOutput),
     environment: normalizeEnvironment(config.environment),
     environmentFiles: pathList(config.environmentFiles),
     wantedBy: unitList(config.wantedBy),
+    requiredBy: unitList(config.requiredBy),
     noNewPrivileges: config.noNewPrivileges === true,
     privateTmp: config.privateTmp === true,
   };
@@ -501,6 +593,9 @@ export function generateUnit(config: SystemdServiceConfig): string {
   if (model.wants.length > 0) {
     unitLines.push(`Wants=${model.wants.map(quoteScalar).join(" ")}`);
   }
+  if (model.requires.length > 0) {
+    unitLines.push(`Requires=${model.requires.map(quoteScalar).join(" ")}`);
+  }
 
   const serviceLines: string[] = ["[Service]"];
   emitOptional(serviceLines, "Type", model.type);
@@ -513,8 +608,12 @@ export function generateUnit(config: SystemdServiceConfig): string {
   if (model.execStop !== null && model.execStop.executable !== "") {
     serviceLines.push(`ExecStop=${commandLine(model.execStop)}`);
   }
+  if (model.execReload !== null && model.execReload.executable !== "") {
+    serviceLines.push(`ExecReload=${commandLine(model.execReload)}`);
+  }
   emitOptional(serviceLines, "Restart", model.restart);
   emitOptional(serviceLines, "RestartSec", model.restartSec);
+  emitOptional(serviceLines, "StandardOutput", model.standardOutput);
   for (const env of model.environment) {
     if (env.name.trim() === "") continue;
     const assignment = `${env.name.trim()}=${env.value}`;
@@ -531,13 +630,19 @@ export function generateUnit(config: SystemdServiceConfig): string {
   }
 
   const blocks = [unitLines.join("\n"), serviceLines.join("\n")];
+  const installLines: string[] = [];
   if (model.wantedBy.length > 0) {
-    blocks.push(
-      [
-        "[Install]",
-        `WantedBy=${model.wantedBy.map(quoteScalar).join(" ")}`,
-      ].join("\n"),
+    installLines.push(
+      `WantedBy=${model.wantedBy.map(quoteScalar).join(" ")}`,
     );
+  }
+  if (model.requiredBy.length > 0) {
+    installLines.push(
+      `RequiredBy=${model.requiredBy.map(quoteScalar).join(" ")}`,
+    );
+  }
+  if (installLines.length > 0) {
+    blocks.push(["[Install]", ...installLines].join("\n"));
   }
   return `${blocks.join("\n\n")}\n`;
 }
