@@ -49464,6 +49464,655 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'github-actions-run-timing',
+    name: 'GitHub Actions Run 耗时分析器',
+    nameEn: 'GitHub Actions Run Timing Analyzer',
+    description:
+      '粘贴单次 workflow run 的 jobs API JSON，分析 job 与 step 的起止时间、持续秒数、结论和失败位置，支持搜索、结论筛选、最慢排行及 CSV/JSON 导出。',
+    descriptionEn:
+      'Paste a single workflow run jobs API JSON to inspect job and step timestamps, duration seconds, conclusions, and failure locations, with search, outcome filters, slowest-step ranking, and CSV/JSON export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/github-actions-run-timing',
+    iconName: 'Clock',
+    tags: ['GitHub Actions', 'workflow', '耗时分析', '失败定位', 'CI 调试', 'CSV 导出', '本地处理'],
+    tagsEn: [
+      'GitHub Actions',
+      'workflow',
+      'timing analysis',
+      'failure location',
+      'CI debugging',
+      'CSV export',
+      'local processing',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 1001,
+      "name": "Build & Test",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-18T02:00:00Z",
+      "completed_at": "2026-12-18T02:02:15Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:00Z",
+          "completed_at": "2026-12-18T02:00:05Z"
+        },
+        {
+          "number": 2,
+          "name": "Setup Node",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:05Z",
+          "completed_at": "2026-12-18T02:00:20Z"
+        },
+        {
+          "number": 3,
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:20Z",
+          "completed_at": "2026-12-18T02:01:10Z"
+        },
+        {
+          "number": 4,
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:01:10Z",
+          "completed_at": "2026-12-18T02:02:10Z"
+        },
+        {
+          "number": 5,
+          "name": "Upload coverage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Lint",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-18T02:00:10Z",
+      "completed_at": "2026-12-18T02:00:40Z",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-18T02:00:10Z",
+          "completed_at": "2026-12-18T02:00:15Z"
+        },
+        {
+          "number": 2,
+          "name": "Run linter",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-18T02:00:15Z",
+          "completed_at": "2026-12-18T02:00:40Z"
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "Deploy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": null,
+      "completed_at": null,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Deploy preview",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    }
+  ]
+}`,
+    doc: {
+      zh: {
+        whatIsIt:
+          'GitHub Actions Run 耗时分析器用于查看一次 workflow run 已导出的 jobs API 数据。它接受顶层为 { jobs: [...] } 的对象或直接为 jobs 数组，按 job 和 step 展示名称、状态、结论、原始起止时间、持续秒数与失败位置，并汇总成功、失败、跳过数量和可计算的 job 耗时。工具只在浏览器中解析这些 JSON 数据，不请求 GitHub，也不解析 workflow YAML 或运行日志。',
+        coreFeatures: [
+          '解析 jobs 对象或数组，使用 Date.parse 计算起止时间差；缺失端点显示未知，非法时间和倒置时间给出具体 job/step 路径错误',
+          '展示 job 与 step 的开始、结束、持续秒数、状态结论和失败位置，区分失败 step 与未找到失败 step 的 Job 级失败',
+          '提供 job/step 名称及 step 编号搜索、结论筛选和最慢 step 前 10 名排行，支持展开或收起 job 明细',
+          '汇总 job、step、成功、失败、跳过和已知耗时，将当前筛选结果复制或下载为 CSV 与 JSON，导出不受表格分页限制',
+        ],
+        howToUse: [
+          '粘贴单次 run 的 jobs API JSON，或点击「打开 .json 文件」选择本地导出文件；也可点击「载入示例」快速体验',
+          '查看顶部摘要和最慢 step 排行，在 Jobs 表格中展开某个 job，查看其 steps 明细、原始时间与失败位置',
+          '输入 job/step 名称或 step 编号并选择结论以缩小范围；仅按名称搜索且命中 job 时可查看其全部 step，组合结论后 step 需同时满足两个条件',
+          '点击复制或下载 CSV/JSON 保存当前筛选结果；CSV 每个可见 step 一行，没有可见 step 的 job 保留一行，JSON 包含筛选条件和汇总',
+        ],
+        useCases: [
+          '一次 CI 运行变慢后，根据已导出的 jobs 与 steps 时间快速找出耗时最长的环节',
+          '排查失败 run 时定位具体失败 step；当 job 失败但没有失败 step 时识别 Job 级失败或缺失明细',
+          '将筛选后的耗时和结论整理成 CSV 表格或 JSON 报告，用于构建复盘、趋势整理或团队共享',
+        ],
+        privacyNote:
+          '所有 JSON 解析、时间计算、筛选和报告生成均在当前浏览器页面主线程完成，不会调用 GitHub API、上传文件内容或写入服务器数据库。复制与下载由浏览器本地执行；刷新或关闭页面后，当前输入和筛选状态不会被工具持久保存。',
+        faqs: [
+          {
+            question: '需要提供哪种 GitHub API 数据？',
+            answer:
+              '提供单次 workflow run 的 jobs 列表响应即可，顶层可以是包含 jobs 数组的对象，也可以直接粘贴 jobs 数组。若响应包含 steps，工具会进一步分析 step；不会根据 job 自动请求额外的 steps 或日志。',
+          },
+          {
+            question: '为什么有些耗时显示未知？',
+            answer:
+              'started_at 或 completed_at 缺失、为 null 时，工具无法计算完整区间，因此持续时间显示未知，也不会按 0 参与最慢排行。若字段存在但不是有效时间，或结束时间早于开始时间，整次解析会停止并指出对应字段路径，避免生成 NaN 或负数。',
+          },
+          {
+            question: 'Job 耗时合计是整个 workflow run 的墙钟时间吗？',
+            answer:
+              '不是。它只把具有完整起止时间的 job 耗时做算术求和，没有扣除并行执行的重叠时间，也排除无法计算的 job，因此不能代表 run 从开始到结束的实际墙钟时长。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'GitHub Actions Run Timing Analyzer inspects exported jobs API data from one workflow run. It accepts either an object shaped as { jobs: [...] } or a direct jobs array. For each job and step it shows names, statuses, conclusions, raw start and completion timestamps, duration seconds, and failure locations, while summarizing successful, failed, and skipped records and computable job durations. All JSON parsing happens in the browser; the tool does not contact GitHub or parse workflow YAML or run logs.',
+        coreFeatures: [
+          'Parse a jobs object or array and calculate elapsed time with Date.parse; missing endpoints show unknown, while invalid or reversed timestamps identify the exact job/step path',
+          'Show job and step start, completion, duration seconds, outcome, and failure location, distinguishing failed steps from job-level failure without an identified failed step',
+          'Search job/step names and step numbers, filter by conclusion, rank the top 10 slowest steps, and expand or collapse job details',
+          'Summarize jobs, steps, successes, failures, skips, and known durations; copy or download the current filtered view as CSV or JSON without table-pagination limits',
+        ],
+        howToUse: [
+          'Paste the jobs API JSON for one run, click Open .json file to choose a local export, or click Load Sample to try the tool immediately',
+          'Review the summary and slowest-step ranking, then expand a job in the Jobs table to inspect its steps, raw timestamps, and failure location',
+          'Search job/step names or step numbers and choose a conclusion. A matching job name shows all its steps during name-only search; with a conclusion filter, steps must match both conditions',
+          'Copy or download CSV/JSON for the current filtered results. CSV has one row per visible step and retains jobs with no visible steps; JSON includes active filters and summary counts',
+        ],
+        useCases: [
+          'After a slow CI run, use exported job and step timings to quickly identify the longest-running stages',
+          'Locate a failed step in a failing run, or recognize a job-level failure when no failed step or step details are available',
+          'Turn filtered durations and conclusions into a CSV table or JSON report for build retrospectives, trend organization, or team sharing',
+        ],
+        privacyNote:
+          'All JSON parsing, time calculations, filtering, and report generation run on the main thread in your current browser page. The tool does not call the GitHub API, upload file contents, or write to a server database. Copy and download actions are local, and the tool does not persist your input or filters after the page is refreshed or closed.',
+        faqs: [
+          {
+            question: 'Which GitHub API response should I provide?',
+            answer:
+              'Provide the jobs listing response for a single workflow run, either as an object containing a jobs array or as the jobs array itself. When jobs include steps, the tool analyzes them too. It never fetches additional steps or logs for a job.',
+          },
+          {
+            question: 'Why are some durations shown as unknown?',
+            answer:
+              'If started_at or completed_at is missing or null, the complete interval cannot be calculated, so duration is unknown and is not treated as zero in the slowest ranking. If a supplied value is invalid or completion precedes start, parsing stops and identifies the field path instead of producing NaN or negative durations.',
+          },
+          {
+            question: 'Is the total job duration the wall-clock duration of the workflow run?',
+            answer:
+              'No. It is an arithmetic sum of durations from jobs with complete timestamps, excluding jobs whose duration cannot be calculated. It does not subtract overlap between parallel jobs and therefore does not represent the actual start-to-finish wall-clock time of the run.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'go-test-json-summary',
+    name: 'Go test -json 事件摘要',
+    nameEn: 'Go Test JSON Summary',
+    description:
+      '解析 go test -json 逐行事件，按 package 与测试汇总通过、失败、跳过、耗时和输出，查看慢测试及失败日志，并导出 CSV 与完整 JSON。',
+    descriptionEn:
+      'Parse line-delimited go test -json events to summarize pass, fail, skip, elapsed time and output by package and test, inspect slow tests and failure logs, and export CSV or full JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/go-test-json-summary',
+    iconName: 'FlaskConical',
+    tags: ['Go', 'golang', 'go test', '测试报告', 'JSONL', '失败日志', '慢测试', 'CI'],
+    tagsEn: ['Go', 'golang', 'go test', 'test report', 'JSONL', 'failure logs', 'slow tests', 'CI'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput:
+      '{"Time":"2026-12-18T06:00:00Z","Action":"start","Package":"example.com/shop/api"}\n{"Action":"run","Package":"example.com/shop/api","Test":"TestCreateOrder","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestCreateOrder","Output":"=== RUN   TestCreateOrder\\n    order_test.go:42: creating order for user\\n"}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestCreateOrder","Output":"--- PASS: TestCreateOrder (0.08s)\\n"}\n{"Action":"pass","Package":"example.com/shop/api","Test":"TestCreateOrder","Elapsed":0.08}\n{"Action":"run","Package":"example.com/shop/api","Test":"TestChargeCard","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestChargeCard","Output":"=== RUN   TestChargeCard\\n    payment_test.go:88: charge failed\\n\\tamount: 4200\\n\\twant: approved\\n\\tgot: declined\\n"}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestChargeCard","Output":"--- FAIL: TestChargeCard (0.35s)\\n"}\n{"Action":"fail","Package":"example.com/shop/api","Test":"TestChargeCard","Elapsed":0.35}\n{"Action":"run","Package":"example.com/shop/api","Test":"TestLegacyCoupon","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestLegacyCoupon","Output":"=== RUN   TestLegacyCoupon\\n    coupon_test.go:15: deprecated; skipped\\n--- SKIP: TestLegacyCoupon (0.00s)\\n"}\n{"Action":"skip","Package":"example.com/shop/api","Test":"TestLegacyCoupon","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Output":"FAIL\\texample.com/shop/api\\t1.204s\\n"}\n{"Action":"fail","Package":"example.com/shop/api","Elapsed":1.204}\n{"Action":"start","Package":"example.com/shop/worker"}\n{"Action":"run","Package":"example.com/shop/worker","Test":"TestRetry","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/worker","Test":"TestRetry","Output":"=== RUN   TestRetry\\n--- PASS: TestRetry (0.62s)\\n"}\n{"Action":"pass","Package":"example.com/shop/worker","Test":"TestRetry","Elapsed":0.62}\n{"Action":"output","Package":"example.com/shop/worker","Output":"ok  \\texample.com/shop/worker\\t0.711s\\n"}\n{"Action":"pass","Package":"example.com/shop/worker","Elapsed":0.711}',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Go test -json 事件摘要是一款面向 Go 开发者的本地测试日志分析工具。它读取 go test -json 输出的单行 JSON 事件流，按 Package 与 Test 归并测试状态、耗时和 Output，同时单独展示没有 Test 字段的包级事件，避免把包通过或包失败误算为测试用例。你可以快速定位失败断言、查看慢测试、按包或关键字筛选，并导出当前测试明细 CSV 或完整摘要 JSON。',
+        coreFeatures: [
+          '按 package 与完整测试名称归并 pass、fail、skip、运行中、未知和 Benchmark 状态，保留每个测试的耗时与原始输出。',
+          '包级摘要独立统计包状态、包耗时和包输出；无 Test 的事件不会增加测试用例数量或混入测试状态计数。',
+          '提供 package、状态和全文搜索组合筛选、慢测试 Top 10、失败用例输出预览及可展开的测试明细表。',
+          '逐行报告非法 JSON、非对象和缺字段问题并继续处理其他有效行；通过行数、事件数和输出字符预算限制防止页面失控，支持 CSV 与 JSON 导出。',
+        ],
+        howToUse: [
+          '先运行 go test -json ./... 并将标准输出保存为 .json、.txt 或 .log 文件，也可以直接把事件流粘贴到输入框；本工具不会替你执行测试。',
+          '等待解析完成后查看测试状态总览、package 摘要、慢测试排行和失败用例输出；异常行会显示行号、原因和截断后的原始内容。',
+          '使用 package、状态和搜索框缩小范围，在测试明细中展开某一行查看该用例自己的 Output，必要时同时检查对应 package 的包级输出。',
+          '点击测试明细 CSV 导出当前筛选结果，或点击完整摘要 JSON 保存全部包、测试、诊断、警告与限制信息。',
+        ],
+        useCases: [
+          'CI 中 go test 失败后，从冗长的 JSON 日志里快速找出失败用例、断言输出和所属 package，而不必逐行阅读原始事件。',
+          '本地排查测试变慢或偶发超时时，按耗时查看慢测试排行，并结合搜索定位特定子测试或错误文本。',
+          '将一次完整测试运行的事件流整理成可归档的 CSV 明细或 JSON 摘要，用于本次构建的失败分析和团队沟通。',
+        ],
+        privacyNote:
+          '所有解析、筛选和导出均在你的浏览器本地完成，日志不会上传到服务器，也不会被发送给第三方。Web Worker 仅用于在独立线程中处理粘贴或选择的文件；如果当前环境无法启动 Worker，会明确提示并使用主线程解析。',
+        faqs: [
+          {
+            question: '为什么 package 显示 fail，但通过、失败、跳过的测试数量没有相应增加？',
+            answer:
+              '没有 Test 字段的 pass/fail/output 属于包级事件，只用于包摘要和包级耗时、输出展示。例如某个包因构建失败而没有测试事件时，包可以失败，但测试计数仍可能为零。',
+          },
+          {
+            question: '可以直接粘贴普通 go test 文本、JUnit XML、覆盖率文件或整个 JSON 数组吗？',
+            answer:
+              '不可以。输入必须是每行一个 JSON 对象的 go test -json 事件流，而不是格式化后的 JSON 数组、普通文本、JUnit XML 或覆盖率报告。无法识别的行会进入诊断，其他有效事件仍会继续解析。',
+          },
+          {
+            question: '为什么输出被截断，或者导出的结果没有合并多个 CI 运行？',
+            answer:
+              '为避免超大日志耗尽浏览器资源，工具限制最大处理行数、有效事件数、单条及总 Output 字符数，并在达到限制时显示警告。它只归并当前输入所代表的一次连续事件流，不会跨文件或多次 CI run 合并、比较历史结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Go Test JSON Summary is a local test-log analysis tool for Go developers. It reads the line-delimited JSON event stream emitted by go test -json, groups status, elapsed time and Output by Package and Test, and keeps package-level events without a Test field separate so a package pass or failure is not counted as a test case. Quickly inspect failed assertions, rank slow tests, filter by package or keyword, and export the filtered test details as CSV or the complete summary as JSON.',
+        coreFeatures: [
+          'Group pass, fail, skip, running, unknown and Benchmark states plus elapsed time and raw output by package and full test name.',
+          'Keep package status, elapsed time and output in separate package summaries; events without Test never increment test-case counts.',
+          'Combine package, status and full-text filters with a Top 10 slow-test ranking, failed-test output previews and an expandable test table.',
+          'Report invalid JSON, non-object values and missing fields by line while continuing other valid events; line, event and output budgets protect the page, with CSV and JSON export.',
+        ],
+        howToUse: [
+          'Run go test -json ./... yourself and save stdout as a .json, .txt or .log file, or paste the event stream directly. This tool does not execute tests for you.',
+          'After parsing, review the status overview, package summaries, slow-test ranking and failure output. Invalid lines show their line number, reason and a truncated raw excerpt.',
+          'Use the package, status and search controls to narrow the results. Expand a test row to inspect its own Output, and check the corresponding package output when needed.',
+          'Export the current filtered rows as test-detail CSV or save all packages, tests, diagnostics, warnings and limits as full summary JSON.',
+        ],
+        useCases: [
+          'After a CI go test failure, identify failing tests, assertion output and owning packages from verbose JSON logs without reading every raw event.',
+          'Investigate slow or intermittently timing-out tests locally by ranking elapsed times and searching for a specific subtest or error message.',
+          'Turn one complete test run into archivable CSV details or a JSON summary for build-specific failure analysis and team discussion.',
+        ],
+        privacyNote:
+          'Parsing, filtering and exporting all happen locally in your browser; logs are not uploaded to a server or sent to third parties. The Web Worker processes pasted or selected files on a separate thread, and the tool clearly reports if the environment cannot start a Worker and falls back to main-thread parsing.',
+        faqs: [
+          {
+            question:
+              'Why can a package show fail without increasing the passed, failed or skipped test counts?',
+            answer:
+              'Pass, fail and output events without a Test field are package-level events. They populate the package status, elapsed time and output only. For example, a package can fail during setup or compilation before producing any test-level events, so its test counts can remain zero.',
+          },
+          {
+            question:
+              'Can I paste plain go test text, JUnit XML, coverage data or one formatted JSON array?',
+            answer:
+              'No. The input must be a stream with one JSON object per line from go test -json, not a formatted JSON array, plain test text, JUnit XML or a coverage report. Unrecognized lines are added to diagnostics while other valid events continue to be parsed.',
+          },
+          {
+            question:
+              'Why is output truncated, and why does the export not combine multiple CI runs?',
+            answer:
+              'To prevent very large logs from exhausting browser resources, the tool caps processed lines, valid events, individual Output strings and total retained Output characters, and displays warnings when a cap is reached. It only groups the single continuous event stream in the current input; it does not merge files or compare results across multiple CI runs.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'known-hosts-diagnostics',
+    name: 'OpenSSH known_hosts 诊断器',
+    nameEn: 'Known Hosts Diagnostics',
+    description:
+      '逐行检查 OpenSSH known_hosts 的字段、key type 与 Base64 公钥，识别完全重复的主机密钥，并按主机汇总不同公钥和密钥类型；支持搜索、级别筛选、CSV 导出与摘要复制。hashed host 和 marker 仅做基础检查并跳过主机维度分析。',
+    descriptionEn:
+      'Diagnose OpenSSH known_hosts line by line for missing fields, key type and Base64 public-key errors, exact duplicate host keys, and informational host groupings. Search, filter by severity, export CSV and copy a summary. Hashed hosts and markers receive basic checks only and skip host-level analysis.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/known-hosts-diagnostics',
+    iconName: 'KeyRound',
+    tags: ['SSH', 'known_hosts', 'OpenSSH', '主机密钥', '重复检测', 'Base64', '安全审计'],
+    tagsEn: [
+      'SSH',
+      'known_hosts',
+      'OpenSSH',
+      'host key',
+      'duplicate detection',
+      'Base64',
+      'security audit',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      '# OpenSSH known_hosts 诊断示例：注释行和空行会被忽略\n\nexample.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT 运维备注 可以包含空格\nexample.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT 完全重复的公钥\nexample.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmU 同 host+type 的另一把公钥\nexample.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBKzUZ+JGdulqK99vZ6c+RqTJIteoyfC1sKd873lTXBt5TnBMD07tUMQVYltMH/Qn8wFAotrBbvZ5/JTFTbnqkPQ= 同主机的另一种密钥类型\n[db.example.com]:2222,!internal.example.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDM5YfnWMi0NxRYpbUDst0FHDJf6CpJE0L5iEFlw43ndQMLT+EEyadXqt5CAOuOTetnkhUBwoAhbNz4OFCWSe5BVsgBQUA/GAY7eBDXoqPxdnFYy4Uu05vXpb9MwWa7bl0s1ZRWT9PQ3VFHbLZddN1QGYmA9GPr0jdqs0ffRBXhmzpX2ktCyezbnuqrndEA1l9NCfvR71CmGoVbK4qSbcJn7TaNZ7az60SLRmfFXyInd+4Fv0/+OinrnMl0VkC9crGpM3Fjs5JI2syUYbsRVJ1/ZQTs8vWcXQ+CjdGUboWm2s2bUSFTFWmeTouNQpVS9/c9ub2tUhPUQIVzSy3sHdKf 非标准端口与排除模式\nbroken.example.net ssh-ed25519 AAAA!!! invalid-base64\nmissing-key.example.net ssh-ed25519\n|1|fGhzaGVkU2FsdA==|hashedHostDigest ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT hashed host 跳过主机分组\n@cert-authority *.example.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT 证书权威行仅检查字段与编码\n@revoked revoked.example.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT revoked 行跳过主机分组',
+    doc: {
+      zh: {
+        whatIsIt:
+          'OpenSSH known_hosts 诊断器用于在本地逐行检查 known_hosts 文本的结构和主机密钥重复情况。空行与注释行会被忽略，普通明文 host 列表、key type、Base64 公钥和 comment 按空白分隔解析；第 4 个核心字段之后的内容全部作为 comment。它适合在清理或迁移 known_hosts 前发现缺字段、坏 Base64、完全重复项，以及同一主机上的多把密钥和多种 key type。',
+        coreFeatures: [
+          '按物理行号展示记录，忽略空行、纯空白行和 # 注释，兼容 LF、CRLF 与 CR 行尾。',
+          '普通明文 host 按逗号列表原文比较，保留 ! 排除模式与 [host]:port 形式；至少需要 host、key type、Base64 公钥三个核心字段，后续字段均为 comment。',
+          '严格检查 key type 非空及 Base64 字符集、长度和 padding；无 padding 但长度合法的标准 Base64 也可解码。',
+          'host 列表、key type 与解码后公钥完全相同的后续记录标记为重复警告；同一 host+type 的不同公钥、同一 host 的多种 key type 仅给信息性分组提示。',
+          '提供总行数、非空记录、无错误有效记录、错误、警告和重复统计，支持按最高记录级别筛选及 host、key type、公钥、comment、问题全文搜索。',
+          '可打开本地 known_hosts 文件或粘贴文本，载入覆盖正常、错误、重复、hashed host 与 marker 的示例，并导出当前筛选结果的 CSV、复制统计摘要。',
+        ],
+        howToUse: [
+          '将 ~/.ssh/known_hosts 内容粘贴到输入框，或点击“打开 known_hosts”选择本地文件；也可以点击“载入示例”先查看各类诊断。',
+          '查看顶部统计与明细表。行号对应输入文本的物理行，一条记录可能包含多个问题，记录级别取其中最高严重级别。',
+          '使用级别下拉框和搜索框缩小范围，展开任意行可查看原始文本与完整问题说明。',
+          '点击“导出诊断 CSV”保存当前筛选结果，或点击“复制摘要”复制整份输入的统计信息。',
+        ],
+        useCases: [
+          '迁移或备份 known_hosts 前检查残缺行、粘贴损坏的公钥和重复条目。',
+          '清理主机密钥库存时识别同一明文 host 列表下的多把不同密钥或多种密钥类型。',
+          '排查文本合并、换行转换或复制粘贴造成的 Base64 格式问题，并将筛选后的诊断结果交给团队核对。',
+        ],
+        privacyNote:
+          '所有解析、Base64 解码、重复比较、筛选和导出均在浏览器主线程完成，不会上传 known_hosts，也不会连接其中的主机或发起其他网络请求。',
+        faqs: [
+          {
+            question: '支持 |1| 开头的 hashed host 吗？',
+            answer:
+              '只能识别并给出“跳过主机维度分析”的提示，同时检查该行字段、key type 和 Base64 公钥。本工具不解析哈希、不还原明文主机，也不将 hashed host 用于明文分组或重复判断，因此不能据此判断不同哈希行是否指向同一主机。',
+          },
+          {
+            question: '会完整解析 @cert-authority 或 @revoked 行吗？',
+            answer:
+              '不会。识别这两个可选 marker 后，只检查后续核心字段、key type 与 Base64，并明确提示已跳过主机维度分析；不解析证书权威范围、撤销语义或特殊主机匹配规则，也不把这些行当作普通明文 host 进行判重和分组。',
+          },
+          {
+            question: '为什么同一主机有多把密钥却没有报重复？',
+            answer:
+              '只有 host 列表原文、key type 和解码后的公钥字节都相同，才会把后续行标记为完全重复。同一 host+type 下的不同公钥以及同一 host 的不同 key type 只显示信息性分组提示，因为它们可能对应轮换密钥或不同算法，不能据此认定为冗余。',
+          },
+          {
+            question: '会验证主机身份或计算指纹吗？',
+            answer:
+              '不会。本工具只做 known_hosts 文本结构和公钥 Base64 编码层面的诊断，不连接服务器、不验证主机密钥是否可信、不计算指纹，也不解析 ssh_config 或检查实际 SSH 协商结果。Base64 可解码不代表公钥的 SSH wire format 或密码学有效性已被验证。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Known Hosts Diagnostics checks the structure of known_hosts text and duplicate host keys line by line in your browser. Blank lines and comments are ignored. Plaintext host lists, key type, Base64 public key and comment are split on whitespace, with every field after the third core field treated as the comment. Use it before cleaning or migrating known_hosts to find missing fields, invalid Base64 and exact duplicates, as well as multiple keys and key types associated with a host.',
+        coreFeatures: [
+          'Shows physical line numbers, ignores blank, whitespace-only and # comment lines, and supports LF, CRLF and CR line endings.',
+          'Compares plaintext host lists as comma-separated text, preserving ! negation and [host]:port forms. Requires at least host, key type and Base64 public key; all subsequent fields become the comment.',
+          'Validates that key type is non-empty and checks Base64 alphabet, length and padding. Unpadded standard Base64 with a valid length can also be decoded.',
+          'Marks later records with identical host list, key type and decoded public-key bytes as duplicate warnings. Different keys for the same host+type and multiple key types for the same host receive informational group findings only.',
+          'Reports total lines, non-empty records, valid records without errors, errors, warnings and duplicates. Filter by a record\'s highest severity or search host, key type, public key, comment and issue text.',
+          'Opens a local known_hosts file or accepts pasted text, loads an example covering valid, invalid, duplicate, hashed and marker rows, exports the current filtered results as CSV and copies summary statistics.',
+        ],
+        howToUse: [
+          'Paste the contents of ~/.ssh/known_hosts or click "Open known_hosts" to choose a local file. You can also click "Load sample" to inspect the diagnostic categories.',
+          'Review the summary and detail table. Line numbers refer to physical input lines; one record may have several findings, and its row severity is the highest finding severity.',
+          'Use the severity selector and search box to narrow results. Expand a row to inspect the original text and complete issue messages.',
+          'Click "Export diagnostic CSV" to save the current filtered rows, or "Copy summary" to copy statistics for the entire input.',
+        ],
+        useCases: [
+          'Find incomplete rows, damaged public keys and duplicate entries before migrating or backing up known_hosts.',
+          'Identify multiple distinct keys or key algorithms associated with the same plaintext host list while cleaning a host-key inventory.',
+          'Investigate Base64 problems caused by text merging, line-ending conversion or copy/paste, then share filtered diagnostic results for review.',
+        ],
+        privacyNote:
+          "All parsing, Base64 decoding, duplicate comparison, filtering and export run locally in the browser's main thread. Your known_hosts file is not uploaded, and the tool does not connect to any listed host or make other network requests.",
+        faqs: [
+          {
+            question: 'Are |1| hashed hosts supported?',
+            answer:
+              'They are recognized and receive an informational skipped-host-analysis finding while their fields, key type and Base64 public key are still checked. The tool does not parse hashes, recover plaintext hostnames, or use hashed rows for plaintext grouping or duplicate detection. It therefore cannot determine whether different hashed rows refer to the same host.',
+          },
+          {
+            question: 'Does it fully parse @cert-authority or @revoked lines?',
+            answer:
+              'No. These optional markers are recognized so the remaining core fields, key type and Base64 can be checked, with an explicit notice that host-level analysis is skipped. Certificate-authority scope, revocation semantics and special host matching rules are not parsed, and these rows are not treated as ordinary plaintext hosts for duplicate detection or grouping.',
+          },
+          {
+            question: 'Why are multiple keys for one host not reported as duplicates?',
+            answer:
+              'A later row is an exact duplicate only when its host-list text, key type and decoded public-key bytes all match. Different public keys for the same host+type, or different key types for the same host, produce informational group findings because they may represent key rotation or separate algorithms and are not necessarily redundant.',
+          },
+          {
+            question: 'Does it verify host identity or calculate fingerprints?',
+            answer:
+              'No. The tool only checks known_hosts text structure and public-key Base64 encoding. It does not connect to servers, trust or verify host keys, calculate fingerprints, parse ssh_config, or inspect actual SSH negotiation. Decodable Base64 does not prove that the SSH wire format or cryptographic validity of a public key is correct.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ndjson-field-drift-checker',
+    name: 'NDJSON 字段漂移检查器',
+    nameEn: 'NDJSON Field Drift Checker',
+    description:
+      '逐行统计 NDJSON 顶层字段的缺失、null、多类型、类型变化与首末行号，识别首对象后新增及首有末无字段，并导出 CSV 与完整 JSON 报告。',
+    descriptionEn:
+      'Profile top-level NDJSON fields across every line: occurrences, missing rates, nulls, mixed types, type changes, first/last line numbers, and first-versus-last object differences. Export CSV and full JSON reports.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/ndjson-field-drift-checker',
+    iconName: 'Braces',
+    tags: ['NDJSON', 'JSON Lines', '字段漂移', '缺失率', '类型变化', '数据分析'],
+    tagsEn: [
+      'NDJSON',
+      'JSON Lines',
+      'field drift',
+      'missing rate',
+      'type changes',
+      'data profiling',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput:
+      '{"id":1,"event":"start","status":200,"user":{"id":7},"tags":["a"],"note":null}\n{"id":2,"event":"progress","status":"ok","duration":12.5,"tags":["b"]}\n{"id":3,"event":"finish","status":500,"duration":8.2,"trace_id":"abc","note":"done"}',
+    doc: {
+      zh: {
+        whatIsIt:
+          'NDJSON 字段漂移检查器用于检查由 JSON 对象逐行组成的 NDJSON / JSON Lines 数据。它只分析每个对象的顶层键，汇总出现次数、缺失次数与缺失率、null 数量及比例、非 null 类型、相邻非 null 值的类型变化，以及首次和最后出现的原始行号，帮助发现日志、事件流和导出数据随时间发生的结构变化。',
+        coreFeatures: [
+          '精确的顶层字段画像：以有效 JSON 对象数为分母计算缺失率，并分别展示 null 占出现次数和占全部对象的比例',
+          '类型漂移追踪：同一字段可同时标记 string、number、boolean、object、array，统计相邻非 null 值的类型变化次数',
+          '首末对象差异：标出首个有效对象没有但后续出现的新字段，以及首对象有、末对象没有的字段，不把中间缺失误称为持续消失',
+          '搜索、筛选、排序与导出：按字段名搜索，按类型或是否漂移筛选，按缺失率、出现次数或名称排序，下载带公式注入防护的 CSV 和包含全部错误行的 JSON',
+        ],
+        howToUse: [
+          '将 NDJSON 文本粘贴到输入框，或点击「载入示例」；每行应是一个独立的 JSON 对象，空白行会被忽略',
+          '查看概览、字段明细表和行号错误列表；非法 JSON、数组、null 和标量行不会进入有效对象分母',
+          '使用字段搜索、类型筛选、漂移筛选和排序定位异常，悬停 null 指标可查看两种比例，查看首末标签确认差异范围',
+          '点击「导出全部字段 CSV」获取当前完整字段报告，或点击「完整 JSON 报告」保存统计口径、全部字段、错误行和首末差异',
+        ],
+        useCases: [
+          '排查应用日志、埋点事件和消息队列数据在不同时间段的字段新增、缺失与类型变化',
+          '检查第三方 API 的 JSON Lines 导出是否存在 status 时而数字、时而字符串等不稳定结构',
+          '在编写数据入库映射或转换规则前，快速了解顶层字段覆盖率和 null 情况',
+        ],
+        privacyNote:
+          '所有逐行解析、聚合、筛选和报告生成都在你的浏览器本地完成，大输入由 Web Worker 处理；不会上传 NDJSON 内容、字段名或错误行，也不会写入远端数据库。',
+        faqs: [
+          {
+            question: '缺失率和 null 比例如何计算？',
+            answer:
+              '缺失次数等于有效 JSON 对象数减去该字段出现的对象数，缺失率以有效对象数为分母。null 次数计入出现次数；null 占对象数为 null 数除以有效对象数，悬停还可查看 null 数除以该字段出现次数的比例。非法行和非对象行不进入分母。',
+          },
+          {
+            question: '「首有末无」是否表示字段已经消失？',
+            answer:
+              '不是。它只比较第一个和最后一个有效 JSON 对象：首对象包含该字段、末对象不包含时即会标记。字段可能在中间对象中反复出现或缺失，因此该标签不代表从某一行起持续消失。「首对象后新增」也只要求首对象没有而后续至少一个对象出现。',
+          },
+          {
+            question: '会递归分析嵌套字段、生成或校验 Schema 吗？',
+            answer:
+              '不会。本工具只统计顶层键；嵌套对象和数组各自作为 object 或 array 类型计数，不展开内部路径。它不生成 JSON Schema、不执行 Schema 校验，也不检测异常值、日期、数字格式或进行任何值转换。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'NDJSON Field Drift Checker inspects newline-delimited JSON made of one JSON object per line. It profiles only top-level keys: occurrences, missing counts and rates, null counts and ratios, non-null types, type changes between adjacent non-null values, and the original first and last line numbers. It helps reveal structural drift in logs, event streams, and exported datasets.',
+        coreFeatures: [
+          'Precise top-level profiling: missing rates use valid JSON objects as the denominator, with null ratios relative to both occurrences and all objects',
+          'Type drift tracking: show string, number, boolean, object, and array together when present, and count changes between adjacent non-null values',
+          'First-versus-last object differences: identify keys absent from the first valid object but present later, and keys present in the first but absent from the last, without claiming temporary gaps are permanent disappearance',
+          'Search, filtering, sorting, and export: search names, filter by type or drift, sort by missing rate, occurrences, or name, and download formula-guarded CSV plus a complete JSON report',
+        ],
+        howToUse: [
+          'Paste NDJSON text into the editor or click Load Sample. Each line should contain one standalone JSON object; blank lines are ignored',
+          'Review the summary, field table, and line-numbered errors. Invalid JSON, arrays, null, and scalar rows are excluded from the valid-object denominator',
+          'Search field names, apply type or drift filters, and choose a sort order. Hover over null metrics for both ratios and inspect first/last tags to understand the comparison',
+          'Click Export All Fields CSV for the complete field-level report, or Full JSON Report to save definitions, every field, all errors, and first-versus-last differences',
+        ],
+        useCases: [
+          'Investigate newly added, missing, or type-changing fields in application logs, analytics events, and message-queue data over time',
+          'Check third-party JSON Lines exports for unstable shapes such as status alternating between numbers and strings',
+          'Understand top-level field coverage and null behavior before designing ingestion mappings or transformation rules',
+        ],
+        privacyNote:
+          'All line parsing, aggregation, filtering, and report generation happen locally in your browser, with large inputs processed by a Web Worker. Your NDJSON content, field names, and error lines are never uploaded or stored in a remote database.',
+        faqs: [
+          {
+            question: 'How are missing rates and null ratios calculated?',
+            answer:
+              'Missing count is the number of valid JSON objects minus the number of objects containing that key, and missing rate uses valid objects as the denominator. Nulls count as occurrences. Nulls over objects divides nulls by valid objects; hovering also shows nulls divided by that field\'s occurrences. Invalid and non-object lines stay out of the denominator.',
+          },
+          {
+            question:
+              "Does 'present first, absent last' mean the field disappeared permanently?",
+            answer:
+              "No. It compares only the first and last valid JSON objects. The field may appear and disappear repeatedly between them, so the tag does not mean it has been absent continuously since some line. 'New after first' likewise means absent from the first object but present in at least one later object.",
+          },
+          {
+            question: 'Does it recurse into nested fields, generate schemas, or validate them?',
+            answer:
+              'No. Only top-level keys are counted. Nested objects and arrays are counted as object or array values without expanding their paths. The tool does not generate JSON Schema, validate against a schema, detect outliers or formats, or transform values.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'directory-manifest-diff',
+    name: '本地目录文件清单差异比较器',
+    nameEn: 'Directory Manifest Diff',
+    description:
+      '选择两个本地目录，仅按相对路径、大小和修改时间识别新增、删除、修改与未变文件，支持重复路径诊断、时间容差、筛选和 CSV 导出，不读取文件内容。',
+    descriptionEn:
+      'Compare two local directories by relative path, size, and modification time to find added, removed, modified, and unchanged files. Includes duplicate-path diagnostics, timestamp tolerance, filters, and CSV export without reading file contents.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/directory-manifest-diff',
+    iconName: 'FileSearch',
+    tags: ['目录比较', '文件清单', '差异对比', '修改时间', '文件大小', 'CSV'],
+    tagsEn: [
+      'directory diff',
+      'file manifest',
+      'folder comparison',
+      'mtime',
+      'file size',
+      'CSV',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '本地目录文件清单差异比较器用于对比两个目录的文件元数据。选择左右目录后，工具会移除浏览器提供的首层目录名，按目录内相对路径对齐文件，并列出仅左侧、仅右侧、修改和未变四类结果。它不会读取文件内容，也不会上传目录。',
+        coreFeatures: [
+          '仅使用相对路径、字节大小和最后修改时间，不调用 file.text()、arrayBuffer() 或哈希计算',
+          '大小始终精确比较；修改时间支持完全一致、±1000 ms、±2000 ms 容差或忽略，分别标记大小和时间变化',
+          '检测同一侧重复相对路径并排除出比较，避免模糊覆盖；同时提示无法取得相对路径的文件',
+          '按状态和路径搜索筛选，查看左右大小、时间及差值，并导出带公式注入防护的完整 CSV',
+        ],
+        howToUse: [
+          '分别点击左侧和右侧的选择目录按钮，授权浏览器读取目录文件列表；也可以重新选择目录',
+          '等待清单解析完成，确认文件数量、重复路径和截断提示；每侧最多处理前 50,000 个可比较文件',
+          '选择修改时间比较方式，查看汇总卡片、差异状态、大小与时间变化；可按状态筛选或搜索相对路径',
+          '点击导出 CSV 获取当前完整比较结果；CSV 使用 UTF-8 BOM，便于表格软件识别中文',
+        ],
+        useCases: [
+          '核对备份盘、构建产物或同步目录是否缺少文件，以及哪些文件的大小或修改时间不同',
+          '比较两次静态资源导出的文件清单，快速定位新增、删除和发生变化的资源路径',
+          '在不上传目录、不读取文件正文的前提下，先进行一次轻量级本地清单审查',
+        ],
+        privacyNote:
+          '目录枚举、路径对齐和比较全部在浏览器本地完成。工具只读取 File.webkitRelativePath、size 和 lastModified 等元数据，不读取文件内容，不发送网络请求，也不会获得磁盘绝对路径。',
+        faqs: [
+          {
+            question: '修改时间相同是否代表文件内容相同？',
+            answer:
+              '不代表。本工具只比较路径、大小和修改时间，不读取内容或计算哈希。大小不同会标记修改；大小和时间都相同只表示清单层面未发现差异，不能证明字节内容一致。需要严格内容校验时，请使用文件哈希工具。',
+          },
+          {
+            question: '为什么要去掉首层目录名？',
+            answer:
+              '浏览器选择目录时提供的相对路径通常包含所选目录的根名称。去掉首层后，比较的是两个目录内部的结构，例如 backup-a/report.csv 与 backup-b/report.csv 都按 report.csv 对齐。工具不会尝试对齐不同层级的任意子目录。',
+          },
+          {
+            question: '重复路径、空目录和超过 50,000 项时如何处理？',
+            answer:
+              '同一侧出现重复相对路径时，这些路径会列入重复诊断且不参与自动比较。空目录没有文件项，因此不会显示在文件清单中。每侧最多处理 50,000 个文件，超出部分会明确提示并停止继续纳入，不会静默宣称已完整比较。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Directory Manifest Diff compares file metadata from two local folders. After selecting a left and right directory, the tool removes the browser-provided top-level folder name, aligns files by their relative path within each folder, and lists left-only, right-only, modified, and unchanged entries. It never reads file contents or uploads the folders.',
+        coreFeatures: [
+          'Uses only relative paths, byte sizes, and last-modified timestamps; never calls file.text(), arrayBuffer(), or hashing functions',
+          'Compares sizes exactly; timestamp modes include exact match, ±1000 ms, ±2000 ms tolerance, and ignore, with separate size and mtime change flags',
+          'Detects duplicate relative paths on either side and excludes them from ambiguous matching, while reporting files without a usable relative path',
+          'Filter by status or path search, inspect left/right sizes, timestamps and deltas, and export formula-guarded CSV',
+        ],
+        howToUse: [
+          'Click Select Directory on each side and grant access to the folder file list; either selection can be replaced later',
+          'Review file counts, duplicate paths, and truncation warnings. Up to the first 50,000 comparable files are processed per side',
+          'Choose the timestamp comparison mode, then review summary cards, statuses, size changes, and timestamp changes. Filter by status or search paths as needed',
+          'Click Export CSV for the complete comparison. The CSV includes a UTF-8 BOM for spreadsheet compatibility',
+        ],
+        useCases: [
+          'Check backup drives, build outputs, or synchronized folders for missing files and differences in size or modification time',
+          'Compare two static asset manifests to locate added, removed, and changed resource paths',
+          'Perform a lightweight local manifest review without uploading folders or reading their contents',
+        ],
+        privacyNote:
+          'Directory enumeration, path alignment, and comparison all happen locally in your browser. The tool reads only metadata such as File.webkitRelativePath, size, and lastModified; it does not read file contents, send network requests, or obtain absolute disk paths.',
+        faqs: [
+          {
+            question: 'Does the same modification time prove identical contents?',
+            answer:
+              'No. This tool compares only paths, sizes, and timestamps, not contents or hashes. A size difference marks a modification, but equal size and timestamp only mean no difference was found at the manifest level. Use a file hash tool when strict content verification is required.',
+          },
+          {
+            question: 'Why is the top-level folder name removed?',
+            answer:
+              'Browser-provided relative paths usually include the selected root folder name. Removing it compares the structures inside the two folders: for example, backup-a/report.csv and backup-b/report.csv both align as report.csv. The tool does not search arbitrary nested levels for matching paths.',
+          },
+          {
+            question: 'How are duplicate paths, empty folders, and over 50,000 entries handled?',
+            answer:
+              'Duplicate relative paths on the same side are listed as diagnostics and excluded from automatic comparison. Empty folders have no file entries and therefore do not appear as rows. Each side processes at most 50,000 files; excess items produce a visible warning rather than a silent claim that the comparison was complete.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

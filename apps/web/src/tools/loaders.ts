@@ -520,4 +520,9 @@ export const toolLoaders: Record<
   'openapi-endpoint-inventory': () => import('./openapi-endpoint-inventory'),
   'npm-audit-summary': () => import('./npm-audit-summary'),
   'codeowners-owner-lookup': () => import('./codeowners-owner-lookup'),
+  'github-actions-run-timing': () => import('./github-actions-run-timing'),
+  'go-test-json-summary': () => import('./go-test-json-summary'),
+  'known-hosts-diagnostics': () => import('./known-hosts-diagnostics'),
+  'ndjson-field-drift-checker': () => import('./ndjson-field-drift-checker'),
+  'directory-manifest-diff': () => import('./directory-manifest-diff'),
 };

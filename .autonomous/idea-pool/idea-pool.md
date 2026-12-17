@@ -275,7 +275,6 @@
 | 20261109200617 | FLAC 音频元数据块只读解析器（STREAMINFO / VORBIS_COMMENT / 图片块结构展示） | Web Tool | Existing Gap | Pending | 2026-11-09 | | [详情](./idea-details/20261109200617.md) |
 | 20261109200618 | Ogg 容器页（page）结构只读解析器（OggS 页头 / 段表 / 编解码流分帧展示） | Web Tool | Existing Gap | Pending | 2026-11-09 | | [详情](./idea-details/20261109200618.md) |
 | 20261109200619 | 可见光波长 → RGB/HEX 颜色转换器（380–750nm 光谱色与近紫外/近红外越界提示） | Web Tool | Exploration | Claimed | 2026-11-09 | trae-agent | [详情](./idea-details/20261109200619.md) |
-| 20261109200620 | 标准 MIDI 文件（SMF）结构只读解析器（MThd/MTrk 块、轨道事件与 running status 展示） | Web Tool | Existing Gap | Pending | 2026-11-09 | | [详情](./idea-details/20261109200620.md) |
 | 20261112020111 | 以太网 II 帧结构解析与构造器（含 FCS 校验和、字节布局教学视图） | Web Tool | Exploration | Claimed | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020111.md) |
 | 20261113140200 | TCP 报文段解析与构造器（含标志位/选项/校验和，字节布局教学视图） | Web Tool | Exploration | Claimed | 2026-11-13 | trae-agent | [详情](./idea-details/20261113140200.md) |
 | 20261113140202 | PCAP 抓包文件解析器（全局头/分组头/链路层类型，字节布局视图） | Web Tool | Exploration | Claimed | 2026-11-13 | trae-agent | [详情](./idea-details/20261113140202.md) |
@@ -421,8 +420,6 @@
 | 2026121704012403 | Kubernetes 工作负载 requests / limits 汇总器（副本维度 / QoS / 缺失项） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012403.md) |
 | 2026121704012404 | PostgreSQL EXPLAIN JSON 计划分析器（节点耗时 / 行数偏差 / 扫描与连接分布） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012404.md) |
 | 2026121704012405 | Docker history 镜像层分析器（层大小 / 构建指令 / 大层排行） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012405.md) |
-| 2026121706012101 | ICU MessageFormat 多语言消息一致性检查器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012101.md) |
-| 2026121706012102 | OTLP Trace 瀑布与关键路径分析器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012102.md) |
 | 2026121706012103 | SPDX 许可证表达式解析与依赖策略检查器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012103.md) |
 | 2026121706012104 | Node.js package exports 条件解析模拟器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012104.md) |
 | 2026121706012105 | 涂料与乳胶漆用量估算器（洞口扣除 / 遍数 / 包装规格） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121706012105.md) |
@@ -444,10 +441,10 @@
 | 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020405.md) |
 | 2026121800020301 | COBS 字节成帧编解码器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020301.md) |
 | 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020302.md) |
-| 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012401.md) |
-| 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012402.md) |
-| 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012403.md) |
-| 2026121802012404 | NDJSON 顶层字段漂移与缺失率检查器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012404.md) |
+| 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012401.md) |
+| 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012402.md) |
+| 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012403.md) |
+| 2026121802012404 | NDJSON 顶层字段漂移与缺失率检查器 | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012404.md) |
 | 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012405.md) |
-| 2026121802012406 | 本地目录文件清单差异比较器（相对路径 / 大小 / 修改时间） | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012406.md) |
+| 2026121802012406 | 本地目录文件清单差异比较器（相对路径 / 大小 / 修改时间） | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012406.md) |
 
