@@ -521,4 +521,5 @@ export const toolLoaders: Record<
   'npm-audit-summary': () => import('./npm-audit-summary'),
   'codeowners-owner-lookup': () => import('./codeowners-owner-lookup'),
   'github-actions-run-timing': () => import('./github-actions-run-timing'),
+  'go-test-json-summary': () => import('./go-test-json-summary'),
 };

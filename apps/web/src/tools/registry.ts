@@ -49670,6 +49670,110 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'go-test-json-summary',
+    name: 'Go test -json 事件摘要',
+    nameEn: 'Go Test JSON Summary',
+    description:
+      '解析 go test -json 逐行事件，按 package 与测试汇总通过、失败、跳过、耗时和输出，查看慢测试及失败日志，并导出 CSV 与完整 JSON。',
+    descriptionEn:
+      'Parse line-delimited go test -json events to summarize pass, fail, skip, elapsed time and output by package and test, inspect slow tests and failure logs, and export CSV or full JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/go-test-json-summary',
+    iconName: 'FlaskConical',
+    tags: ['Go', 'golang', 'go test', '测试报告', 'JSONL', '失败日志', '慢测试', 'CI'],
+    tagsEn: ['Go', 'golang', 'go test', 'test report', 'JSONL', 'failure logs', 'slow tests', 'CI'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput:
+      '{"Time":"2026-12-18T06:00:00Z","Action":"start","Package":"example.com/shop/api"}\n{"Action":"run","Package":"example.com/shop/api","Test":"TestCreateOrder","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestCreateOrder","Output":"=== RUN   TestCreateOrder\\n    order_test.go:42: creating order for user\\n"}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestCreateOrder","Output":"--- PASS: TestCreateOrder (0.08s)\\n"}\n{"Action":"pass","Package":"example.com/shop/api","Test":"TestCreateOrder","Elapsed":0.08}\n{"Action":"run","Package":"example.com/shop/api","Test":"TestChargeCard","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestChargeCard","Output":"=== RUN   TestChargeCard\\n    payment_test.go:88: charge failed\\n\\tamount: 4200\\n\\twant: approved\\n\\tgot: declined\\n"}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestChargeCard","Output":"--- FAIL: TestChargeCard (0.35s)\\n"}\n{"Action":"fail","Package":"example.com/shop/api","Test":"TestChargeCard","Elapsed":0.35}\n{"Action":"run","Package":"example.com/shop/api","Test":"TestLegacyCoupon","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Test":"TestLegacyCoupon","Output":"=== RUN   TestLegacyCoupon\\n    coupon_test.go:15: deprecated; skipped\\n--- SKIP: TestLegacyCoupon (0.00s)\\n"}\n{"Action":"skip","Package":"example.com/shop/api","Test":"TestLegacyCoupon","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/api","Output":"FAIL\\texample.com/shop/api\\t1.204s\\n"}\n{"Action":"fail","Package":"example.com/shop/api","Elapsed":1.204}\n{"Action":"start","Package":"example.com/shop/worker"}\n{"Action":"run","Package":"example.com/shop/worker","Test":"TestRetry","Elapsed":0}\n{"Action":"output","Package":"example.com/shop/worker","Test":"TestRetry","Output":"=== RUN   TestRetry\\n--- PASS: TestRetry (0.62s)\\n"}\n{"Action":"pass","Package":"example.com/shop/worker","Test":"TestRetry","Elapsed":0.62}\n{"Action":"output","Package":"example.com/shop/worker","Output":"ok  \\texample.com/shop/worker\\t0.711s\\n"}\n{"Action":"pass","Package":"example.com/shop/worker","Elapsed":0.711}',
+    doc: {
+      zh: {
+        whatIsIt:
+          'Go test -json 事件摘要是一款面向 Go 开发者的本地测试日志分析工具。它读取 go test -json 输出的单行 JSON 事件流，按 Package 与 Test 归并测试状态、耗时和 Output，同时单独展示没有 Test 字段的包级事件，避免把包通过或包失败误算为测试用例。你可以快速定位失败断言、查看慢测试、按包或关键字筛选，并导出当前测试明细 CSV 或完整摘要 JSON。',
+        coreFeatures: [
+          '按 package 与完整测试名称归并 pass、fail、skip、运行中、未知和 Benchmark 状态，保留每个测试的耗时与原始输出。',
+          '包级摘要独立统计包状态、包耗时和包输出；无 Test 的事件不会增加测试用例数量或混入测试状态计数。',
+          '提供 package、状态和全文搜索组合筛选、慢测试 Top 10、失败用例输出预览及可展开的测试明细表。',
+          '逐行报告非法 JSON、非对象和缺字段问题并继续处理其他有效行；通过行数、事件数和输出字符预算限制防止页面失控，支持 CSV 与 JSON 导出。',
+        ],
+        howToUse: [
+          '先运行 go test -json ./... 并将标准输出保存为 .json、.txt 或 .log 文件，也可以直接把事件流粘贴到输入框；本工具不会替你执行测试。',
+          '等待解析完成后查看测试状态总览、package 摘要、慢测试排行和失败用例输出；异常行会显示行号、原因和截断后的原始内容。',
+          '使用 package、状态和搜索框缩小范围，在测试明细中展开某一行查看该用例自己的 Output，必要时同时检查对应 package 的包级输出。',
+          '点击测试明细 CSV 导出当前筛选结果，或点击完整摘要 JSON 保存全部包、测试、诊断、警告与限制信息。',
+        ],
+        useCases: [
+          'CI 中 go test 失败后，从冗长的 JSON 日志里快速找出失败用例、断言输出和所属 package，而不必逐行阅读原始事件。',
+          '本地排查测试变慢或偶发超时时，按耗时查看慢测试排行，并结合搜索定位特定子测试或错误文本。',
+          '将一次完整测试运行的事件流整理成可归档的 CSV 明细或 JSON 摘要，用于本次构建的失败分析和团队沟通。',
+        ],
+        privacyNote:
+          '所有解析、筛选和导出均在你的浏览器本地完成，日志不会上传到服务器，也不会被发送给第三方。Web Worker 仅用于在独立线程中处理粘贴或选择的文件；如果当前环境无法启动 Worker，会明确提示并使用主线程解析。',
+        faqs: [
+          {
+            question: '为什么 package 显示 fail，但通过、失败、跳过的测试数量没有相应增加？',
+            answer:
+              '没有 Test 字段的 pass/fail/output 属于包级事件，只用于包摘要和包级耗时、输出展示。例如某个包因构建失败而没有测试事件时，包可以失败，但测试计数仍可能为零。',
+          },
+          {
+            question: '可以直接粘贴普通 go test 文本、JUnit XML、覆盖率文件或整个 JSON 数组吗？',
+            answer:
+              '不可以。输入必须是每行一个 JSON 对象的 go test -json 事件流，而不是格式化后的 JSON 数组、普通文本、JUnit XML 或覆盖率报告。无法识别的行会进入诊断，其他有效事件仍会继续解析。',
+          },
+          {
+            question: '为什么输出被截断，或者导出的结果没有合并多个 CI 运行？',
+            answer:
+              '为避免超大日志耗尽浏览器资源，工具限制最大处理行数、有效事件数、单条及总 Output 字符数，并在达到限制时显示警告。它只归并当前输入所代表的一次连续事件流，不会跨文件或多次 CI run 合并、比较历史结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Go Test JSON Summary is a local test-log analysis tool for Go developers. It reads the line-delimited JSON event stream emitted by go test -json, groups status, elapsed time and Output by Package and Test, and keeps package-level events without a Test field separate so a package pass or failure is not counted as a test case. Quickly inspect failed assertions, rank slow tests, filter by package or keyword, and export the filtered test details as CSV or the complete summary as JSON.',
+        coreFeatures: [
+          'Group pass, fail, skip, running, unknown and Benchmark states plus elapsed time and raw output by package and full test name.',
+          'Keep package status, elapsed time and output in separate package summaries; events without Test never increment test-case counts.',
+          'Combine package, status and full-text filters with a Top 10 slow-test ranking, failed-test output previews and an expandable test table.',
+          'Report invalid JSON, non-object values and missing fields by line while continuing other valid events; line, event and output budgets protect the page, with CSV and JSON export.',
+        ],
+        howToUse: [
+          'Run go test -json ./... yourself and save stdout as a .json, .txt or .log file, or paste the event stream directly. This tool does not execute tests for you.',
+          'After parsing, review the status overview, package summaries, slow-test ranking and failure output. Invalid lines show their line number, reason and a truncated raw excerpt.',
+          'Use the package, status and search controls to narrow the results. Expand a test row to inspect its own Output, and check the corresponding package output when needed.',
+          'Export the current filtered rows as test-detail CSV or save all packages, tests, diagnostics, warnings and limits as full summary JSON.',
+        ],
+        useCases: [
+          'After a CI go test failure, identify failing tests, assertion output and owning packages from verbose JSON logs without reading every raw event.',
+          'Investigate slow or intermittently timing-out tests locally by ranking elapsed times and searching for a specific subtest or error message.',
+          'Turn one complete test run into archivable CSV details or a JSON summary for build-specific failure analysis and team discussion.',
+        ],
+        privacyNote:
+          'Parsing, filtering and exporting all happen locally in your browser; logs are not uploaded to a server or sent to third parties. The Web Worker processes pasted or selected files on a separate thread, and the tool clearly reports if the environment cannot start a Worker and falls back to main-thread parsing.',
+        faqs: [
+          {
+            question:
+              'Why can a package show fail without increasing the passed, failed or skipped test counts?',
+            answer:
+              'Pass, fail and output events without a Test field are package-level events. They populate the package status, elapsed time and output only. For example, a package can fail during setup or compilation before producing any test-level events, so its test counts can remain zero.',
+          },
+          {
+            question:
+              'Can I paste plain go test text, JUnit XML, coverage data or one formatted JSON array?',
+            answer:
+              'No. The input must be a stream with one JSON object per line from go test -json, not a formatted JSON array, plain test text, JUnit XML or a coverage report. Unrecognized lines are added to diagnostics while other valid events continue to be parsed.',
+          },
+          {
+            question:
+              'Why is output truncated, and why does the export not combine multiple CI runs?',
+            answer:
+              'To prevent very large logs from exhausting browser resources, the tool caps processed lines, valid events, individual Output strings and total retained Output characters, and displays warnings when a cap is reached. It only groups the single continuous event stream in the current input; it does not merge files or compare results across multiple CI runs.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
