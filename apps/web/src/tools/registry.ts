@@ -48185,6 +48185,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'tsconfig-paths-debugger',
+    name: 'TypeScript paths 别名调试器',
+    nameEn: 'TypeScript Paths Alias Debugger',
+    description:
+      '粘贴单份 tsconfig 的 baseUrl 与 paths，输入 import，查看最佳 pattern、星号捕获、全部候选替换路径及未命中原因。',
+    descriptionEn:
+      'Paste baseUrl and paths from one tsconfig, enter an import, and inspect the best pattern, wildcard capture, every candidate replacement and miss reasons.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/tsconfig-paths-debugger',
+    iconName: 'FileCode',
+    tags: ['TypeScript', 'tsconfig', 'paths', 'baseUrl', '路径别名', '模块解析'],
+    tagsEn: ['TypeScript', 'tsconfig', 'paths', 'baseUrl', 'path alias', 'module resolution'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'TypeScript paths 别名调试器用于排查模块导入为什么没有按预期映射。它读取当前配置中的 compilerOptions.baseUrl 和 compilerOptions.paths，对输入的模块说明符执行精确匹配、最长前缀选择与 * 捕获，并按配置顺序列出全部替换候选。工具只做路径字符串计算，不访问文件系统，也不判断候选文件是否真实存在。',
+        coreFeatures: [
+          '支持带注释和尾逗号的 JSONC 配置，并校验 baseUrl、paths、pattern 与替换数组结构',
+          '精确 paths 键优先，其余模式按最长匹配前缀选择；同长度时保留配置中的声明顺序',
+          '展示星号捕获值、最佳匹配 pattern、每个 replacement 的替换结果及 baseUrl 拼接路径',
+          '列出其他可匹配 pattern 和未命中原因，便于定位别名被覆盖、顺序错误或 baseUrl 缺失',
+        ],
+        howToUse: [
+          '粘贴 tsconfig.json 或仅包含 compilerOptions 的配置片段，工具会即时解析',
+          '选择示例 import 或输入待排查的模块说明符，例如 @components/Button',
+          '查看最佳匹配、星号捕获和按顺序排列的候选路径',
+          '复制所需路径；若配置含 extends，请将实际生效的 baseUrl 与 paths 展开后再粘贴',
+        ],
+        useCases: [
+          '排查新增的 @/* 别名为什么解析到了另一个目录',
+          '确认精确别名 @utils 与通配别名 @utils/* 的优先级',
+          '核对 monorepo 中同一个 paths pattern 的多个 fallback 候选顺序',
+          '在不启动 TypeScript 编译或访问仓库文件的情况下解释路径映射过程',
+        ],
+        privacyNote:
+          '配置与 import 仅在当前浏览器标签页内解析，不会上传，也不会发起模块解析或文件系统请求。',
+        faqs: [
+          {
+            question: '为什么工具显示候选路径，但项目仍然报找不到模块？',
+            answer:
+              '本工具只计算 paths 替换和 baseUrl 拼接，不检查文件是否存在，也不模拟 TypeScript 的扩展名、index 文件或 package exports 解析。请继续核对候选路径对应的真实文件及编辑器使用的 tsconfig。',
+          },
+          {
+            question: '支持 extends 继承的配置吗？',
+            answer:
+              '当前只分析粘贴的这一份配置，不读取或合并 extends 指向的文件。请先把继承后实际生效的 compilerOptions.baseUrl 和 paths 展开到输入中。',
+          },
+          {
+            question: '多个 * 的 pattern 如何处理？',
+            answer:
+              '为避免产生歧义，工具会明确报告包含多个星号的 pattern 无效，而不会猜测捕获和替换规则。请将模式限定为至多一个 *。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'TypeScript Paths Alias Debugger explains why a module import does not map as expected. It reads compilerOptions.baseUrl and compilerOptions.paths from the current configuration, applies exact matching, longest-prefix selection and * capture, and lists every replacement candidate in declaration order. It performs path-string arithmetic only; it never accesses the filesystem or checks whether a candidate exists.',
+        coreFeatures: [
+          'Parses JSONC with comments and trailing commas and validates baseUrl, paths, patterns and replacement arrays',
+          'Prioritizes exact keys, then the longest matching prefix while preserving declaration order for ties',
+          'Shows the wildcard capture, winning pattern, replacement result and baseUrl-joined path for every candidate',
+          'Lists other matching patterns and miss reasons to expose overrides, ordering issues and missing baseUrl settings',
+        ],
+        howToUse: [
+          'Paste tsconfig.json or a fragment containing compilerOptions; parsing happens immediately',
+          'Choose a sample import or enter a module specifier such as @components/Button',
+          'Inspect the winning match, wildcard capture and ordered candidate paths',
+          'Copy a path when needed; expand inherited baseUrl and paths before pasting if your configuration uses extends',
+        ],
+        useCases: [
+          'Diagnose why a new @/* alias resolves to an unexpected directory',
+          'Verify precedence between an exact @utils alias and the wildcard @utils/* pattern',
+          'Check fallback order for multiple replacements under one monorepo paths pattern',
+          'Explain path mapping without starting a TypeScript build or reading repository files',
+        ],
+        privacyNote:
+          'Your configuration and imports are parsed only in the current browser tab. Nothing is uploaded, and no module resolution or filesystem request is made.',
+        faqs: [
+          {
+            question: 'Why does the tool show a candidate path while TypeScript still cannot find the module?',
+            answer:
+              'This tool only performs paths replacement and baseUrl joining. It does not check file existence or emulate extension, index-file and package exports resolution. Verify that a real file exists at the candidate and that your editor is using this tsconfig.',
+          },
+          {
+            question: 'Does it support extends?',
+            answer:
+              'No. It analyzes only the pasted configuration and does not load inherited files. Expand the effective compilerOptions.baseUrl and paths into the input first.',
+          },
+          {
+            question: 'How are patterns with multiple * characters handled?',
+            answer:
+              'The tool reports such a pattern as invalid instead of guessing capture semantics. Limit each pattern to at most one *.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

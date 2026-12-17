@@ -510,4 +510,5 @@ export const toolLoaders: Record<
   'dependabot-config-generator': () => import('./dependabot-config-generator'),
   'paint-coverage-calculator': () => import('./paint-coverage-calculator'),
   'robots-txt-match-debugger': () => import('./robots-txt-match-debugger'),
+  'tsconfig-paths-debugger': () => import('./tsconfig-paths-debugger'),
 };
