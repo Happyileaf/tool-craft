@@ -523,4 +523,5 @@ export const toolLoaders: Record<
   'github-actions-run-timing': () => import('./github-actions-run-timing'),
   'go-test-json-summary': () => import('./go-test-json-summary'),
   'known-hosts-diagnostics': () => import('./known-hosts-diagnostics'),
+  'ndjson-field-drift-checker': () => import('./ndjson-field-drift-checker'),
 };

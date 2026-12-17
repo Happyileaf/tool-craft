@@ -1,0 +1,100 @@
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intro {
+  margin-bottom: 0;
+}
+
+.editor {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inputHint {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.55));
+  font-size: 12px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search {
+  width: 250px;
+}
+
+.select {
+  width: 190px;
+}
+
+.sortSelect {
+  width: 205px;
+}
+
+.definitions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.55));
+  font-size: 12px;
+}
+
+.fieldKey {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rate {
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.5));
+  font-variant-numeric: tabular-nums;
+}
+
+.lineNumbers {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.diffGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.diffNote {
+  margin: 4px 0 0 !important;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  .search,
+  .select,
+  .sortSelect {
+    width: 100%;
+  }
+}

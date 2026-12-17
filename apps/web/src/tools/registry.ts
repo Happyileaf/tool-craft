@@ -49897,6 +49897,115 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'ndjson-field-drift-checker',
+    name: 'NDJSON 字段漂移检查器',
+    nameEn: 'NDJSON Field Drift Checker',
+    description:
+      '逐行统计 NDJSON 顶层字段的缺失、null、多类型、类型变化与首末行号，识别首对象后新增及首有末无字段，并导出 CSV 与完整 JSON 报告。',
+    descriptionEn:
+      'Profile top-level NDJSON fields across every line: occurrences, missing rates, nulls, mixed types, type changes, first/last line numbers, and first-versus-last object differences. Export CSV and full JSON reports.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/ndjson-field-drift-checker',
+    iconName: 'Braces',
+    tags: ['NDJSON', 'JSON Lines', '字段漂移', '缺失率', '类型变化', '数据分析'],
+    tagsEn: [
+      'NDJSON',
+      'JSON Lines',
+      'field drift',
+      'missing rate',
+      'type changes',
+      'data profiling',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput:
+      '{"id":1,"event":"start","status":200,"user":{"id":7},"tags":["a"],"note":null}\n{"id":2,"event":"progress","status":"ok","duration":12.5,"tags":["b"]}\n{"id":3,"event":"finish","status":500,"duration":8.2,"trace_id":"abc","note":"done"}',
+    doc: {
+      zh: {
+        whatIsIt:
+          'NDJSON 字段漂移检查器用于检查由 JSON 对象逐行组成的 NDJSON / JSON Lines 数据。它只分析每个对象的顶层键，汇总出现次数、缺失次数与缺失率、null 数量及比例、非 null 类型、相邻非 null 值的类型变化，以及首次和最后出现的原始行号，帮助发现日志、事件流和导出数据随时间发生的结构变化。',
+        coreFeatures: [
+          '精确的顶层字段画像：以有效 JSON 对象数为分母计算缺失率，并分别展示 null 占出现次数和占全部对象的比例',
+          '类型漂移追踪：同一字段可同时标记 string、number、boolean、object、array，统计相邻非 null 值的类型变化次数',
+          '首末对象差异：标出首个有效对象没有但后续出现的新字段，以及首对象有、末对象没有的字段，不把中间缺失误称为持续消失',
+          '搜索、筛选、排序与导出：按字段名搜索，按类型或是否漂移筛选，按缺失率、出现次数或名称排序，下载带公式注入防护的 CSV 和包含全部错误行的 JSON',
+        ],
+        howToUse: [
+          '将 NDJSON 文本粘贴到输入框，或点击「载入示例」；每行应是一个独立的 JSON 对象，空白行会被忽略',
+          '查看概览、字段明细表和行号错误列表；非法 JSON、数组、null 和标量行不会进入有效对象分母',
+          '使用字段搜索、类型筛选、漂移筛选和排序定位异常，悬停 null 指标可查看两种比例，查看首末标签确认差异范围',
+          '点击「导出全部字段 CSV」获取当前完整字段报告，或点击「完整 JSON 报告」保存统计口径、全部字段、错误行和首末差异',
+        ],
+        useCases: [
+          '排查应用日志、埋点事件和消息队列数据在不同时间段的字段新增、缺失与类型变化',
+          '检查第三方 API 的 JSON Lines 导出是否存在 status 时而数字、时而字符串等不稳定结构',
+          '在编写数据入库映射或转换规则前，快速了解顶层字段覆盖率和 null 情况',
+        ],
+        privacyNote:
+          '所有逐行解析、聚合、筛选和报告生成都在你的浏览器本地完成，大输入由 Web Worker 处理；不会上传 NDJSON 内容、字段名或错误行，也不会写入远端数据库。',
+        faqs: [
+          {
+            question: '缺失率和 null 比例如何计算？',
+            answer:
+              '缺失次数等于有效 JSON 对象数减去该字段出现的对象数，缺失率以有效对象数为分母。null 次数计入出现次数；null 占对象数为 null 数除以有效对象数，悬停还可查看 null 数除以该字段出现次数的比例。非法行和非对象行不进入分母。',
+          },
+          {
+            question: '「首有末无」是否表示字段已经消失？',
+            answer:
+              '不是。它只比较第一个和最后一个有效 JSON 对象：首对象包含该字段、末对象不包含时即会标记。字段可能在中间对象中反复出现或缺失，因此该标签不代表从某一行起持续消失。「首对象后新增」也只要求首对象没有而后续至少一个对象出现。',
+          },
+          {
+            question: '会递归分析嵌套字段、生成或校验 Schema 吗？',
+            answer:
+              '不会。本工具只统计顶层键；嵌套对象和数组各自作为 object 或 array 类型计数，不展开内部路径。它不生成 JSON Schema、不执行 Schema 校验，也不检测异常值、日期、数字格式或进行任何值转换。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'NDJSON Field Drift Checker inspects newline-delimited JSON made of one JSON object per line. It profiles only top-level keys: occurrences, missing counts and rates, null counts and ratios, non-null types, type changes between adjacent non-null values, and the original first and last line numbers. It helps reveal structural drift in logs, event streams, and exported datasets.',
+        coreFeatures: [
+          'Precise top-level profiling: missing rates use valid JSON objects as the denominator, with null ratios relative to both occurrences and all objects',
+          'Type drift tracking: show string, number, boolean, object, and array together when present, and count changes between adjacent non-null values',
+          'First-versus-last object differences: identify keys absent from the first valid object but present later, and keys present in the first but absent from the last, without claiming temporary gaps are permanent disappearance',
+          'Search, filtering, sorting, and export: search names, filter by type or drift, sort by missing rate, occurrences, or name, and download formula-guarded CSV plus a complete JSON report',
+        ],
+        howToUse: [
+          'Paste NDJSON text into the editor or click Load Sample. Each line should contain one standalone JSON object; blank lines are ignored',
+          'Review the summary, field table, and line-numbered errors. Invalid JSON, arrays, null, and scalar rows are excluded from the valid-object denominator',
+          'Search field names, apply type or drift filters, and choose a sort order. Hover over null metrics for both ratios and inspect first/last tags to understand the comparison',
+          'Click Export All Fields CSV for the complete field-level report, or Full JSON Report to save definitions, every field, all errors, and first-versus-last differences',
+        ],
+        useCases: [
+          'Investigate newly added, missing, or type-changing fields in application logs, analytics events, and message-queue data over time',
+          'Check third-party JSON Lines exports for unstable shapes such as status alternating between numbers and strings',
+          'Understand top-level field coverage and null behavior before designing ingestion mappings or transformation rules',
+        ],
+        privacyNote:
+          'All line parsing, aggregation, filtering, and report generation happen locally in your browser, with large inputs processed by a Web Worker. Your NDJSON content, field names, and error lines are never uploaded or stored in a remote database.',
+        faqs: [
+          {
+            question: 'How are missing rates and null ratios calculated?',
+            answer:
+              'Missing count is the number of valid JSON objects minus the number of objects containing that key, and missing rate uses valid objects as the denominator. Nulls count as occurrences. Nulls over objects divides nulls by valid objects; hovering also shows nulls divided by that field\'s occurrences. Invalid and non-object lines stay out of the denominator.',
+          },
+          {
+            question:
+              "Does 'present first, absent last' mean the field disappeared permanently?",
+            answer:
+              "No. It compares only the first and last valid JSON objects. The field may appear and disappear repeatedly between them, so the tag does not mean it has been absent continuously since some line. 'New after first' likewise means absent from the first object but present in at least one later object.",
+          },
+          {
+            question: 'Does it recurse into nested fields, generate schemas, or validate them?',
+            answer:
+              'No. Only top-level keys are counted. Nested objects and arrays are counted as object or array values without expanding their paths. The tool does not generate JSON Schema, validate against a schema, detect outliers or formats, or transform values.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
