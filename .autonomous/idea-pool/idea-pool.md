@@ -444,10 +444,10 @@
 | 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020405.md) |
 | 2026121800020301 | COBS 字节成帧编解码器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020301.md) |
 | 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020302.md) |
-| 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012401.md) |
-| 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012402.md) |
-| 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012403.md) |
-| 2026121802012404 | NDJSON 顶层字段漂移与缺失率检查器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012404.md) |
+| 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012401.md) |
+| 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012402.md) |
+| 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012403.md) |
+| 2026121802012404 | NDJSON 顶层字段漂移与缺失率检查器 | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012404.md) |
 | 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012405.md) |
-| 2026121802012406 | 本地目录文件清单差异比较器（相对路径 / 大小 / 修改时间） | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012406.md) |
+| 2026121802012406 | 本地目录文件清单差异比较器（相对路径 / 大小 / 修改时间） | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121802012406.md) |
 
