@@ -9,6 +9,9 @@ export type CsvRow = Record<string, string | number | boolean | null>;
 /** 可选分隔符 */
 export type CsvDelimiter = "," | ";" | "\t";
 
+/** 非空对象数组：展开为多行，或整体保留为 JSON 单元格 */
+export type ObjectArrayMode = "expand" | "json";
+
 /** 防止展开结果失控的上限 */
 export interface ExportLimits {
   /** 输入主记录数上限 */
@@ -27,6 +30,8 @@ export interface ExportLimits {
 export interface ExportOptions {
   /** auto 自动查找；$ 表示根数组；其他值为点路径，如 data.items */
   dataPath?: string;
+  /** 非空对象数组的处理方式，默认展开为多行 */
+  arrayMode?: ObjectArrayMode;
   /** 字段分隔符，默认逗号 */
   delimiter?: string;
   /** 是否在 CSV 开头加入 UTF-8 BOM，默认 false */
@@ -91,6 +96,14 @@ function resolveLimits(overrides?: Partial<ExportLimits>): ExportLimits {
     },
   );
   return limits;
+}
+
+function resolveArrayMode(mode: ObjectArrayMode | undefined): ObjectArrayMode {
+  const value = mode ?? "expand";
+  if (value !== "expand" && value !== "json") {
+    throw new Error("对象数组处理方式只能是展开多行或 JSON 单元格");
+  }
+  return value;
 }
 
 function resolveDelimiter(delimiter: string | undefined): string {
@@ -288,6 +301,7 @@ function expandObject(
   prefix: string,
   baseRow: CsvRow,
   limits: ExportLimits,
+  arrayMode: ObjectArrayMode,
 ): CsvRow[] {
   let rows = [baseRow];
 
@@ -319,11 +333,13 @@ function expandObject(
           appendLeaf(row, path, value, limits);
           appendProduced([row]);
         } else {
-          appendProduced(expandObject(value, path, row, limits));
+          appendProduced(expandObject(value, path, row, limits, arrayMode));
         }
-      } else if (isExpandableObjectArray(value)) {
+      } else if (arrayMode === "expand" && isExpandableObjectArray(value)) {
         for (const item of value) {
-          appendProduced(expandObject(item, path, cloneRow(row), limits));
+          appendProduced(
+            expandObject(item, path, cloneRow(row), limits, arrayMode),
+          );
         }
       } else {
         appendLeaf(row, path, value, limits);
@@ -343,15 +359,22 @@ function expandObject(
  */
 export function expandRecords(
   records: Record<string, unknown>[],
-  options: Pick<ExportOptions, "limits"> = {},
+  options: Pick<ExportOptions, "limits" | "arrayMode"> = {},
 ): CsvRow[] {
   const limits = resolveLimits(options.limits);
+  const arrayMode = resolveArrayMode(options.arrayMode);
   assertMainRecords(records, limits);
   const rows: CsvRow[] = [];
   let populatedCellCount = 0;
 
   records.forEach((record, index) => {
-    const expanded = expandObject(record, "", createRow(), limits);
+    const expanded = expandObject(
+      record,
+      "",
+      createRow(),
+      limits,
+      arrayMode,
+    );
     if (rows.length + expanded.length > limits.maxExpandedRows) {
       throw new Error(
         `展开后的总行数超过上限 ${limits.maxExpandedRows}（处理到第 ${index + 1} 条主记录）；请减少记录或数组组合，不会静默截断`,
@@ -459,7 +482,10 @@ export function convertJsonToCsv(
   const parsed = parseInput(text, options);
   if (!parsed) return null;
 
-  const rows = expandRecords(parsed.records, options);
+  const rows = expandRecords(parsed.records, {
+    limits: options.limits,
+    arrayMode: options.arrayMode,
+  });
   const headers = collectHeaders(rows);
   const csv = toCsv(rows, options);
   return {

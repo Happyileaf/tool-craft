@@ -48608,11 +48608,11 @@ sqrt(area) + 2 * r`,
     doc: {
       zh: {
         whatIsIt:
-          '嵌套 JSON → CSV 导出器面向带有对象和对象数组的 API 响应，而不只是扁平键值 JSON。它把嵌套对象转换成点路径列，把非空对象数组逐项展开并复制外层字段；同一记录中的多个对象数组按声明顺序形成笛卡尔组合。最后对所有数据行的列名取并集，正确转义逗号、引号和换行，并在浏览器中下载。',
+          '嵌套 JSON → CSV 导出器面向带有对象和对象数组的 API 响应，而不只是扁平键值 JSON。它把嵌套对象转换成点路径列，默认把非空对象数组逐项展开并复制外层字段，也可切换为整体 JSON 单元格；展开时，同一记录中的多个对象数组按声明顺序形成笛卡尔组合。最后对所有数据行的列名取并集，正确转义逗号、引号和换行，并在浏览器中下载。',
         coreFeatures: [
           '支持根对象数组，自动识别 data/items/list/records，也可填写任意点路径选择记录数组',
-          '嵌套对象使用如 profile.address.city 的列名；对象数组展开为多行，列路径不保留数组下标',
-          '多个对象数组形成笛卡尔积；标量数组、混合数组、空数组和空对象保留为紧凑 JSON 单元格',
+          '嵌套对象使用如 profile.address.city 的列名；对象数组默认展开为多行，也可整体保留为 JSON 单元格',
+          '展开模式下多个对象数组形成笛卡尔积；标量数组、混合数组、空数组和空对象保留为紧凑 JSON 单元格',
           '异构记录取所有键的首次出现顺序作为表头，缺失值与 null 为空；支持分号、Tab 和 UTF-8 BOM',
         ],
         howToUse: [
@@ -48633,7 +48633,7 @@ sqrt(area) + 2 * r`,
           {
             question: '对象数组和普通标量数组的处理有什么不同？',
             answer:
-              '非空且每一项都是对象的数组会展开为多行，例如 orders.sku；标量数组、同时含标量和对象的混合数组、空数组则整体序列化为 JSON 字符串，避免猜测拆分语义。',
+              '默认情况下，非空且每一项都是对象的数组会展开为多行，例如 orders.sku；可切换为整体 JSON 单元格。标量数组、同时含标量和对象的混合数组、空数组始终整体序列化为 JSON 字符串，避免猜测拆分语义。',
           },
           {
             question: '多个对象数组为什么会产生笛卡尔积？',
@@ -48649,11 +48649,11 @@ sqrt(area) + 2 * r`,
       },
       en: {
         whatIsIt:
-          'Nested JSON to CSV Exporter handles API responses containing objects and object arrays, not only flat key-value JSON. It turns nested objects into dot-path columns and expands non-empty object arrays into rows while copying outer fields. Multiple object arrays in one record form a Cartesian combination in declaration order. The union of all row keys becomes the header, and commas, quotes and line breaks are escaped correctly for browser download.',
+          'Nested JSON to CSV Exporter handles API responses containing objects and object arrays, not only flat key-value JSON. It turns nested objects into dot-path columns and, by default, expands non-empty object arrays into rows while copying outer fields; keeping each array as one JSON cell is also supported. In expansion mode, multiple object arrays in one record form a Cartesian combination in declaration order. The union of all row keys becomes the header, and commas, quotes and line breaks are escaped correctly for browser download.',
         coreFeatures: [
           'Accepts a root object array, auto-detects data/items/list/records or uses an explicit dot path',
-          'Uses columns such as profile.address.city; object arrays become rows without array indexes in paths',
-          'Combines multiple object arrays as a Cartesian product; scalar, mixed and empty arrays and empty objects remain compact JSON cells',
+          'Uses columns such as profile.address.city; object arrays expand into rows by default or remain JSON cells',
+          'Expansion mode combines multiple object arrays as a Cartesian product; scalar, mixed and empty arrays and empty objects remain compact JSON cells',
           'Builds a first-seen union header for heterogeneous records with empty missing/null values; supports semicolon, Tab and UTF-8 BOM',
         ],
         howToUse: [
@@ -48674,7 +48674,7 @@ sqrt(area) + 2 * r`,
           {
             question: 'How do object arrays differ from scalar arrays?',
             answer:
-              'A non-empty array whose items are all objects expands into rows with paths such as orders.sku. Scalar arrays, mixed arrays containing scalars and objects, and empty arrays are serialized as JSON strings so the tool does not invent a splitting rule.',
+              'By default, a non-empty array whose items are all objects expands into rows with paths such as orders.sku; you can instead keep the whole array as a JSON cell. Scalar arrays, mixed arrays containing scalars and objects, and empty arrays are always serialized as JSON strings so the tool does not invent a splitting rule.',
           },
           {
             question: 'Why do multiple object arrays produce a Cartesian product?',

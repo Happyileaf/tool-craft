@@ -264,4 +264,50 @@ describe("上限与完整转换", () => {
     expect(convertJsonToCsv('{"data":[]}')?.selectedPath).toBe("data");
     expect(convertJsonToCsv("[{}]")?.rows).toEqual([{}]);
   });
+
+  it("对象数组可整体序列化为 JSON 单元格而不拆行", () => {
+    const records = [
+      { id: 1, orders: [{ sku: "A" }, { sku: "B" }] },
+      { id: 2, orders: [] },
+    ];
+
+    const expanded = expandRecords(records, { arrayMode: "json" });
+
+    expect(expanded).toHaveLength(2);
+    expect(expanded[0]).toEqual({
+      id: 1,
+      orders: '[{"sku":"A"},{"sku":"B"}]',
+    });
+    expect(expanded[1]).toEqual({ id: 2, orders: "[]" });
+
+    const result = convertJsonToCsv(JSON.stringify(records), {
+      arrayMode: "json",
+      includeBom: false,
+    });
+    expect(result.rows).toHaveLength(2);
+    expect(result.headers).toEqual(["id", "orders"]);
+    expect(result.csv).toContain('"[{""sku"":""A""},{""sku"":""B""}]"');
+    expect(result.csv).not.toContain("orders.sku");
+  });
+
+  it("嵌套对象中的对象数组也遵循 JSON 单元格模式", () => {
+    const rows = expandRecords(
+      [{ customer: { addresses: [{ city: "上海" }, { city: "北京" }] } }],
+      { arrayMode: "json" },
+    );
+
+    expect(rows).toHaveLength(1);
+    expect(rows[0]["customer.addresses"]).toBe(
+      '[{"city":"上海"},{"city":"北京"}]',
+    );
+    expect(rows[0]["customer.addresses.city"]).toBeUndefined();
+  });
+
+  it("拒绝未知对象数组模式", () => {
+    expect(() =>
+      expandRecords([{ id: 1 }], {
+        arrayMode: "unknown" as "expand",
+      }),
+    ).toThrow("对象数组处理方式");
+  });
 });

@@ -1,4 +1,4 @@
-import type { CsvDelimiter } from "./utils/nestedCsv";
+import type { CsvDelimiter, ObjectArrayMode } from "./utils/nestedCsv";
 
 /** 自动检测记录数组 */
 export const DATA_PATH_AUTO = "auto";
@@ -26,6 +26,12 @@ export const DATA_PATH_OPTIONS = [
   { value: "items", label: "items" },
   { value: "list", label: "list" },
   { value: "records", label: "records" },
+];
+
+/** 对象数组展开方式 */
+export const ARRAY_MODE_OPTIONS: { label: string; value: ObjectArrayMode }[] = [
+  { label: "展开为多行（笛卡尔组合）", value: "expand" },
+  { label: "序列化为 JSON 单元格", value: "json" },
 ];
 
 /** 分隔符选项 */

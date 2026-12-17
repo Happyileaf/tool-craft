@@ -29,8 +29,13 @@ import {
   DEFAULT_INCLUDE_BOM,
   DEFAULT_JSON_SAMPLE,
   DELIMITER_OPTIONS,
+  ARRAY_MODE_OPTIONS,
 } from "./constants";
-import { convertJsonToCsv, type CsvDelimiter } from "./utils/nestedCsv";
+import {
+  convertJsonToCsv,
+  type CsvDelimiter,
+  type ObjectArrayMode,
+} from "./utils/nestedCsv";
 import styles from "./index.module.css";
 
 interface JsonNestedCsvExporterProps {
@@ -54,11 +59,18 @@ const JsonNestedCsvExporter: React.FC<JsonNestedCsvExporterProps> = ({
   const [delimiter, setDelimiter] =
     React.useState<CsvDelimiter>(DEFAULT_DELIMITER);
   const [includeBom, setIncludeBom] = React.useState(DEFAULT_INCLUDE_BOM);
+  const [arrayMode, setArrayMode] =
+    React.useState<ObjectArrayMode>("expand");
 
   const conversion = React.useMemo(() => {
     try {
       return {
-        result: convertJsonToCsv(input, { dataPath, delimiter, includeBom }),
+        result: convertJsonToCsv(input, {
+          dataPath,
+          delimiter,
+          includeBom,
+          arrayMode,
+        }),
         error: null,
       };
     } catch (caught) {
@@ -68,7 +80,7 @@ const JsonNestedCsvExporter: React.FC<JsonNestedCsvExporterProps> = ({
           caught instanceof Error ? caught.message : "转换失败，请检查输入",
       };
     }
-  }, [input, dataPath, delimiter, includeBom]);
+  }, [input, dataPath, delimiter, includeBom, arrayMode]);
 
   const { result, error } = conversion;
   const isEmptyInput = result === null && !error;
@@ -126,6 +138,15 @@ const JsonNestedCsvExporter: React.FC<JsonNestedCsvExporterProps> = ({
                   .toLowerCase()
                   .includes(inputValue.toLowerCase())
               }
+            />
+          </label>
+          <label className={styles.optionItem}>
+            <span>对象数组</span>
+            <Select
+              value={arrayMode}
+              onChange={setArrayMode}
+              options={ARRAY_MODE_OPTIONS}
+              style={{ width: 230 }}
             />
           </label>
           <label className={styles.optionItem}>
@@ -242,8 +263,9 @@ const JsonNestedCsvExporter: React.FC<JsonNestedCsvExporterProps> = ({
         <p>
           <strong>展开规则：</strong>嵌套对象使用点路径（如{" "}
           <code>customer.address.city</code>
-          ）；非空且元素全部为对象的数组会展开为多行，路径不保留数组下标（如{" "}
-          <code>orders.items.price</code>），并复制其他字段。
+          ）；默认将非空且元素全部为对象的数组展开为多行，路径不保留数组下标（如{" "}
+          <code>orders.items.price</code>），并复制其他字段。也可切换为将整个对象数组序列化为一个
+          JSON 单元格。
         </p>
         <p>
           多个可展开数组按字段首次遍历顺序做笛卡尔积，例如 2 个 orders × 3 个
