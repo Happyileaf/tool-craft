@@ -1,0 +1,184 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modeRow {
+  margin-bottom: 18px;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field :global(.ant-input-number) {
+  width: 100%;
+}
+
+.label,
+.sectionTitle {
+  color: rgb(107 114 128);
+  font-size: 13px;
+}
+
+.sectionTitle {
+  display: block;
+  margin-bottom: 4px;
+  color: rgb(55 65 81);
+  font-weight: 500;
+}
+
+.hint {
+  color: rgb(107 114 128);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.openingsSection {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(229 231 235);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.emptyOpenings {
+  padding: 12px 14px;
+  border: 1px dashed rgb(209 213 219);
+  border-radius: 8px;
+  color: rgb(107 114 128);
+  font-size: 13px;
+}
+
+.openingList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.openingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.openingIndex {
+  width: 64px;
+  flex: 0 0 64px;
+  color: rgb(75 85 99);
+  font-size: 13px;
+}
+
+.openingInput {
+  width: 180px;
+  max-width: 100%;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.summaryCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 10px;
+  background: rgb(249 250 251);
+}
+
+.summaryCard.emphasis {
+  border-color: rgb(147 197 253);
+  background: rgb(239 246 255);
+}
+
+.summaryValue {
+  color: rgb(17 24 39);
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.summaryValue small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.detail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+}
+
+.detailValue {
+  color: rgb(17 24 39);
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.formulaLine {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgb(249 250 251);
+  color: rgb(75 85 99);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.notes {
+  margin: 0;
+  padding-left: 18px;
+  color: rgb(55 65 81);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 576px) {
+  .sectionHeading {
+    flex-direction: column;
+  }
+
+  .openingRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .openingInput {
+    flex: 1 1 150px;
+    width: auto;
+  }
+}

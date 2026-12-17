@@ -505,4 +505,9 @@ export const toolLoaders: Record<
   'npm-lockfile-analyzer': () => import('./npm-lockfile-analyzer'),
   'terraform-plan-reviewer': () => import('./terraform-plan-reviewer'),
   'csv-key-diff': () => import('./csv-key-diff'),
+  'oci-image-reference-parser': () => import('./oci-image-reference-parser'),
+  'npmrc-config-generator': () => import('./npmrc-config-generator'),
+  'dependabot-config-generator': () => import('./dependabot-config-generator'),
+  'paint-coverage-calculator': () => import('./paint-coverage-calculator'),
+  'robots-txt-match-debugger': () => import('./robots-txt-match-debugger'),
 };

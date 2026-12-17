@@ -47647,6 +47647,544 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'oci-image-reference-parser',
+    name: 'OCI 镜像引用解析器',
+    nameEn: 'OCI Image Reference Parser',
+    description:
+      '在浏览器本地拆解并校验单个 OCI / Docker 镜像引用，识别 registry、repository、tag 与 sha256 digest，自动补全 Docker Hub 默认值并输出规范化结果。',
+    descriptionEn:
+      'Parse and validate a single OCI/Docker image reference locally in your browser. Extract registry, repository, tag, and sha256 digest, apply Docker Hub defaults, and produce a normalized reference.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/oci-image-reference-parser',
+    iconName: 'HardDrive',
+    tags: ['OCI', 'Docker', '镜像', 'Registry', 'Digest', '容器'],
+    tagsEn: ['OCI', 'Docker', 'Image', 'Registry', 'Digest', 'Container'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'nginx:1.27-alpine',
+    doc: {
+      zh: {
+        whatIsIt:
+          'OCI 镜像引用解析器是一款纯浏览器本地运行的容器镜像地址校验工具。粘贴单个 OCI / Docker 镜像引用后，它会拆分 registry、repository、tag 和 digest，检查命名与格式错误，并给出便于复制的规范化引用，全程不会连接 registry 或发送网络请求。',
+        coreFeatures: [
+          '自动识别 docker.io 默认 registry，并为 Docker Hub 单段 repository 补全 library 命名空间',
+          '支持自定义域名、registry:5000、localhost 与方括号 IPv6 registry 地址',
+          '支持普通嵌套 repository、tag、sha256 64 位十六进制 digest，以及 tag + digest 组合',
+          '无 tag 且无 digest 时补全 latest；存在 digest 时不额外添加 tag，组合引用中的 tag 与 digest 均保留',
+          '明确提示大写 repository、非法 tag、非法 digest、空路径段、空输入与非法端口等问题',
+          '实时展示结构化字段和规范化结果，可一键复制，所有计算均在当前设备完成',
+        ],
+        howToUse: [
+          '将单个镜像引用粘贴到输入框，例如 nginx:1.27-alpine 或 ghcr.io/acme/web:1.0@sha256:…',
+          '查看实时解析出的 registry、repository、tag 与 digest；缺少的可选字段会显示为未设置',
+          '如果输入有误，根据错误提示修正对应字符、分隔符、端口或 digest 长度',
+          '在「规范化引用」卡片核对补全后的地址，点击「复制」获取完整结果',
+        ],
+        useCases: [
+          '编写 Docker Compose、Kubernetes 清单或 CI/CD 配置前核对镜像地址',
+          '排查镜像拉取失败时的 registry、仓库命名空间、标签与摘要拼写问题',
+          '在脚本、SBOM 或部署审计流程中统一镜像引用的展示形式',
+        ],
+        privacyNote:
+          '解析与校验完全由浏览器中的本地纯函数完成，不会查询 registry、发起网络请求或上传粘贴的镜像引用。',
+        faqs: [
+          {
+            question: '为什么 nginx 会变成 docker.io/library/nginx:latest？',
+            answer:
+              'nginx 这类不含 registry 首段的单段名称属于 Docker Hub 官方镜像。工具按惯例使用 docker.io，并为单段 repository 补上 library；没有 tag 或 digest 时再补 latest，因此规范化结果为 docker.io/library/nginx:latest。',
+          },
+          {
+            question: '为什么有 digest 时没有添加 latest？',
+            answer:
+              'digest 已唯一指定镜像内容，额外添加默认 latest 没有必要，也可能造成误解。若原引用显式包含 tag 和 digest，例如 web:1.0@sha256:…，两者都会保留。',
+          },
+          {
+            question: '工具会验证镜像是否真实存在吗？',
+            answer:
+              '不会。本工具只校验和规范化引用字符串，不连接 Docker Hub、GHCR 或任何其他 registry，因此无法判断镜像、tag 或 digest 是否真实存在，也不会检查访问权限。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The OCI Image Reference Parser is a browser-local validation tool for container image addresses. Paste a single OCI/Docker image reference to split it into registry, repository, tag, and digest, detect naming and formatting errors, and copy a normalized reference without contacting a registry or making network requests.',
+        coreFeatures: [
+          'Defaults the registry to docker.io and adds the library namespace for single-component Docker Hub repositories',
+          'Supports custom domains, registry:5000, localhost, and bracketed IPv6 registry addresses',
+          'Handles nested repositories, tags, sha256 digests with 64 hexadecimal characters, and combined tag + digest references',
+          'Adds latest only when neither tag nor digest is present; preserves both tag and digest and never adds a default tag to a digest-only reference',
+          'Reports clear errors for uppercase repositories, invalid tags or digests, empty path components, empty input, invalid ports, and other malformed input',
+          'Shows structured fields and a normalized reference live, with one-click copying and all computation performed on your device',
+        ],
+        howToUse: [
+          'Paste one image reference, such as nginx:1.27-alpine or ghcr.io/acme/web:1.0@sha256:…, into the input field',
+          'Inspect the parsed registry, repository, tag, and digest; missing optional fields are marked as unset',
+          'Follow the error message to correct characters, separators, ports, or digest length when validation fails',
+          'Review the completed address in the Normalized Reference card and click Copy to obtain the full result',
+        ],
+        useCases: [
+          'Checking image addresses before writing Docker Compose, Kubernetes manifests, or CI/CD configuration',
+          'Troubleshooting registry, namespace, tag, and digest spelling errors behind image pull failures',
+          'Standardizing how image references are displayed in scripts, SBOMs, and deployment audits',
+        ],
+        privacyNote:
+          'Parsing and validation run entirely in local pure functions in your browser. The tool does not query a registry, make network requests, or upload the image references you paste.',
+        faqs: [
+          {
+            question: 'Why does nginx become docker.io/library/nginx:latest?',
+            answer:
+              'A single-component name such as nginx refers to an official Docker Hub image. The tool applies the docker.io default and adds the library namespace; when neither tag nor digest is present, it also adds latest. The normalized result is docker.io/library/nginx:latest.',
+          },
+          {
+            question: 'Why is latest not added when a digest is present?',
+            answer:
+              'A digest already identifies immutable image content, so adding a default latest tag is unnecessary and potentially misleading. If the original reference explicitly contains both a tag and a digest, such as web:1.0@sha256:…, both are preserved.',
+          },
+          {
+            question: 'Does the tool verify that the image actually exists?',
+            answer:
+              'No. It only validates and normalizes the reference string. It does not connect to Docker Hub, GHCR, or any other registry, so it cannot determine whether an image, tag, or digest exists or whether you have permission to access it.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'npmrc-config-generator',
+    name: 'npmrc 配置生成器',
+    nameEn: '.npmrc Config Generator',
+    description:
+      '通过表单生成常用 .npmrc：设置默认 registry、添加多个 scope 私有源，并明确输出 save-exact、package-lock、engine-strict 的 true/false；实时校验 URL、scope、重复项与换行注入，非法配置不生成结果。',
+    descriptionEn:
+      'Generate a common .npmrc file from a form: set the default registry, add multiple scoped registries, and explicitly emit true/false for save-exact, package-lock, and engine-strict. Validate URLs, scopes, duplicates, and newline injection live; invalid input never produces a success result.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/npmrc-config-generator',
+    iconName: 'FileCode',
+    tags: ['npm', '.npmrc', 'registry', 'scope', '依赖管理', '配置生成'],
+    tagsEn: ['npm', '.npmrc', 'Registry', 'Scope', 'Dependency Management', 'Config Generator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款在浏览器本地运行的常用 .npmrc 单向生成器。它将默认 registry、多个 @scope registry 以及 save-exact、package-lock、engine-strict 三个安装策略整理成简单表单，并逐行生成可复制的配置。工具不会读取、解析或合并已有的 npmrc，也不管理认证令牌，适合为新项目、团队规范或私有源配置生成一份干净的基础文件。',
+        coreFeatures: [
+          '公共 registry：校验 http/https 协议、URL 格式与主机名，默认使用 npm 官方源',
+          '多 scope 源：可添加任意数量的 scope registry，scope 可带或不带前导 @，输出时自动补齐',
+          '安装策略：save-exact、package-lock、engine-strict 均可明确选择 true（启用）或 false（不启用）',
+          '严格校验：检查空值、非法字符、重复 scope 以及公共和私有 registry 的合法性，并定位到具体字段',
+          '换行注入防护：registry 与 scope 中的 CR/LF 等危险字符会被拒绝，避免额外配置行被注入',
+          '安全输出：存在任何校验错误时停止生成并展示具体原因，不输出部分或误导性的成功配置',
+        ],
+        howToUse: [
+          '填写默认 registry URL；如使用镜像或本地私有源，可替换默认的 https://registry.npmjs.org/',
+          '如需为特定 scope 指定独立 registry，点击「添加 scope registry」，填写 scope 与对应 URL',
+          '为 save-exact、package-lock、engine-strict 分别选择 true 或 false，每个键都会明确写入结果',
+          '确认右侧预览无错误后点击「复制」，将内容保存到项目根目录的 .npmrc 或用户级 npm 配置文件',
+        ],
+        useCases: [
+          '为新项目生成统一的 npm 安装策略与官方源配置',
+          '让 @company、@team 等 scope 的包走企业私有 registry，其余包继续使用公共源',
+          '在 CI 或团队开发环境中明确锁定 package-lock、确切版本和 engines 严格检查行为',
+          '提交代码前检查 registry URL、scope 重复和换行注入，避免生成无法预期的 npm 配置',
+        ],
+        privacyNote:
+          '所有字段仅保存在当前页面的 React 状态中，校验和文本生成均在浏览器本地完成，不会上传配置，也不会读取或修改磁盘上的 npmrc 文件。',
+        faqs: [
+          {
+            question: '它会合并我现有的 .npmrc 吗？',
+            answer:
+              '不会。本工具只做单向生成，不提供已有 npmrc 的解析、导入或合并。输出仅包含当前表单中的公共 registry、scope registry 和三个布尔键；如需保留认证令牌等其他设置，请自行合并到现有文件。',
+          },
+          {
+            question: '为什么每个布尔项都必须输出 true 或 false？',
+            answer:
+              '显式写出 save-exact、package-lock 和 engine-strict 可以避免 npm 版本、用户级配置或团队默认值带来的歧义。选择 true 表示启用，选择 false 表示不启用，两者都会生成对应的 key=true/false 行。',
+          },
+          {
+            question: 'scope 不带 @ 可以吗？',
+            answer:
+              '可以。输入 acme 或 @acme 都会规范化为 @acme，并生成 @acme:registry=...。但 scope 不能为空、不能包含空白或斜杠、不能重复包含 @，规范化后重复的 scope 也会被判定为错误。',
+          },
+          {
+            question: '为什么报错时右侧没有可复制的配置？',
+            answer:
+              '只要任一字段非法，生成函数就会抛出包含全部字段问题的错误，界面也会清空成功预览并显示具体原因。这样可以避免把残缺配置或包含换行注入的文本误认为可用的 .npmrc；修正全部错误后会自动恢复预览。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A browser-local, one-way generator for common .npmrc files. It presents the default registry, multiple @scope registries, and three install policies — save-exact, package-lock, and engine-strict — as a simple form and emits copyable configuration line by line. It does not read, parse, or merge existing npmrc files and does not manage authentication tokens, making it suitable for producing a clean baseline for new projects, team standards, or private registries.',
+        coreFeatures: [
+          'Default registry: validate http/https schemes, URL syntax, and hostname, with the npm official registry as the default',
+          'Multiple scoped registries: add any number of scope/registry pairs; scopes may include the leading @ or have it added automatically',
+          'Install policies: explicitly choose true (enabled) or false (disabled) for save-exact, package-lock, and engine-strict',
+          'Detailed validation: detect empty values, invalid characters, duplicate scopes, and invalid public or scoped registry URLs with field-level messages',
+          'Newline-injection protection: reject dangerous characters such as CR/LF in registries and scopes so extra configuration lines cannot be injected',
+          'Safe output: any validation error blocks generation and explains the problem instead of emitting partial or misleading successful configuration',
+        ],
+        howToUse: [
+          'Enter the default registry URL; replace https://registry.npmjs.org/ with a mirror or local private registry if needed',
+          'To route a scope to a separate registry, click "Add scope registry" and enter its scope and URL',
+          'Choose true or false for save-exact, package-lock, and engine-strict; every key is written explicitly',
+          'When the preview is error-free, click "Copy" and save the content to the project-level .npmrc or your user-level npm configuration file',
+        ],
+        useCases: [
+          'Generate consistent npm registry and install-policy defaults for a new project',
+          'Route packages under @company, @team, or other scopes to an enterprise registry while keeping other packages on the public registry',
+          'Make package-lock, exact-version saves, and strict engines enforcement explicit in CI or team development environments',
+          'Check registry URLs, duplicate scopes, and newline injection before committing npm configuration',
+        ],
+        privacyNote:
+          'All fields stay in the current page\'s React state. Validation and text generation happen locally in your browser; configuration is never uploaded and no npmrc file on disk is read or modified.',
+        faqs: [
+          {
+            question: 'Will it merge with my existing .npmrc?',
+            answer:
+              'No. This tool only generates new content in one direction; it does not parse, import, or merge an existing npmrc. The output contains only the default registry, scoped registries, and three boolean keys from the form. If you need to preserve other settings such as authentication tokens, merge the result into your existing file yourself.',
+          },
+          {
+            question: 'Why does every boolean option appear as true or false?',
+            answer:
+              'Explicit values for save-exact, package-lock, and engine-strict remove ambiguity caused by npm versions, user-level settings, or team defaults. true enables the behavior and false disables it; either choice emits the corresponding key=true/false line.',
+          },
+          {
+            question: 'Can I enter a scope without the leading @?',
+            answer:
+              'Yes. Both acme and @acme are normalized to @acme and produce @acme:registry=.... A scope cannot be empty, contain whitespace or slashes, or contain more than one @. Scopes that duplicate another entry after normalization are also rejected.',
+          },
+          {
+            question: 'Why is there no copyable configuration when validation fails?',
+            answer:
+              'If any field is invalid, the generator throws an error containing all field issues, and the UI removes the successful preview and lists the reasons. This prevents partial configuration or text containing newline injection from being mistaken for a usable .npmrc. The preview returns automatically after all errors are fixed.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'dependabot-config-generator',
+    name: 'Dependabot 最小配置生成器',
+    nameEn: 'Dependabot Minimal Config Generator',
+    description:
+      '可视化生成 Dependabot version: 2 的最小 YAML，支持 npm 与 GitHub Actions 多更新项、目录、检查频率和 PR 上限校验。',
+    descriptionEn:
+      'Build a minimal Dependabot version: 2 YAML visually with multiple npm and GitHub Actions updates, directories, schedules, and PR limit validation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/dependabot-config-generator',
+    iconName: 'ShieldCheck',
+    tags: ['Dependabot', 'GitHub', 'npm', 'GitHub Actions', 'YAML', '依赖更新'],
+    tagsEn: ['Dependabot', 'GitHub', 'npm', 'GitHub Actions', 'YAML', 'Dependency Updates'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Dependabot 最小配置生成器通过表单维护多个 update 项，快速生成适用于 .github/dependabot.yml 的 version: 2 基础配置，并在输出前检查目录、重复项和 PR 数量上限。',
+        coreFeatures: [
+          '支持 npm 与 github-actions 生态，可添加和删除多个更新项',
+          '可配置 directory，以及 daily、weekly、monthly 检查频率',
+          'open-pull-requests-limit 限制为 1–100 的整数',
+          '校验必填目录、绝对路径、单行安全字符和重复的 ecosystem + directory',
+          '确定性手写 YAML 输出，特殊目录使用双引号转义，支持一键复制',
+        ],
+        howToUse: [
+          '填写 npm 更新项的 directory，选择检查频率并设置开放 PR 上限',
+          '按需添加 github-actions 或其他 npm 更新项，也可以删除多余项',
+          '修正所有校验错误后，在预览区复制 YAML 并保存到仓库的 .github/dependabot.yml',
+        ],
+        useCases: [
+          '为前端 npm 项目启用每周依赖更新',
+          '为 GitHub Actions 工作流配置独立的版本更新检查',
+          '在 monorepo 中为不同目录生成多个 Dependabot update 项',
+        ],
+        privacyNote:
+          '配置编辑、校验和 YAML 生成全部在浏览器本地完成，不上传目录或仓库信息，也不请求在线服务。',
+        faqs: [
+          {
+            question: '为什么校验失败时没有 YAML 预览？',
+            answer:
+              '为避免把看似可用但字段无效或存在重复更新项的配置复制到仓库，只要存在校验错误，工具就会隐藏成功输出并列出具体问题。',
+          },
+          {
+            question: '这个工具会完成完整 Dependabot Schema 校验吗？',
+            answer:
+              '不会。它只校验当前提供的最少字段及重复项，不覆盖分组、忽略规则、registry、rebase 等高级选项，也不替代 GitHub 对最终配置的检查。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Dependabot Minimal Config Generator maintains multiple update entries through a visual form and produces a basic version: 2 configuration for .github/dependabot.yml. It validates directories, duplicate entries, and pull request limits before showing output.',
+        coreFeatures: [
+          'Support npm and github-actions ecosystems with multiple addable and removable updates',
+          'Configure directories with daily, weekly, or monthly schedules',
+          'Restrict open-pull-requests-limit to an integer from 1 through 100',
+          'Validate required absolute directories, safe single-line characters, and duplicate ecosystem + directory pairs',
+          'Deterministic handwritten YAML with double-quoted escaping for special directories and one-click copying',
+        ],
+        howToUse: [
+          'Enter the npm update directory, choose a schedule, and set the open pull request limit',
+          'Add github-actions or additional npm updates as needed, and remove entries you do not need',
+          'Resolve all validation errors, then copy the preview into .github/dependabot.yml in your repository',
+        ],
+        useCases: [
+          'Enable weekly dependency updates for a frontend npm project',
+          'Configure separate version updates for GitHub Actions workflows',
+          'Create multiple Dependabot updates for directories in a monorepo',
+        ],
+        privacyNote:
+          'Editing, validation, and YAML generation run entirely in your browser. Directory and repository information is not uploaded, and no online service is requested.',
+        faqs: [
+          {
+            question: 'Why is no YAML preview shown when validation fails?',
+            answer:
+              'To prevent copying a seemingly valid configuration with invalid fields or duplicate updates, the tool hides the successful output and lists each concrete problem until all errors are resolved.',
+          },
+          {
+            question: 'Does this tool perform full Dependabot Schema validation?',
+            answer:
+              'No. It validates only the minimal fields exposed here and duplicate entries. It does not cover groups, ignore rules, registries, rebasing, or other advanced options, and it does not replace GitHub validation of the final file.',
+          },
+        ],
+      },
+    },
+  },
+  {
+  slug: 'paint-coverage-calculator',
+  name: '涂料与乳胶漆用量计算器（墙面 / 天花板、洞口扣除、遍数与整桶成本）',
+  nameEn: 'Paint Coverage Calculator (Walls, Ceiling, Openings, Coats & Bucket Cost)',
+  description:
+    '按房间长宽高、涂刷模式、多个门窗洞口、涂刷遍数、涂布率与损耗率估算墙面和天花板面积、理论及采购漆量，并按桶容量向上取整计算桶数与可选材料成本，所有计算均在浏览器本地完成。',
+  descriptionEn:
+    'Estimate wall and ceiling area, theoretical and purchase paint volume from room dimensions, painting mode, multiple openings, coats, coverage rate and waste. Round up to whole buckets and optionally calculate material cost, all locally in your browser.',
+  category: ToolCategoryEnum.TIME_MATH,
+  path: '/tools/paint-coverage-calculator',
+  iconName: 'Droplets',
+  tags: ['涂料', '乳胶漆', '墙面面积', '门窗洞口', '装修预算', '油漆用量'],
+  tagsEn: ['Paint', 'Coverage', 'Wall Area', 'Openings', 'Renovation Budget', 'Paint Quantity'],
+  isPopular: false,
+  isNew: true,
+  processing: ToolProcessingEnum.MAINTHREAD,
+  doc: {
+    zh: {
+      whatIsIt:
+        '涂料与乳胶漆用量计算器是一款面向家庭装修、局部翻新和采购预算的纯本地估算工具。输入规整矩形房间的长、宽、层高，选择仅墙面、仅天花板或两者同时涂刷，再填写门窗洞口、遍数、产品涂布率、损耗和包装规格，即可得到可施工面积、理论漆量、含损耗采购量、整桶数与预计成本。',
+      coreFeatures: [
+        '三种涂刷范围：仅墙面、仅天花板、墙面加天花板，墙面按周长乘层高计算毛面积',
+        '可添加、删除多个门洞和窗洞并分别填写面积，仅在包含墙面的模式中扣除，天花板不扣洞口',
+        '支持涂刷遍数、每升单遍涂布率与 0–100% 损耗率，分别展示总施工面积、理论漆量和采购升数',
+        '按每桶容量向上取整计算采购桶数，有实际涂刷面积时至少计 1 桶；价格留空时不估算成本',
+        '完整展示墙面毛面积、洞口扣除、墙面与天花板净面积、有效面积及计算公式',
+        '对零值、负数、非有限数值、非整数遍数及洞口超过墙面毛面积等情况给出明确中文错误提示',
+      ],
+      howToUse: [
+        '填写房间长度、宽度和层高，单位均为米，并选择墙面、天花板或两者同时涂刷',
+        '按实际门窗情况添加洞口并填写每个洞口的面积；仅刷天花板时这些面积不会参与扣除',
+        '填写涂刷遍数、涂料标称的每升单遍涂布率、损耗百分比和每桶容量',
+        '如需预算材料费用，可继续填写每桶价格；不需要时保持留空',
+        '查看采购升数、整桶数、预计成本和面积明细，并结合产品说明与现场情况调整输入',
+      ],
+      useCases: [
+        '新房装修或旧房翻新前估算乳胶漆、底漆或面漆的采购数量',
+        '比较不同涂布率、涂刷遍数和损耗方案对涂料用量与预算的影响',
+        '扣除多个门窗洞口后核算墙面面积，避免只按建筑面积粗略估算',
+        '根据桶装规格确认整桶采购数量，并在多家报价之间比较材料成本',
+      ],
+      privacyNote:
+        '所有房间尺寸、洞口面积、价格和计算结果仅在当前页面内存中处理，不会上传到服务器，也不会被持久化保存；刷新或关闭页面后输入将清空。',
+      faqs: [
+        {
+          question: '门窗洞口如何填写？',
+          answer:
+            '每个洞口填写门或窗的总面积即可，例如一扇 0.9 m × 2.1 m 的门约为 1.89 m²。可以添加多个洞口；在仅墙面或墙面加天花板模式下，工具会从墙面毛面积中扣除合计洞口面积。',
+        },
+        {
+          question: '为什么仅天花板模式不扣除门窗洞口？',
+          answer:
+            '门窗洞口位于墙面，并不在天花板上，因此天花板面积始终按长乘宽计算。即使此时填写的洞口合计超过墙面毛面积，也不会导致天花板计算报错。',
+        },
+        {
+          question: '理论漆量、采购量和整桶数有什么区别？',
+          answer:
+            '理论漆量等于总施工面积除以单遍涂布率，其中总施工面积已经乘以涂刷遍数；采购量再乘以 1 加损耗率。实际购买时还需按每桶容量向上取整，因此整桶数对应的总容量通常会略高于采购量。',
+        },
+        {
+          question: '为什么洞口总面积不能超过墙面毛面积？',
+          answer:
+            '在包含墙面的涂刷模式下，洞口合计若大于周长乘层高，说明尺寸或洞口面积可能填写错误。为避免产生没有物理意义的负墙面面积，工具会停止计算并提示检查输入，而不是把负数带入后续结果。',
+        },
+        {
+          question: '计算结果可以直接作为精确采购合同用量吗？',
+          answer:
+            '不能。本工具按规整矩形房间和统一涂布率估算，未覆盖斜坡、异形墙面、楼梯间、踢脚线、基层吸水率、遮盖力、施工工具和补漆预留等因素。结果适合初步预算，最终用量应以涂料产品说明、现场测量和施工方建议为准。',
+        },
+      ],
+    },
+    en: {
+      whatIsIt:
+        'Paint Coverage Calculator is a fully local estimation tool for home renovation, room repainting and materials budgeting. Enter the length, width and height of a rectangular room, choose walls, ceiling or both, then add openings, coats, coverage rate, waste and bucket packaging to obtain paintable area, theoretical litres, purchase volume, whole-bucket count and estimated cost.',
+      coreFeatures: [
+        'Three painting scopes: walls only, ceiling only or both; gross wall area is perimeter times height',
+        'Add and remove multiple door and window openings with individual areas; deductions apply only when walls are painted, never to the ceiling',
+        'Support for coat count, per-litre coverage per coat and 0–100% waste, with total construction area, theoretical litres and purchase litres shown separately',
+        'Round purchase volume up by bucket size, with at least one bucket when there is positive paintable area; cost is omitted when price is blank',
+        'Full breakdown of gross wall area, opening deduction, net wall and ceiling area, effective area and formulas',
+        'Clear validation messages for zero, negative or non-finite values, non-integer coats and openings larger than gross wall area',
+      ],
+      howToUse: [
+        'Enter the room length, width and height in metres, then select walls, ceiling or both',
+        'Add each door or window opening and enter its area; opening values are ignored for deduction in ceiling-only mode',
+        'Enter the number of coats, the product coverage rate per litre per coat, waste percentage and bucket size',
+        'Optionally enter the price per bucket to estimate material cost; leave it blank to omit cost',
+        'Review purchase litres, bucket count, estimated cost and the area breakdown, adjusting inputs for product guidance and site conditions',
+      ],
+      useCases: [
+        'Estimating topcoat or primer quantities before decorating a new home or repainting an existing room',
+        'Comparing how coverage rates, coat counts and waste assumptions affect paint volume and budget',
+        'Calculating wall area after deducting multiple doors and windows instead of relying on floor-area rules of thumb',
+        'Converting required litres into whole-bucket purchases and comparing material quotes across retailers',
+      ],
+      privacyNote:
+        'All room dimensions, opening areas, prices and results are processed only in the current page memory. Nothing is uploaded or persisted, and refreshing or closing the page clears the inputs.',
+      faqs: [
+        {
+          question: 'How should I enter door and window openings?',
+          answer:
+            'Enter the total area of each opening. For example, a 0.9 m by 2.1 m door is about 1.89 m². You can add multiple openings; in walls-only or both mode, their combined area is deducted from gross wall area.',
+        },
+        {
+          question: 'Why are openings not deducted in ceiling-only mode?',
+          answer:
+            'Doors and windows are in the walls, not the ceiling, so ceiling area remains length times width. Even if the listed openings exceed gross wall area, they do not affect or invalidate a ceiling-only calculation.',
+        },
+        {
+          question: 'What is the difference between theoretical litres, purchase litres and bucket count?',
+          answer:
+            'Theoretical litres equal total construction area divided by coverage rate, where total construction area already includes all coats. Purchase litres then add the waste percentage. Real purchases are rounded up to whole buckets, so total bucket capacity is usually slightly above the estimated purchase volume.',
+        },
+        {
+          question: 'Why cannot total openings exceed gross wall area?',
+          answer:
+            'When walls are included, openings larger than perimeter times height usually indicate incorrect dimensions or opening areas. The calculator reports an error instead of carrying a physically meaningless negative wall area into the estimate.',
+        },
+        {
+          question: 'Is the result an exact quantity for a purchase contract?',
+          answer:
+            'No. The calculator assumes a rectangular room and a uniform coverage rate, and does not model sloped or irregular walls, stairwells, skirting, substrate absorption, hiding power, application tools or touch-up reserves. Use it for preliminary budgeting and confirm final quantities with product data, on-site measurements and your decorator.',
+        },
+      ],
+    },
+  },
+  },
+  {
+    slug: 'robots-txt-match-debugger',
+    name: 'robots.txt 匹配调试器',
+    nameEn: 'robots.txt Match Debugger',
+    description:
+      '粘贴 robots.txt，输入 User-Agent 与 URL 或 path?query，在本地判定 Allow / Disallow，并查看 User-agent 组选择、命中规则、匹配长度和最终优先级链。',
+    descriptionEn:
+      'Paste robots.txt, enter a User-Agent and URL or path?query to test Allow/Disallow locally, with selected group, matched rules, match lengths and the full priority chain.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/robots-txt-match-debugger',
+    iconName: 'Bot',
+    tags: ['robots.txt', 'SEO', '爬虫', '规则调试', 'User-Agent'],
+    tagsEn: ['robots.txt', 'SEO', 'Crawler', 'Rule Debugging', 'User-Agent'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'User-agent: *\nDisallow: /admin\nDisallow: /private/\nAllow: /private/public\n\nUser-agent: Googlebot\nDisallow: /search?private=1\nAllow: /public/\n\nSitemap: https://example.com/sitemap.xml',
+    doc: {
+      zh: {
+        whatIsIt:
+          'robots.txt 匹配调试器用于排查爬虫在某个 User-Agent 和目标 URL 下实际会命中哪条规则。粘贴现有 robots.txt 后，工具会解析 User-agent 组、连续多个 User-agent、Allow / Disallow、行内注释与空行，忽略 Sitemap 等无关指令，并按照常见 robots 路径匹配规则给出允许或禁止结论。整个过程只在浏览器本地进行，不会下载 robots.txt，也不会访问被测试的 URL。',
+        coreFeatures: [
+          'User-agent 组选择：具体 UA 按产品 token 完整前缀匹配并取最长候选，否则回退到 *，同组连续多个 User-agent 自动合并',
+          '路径优先级：比较规则值长度，最长匹配优先；等长时 Allow 优先于 Disallow，并列出全部命中规则的排序',
+          '通配与 URL：支持 * 任意字符序列、结尾 $ 固定末尾，完整 URL 提取 path + query，相对路径直接匹配并忽略 fragment',
+          '可解释命中链：展示所选组、UA 匹配长度、规则原文与行号、规则长度、实际匹配字符数、通配状态及最终决定',
+        ],
+        howToUse: [
+          '将站点正在使用的 robots.txt 粘贴到左侧文本框，注释、空行和 Sitemap 行可保留',
+          '输入完整 User-Agent（例如 Googlebot 或完整爬虫 UA）；留空时会明确按 * 回退处理',
+          '输入完整 http(s) URL，或直接输入 /path?query；fragment 会被忽略，非法 URL 会显示错误',
+          '查看允许 / 禁止结论，并沿命中组与规则链核对最终生效的规则、长度和优先级',
+        ],
+        useCases: [
+          '排查 Googlebot 或其他爬虫为何无法抓取某个目录、查询页面或静态资源',
+          '验证 Allow 例外是否能覆盖更长或更短的 Disallow 路径',
+          '调试包含 *、结尾 $、query 参数和多个 User-agent 分组的 robots.txt',
+          '在发布前确认新规则对指定路径的影响，而无需部署或发起真实爬虫请求',
+        ],
+        privacyNote:
+          'robots.txt、User-Agent 和 URL 仅用于当前浏览器内的纯本地计算；工具不抓取 URL、不请求 robots.txt，也不上传输入内容。',
+        faqs: [
+          {
+            question: '为什么同一个路径同时命中 Allow 和 Disallow？',
+            answer:
+              '这是正常现象。工具会列出所有命中规则：通常规则值更长、更具体的一条生效；如果两者长度相同，则 Allow 优先。命中链可帮助核对最终采用的规则。',
+          },
+          {
+            question: '为什么规则看起来匹配，却没有按预期禁止带查询参数的页面？',
+            answer:
+              '匹配对象包含 path 和 query，因此规则也需要考虑 ? 后的内容。普通路径采用前缀匹配；如果希望规则覆盖任意查询字符串，可在路径中使用 *，需要固定结尾时使用 $。',
+          },
+          {
+            question: '没有任何规则命中时是什么结果？',
+            answer:
+              '默认允许。若没有匹配的具体 User-agent 且不存在 * 组，也会按默认允许处理；空 User-Agent 同样只回退到 * 组，不会自动匹配 Googlebot 等具体组。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'robots.txt Match Debugger shows which rule applies for a given User-Agent and target URL. Paste an existing robots.txt file and the tool parses User-agent groups, consecutive User-agent lines, Allow/Disallow directives, inline comments and blank lines while ignoring unrelated directives such as Sitemap. It returns an allow or disallow decision using common robots path matching rules, entirely in your browser, without downloading robots.txt or visiting the tested URL.',
+        coreFeatures: [
+          'User-agent selection: longest specific product-token prefix wins, otherwise * is used; consecutive User-agent lines in one group are merged',
+          'Path precedence: the longest rule value wins, and Allow wins ties against Disallow, with every matching rule shown in priority order',
+          'Wildcards and URLs: * matches any sequence and a trailing $ anchors the end; full URLs use path + query, relative paths match directly and fragments are ignored',
+          'Explainable trace: selected group, UA match length, raw rule and line number, rule length, actual matched length, wildcard status and final decision',
+        ],
+        howToUse: [
+          'Paste your current robots.txt into the left editor; comments, blank lines and Sitemap entries may remain',
+          'Enter a full User-Agent such as Googlebot or a complete crawler UA; an empty UA explicitly falls back only to *',
+          'Enter a full http(s) URL or a relative /path?query; fragments are ignored and invalid URLs produce an error',
+          'Review the allow/disallow verdict and follow the group and rule chain to verify the winning rule, lengths and precedence',
+        ],
+        useCases: [
+          'Diagnose why Googlebot or another crawler cannot access a directory, query page or static asset',
+          'Verify whether an Allow exception overrides a shorter or longer Disallow path',
+          'Debug robots.txt files containing *, trailing $, query parameters and multiple User-agent groups',
+          'Check the effect of new rules before deployment without crawling the site or sending real crawler requests',
+        ],
+        privacyNote:
+          'robots.txt content, User-Agent and URL are processed locally in your browser only. The tool neither fetches URLs or robots.txt nor uploads your input.',
+        faqs: [
+          {
+            question: 'Why do both Allow and Disallow rules match the same path?',
+            answer:
+              'This is expected. The tool lists every match: the longer, more specific rule value normally wins, while Allow wins when lengths are equal. The match trace identifies the final rule used.',
+          },
+          {
+            question: 'Why does a rule not block a page with a query string as expected?',
+            answer:
+              'The matching target includes both path and query, so rules may need to account for text after ?. Ordinary paths use prefix matching; add * to cover arbitrary query text or a trailing $ to anchor the end.',
+          },
+          {
+            question: 'What happens when no rule matches?',
+            answer:
+              'Access is allowed by default. If no specific User-agent matches and there is no * group, the result is also default allow. An empty User-Agent falls back only to *, not to a named group such as Googlebot.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
