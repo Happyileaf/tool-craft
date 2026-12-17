@@ -5,6 +5,7 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 2026121710041404 | RFC 8785 JSON 规范化（JCS）生成器与摘要输入工具 | Web Tool | External Reference | 评估 | 与现有 `json-formatter` 的递归属性排序和紧凑 JSON 输出实质重叠；完整 RFC 8785 合规和摘要能力应作为现有工具增强，而非新增重复工具。 | 2026-12-18 | [详情](./idea-details/2026121710041404.md) |
 | 20261101020826 | MP3 ID3v2 标签解析器与剥离器 | Web Tool | Existing Gap | 评估 | 范围可控未通过：ID3v2.2/2.3/2.4、多帧、四种文本编码、APIC/COMM、v1 与剥离/下载叠加使首轮达 L；应拆分后重新入池。 | 2026-12-17 | [详情](./idea-details/20261101020826.md) |
 | 20261109200620 | 标准 MIDI 文件（SMF）结构只读解析器（MThd/MTrk 块、轨道事件与 running status 展示） | Web Tool | Existing Gap | 评估 | 复杂度未通过：running status、多轨事件、Meta、系统专属事件及速度/拍号轨迹同时覆盖，首轮达 L；建议拆为单轨块和原始事件解析。 | 2026-12-17 | [详情](./idea-details/20261109200620.md) |
 | 2026121602010505 | YAML 转 JSON 列表与对象数组解析修复（消除列表项静默丢弃） | Web Tool | Improvement | 评估 | 产品定位未通过：明确修复现有 yaml-to-json 解析器，属于已有工具缺陷修复，不是本 SOP 允许的独立新 Web Tool。 | 2026-12-17 | [详情](./idea-details/2026121602010505.md) |
