@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261023020514 | 占位图片生成器 | Web Tool | External Reference | `placeholder-image-generator` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/20261023020514.md) |
+| 20261021221303 | Favicon 生成器（图片导出多尺寸 PNG 与 .ico） | Web Tool | Exploration | `favicon-generator` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/20261021221303.md) |
+| 20261217002502 | OpenAPI 3.x 端点与操作清单生成器（路径 / 方法 / 参数 / 状态码 / 导出） | Web Tool | Existing Gap | `openapi-endpoint-inventory` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/20261217002502.md) |
+| 2026121622015103 | npm audit 报告摘要与依赖修复优先级视图（漏洞等级 / 依赖链 / 修复方式） | Web Tool | Existing Gap | `npm-audit-summary` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/2026121622015103.md) |
+| 2026121610004503 | CODEOWNERS 路径匹配与最终 Owner 查询器（批量路径 / 规则优先级 / 语法诊断） | Web Tool | Existing Gap | `codeowners-owner-lookup` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/2026121610004503.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
