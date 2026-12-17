@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-18 ：【Agent自主迭代】新增占位图片、Favicon、OpenAPI 端点清单、npm audit 摘要和 CODEOWNERS Owner 查询共 5 个工具
+
+- **新增**：占位图片生成器（placeholder-image-generator）— 自定义 1–4096 px 尺寸、背景/文字颜色和标签，实时预览并导出 SVG、PNG 或 Data URI，支持代码复制及文件下载，30 个 Vitest 用例，纯本地零依赖
+- **新增**：Favicon 生成器（favicon-generator）— 本地居中裁切并缩放图片，导出 16–512 px 常用 PNG 与包含 16/32/48/64 px 的标准 ICO，生成 favicon、Apple touch icon 和 PWA link 片段，限制文件及解码像素规模，48 个 Vitest 用例，图片不上传
+- **新增**：OpenAPI 端点与操作清单生成器（openapi-endpoint-inventory）— 从单文件 OpenAPI 3.x JSON 提取路径、方法、参数、请求体和响应码，支持搜索、组合筛选、统计、诊断与 Markdown/CSV/JSON 导出；不支持 YAML、不拉取外部 `$ref`、不做 Schema diff，27 个 Vitest 用例
+- **新增**：npm audit 修复优先级摘要（npm-audit-summary）— 解析 `npm audit --json` v2 漏洞包模型，汇总级别、直接/传递依赖和修复状态，支持组合筛选排序、advisory 与依赖路径展开以及 JSON/CSV/Markdown 导出；不执行 npm、不查询漏洞库，17 个 Vitest 用例
+- **新增**：CODEOWNERS Owner 查询器（codeowners-owner-lookup）— 按顺序计算全部规则与最后命中结果，支持批量路径、无 Owner 覆盖、完整命中链、语法诊断和 CSV 导出，明确标注 GitHub 风格匹配子集；不连接 GitHub、不验证账号，30 个 Vitest 用例
+
 ## 2026-12-17 ：【Agent自主迭代】新增 LCOV、SARIF、npm lockfile、Terraform Plan、CSV 主键差异、OCI 镜像引用、.npmrc、Dependabot、涂料用量、robots.txt 调试，以及 TS paths、3D 打印成本、图像直方图、systemd 和嵌套 JSON CSV 共 15 个研发/计算/图像工具
 
 - **新增**：LCOV 覆盖率报告摘要器（lcov-coverage-summary）— 解析 SF、DA、BRDA、FN/FNDA 及汇总记录，计算总体和逐文件行/分支/函数覆盖率，支持阈值、低覆盖排序、未覆盖位置展开以及 JSON/Markdown 导出；不执行测试、不上传报告

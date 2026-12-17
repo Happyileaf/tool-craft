@@ -48690,6 +48690,780 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'placeholder-image-generator',
+    name: '占位图片生成器',
+    nameEn: 'Placeholder Image Generator',
+    description:
+      '自定义尺寸、颜色和文字，本地生成 SVG/PNG 占位图并复制 Data URI。',
+    descriptionEn:
+      'Generate SVG/PNG placeholder images with custom dimensions, colors, and text, then copy data URIs locally.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/placeholder-image-generator',
+    iconName: 'Image',
+    tags: [
+      '占位图',
+      '占位图片',
+      '图片生成',
+      'SVG',
+      'PNG',
+      'Data URI',
+      '设计稿',
+      '前端开发',
+    ],
+    tagsEn: [
+      'placeholder',
+      'placeholder image',
+      'image generator',
+      'SVG',
+      'PNG',
+      'Data URI',
+      'mockup',
+      'frontend',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1200 × 630',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一个纯本地的占位图片生成工具，可设置图片宽高、背景色、文字颜色和自定义文字，实时预览并导出 SVG、PNG 或 SVG Data URI，适合在设计稿和页面开发中快速替代尚未准备好的图片。',
+        coreFeatures: [
+          '支持 1–4096 px 的整数宽度和高度，并提供明确的边界校验。',
+          '支持 #RGB 与 #RRGGBB 背景色、文字颜色及原生颜色选择器。',
+          '可输入最多 120 个字符的自定义文字，长文字自动缩小，留空时仅显示背景。',
+          '实时生成独立 SVG 和经过编码的 Data URI，可复制代码文本或下载 SVG。',
+          '需要位图时可通过 Canvas 导出 PNG，Canvas 不参与日常预览。',
+        ],
+        howToUse: [
+          '输入占位图的宽度和高度。',
+          '选择或输入背景色与文字颜色，并填写需要显示的文字。',
+          '在预览区确认效果，然后切换 SVG 代码或 Data URI。',
+          '复制所需文本，或点击“下载 SVG”“下载 PNG”保存文件。',
+        ],
+        useCases: [
+          '前端页面尚未接入真实图片时，快速生成符合布局尺寸的占位资源。',
+          '产品原型、线框图和设计稿中标记图片、封面或广告位。',
+          '生成可直接嵌入 HTML、CSS 或 Markdown 的轻量 SVG Data URI。',
+          '为演示文稿、测试数据和响应式布局准备不同尺寸的图片。',
+        ],
+        privacyNote:
+          '所有配置、SVG、Data URI 和 PNG 均在你的浏览器内生成，不上传图片、文字或颜色配置，也不依赖外部图片服务。',
+        faqs: [
+          {
+            question: 'SVG 和 PNG 有什么区别？',
+            answer:
+              'SVG 是可无损缩放、可直接复制代码的矢量格式，文件通常更轻量；PNG 是固定像素尺寸的位图，适合需要位图资源的场景。',
+          },
+          {
+            question: '为什么尺寸和文字输入会提示错误？',
+            answer:
+              '宽高必须是 1–4096 之间的整数；颜色须为 #RGB 或 #RRGGBB；文字最多 120 个字符且不能包含 XML 控制字符。按提示修正后即可恢复预览和导出。',
+          },
+          {
+            question: '可以生成不包含文字的纯色占位图吗？',
+            answer:
+              '可以，将自定义文字清空即可。此时 SVG 只包含背景矩形，图片的无障碍标签会使用当前宽高。',
+          },
+          {
+            question: '生成的图片会被上传或保存到服务器吗？',
+            answer:
+              '不会。生成和下载均在浏览器本地完成，工具不会发起网络请求来处理你的配置或图片。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local placeholder image generator with configurable dimensions, background and text colors, and custom labels. Preview and export SVG, PNG, or SVG data URIs for mockups and pages that do not have final image assets yet.',
+        coreFeatures: [
+          'Accepts integer widths and heights from 1 to 4096 px with clear validation.',
+          'Supports #RGB and #RRGGBB colors for both background and text, plus a native color picker.',
+          'Add up to 120 characters of custom text with automatic sizing, or leave it empty for a background-only image.',
+          'Generates standalone SVG and encoded data URIs in real time, with text copying and SVG download.',
+          'Exports PNG through Canvas only when requested; Canvas is not used for regular previews.',
+        ],
+        howToUse: [
+          'Enter the placeholder width and height.',
+          'Choose or enter background and text colors, then fill in the label text.',
+          'Check the live preview and switch between SVG code and data URI.',
+          'Copy the text you need or click Download SVG or Download PNG.',
+        ],
+        useCases: [
+          'Replace missing images with correctly sized assets during frontend development.',
+          'Mark image, cover, or advertising slots in prototypes, wireframes, and design mockups.',
+          'Create lightweight SVG data URIs for direct use in HTML, CSS, or Markdown.',
+          'Prepare images in multiple sizes for presentations, test data, and responsive layouts.',
+        ],
+        privacyNote:
+          'All settings, SVG, data URIs, and PNG files are generated in your browser. Your text, colors, and images are never uploaded, and no external image service is used.',
+        faqs: [
+          {
+            question: 'What is the difference between SVG and PNG?',
+            answer:
+              'SVG is a scalable vector format whose code can be copied directly and usually produces lightweight files. PNG is a fixed-size raster format for workflows that require bitmap images.',
+          },
+          {
+            question: 'Why do I see an input validation error?',
+            answer:
+              'Width and height must be integers from 1 to 4096, colors must use #RGB or #RRGGBB, and text must contain at most 120 characters without XML control characters. Correct the indicated field to restore preview and export.',
+          },
+          {
+            question: 'Can I create a solid-color placeholder without text?',
+            answer:
+              'Yes. Clear the custom text field to generate only the background rectangle. The accessible label will then use the current width and height.',
+          },
+          {
+            question: 'Are generated images uploaded or stored on a server?',
+            answer:
+              'No. Generation and downloads happen entirely in your browser. The tool does not send your settings or images to a server for processing.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'favicon-generator',
+    name: 'Favicon 生成器',
+    nameEn: 'Favicon Generator',
+    description:
+      '从本地图片生成多尺寸 PNG 与标准 ICO，并复制或下载 favicon link 声明。',
+    descriptionEn:
+      'Generate multi-size PNG icons and a standard ICO from a local image, then copy or download favicon link tags.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/favicon-generator',
+    iconName: 'Image',
+    tags: [
+      'Favicon',
+      'ICO',
+      'PNG',
+      '网站图标',
+      'PWA',
+      'Apple Touch Icon',
+    ],
+    tagsEn: [
+      'Favicon',
+      'ICO',
+      'PNG',
+      'Website Icon',
+      'PWA',
+      'Apple Touch Icon',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款完全在浏览器本地运行的网站图标制作工具。选择图片后即可裁切并生成常用尺寸的 PNG、包含多尺寸图像的标准 ICO，以及可直接放入 HTML head 的 link 声明。',
+        coreFeatures: [
+          '本地处理图片，无需上传服务器，保留 PNG 透明通道',
+          '提供 16、32、48、64、180、192、512 px 常用尺寸',
+          '自动将已选择的 16/32/48/64 px PNG 打包为标准 ICO',
+          '逐尺寸预览和下载，并生成 favicon、Apple touch icon 与 PWA 图标声明',
+          '限制文件大小和解码像素，降低超大图片导致内存失控的风险',
+        ],
+        howToUse: [
+          '拖入或选择一张 PNG、JPEG、WebP、GIF 或 AVIF 图片',
+          '根据需要勾选图标尺寸，等待浏览器完成裁切、缩放和编码',
+          '下载 favicon.ico 及所需 PNG 文件，并放到网站静态资源根目录',
+          '复制生成的 link 声明到 HTML head，或下载 HTML 片段备用',
+        ],
+        useCases: [
+          '为个人网站、博客或 Web 应用制作浏览器标签页图标',
+          '生成 Apple 触控图标、Android 和 PWA 所需的常用 PNG 图标',
+          '将现有 Logo 快速转换为多尺寸 favicon，避免手工逐一导出',
+        ],
+        privacyNote:
+          '图片解码、裁切、缩放和 ICO 打包均在当前浏览器中完成，图片不会上传到服务器。',
+        faqs: [
+          {
+            question: '为什么非方形图片会被裁切？',
+            answer:
+              '图标通常以正方形展示，因此工具会从原图中心保留最大的正方形区域，再缩放到所选尺寸。建议使用主体位于中央的高清图片。',
+          },
+          {
+            question: '生成的文件应该放在哪里？',
+            answer:
+              '默认 link 路径以网站根目录为基础。请将 favicon.ico 和 PNG 文件放到网站 public 或静态资源根目录；若部署在子路径，需要相应调整 href。',
+          },
+          {
+            question: 'ICO 中包含哪些尺寸？',
+            answer:
+              'ICO 自动包含已选择的 16、32、48、64 px 图像。180、192、512 px 仅导出独立 PNG，分别用于 Apple 触控图标和 Android/PWA 场景。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A privacy-friendly website icon generator that runs entirely in your browser. Pick an image to crop and export popular PNG sizes, a standard multi-resolution ICO, and ready-to-use HTML link tags.',
+        coreFeatures: [
+          'Process images locally without uploading them, while preserving PNG transparency',
+          'Export popular sizes: 16, 32, 48, 64, 180, 192, and 512 px',
+          'Automatically pack selected 16/32/48/64 px PNG images into a standard ICO',
+          'Preview and download each size, with favicon, Apple touch icon, and PWA link tags',
+          'File-size and decoded-pixel limits reduce memory pressure from oversized images',
+        ],
+        howToUse: [
+          'Drop or select a PNG, JPEG, WebP, GIF, or AVIF image',
+          'Choose icon sizes and wait for local cropping, resizing, and encoding',
+          'Download favicon.ico and the required PNG files to your website static root',
+          'Copy the generated link tags into your HTML head or download the HTML snippet',
+        ],
+        useCases: [
+          'Create browser tab icons for personal sites, blogs, and web apps',
+          'Generate Apple touch icons and common Android/PWA PNG icons',
+          'Convert an existing logo into multiple favicon sizes without manual exports',
+        ],
+        privacyNote:
+          'Image decoding, cropping, resizing, and ICO packing happen in your browser. Your images are never uploaded to a server.',
+        faqs: [
+          {
+            question: 'Why are non-square images cropped?',
+            answer:
+              'Icons are usually displayed as squares. The tool keeps the largest centered square region of the source and resizes it. A high-resolution image with the main subject near the center is recommended.',
+          },
+          {
+            question: 'Where should the generated files be placed?',
+            answer:
+              'The generated link paths assume the website root. Place favicon.ico and the PNG files in your public or static root directory, and adjust the href values if your site is deployed under a subpath.',
+          },
+          {
+            question: 'Which sizes are included in the ICO?',
+            answer:
+              'The ICO contains selected 16, 32, 48, and 64 px images. The 180, 192, and 512 px sizes are exported as standalone PNG files for Apple touch icon and Android/PWA use.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'openapi-endpoint-inventory',
+    name: 'OpenAPI 端点与操作清单生成器',
+    nameEn: 'OpenAPI Endpoint Inventory',
+    description:
+      '从单文件 OpenAPI 3.x JSON 提取路径、方法、参数、请求体与响应，搜索筛选端点并导出 Markdown、CSV、JSON。',
+    descriptionEn:
+      'Extract paths, methods, parameters, request bodies and responses from OpenAPI 3.x JSON, then search, filter and export the inventory as Markdown, CSV or JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/openapi-endpoint-inventory',
+    iconName: 'ScrollText',
+    tags: [
+      'OpenAPI',
+      'Swagger',
+      'API',
+      '端点清单',
+      '接口盘点',
+      'operationId',
+      '请求参数',
+      '响应状态码',
+      '接口导出',
+    ],
+    tagsEn: [
+      'OpenAPI',
+      'Swagger',
+      'API',
+      'endpoint inventory',
+      'API audit',
+      'operationId',
+      'parameters',
+      'response codes',
+      'API export',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `{
+  "openapi": "3.0.3",
+  "info": { "title": "Bookstore API", "version": "1.2.0" },
+  "paths": {
+    "/books": {
+      "get": {
+        "operationId": "listBooks",
+        "summary": "List books",
+        "tags": ["books"],
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 20 } },
+          { "name": "X-Tenant", "in": "header", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "A list of books", "content": { "application/json": {} } },
+          "400": { "description": "Invalid query" }
+        }
+      },
+      "post": {
+        "operationId": "createBook",
+        "summary": "Create a book",
+        "tags": ["books"],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BookInput" } } }
+        },
+        "responses": {
+          "201": { "description": "Created", "content": { "application/json": {} } },
+          "409": { "description": "Duplicate ISBN" }
+        }
+      }
+    },
+    "/books/{bookId}": {
+      "parameters": [
+        { "name": "bookId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+      ],
+      "get": {
+        "operationId": "getBook",
+        "summary": "Get a book by ID",
+        "tags": ["books"],
+        "responses": {
+          "200": { "description": "Book detail", "content": { "application/json": {} } },
+          "404": { "description": "Book not found" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteBook",
+        "summary": "Delete a book",
+        "tags": ["books", "admin"],
+        "deprecated": true,
+        "responses": { "204": { "description": "Deleted" }, "404": { "description": "Book not found" } }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Health check",
+        "responses": { "200": { "description": "Healthy" }, "503": { "description": "Unavailable" } }
+      }
+    }
+  }
+}`,
+    doc: {
+      zh: {
+        whatIsIt:
+          'OpenAPI 端点与操作清单生成器用于把单文件 OpenAPI 3.x JSON 转换为可搜索、可筛选、可导出的接口清单。它会提取路径、HTTP 方法、operationId、摘要、标签、参数、请求体和响应状态码，并提供方法、标签、响应码筛选及统计，适合接口盘点、联调核对和评审前检查。',
+        coreFeatures: [
+          '支持 GET、POST、PUT、PATCH、DELETE、OPTIONS、HEAD、TRACE，合并路径级与操作级参数。',
+          '按关键词、HTTP 方法、标签、未分组状态和响应码筛选，并展示参数、请求体与响应详情。',
+          '统计路径、标签、参数、请求体、响应、弃用操作以及缺失或重复的 operationId。',
+          '将当前筛选结果导出为带明细的 Markdown、适合表格软件的 CSV，以及包含统计信息的结构化 JSON。',
+          '对 JSON 语法错误、版本不支持、paths 结构错误、重复 operationId 等提供可读诊断。',
+        ],
+        howToUse: [
+          '粘贴 OpenAPI 3.x JSON，或点击“打开 JSON”选择本地 .json 文件。',
+          '查看解析诊断；致命结构错误需先修正，警告类问题不会阻止可用端点继续展示。',
+          '使用搜索框、方法、标签和响应码筛选端点，点击路径或操作查看参数、请求体及响应详情。',
+          '需要留存或分享时，点击 Markdown、CSV 或 JSON 导出；导出内容为当前筛选结果。',
+        ],
+        useCases: [
+          '快速盘点服务暴露的路径、方法和响应状态码，形成联调清单。',
+          '评审前核对 operationId、标签、必填参数、请求体和弃用接口。',
+          '按标签或响应码筛选接口，并导出 Markdown 文档或 CSV 表格供团队协作。',
+        ],
+        privacyNote:
+          '所有解析、筛选和导出均在浏览器本地完成，不会上传 OpenAPI 文档，也不会请求文档中的服务器或外部引用。',
+        faqs: [
+          {
+            question: '支持 YAML 或 Swagger 2.0 吗？',
+            answer:
+              '不支持。请先将 YAML 转换为 JSON，并将 Swagger 2.0 升级转换为 OpenAPI 3.x；本工具会对这两类输入给出明确提示。',
+          },
+          {
+            question: '会解析外部 $ref 或比较不同版本的 Schema 吗？',
+            answer:
+              '不会。工具只提取当前 JSON 中直接声明的内容并保留 $ref 文本，不拉取外部文件，也不做 Schema diff、兼容性或破坏性变更判断。',
+          },
+          {
+            question: '为什么重复 operationId 只显示警告？',
+            answer:
+              '重复或缺失 operationId 可能影响客户端代码生成，但不会妨碍端点盘点，因此清单仍会保留相关操作，同时显示诊断和统计提醒。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'OpenAPI Endpoint Inventory turns a single-file OpenAPI 3.x JSON document into a searchable, filterable and exportable API inventory. It extracts paths, HTTP methods, operation IDs, summaries, tags, parameters, request bodies and responses, with statistics for API reviews, integration checks and endpoint audits.',
+        coreFeatures: [
+          'Supports GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD and TRACE, merging path-level and operation-level parameters.',
+          'Filter by keywords, HTTP method, tag, untagged status or response code, and inspect parameters, request bodies and responses.',
+          'Count paths, tags, parameters, request bodies, responses, deprecated operations and missing or duplicate operation IDs.',
+          'Export the current filtered results as detailed Markdown, spreadsheet-friendly CSV or structured JSON with statistics.',
+          'Show readable diagnostics for JSON syntax errors, unsupported versions, invalid paths structures and duplicate operation IDs.',
+        ],
+        howToUse: [
+          'Paste OpenAPI 3.x JSON or click “Open JSON” to choose a local .json file.',
+          'Review diagnostics. Fatal structural errors must be fixed first, while warnings do not block usable endpoints.',
+          'Search and filter by method, tag or response code, then select an endpoint to inspect its details.',
+          'Click Markdown, CSV or JSON to export the current filtered inventory.',
+        ],
+        useCases: [
+          'Audit exposed paths, methods and response codes before integration work.',
+          'Review operation IDs, tags, required parameters, request bodies and deprecated endpoints.',
+          'Filter endpoints by tag or response code and share a Markdown document or CSV spreadsheet.',
+        ],
+        privacyNote:
+          'Parsing, filtering and exporting run entirely in your browser. Your OpenAPI document is not uploaded, and no servers or external references in the document are contacted.',
+        faqs: [
+          {
+            question: 'Does it support YAML or Swagger 2.0?',
+            answer:
+              'No. Convert YAML to JSON and upgrade Swagger 2.0 to OpenAPI 3.x first. The tool provides a clear diagnostic for both cases.',
+          },
+          {
+            question: 'Does it resolve external $ref values or compare schemas?',
+            answer:
+              'No. It extracts only declarations present in the current JSON and preserves $ref text. It does not fetch external files or perform schema diffs, compatibility checks or breaking-change analysis.',
+          },
+          {
+            question: 'Why are duplicate operation IDs warnings rather than fatal errors?',
+            answer:
+              'Duplicate or missing operation IDs can affect client generation but do not prevent endpoint inventory. The operations remain visible while diagnostics and statistics call attention to the issue.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'npm-audit-summary',
+    name: 'npm audit 修复优先级摘要',
+    nameEn: 'npm Audit Summary & Fix Priorities',
+    description:
+      '解析 npm audit --json v2 报告，汇总漏洞级别、直接/传递依赖与修复状态，查看依赖链和 advisory，并导出筛选结果。',
+    descriptionEn:
+      'Parse npm audit --json v2 reports, summarize severity, direct/transitive dependencies and fix availability, inspect dependency chains and advisories, and export filtered results.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/npm-audit-summary',
+    iconName: 'ShieldCheck',
+    tags: [
+      'npm',
+      'audit',
+      '依赖安全',
+      '漏洞',
+      '修复优先级',
+      'Node.js',
+      'JSON',
+    ],
+    tagsEn: [
+      'npm',
+      'audit',
+      'dependency security',
+      'vulnerabilities',
+      'fix priority',
+      'Node.js',
+      'JSON',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@scope/http-client": {
+      "name": "@scope/http-client",
+      "severity": "high",
+      "isDirect": true,
+      "range": "<2.3.1",
+      "via": [
+        {
+          "source": 1098765,
+          "title": "请求头注入",
+          "url": "https://example.invalid/advisory/1098765",
+          "severity": "high",
+          "range": "<2.3.1"
+        }
+      ],
+      "effects": [
+        "app-shell"
+      ],
+      "nodes": [
+        "node_modules/@scope/http-client"
+      ],
+      "fixAvailable": {
+        "name": "@scope/http-client",
+        "version": "2.3.1",
+        "isSemVerMajor": false
+      }
+    },
+    "legacy-query": {
+      "name": "legacy-query",
+      "severity": "critical",
+      "isDirect": false,
+      "range": "*",
+      "via": [
+        {
+          "source": "GHSA-example-legacy",
+          "title": "反序列化代码执行",
+          "url": "https://example.invalid/advisory/legacy",
+          "severity": "critical",
+          "range": "*"
+        }
+      ],
+      "effects": [
+        "@scope/http-client"
+      ],
+      "nodes": [
+        "node_modules/@scope/http-client/node_modules/legacy-query",
+        "node_modules/legacy-query"
+      ],
+      "fixAvailable": false
+    },
+    "xml-parser": {
+      "name": "xml-parser",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": "<4.0.0",
+      "via": [
+        "xml-parser"
+      ],
+      "effects": [],
+      "nodes": [
+        "node_modules/xml-parser"
+      ],
+      "fixAvailable": {
+        "name": "xml-parser",
+        "version": "4.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "unresolved-transitive": {
+      "severity": "low",
+      "via": [],
+      "effects": [
+        "build-tool"
+      ]
+    }
+  }
+}`,
+    doc: {
+      zh: {
+        whatIsIt:
+          '只读分析已有的 npm audit --json 输出，按 vulnerabilities 中的包条目汇总严重级别、直接与传递依赖、修复可用性和依赖路径，帮助安排修复顺序。明确支持 auditReportVersion 2，不执行 npm、不请求漏洞库，也不会自动升级依赖。',
+        coreFeatures: [
+          '汇总 critical、high、moderate、low、info，以及缺失或无法识别的严重级别。',
+          '区分直接依赖、传递依赖和层级未知，统计可修复、无修复、修复未知与 major 修复。',
+          '按关键词、严重级别、依赖层级和修复状态组合筛选，并按级别、层级、修复状态、路径数量或包名排序。',
+          '展开受影响版本、via/advisory、effects、物理 nodes 路径及可识别的包序列，并展示修复建议。',
+          '将当前筛选与排序结果导出为 JSON、CSV 或 Markdown；缺失字段保留为未知，不伪造成零或安全。',
+        ],
+        howToUse: [
+          '在项目中自行运行 npm audit --json，并将完整输出粘贴到输入框，或选择本地 JSON 文件。',
+          '确认摘要中的漏洞包数量、严重级别、依赖层级和修复状态；计数单位是漏洞包，不是 advisory 数量。',
+          '使用筛选和排序缩小范围，展开条目查看 advisory、受影响范围、依赖路径与建议目标版本。',
+          '导出当前结果，并在升级前核对 advisory、major 破坏性变更及兼容性，运行测试验证。',
+        ],
+        useCases: [
+          '发布前快速了解 npm 依赖漏洞的整体分布和直接依赖暴露面。',
+          '优先处理严重、直接依赖、存在修复方案或有多条安装路径的漏洞包。',
+          '定位传递依赖的 nested node_modules 路径，判断应升级父依赖还是等待上游修复。',
+          '生成经过筛选的漏洞清单、CSV 表格或 Markdown 修复记录。',
+        ],
+        privacyNote:
+          '所有解析、统计和导出均在当前浏览器页面本地完成。工具不执行 npm，不上传报告，不请求 advisory URL，也不自动修改依赖。',
+        faqs: [
+          {
+            question: '是否支持 auditReportVersion 1？',
+            answer:
+              '当前明确支持 auditReportVersion 2 的 vulnerabilities 对象模型。v1 报告可能包含不同结构，会被拒绝而不是猜测转换。',
+          },
+          {
+            question: '为什么“未知”没有被计入低危或无漏洞？',
+            answer:
+              '缺失的 severity、isDirect、fixAvailable、via 或 nodes 表示报告未提供相应信息，不能据此推断为安全、无修复或零条路径。工具会单独标记未知，并与显式空数组区分。',
+          },
+          {
+            question: 'vulnerabilities 为空是否代表项目绝对安全？',
+            answer:
+              '不一定。这仅表示当前报告没有列出漏洞包；仍应结合完整 audit 输出、依赖范围和其他安全检查复核。',
+          },
+          {
+            question: '工具会自动执行 npm audit fix 或升级吗？',
+            answer:
+              '不会。工具只展示报告中的修复信息和评估建议，不执行安装、升级或任何依赖修改命令。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Analyze an existing npm audit --json report locally. It aggregates package entries in vulnerabilities by severity, direct/transitive relationship, fix availability, and dependency paths to help prioritize remediation. It explicitly supports auditReportVersion 2 and never runs npm, queries advisory databases, or upgrades dependencies automatically.',
+        coreFeatures: [
+          'Summarize critical, high, moderate, low, and info findings, plus missing or unrecognized severities.',
+          'Distinguish direct, transitive, and unknown dependency relationships; count available, unavailable, unknown, and major fixes.',
+          'Combine keyword, severity, dependency relationship, and fix-status filters; sort by severity, relationship, fix status, path count, or package name.',
+          'Inspect affected ranges, via/advisory details, effects, physical nodes paths, recognizable package chains, and remediation guidance.',
+          'Export the filtered and sorted results as JSON, CSV, or Markdown. Missing fields remain unknown instead of becoming zero or safe.',
+        ],
+        howToUse: [
+          'Run npm audit --json yourself in the project, then paste the complete output or choose a local JSON file.',
+          'Review package counts, severities, dependency relationships, and fix status. Counts refer to vulnerability packages, not individual advisories.',
+          'Filter and sort the list, then expand an entry to review advisories, affected ranges, dependency paths, and suggested target versions.',
+          'Export the current view. Before upgrading, verify advisories, potential major breaking changes, compatibility, and test results.',
+        ],
+        useCases: [
+          'Understand npm dependency exposure and direct-dependency risk before a release.',
+          'Prioritize severe, direct, fixable packages or packages with multiple installation paths.',
+          'Trace transitive dependencies through nested node_modules paths and decide whether to update a parent package or wait for an upstream fix.',
+          'Create a filtered vulnerability inventory, CSV spreadsheet, or Markdown remediation record.',
+        ],
+        privacyNote:
+          'Parsing, aggregation, and export happen locally in the current browser page. The tool does not run npm, upload reports, fetch advisory URLs, or modify dependencies.',
+        faqs: [
+          {
+            question: 'Is auditReportVersion 1 supported?',
+            answer:
+              'The tool explicitly supports the auditReportVersion 2 vulnerabilities object model. v1 reports may have a different shape and are rejected rather than guessed or converted.',
+          },
+          {
+            question: 'Why are unknown values not counted as low severity or no vulnerability?',
+            answer:
+              'Missing severity, isDirect, fixAvailable, via, or nodes fields mean that the report did not provide that information. They cannot imply safety, no fix, or zero paths. The tool marks them separately and distinguishes them from explicit empty arrays.',
+          },
+          {
+            question: 'Does an empty vulnerabilities object prove that the project is secure?',
+            answer:
+              'No. It only means that the current report lists no vulnerable packages. Review the complete audit output, dependency scope, and other security checks as well.',
+          },
+          {
+            question: 'Does the tool run npm audit fix or upgrade packages?',
+            answer:
+              'No. It only presents fix information from the report and evaluation guidance. It never executes install, upgrade, or dependency-modification commands.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'codeowners-owner-lookup',
+    name: 'CODEOWNERS Owner 查询器',
+    nameEn: 'CODEOWNERS Owner Lookup',
+    description:
+      '在本地解析 CODEOWNERS，批量查询仓库路径的最终 Owner、最后生效规则与完整命中链，并检查非法 Owner 和可疑匹配语法。',
+    descriptionEn:
+      'Parse CODEOWNERS locally, batch-query final owners, the effective rule and full match chains for repository paths, with owner validation and syntax warnings.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/codeowners-owner-lookup',
+    iconName: 'AtSign',
+    tags: ['CODEOWNERS', '代码评审', 'Owner', 'GitHub', '路径匹配', '权限'],
+    tagsEn: ['CODEOWNERS', 'Code Review', 'Owner', 'GitHub', 'Path Matching', 'Permissions'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `# 每行一条规则；越靠后的命中规则优先级越高。
+* @default-team
+
+# 无斜杠 pattern 匹配任意层级的同名文件或目录
+*.ts @typescript-team
+/docs/ @docs-team
+
+# 含斜杠的 pattern 默认锚定仓库根；docs/* 不深入未列出的子目录
+src/* @src-team
+src/special.ts @special-user
+
+# 完整路径段 ** 可跨目录
+src/generated/** @bot-team
+
+# 空格需要转义
+docs/API\\ Guide.md @api-team
+
+# 无 Owner 规则会清除此前命中规则的 Owner
+/apps/legacy @legacy-team
+/apps/legacy/generated`,
+    doc: {
+      zh: {
+        whatIsIt:
+          'CODEOWNERS Owner 查询器用于在提交代码或调整评审规则前，快速判断一个或多个仓库路径最终会由谁负责。工具在浏览器本地解析 CODEOWNERS，按文件顺序计算全部命中规则，并展示最后生效的规则、去重后的最终 Owner 以及被覆盖的完整规则链。它实现的是明确标注边界的 GitHub 风格匹配子集，不连接 GitHub，也不验证用户或团队是否真实存在。',
+        coreFeatures: [
+          '支持空行、整行注释、行内注释、BOM、CRLF，以及使用反斜杠转义空格和 #。',
+          '支持 @user、@org/team、email 和无 Owner 规则；非法 Owner 或未完成转义的整行会被忽略并报告行号。',
+          '支持根 / 锚定、目录尾随 /、无斜杠名称匹配、* 与 ? 不跨目录，以及独立路径段 ** 的跨目录匹配。',
+          '按规则文件顺序执行，最后一条命中规则生效；无 Owner 的最后命中规则会清空此前 Owner。',
+          '支持逐行批量路径、统一为 /、规范化提示、结果统计、完整命中链和 CSV 导出。',
+          '对字符区间、花括号、取反、非独立 **、未知转义和可疑路径段等未完整支持或容易误解的语法给出警告。',
+        ],
+        howToUse: [
+          '将仓库中的 CODEOWNERS 内容粘贴到左侧编辑区，查看有效规则数量及语法诊断。',
+          '在右侧按每行一个路径输入待查询的仓库相对文件或目录路径。',
+          '查看每条路径的最终 Owner、最后命中规则和查询状态；展开命中链可核对所有按顺序匹配的规则。',
+          '需要留存或分享结果时导出 CSV；导出内容包含最终 Owner、生效规则和完整命中链。',
+        ],
+        useCases: [
+          '修改 CODEOWNERS 后，验证关键文件是否仍路由到预期的评审团队。',
+          '排查新增路径没有 Owner、Owner 被后续规则清空或规则顺序不符合预期的问题。',
+          '批量检查多个目录和文件，整理代码评审责任边界。',
+          '在不访问 GitHub、不上传仓库内容的环境中做本地规则预演。',
+        ],
+        privacyNote:
+          'CODEOWNERS 与查询路径仅在当前浏览器页面内处理，不会上传、持久化或发送到服务器；工具也不会联网验证 Owner、仓库或文件是否存在。',
+        faqs: [
+          {
+            question: '为什么最后一条规则没有 Owner？',
+            answer:
+              '无 Owner 的 pattern 是有效规则。如果它是某条路径的最后命中规则，就会覆盖并清空此前规则设置的 Owner；若完全没有任何规则命中，则会显示“无匹配规则”，两者含义不同。',
+          },
+          {
+            question: 'pattern 中的空格和 # 应该怎样写？',
+            answer:
+              '空格需写成反斜杠加空格，例如 docs/API\\ Guide.md。未转义的 # 会开始注释；如果 # 是文件名的一部分，应写成 \\#。',
+          },
+          {
+            question: '这里是否完整模拟 GitHub CODEOWNERS？',
+            answer:
+              '不是。本工具覆盖常用的根锚定、目录、*、?、独立 ** 和转义行为，但未完整实现字符区间、花括号展开、取反及所有特殊转义。可疑或未完整支持的语法会显示警告，关键结果仍应在目标 GitHub 仓库中验证。',
+          },
+          {
+            question: '会检查 @user 或 @org/team 是否存在吗？',
+            answer:
+              '不会。工具只检查 Owner 的基本语法形态，不调用 GitHub API，也不判断账号、团队、邮箱或仓库路径是否真实存在。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'CODEOWNERS Owner Lookup helps you determine who owns one or more repository paths before committing changes or adjusting review rules. It parses CODEOWNERS locally in the browser, evaluates every match in file order, and shows the effective last rule, deduplicated final owners, and the complete overridden match chain. It implements a clearly bounded GitHub-style matching subset and does not connect to GitHub or verify that users and teams exist.',
+        coreFeatures: [
+          'Handles blank lines, full-line and inline comments, BOM, CRLF, and backslash escaping for spaces and #.',
+          'Supports @user, @org/team, email, and ownerless rules; lines with invalid owners or unfinished escapes are ignored with line-number diagnostics.',
+          'Supports root / anchoring, trailing directory /, slashless name matching, * and ? within a path segment, and cross-directory matching for whole-segment **.',
+          'Applies rules in file order so the last match wins; a final ownerless match clears owners from earlier rules.',
+          'Provides one-path-per-line batch lookup, / normalization, path warnings, summary counts, full match chains, and CSV export.',
+          'Warns about unsupported or ambiguous syntax such as character classes, braces, negation, non-standalone **, unknown escapes, and suspicious path segments.',
+        ],
+        howToUse: [
+          'Paste your repository CODEOWNERS file into the left editor and review the valid rule count and diagnostics.',
+          'Enter repository-relative file or directory paths on separate lines in the query panel.',
+          'Review final owners, the last matched rule, and lookup status for each path; expand a result to inspect every match in file order.',
+          'Export CSV to retain or share final owners, the effective rule, and the complete match chain.',
+        ],
+        useCases: [
+          'Verify that critical files still route to the expected review team after editing CODEOWNERS.',
+          'Diagnose missing owners, owners cleared by later rules, and unexpected rule precedence.',
+          'Batch-check files and directories when mapping code review responsibilities.',
+          'Preview rule changes locally without accessing GitHub or uploading repository contents.',
+        ],
+        privacyNote:
+          'CODEOWNERS text and queried paths are processed only in the current browser page. They are not uploaded, persisted, or sent to a server, and no network requests are made to verify owners, repositories, or file existence.',
+        faqs: [
+          {
+            question: 'Why does the last rule have no owners?',
+            answer:
+              'An ownerless pattern is a valid rule. If it is the last match for a path, it clears owners assigned by earlier matching rules. If no rule matches at all, the result is “no matching rule” instead.',
+          },
+          {
+            question: 'How do I write spaces or # in a pattern?',
+            answer:
+              'Escape spaces with a backslash, for example docs/API\\ Guide.md. An unescaped # starts a comment; use \\# when # is part of a file name.',
+          },
+          {
+            question: 'Does this fully emulate GitHub CODEOWNERS?',
+            answer:
+              'No. It covers common anchoring, directory, *, ?, whole-segment **, and escaping behavior, but not every character-class, brace-expansion, negation, or special-escape semantic. Warnings identify suspicious or incompletely supported syntax, and critical results should still be verified in the target GitHub repository.',
+          },
+          {
+            question: 'Does it verify that @user or @org/team exists?',
+            answer:
+              'No. Only the basic shape of owner references is validated. The tool does not call the GitHub API or verify accounts, teams, email addresses, or whether repository paths actually exist.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

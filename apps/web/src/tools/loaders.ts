@@ -515,4 +515,9 @@ export const toolLoaders: Record<
   'image-histogram-analyzer': () => import('./image-histogram-analyzer'),
   'systemd-service-generator': () => import('./systemd-service-generator'),
   'json-nested-csv-exporter': () => import('./json-nested-csv-exporter'),
+  'placeholder-image-generator': () => import('./placeholder-image-generator'),
+  'favicon-generator': () => import('./favicon-generator'),
+  'openapi-endpoint-inventory': () => import('./openapi-endpoint-inventory'),
+  'npm-audit-summary': () => import('./npm-audit-summary'),
+  'codeowners-owner-lookup': () => import('./codeowners-owner-lookup'),
 };
