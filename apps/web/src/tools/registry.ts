@@ -48589,6 +48589,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'json-nested-csv-exporter',
+    name: '嵌套 JSON → CSV 导出器',
+    nameEn: 'Nested JSON to CSV Exporter',
+    description:
+      '将嵌套对象展开为点路径列，把对象数组展开为数据行并处理多数组组合，汇总异构键后生成可下载的 RFC 4180 CSV。',
+    descriptionEn:
+      'Flatten nested objects into dot-path columns, expand object arrays into rows, combine multiple arrays and export heterogeneous records as RFC 4180 CSV.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/json-nested-csv-exporter',
+    iconName: 'Table2',
+    tags: ['JSON', 'CSV', '嵌套数据', '数组展开', '数据导出', 'RFC 4180'],
+    tagsEn: ['JSON', 'CSV', 'nested data', 'array flattening', 'data export', 'RFC 4180'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '嵌套 JSON → CSV 导出器面向带有对象和对象数组的 API 响应，而不只是扁平键值 JSON。它把嵌套对象转换成点路径列，把非空对象数组逐项展开并复制外层字段；同一记录中的多个对象数组按声明顺序形成笛卡尔组合。最后对所有数据行的列名取并集，正确转义逗号、引号和换行，并在浏览器中下载。',
+        coreFeatures: [
+          '支持根对象数组，自动识别 data/items/list/records，也可填写任意点路径选择记录数组',
+          '嵌套对象使用如 profile.address.city 的列名；对象数组展开为多行，列路径不保留数组下标',
+          '多个对象数组形成笛卡尔积；标量数组、混合数组、空数组和空对象保留为紧凑 JSON 单元格',
+          '异构记录取所有键的首次出现顺序作为表头，缺失值与 null 为空；支持分号、Tab 和 UTF-8 BOM',
+        ],
+        howToUse: [
+          '粘贴对象数组或包含记录数组的 JSON；自动识别失败时填写 data.items 等实际路径',
+          '检查来源路径、主记录数、展开行数和列数，确认对象数组的行展开符合预期',
+          '选择逗号、分号或 Tab；需要 Excel 正确识别中文时可开启 UTF-8 BOM',
+          '复制或下载 CSV；若超过行数、单元格或文本长度上限，请缩小输入，工具不会静默截断',
+        ],
+        useCases: [
+          '把订单及其商品明细展开为可在表格软件中筛选的数据行',
+          '导出 API 返回的嵌套用户资料、地址和标签字段',
+          '合并字段不完全一致的记录，并用统一表头保留所有出现过的列',
+          '在数据清洗前把 JSON 响应转换为 CSV，而不是编写一次性脚本',
+        ],
+        privacyNote:
+          'JSON 解析、展开和 CSV 生成均在当前浏览器中完成，不会上传接口响应或导出数据。',
+        faqs: [
+          {
+            question: '对象数组和普通标量数组的处理有什么不同？',
+            answer:
+              '非空且每一项都是对象的数组会展开为多行，例如 orders.sku；标量数组、同时含标量和对象的混合数组、空数组则整体序列化为 JSON 字符串，避免猜测拆分语义。',
+          },
+          {
+            question: '多个对象数组为什么会产生笛卡尔积？',
+            answer:
+              '当同一记录中有多个彼此没有关联键的对象数组时，工具无法判断它们的对应关系，因此按字段遍历顺序组合所有可能项。若需要按键关联，请先在上游整理数据。',
+          },
+          {
+            question: '为什么提示列路径冲突？',
+            answer:
+              '如果同一条记录同时含有字面键 "a.b" 和嵌套对象 a.b，两者会生成相同列名。请先重命名其中一个字段，以避免数据被错误覆盖。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Nested JSON to CSV Exporter handles API responses containing objects and object arrays, not only flat key-value JSON. It turns nested objects into dot-path columns and expands non-empty object arrays into rows while copying outer fields. Multiple object arrays in one record form a Cartesian combination in declaration order. The union of all row keys becomes the header, and commas, quotes and line breaks are escaped correctly for browser download.',
+        coreFeatures: [
+          'Accepts a root object array, auto-detects data/items/list/records or uses an explicit dot path',
+          'Uses columns such as profile.address.city; object arrays become rows without array indexes in paths',
+          'Combines multiple object arrays as a Cartesian product; scalar, mixed and empty arrays and empty objects remain compact JSON cells',
+          'Builds a first-seen union header for heterogeneous records with empty missing/null values; supports semicolon, Tab and UTF-8 BOM',
+        ],
+        howToUse: [
+          'Paste an object array or JSON containing a record array; enter a path such as data.items if auto-detection fails',
+          'Check the source path, input records, expanded rows and column count',
+          'Choose comma, semicolon or Tab and enable UTF-8 BOM when Excel needs help detecting Chinese text',
+          'Copy or download the CSV. Reduce the input if a row, cell or text limit is exceeded; nothing is silently truncated',
+        ],
+        useCases: [
+          'Expand orders and their line items into filterable spreadsheet rows',
+          'Export nested profile, address and tag fields from API responses',
+          'Combine records with different fields while preserving every column that appears',
+          'Convert JSON responses to CSV for data cleaning without a one-off script',
+        ],
+        privacyNote:
+          'JSON parsing, expansion and CSV generation happen entirely in the current browser. API responses and exported data are not uploaded.',
+        faqs: [
+          {
+            question: 'How do object arrays differ from scalar arrays?',
+            answer:
+              'A non-empty array whose items are all objects expands into rows with paths such as orders.sku. Scalar arrays, mixed arrays containing scalars and objects, and empty arrays are serialized as JSON strings so the tool does not invent a splitting rule.',
+          },
+          {
+            question: 'Why do multiple object arrays produce a Cartesian product?',
+            answer:
+              'Without a shared relationship key, the tool cannot know how items from separate arrays correspond. It therefore combines every possibility in field traversal order. Join the data upstream first if keyed relationships are required.',
+          },
+          {
+            question: 'Why do I see a column-path conflict?',
+            answer:
+              'A literal key "a.b" and a nested object a.b in the same record produce the same column name. Rename one of the fields first to prevent one value from overwriting another.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

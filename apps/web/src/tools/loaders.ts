@@ -514,4 +514,5 @@ export const toolLoaders: Record<
   '3d-print-cost-calculator': () => import('./3d-print-cost-calculator'),
   'image-histogram-analyzer': () => import('./image-histogram-analyzer'),
   'systemd-service-generator': () => import('./systemd-service-generator'),
+  'json-nested-csv-exporter': () => import('./json-nested-csv-exporter'),
 };
