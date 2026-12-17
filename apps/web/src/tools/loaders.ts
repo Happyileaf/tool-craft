@@ -516,4 +516,5 @@ export const toolLoaders: Record<
   'systemd-service-generator': () => import('./systemd-service-generator'),
   'json-nested-csv-exporter': () => import('./json-nested-csv-exporter'),
   'placeholder-image-generator': () => import('./placeholder-image-generator'),
+  'favicon-generator': () => import('./favicon-generator'),
 };

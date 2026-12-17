@@ -48822,6 +48822,122 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'favicon-generator',
+    name: 'Favicon 生成器',
+    nameEn: 'Favicon Generator',
+    description:
+      '从本地图片生成多尺寸 PNG 与标准 ICO，并复制或下载 favicon link 声明。',
+    descriptionEn:
+      'Generate multi-size PNG icons and a standard ICO from a local image, then copy or download favicon link tags.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/favicon-generator',
+    iconName: 'Image',
+    tags: [
+      'Favicon',
+      'ICO',
+      'PNG',
+      '网站图标',
+      'PWA',
+      'Apple Touch Icon',
+    ],
+    tagsEn: [
+      'Favicon',
+      'ICO',
+      'PNG',
+      'Website Icon',
+      'PWA',
+      'Apple Touch Icon',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款完全在浏览器本地运行的网站图标制作工具。选择图片后即可裁切并生成常用尺寸的 PNG、包含多尺寸图像的标准 ICO，以及可直接放入 HTML head 的 link 声明。',
+        coreFeatures: [
+          '本地处理图片，无需上传服务器，保留 PNG 透明通道',
+          '提供 16、32、48、64、180、192、512 px 常用尺寸',
+          '自动将已选择的 16/32/48/64 px PNG 打包为标准 ICO',
+          '逐尺寸预览和下载，并生成 favicon、Apple touch icon 与 PWA 图标声明',
+          '限制文件大小和解码像素，降低超大图片导致内存失控的风险',
+        ],
+        howToUse: [
+          '拖入或选择一张 PNG、JPEG、WebP、GIF 或 AVIF 图片',
+          '根据需要勾选图标尺寸，等待浏览器完成裁切、缩放和编码',
+          '下载 favicon.ico 及所需 PNG 文件，并放到网站静态资源根目录',
+          '复制生成的 link 声明到 HTML head，或下载 HTML 片段备用',
+        ],
+        useCases: [
+          '为个人网站、博客或 Web 应用制作浏览器标签页图标',
+          '生成 Apple 触控图标、Android 和 PWA 所需的常用 PNG 图标',
+          '将现有 Logo 快速转换为多尺寸 favicon，避免手工逐一导出',
+        ],
+        privacyNote:
+          '图片解码、裁切、缩放和 ICO 打包均在当前浏览器中完成，图片不会上传到服务器。',
+        faqs: [
+          {
+            question: '为什么非方形图片会被裁切？',
+            answer:
+              '图标通常以正方形展示，因此工具会从原图中心保留最大的正方形区域，再缩放到所选尺寸。建议使用主体位于中央的高清图片。',
+          },
+          {
+            question: '生成的文件应该放在哪里？',
+            answer:
+              '默认 link 路径以网站根目录为基础。请将 favicon.ico 和 PNG 文件放到网站 public 或静态资源根目录；若部署在子路径，需要相应调整 href。',
+          },
+          {
+            question: 'ICO 中包含哪些尺寸？',
+            answer:
+              'ICO 自动包含已选择的 16、32、48、64 px 图像。180、192、512 px 仅导出独立 PNG，分别用于 Apple 触控图标和 Android/PWA 场景。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A privacy-friendly website icon generator that runs entirely in your browser. Pick an image to crop and export popular PNG sizes, a standard multi-resolution ICO, and ready-to-use HTML link tags.',
+        coreFeatures: [
+          'Process images locally without uploading them, while preserving PNG transparency',
+          'Export popular sizes: 16, 32, 48, 64, 180, 192, and 512 px',
+          'Automatically pack selected 16/32/48/64 px PNG images into a standard ICO',
+          'Preview and download each size, with favicon, Apple touch icon, and PWA link tags',
+          'File-size and decoded-pixel limits reduce memory pressure from oversized images',
+        ],
+        howToUse: [
+          'Drop or select a PNG, JPEG, WebP, GIF, or AVIF image',
+          'Choose icon sizes and wait for local cropping, resizing, and encoding',
+          'Download favicon.ico and the required PNG files to your website static root',
+          'Copy the generated link tags into your HTML head or download the HTML snippet',
+        ],
+        useCases: [
+          'Create browser tab icons for personal sites, blogs, and web apps',
+          'Generate Apple touch icons and common Android/PWA PNG icons',
+          'Convert an existing logo into multiple favicon sizes without manual exports',
+        ],
+        privacyNote:
+          'Image decoding, cropping, resizing, and ICO packing happen in your browser. Your images are never uploaded to a server.',
+        faqs: [
+          {
+            question: 'Why are non-square images cropped?',
+            answer:
+              'Icons are usually displayed as squares. The tool keeps the largest centered square region of the source and resizes it. A high-resolution image with the main subject near the center is recommended.',
+          },
+          {
+            question: 'Where should the generated files be placed?',
+            answer:
+              'The generated link paths assume the website root. Place favicon.ico and the PNG files in your public or static root directory, and adjust the href values if your site is deployed under a subpath.',
+          },
+          {
+            question: 'Which sizes are included in the ICO?',
+            answer:
+              'The ICO contains selected 16, 32, 48, and 64 px images. The 180, 192, and 512 px sizes are exported as standalone PNG files for Apple touch icon and Android/PWA use.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
