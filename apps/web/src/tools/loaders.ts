@@ -508,4 +508,5 @@ export const toolLoaders: Record<
   'oci-image-reference-parser': () => import('./oci-image-reference-parser'),
   'npmrc-config-generator': () => import('./npmrc-config-generator'),
   'dependabot-config-generator': () => import('./dependabot-config-generator'),
+  'paint-coverage-calculator': () => import('./paint-coverage-calculator'),
 };

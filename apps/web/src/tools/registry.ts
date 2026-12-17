@@ -47955,6 +47955,133 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+  slug: 'paint-coverage-calculator',
+  name: '涂料与乳胶漆用量计算器（墙面 / 天花板、洞口扣除、遍数与整桶成本）',
+  nameEn: 'Paint Coverage Calculator (Walls, Ceiling, Openings, Coats & Bucket Cost)',
+  description:
+    '按房间长宽高、涂刷模式、多个门窗洞口、涂刷遍数、涂布率与损耗率估算墙面和天花板面积、理论及采购漆量，并按桶容量向上取整计算桶数与可选材料成本，所有计算均在浏览器本地完成。',
+  descriptionEn:
+    'Estimate wall and ceiling area, theoretical and purchase paint volume from room dimensions, painting mode, multiple openings, coats, coverage rate and waste. Round up to whole buckets and optionally calculate material cost, all locally in your browser.',
+  category: ToolCategoryEnum.TIME_MATH,
+  path: '/tools/paint-coverage-calculator',
+  iconName: 'Droplets',
+  tags: ['涂料', '乳胶漆', '墙面面积', '门窗洞口', '装修预算', '油漆用量'],
+  tagsEn: ['Paint', 'Coverage', 'Wall Area', 'Openings', 'Renovation Budget', 'Paint Quantity'],
+  isPopular: false,
+  isNew: true,
+  processing: ToolProcessingEnum.MAINTHREAD,
+  doc: {
+    zh: {
+      whatIsIt:
+        '涂料与乳胶漆用量计算器是一款面向家庭装修、局部翻新和采购预算的纯本地估算工具。输入规整矩形房间的长、宽、层高，选择仅墙面、仅天花板或两者同时涂刷，再填写门窗洞口、遍数、产品涂布率、损耗和包装规格，即可得到可施工面积、理论漆量、含损耗采购量、整桶数与预计成本。',
+      coreFeatures: [
+        '三种涂刷范围：仅墙面、仅天花板、墙面加天花板，墙面按周长乘层高计算毛面积',
+        '可添加、删除多个门洞和窗洞并分别填写面积，仅在包含墙面的模式中扣除，天花板不扣洞口',
+        '支持涂刷遍数、每升单遍涂布率与 0–100% 损耗率，分别展示总施工面积、理论漆量和采购升数',
+        '按每桶容量向上取整计算采购桶数，有实际涂刷面积时至少计 1 桶；价格留空时不估算成本',
+        '完整展示墙面毛面积、洞口扣除、墙面与天花板净面积、有效面积及计算公式',
+        '对零值、负数、非有限数值、非整数遍数及洞口超过墙面毛面积等情况给出明确中文错误提示',
+      ],
+      howToUse: [
+        '填写房间长度、宽度和层高，单位均为米，并选择墙面、天花板或两者同时涂刷',
+        '按实际门窗情况添加洞口并填写每个洞口的面积；仅刷天花板时这些面积不会参与扣除',
+        '填写涂刷遍数、涂料标称的每升单遍涂布率、损耗百分比和每桶容量',
+        '如需预算材料费用，可继续填写每桶价格；不需要时保持留空',
+        '查看采购升数、整桶数、预计成本和面积明细，并结合产品说明与现场情况调整输入',
+      ],
+      useCases: [
+        '新房装修或旧房翻新前估算乳胶漆、底漆或面漆的采购数量',
+        '比较不同涂布率、涂刷遍数和损耗方案对涂料用量与预算的影响',
+        '扣除多个门窗洞口后核算墙面面积，避免只按建筑面积粗略估算',
+        '根据桶装规格确认整桶采购数量，并在多家报价之间比较材料成本',
+      ],
+      privacyNote:
+        '所有房间尺寸、洞口面积、价格和计算结果仅在当前页面内存中处理，不会上传到服务器，也不会被持久化保存；刷新或关闭页面后输入将清空。',
+      faqs: [
+        {
+          question: '门窗洞口如何填写？',
+          answer:
+            '每个洞口填写门或窗的总面积即可，例如一扇 0.9 m × 2.1 m 的门约为 1.89 m²。可以添加多个洞口；在仅墙面或墙面加天花板模式下，工具会从墙面毛面积中扣除合计洞口面积。',
+        },
+        {
+          question: '为什么仅天花板模式不扣除门窗洞口？',
+          answer:
+            '门窗洞口位于墙面，并不在天花板上，因此天花板面积始终按长乘宽计算。即使此时填写的洞口合计超过墙面毛面积，也不会导致天花板计算报错。',
+        },
+        {
+          question: '理论漆量、采购量和整桶数有什么区别？',
+          answer:
+            '理论漆量等于总施工面积除以单遍涂布率，其中总施工面积已经乘以涂刷遍数；采购量再乘以 1 加损耗率。实际购买时还需按每桶容量向上取整，因此整桶数对应的总容量通常会略高于采购量。',
+        },
+        {
+          question: '为什么洞口总面积不能超过墙面毛面积？',
+          answer:
+            '在包含墙面的涂刷模式下，洞口合计若大于周长乘层高，说明尺寸或洞口面积可能填写错误。为避免产生没有物理意义的负墙面面积，工具会停止计算并提示检查输入，而不是把负数带入后续结果。',
+        },
+        {
+          question: '计算结果可以直接作为精确采购合同用量吗？',
+          answer:
+            '不能。本工具按规整矩形房间和统一涂布率估算，未覆盖斜坡、异形墙面、楼梯间、踢脚线、基层吸水率、遮盖力、施工工具和补漆预留等因素。结果适合初步预算，最终用量应以涂料产品说明、现场测量和施工方建议为准。',
+        },
+      ],
+    },
+    en: {
+      whatIsIt:
+        'Paint Coverage Calculator is a fully local estimation tool for home renovation, room repainting and materials budgeting. Enter the length, width and height of a rectangular room, choose walls, ceiling or both, then add openings, coats, coverage rate, waste and bucket packaging to obtain paintable area, theoretical litres, purchase volume, whole-bucket count and estimated cost.',
+      coreFeatures: [
+        'Three painting scopes: walls only, ceiling only or both; gross wall area is perimeter times height',
+        'Add and remove multiple door and window openings with individual areas; deductions apply only when walls are painted, never to the ceiling',
+        'Support for coat count, per-litre coverage per coat and 0–100% waste, with total construction area, theoretical litres and purchase litres shown separately',
+        'Round purchase volume up by bucket size, with at least one bucket when there is positive paintable area; cost is omitted when price is blank',
+        'Full breakdown of gross wall area, opening deduction, net wall and ceiling area, effective area and formulas',
+        'Clear validation messages for zero, negative or non-finite values, non-integer coats and openings larger than gross wall area',
+      ],
+      howToUse: [
+        'Enter the room length, width and height in metres, then select walls, ceiling or both',
+        'Add each door or window opening and enter its area; opening values are ignored for deduction in ceiling-only mode',
+        'Enter the number of coats, the product coverage rate per litre per coat, waste percentage and bucket size',
+        'Optionally enter the price per bucket to estimate material cost; leave it blank to omit cost',
+        'Review purchase litres, bucket count, estimated cost and the area breakdown, adjusting inputs for product guidance and site conditions',
+      ],
+      useCases: [
+        'Estimating topcoat or primer quantities before decorating a new home or repainting an existing room',
+        'Comparing how coverage rates, coat counts and waste assumptions affect paint volume and budget',
+        'Calculating wall area after deducting multiple doors and windows instead of relying on floor-area rules of thumb',
+        'Converting required litres into whole-bucket purchases and comparing material quotes across retailers',
+      ],
+      privacyNote:
+        'All room dimensions, opening areas, prices and results are processed only in the current page memory. Nothing is uploaded or persisted, and refreshing or closing the page clears the inputs.',
+      faqs: [
+        {
+          question: 'How should I enter door and window openings?',
+          answer:
+            'Enter the total area of each opening. For example, a 0.9 m by 2.1 m door is about 1.89 m². You can add multiple openings; in walls-only or both mode, their combined area is deducted from gross wall area.',
+        },
+        {
+          question: 'Why are openings not deducted in ceiling-only mode?',
+          answer:
+            'Doors and windows are in the walls, not the ceiling, so ceiling area remains length times width. Even if the listed openings exceed gross wall area, they do not affect or invalidate a ceiling-only calculation.',
+        },
+        {
+          question: 'What is the difference between theoretical litres, purchase litres and bucket count?',
+          answer:
+            'Theoretical litres equal total construction area divided by coverage rate, where total construction area already includes all coats. Purchase litres then add the waste percentage. Real purchases are rounded up to whole buckets, so total bucket capacity is usually slightly above the estimated purchase volume.',
+        },
+        {
+          question: 'Why cannot total openings exceed gross wall area?',
+          answer:
+            'When walls are included, openings larger than perimeter times height usually indicate incorrect dimensions or opening areas. The calculator reports an error instead of carrying a physically meaningless negative wall area into the estimate.',
+        },
+        {
+          question: 'Is the result an exact quantity for a purchase contract?',
+          answer:
+            'No. The calculator assumes a rectangular room and a uniform coverage rate, and does not model sloped or irregular walls, stairwells, skirting, substrate absorption, hiding power, application tools or touch-up reserves. Use it for preliminary budgeting and confirm final quantities with product data, on-site measurements and your decorator.',
+        },
+      ],
+    },
+  },
+  },
 ];
 
 /**
