@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | `github-actions-run-timing` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012401.md) |
+| 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | `go-test-json-summary` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012402.md) |
+| 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | `known-hosts-diagnostics` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012403.md) |
+| 2026121802012404 | NDJSON 顶层字段漂移与缺失率检查器 | Web Tool | Existing Gap | `ndjson-field-drift-checker` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012404.md) |
+| 2026121802012406 | 本地目录文件清单差异比较器（相对路径 / 大小 / 修改时间） | Web Tool | Existing Gap | `directory-manifest-diff` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012406.md) |
 | 20261023020514 | 占位图片生成器 | Web Tool | External Reference | `placeholder-image-generator` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/20261023020514.md) |
 | 20261021221303 | Favicon 生成器（图片导出多尺寸 PNG 与 .ico） | Web Tool | Exploration | `favicon-generator` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/20261021221303.md) |
 | 20261217002502 | OpenAPI 3.x 端点与操作清单生成器（路径 / 方法 / 参数 / 状态码 / 导出） | Web Tool | Existing Gap | `openapi-endpoint-inventory` / [PR #332](https://github.com/Happyileaf/tool-craft/pull/332) | 2026-12-18 | [详情](./idea-details/20261217002502.md) |
