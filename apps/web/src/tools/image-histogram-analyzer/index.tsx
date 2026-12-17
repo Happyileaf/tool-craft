@@ -23,7 +23,8 @@ import {
   formatFileSize,
   type DecodedHistogramImage,
 } from "./utils/image";
-import type { ChannelKey, ChannelStatistics } from "./utils/stats";
+import { analyzeRgba, type ChannelKey, type ChannelStatistics } from "./utils/stats";
+import { stretchRgba } from "./utils/stretch";
 
 const CHANNEL_ROWS: Array<{ key: ChannelKey; label: string; color: string }> = [
   { key: "red", label: "红色 R", color: "#ef4444" },
@@ -84,23 +85,56 @@ function ImageHistogramAnalyzer() {
   const [isLoading, setIsLoading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [blackPoint, setBlackPoint] = useState("0");
+  const [whitePoint, setWhitePoint] = useState("255");
+  const [stretchError, setStretchError] = useState<string | null>(null);
+  const [isStretching, setIsStretching] = useState(false);
+  const [stretched, setStretched] = useState<{
+    url: string;
+    analysis: ReturnType<typeof analyzeRgba>;
+    blackPoint: number;
+    whitePoint: number;
+  } | null>(null);
+  const [viewMode, setViewMode] = useState<"original" | "stretched">(
+    "original",
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const previewUrlRef = useRef<string | null>(null);
+  const stretchPreviewUrlRef = useRef<string | null>(null);
   const requestIdRef = useRef(0);
+  const stretchRequestIdRef = useRef(0);
 
   useEffect(() => {
     return () => {
       requestIdRef.current += 1;
+      stretchRequestIdRef.current += 1;
       if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+      if (stretchPreviewUrlRef.current) {
+        URL.revokeObjectURL(stretchPreviewUrlRef.current);
+      }
       previewUrlRef.current = null;
+      stretchPreviewUrlRef.current = null;
     };
   }, []);
+
+  function clearStretchedPreview() {
+    stretchRequestIdRef.current += 1;
+    if (stretchPreviewUrlRef.current) {
+      URL.revokeObjectURL(stretchPreviewUrlRef.current);
+    }
+    stretchPreviewUrlRef.current = null;
+    setStretched(null);
+    setViewMode("original");
+    setStretchError(null);
+    setIsStretching(false);
+  }
 
   function clearImage() {
     requestIdRef.current += 1;
     if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
     previewUrlRef.current = null;
+    clearStretchedPreview();
     setImage(null);
     setIsLoading(false);
     setErrorMessage(null);
@@ -112,6 +146,7 @@ function ImageHistogramAnalyzer() {
 
     if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
     previewUrlRef.current = null;
+    clearStretchedPreview();
     setImage(null);
     setErrorMessage(null);
     setIsLoading(true);
@@ -142,8 +177,76 @@ function ImageHistogramAnalyzer() {
     }
   }
 
-  const analysis = image?.analysis ?? null;
+  async function applyStretch() {
+    if (!image) return;
+    const black = Number(blackPoint);
+    const white = Number(whitePoint);
+    if (blackPoint.trim() === "" || whitePoint.trim() === "") {
+      setStretchError("请输入黑场和白场阈值");
+      return;
+    }
+    if (
+      !Number.isInteger(black) ||
+      !Number.isInteger(white) ||
+      black < 0 ||
+      white > 255 ||
+      black >= white
+    ) {
+      setStretchError("黑场范围为 0–254，白场范围为 1–255，且白场必须大于黑场");
+      return;
+    }
+
+    clearStretchedPreview();
+    const requestId = stretchRequestIdRef.current;
+    setIsStretching(true);
+    try {
+      const pixels = stretchRgba(image.pixelData, {
+        blackPoint: black,
+        whitePoint: white,
+      });
+      const stretchedAnalysis = analyzeRgba(pixels);
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Canvas 2D unavailable");
+      const imageData = context.createImageData(image.width, image.height);
+      imageData.data.set(pixels);
+      context.putImageData(imageData, 0, 0);
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((result) => {
+          if (result) resolve(result);
+          else reject(new Error("encode failed"));
+        }, "image/png");
+      });
+      if (requestId !== stretchRequestIdRef.current) return;
+
+      const url = URL.createObjectURL(blob);
+      stretchPreviewUrlRef.current = url;
+      setStretched({
+        url,
+        analysis: stretchedAnalysis,
+        blackPoint: black,
+        whitePoint: white,
+      });
+      setViewMode("stretched");
+      setIsStretching(false);
+    } catch {
+      if (requestId !== stretchRequestIdRef.current) return;
+      setIsStretching(false);
+      setStretchError("生成拉伸预览失败，请重试或更换较小的图片");
+    }
+  }
+
+  const originalAnalysis = image?.analysis ?? null;
+  const analysis =
+    viewMode === "stretched" && stretched
+      ? stretched.analysis
+      : originalAnalysis;
   const analyzedPixels = analysis?.analyzedPixels ?? 0;
+  const previewUrl =
+    viewMode === "stretched" && stretched ? stretched.url : image?.previewUrl;
+  const isStretchedView = viewMode === "stretched" && stretched !== null;
 
   return (
     <div
@@ -310,7 +413,7 @@ function ImageHistogramAnalyzer() {
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
             <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900 xl:col-span-2">
               <div className="border-b border-slate-100 px-4 py-3 text-xs font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-200">
-                图片预览
+                {isStretchedView ? "线性拉伸预览" : "原图预览"}
               </div>
               <div
                 className="flex min-h-64 items-center justify-center p-4"
@@ -323,14 +426,79 @@ function ImageHistogramAnalyzer() {
                 }}
               >
                 <img
-                  src={image.previewUrl}
-                  alt="待分析的本地图片预览"
+                  src={previewUrl}
+                  alt={
+                    isStretchedView
+                      ? "应用线性对比度拉伸后的图片预览"
+                      : "待分析的本地图片预览"
+                  }
                   className="max-h-80 max-w-full rounded object-contain shadow-md"
                 />
               </div>
-              <div className="border-t border-slate-100 px-4 py-2.5 text-[11px] leading-5 text-slate-400 dark:border-slate-800 dark:text-slate-500">
-                棋盘格用于显示透明区域；alpha=0 不参与统计，半透明像素保留原
-                RGB，不与背景合成。
+              <div className="space-y-3 border-t border-slate-100 px-4 py-3 dark:border-slate-800">
+                <div className="flex flex-wrap items-end gap-2">
+                  <label className="text-[11px] text-slate-500 dark:text-slate-400">
+                    输入黑场
+                    <input
+                      type="number"
+                      min={0}
+                      max={254}
+                      step={1}
+                      value={blackPoint}
+                      onChange={(event) => setBlackPoint(event.target.value)}
+                      className="mt-1 block w-20 rounded-md border border-slate-200 bg-white px-2 py-1.5 font-mono text-xs text-slate-700 outline-none focus:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                    />
+                  </label>
+                  <label className="text-[11px] text-slate-500 dark:text-slate-400">
+                    输入白场
+                    <input
+                      type="number"
+                      min={1}
+                      max={255}
+                      step={1}
+                      value={whitePoint}
+                      onChange={(event) => setWhitePoint(event.target.value)}
+                      className="mt-1 block w-20 rounded-md border border-slate-200 bg-white px-2 py-1.5 font-mono text-xs text-slate-700 outline-none focus:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => void applyStretch()}
+                    disabled={isStretching}
+                    className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900"
+                  >
+                    {isStretching ? "处理中…" : "应用拉伸并统计"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("original")}
+                    disabled={!stretched || viewMode === "original"}
+                    className="rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-300"
+                  >
+                    查看原图
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("stretched")}
+                    disabled={!stretched || viewMode === "stretched"}
+                    className="rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:text-slate-300"
+                  >
+                    查看拉伸后
+                  </button>
+                </div>
+                {stretchError && (
+                  <p role="alert" className="text-[11px] text-rose-600">
+                    {stretchError}
+                  </p>
+                )}
+                <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">
+                  同一组黑白点线性映射 R/G/B，区间外钳制到 0/255，alpha
+                  不变；当前表格与直方图对应
+                  {isStretchedView && stretched
+                    ? `拉伸结果（${stretched.blackPoint} → ${stretched.whitePoint}）`
+                    : "原图"}
+                  。棋盘格仅用于显示透明区域，alpha=0 不参与统计。
+                </p>
               </div>
             </section>
 

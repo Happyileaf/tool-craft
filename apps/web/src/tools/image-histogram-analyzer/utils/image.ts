@@ -13,6 +13,8 @@ export interface DecodedHistogramImage {
   height: number;
   fileSize: number;
   analysis: HistogramAnalysis;
+  /** 原始 RGBA 像素，供本地线性拉伸预览重复使用 */
+  pixelData: Uint8ClampedArray;
 }
 
 /** 将字节数格式化为便于阅读的文件大小 */
@@ -76,7 +78,14 @@ export async function decodeImageFile(
     context.drawImage(image, 0, 0);
     const imageData = context.getImageData(0, 0, width, height);
     const analysis = analyzeRgba(imageData.data);
-    return { previewUrl, width, height, fileSize: file.size, analysis };
+    return {
+      previewUrl,
+      width,
+      height,
+      fileSize: file.size,
+      analysis,
+      pixelData: imageData.data,
+    };
   } catch {
     URL.revokeObjectURL(previewUrl);
     throw new Error("无法读取图片像素，浏览器可能限制了 Canvas 访问");
