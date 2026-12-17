@@ -440,4 +440,5 @@
 | 2026121708014202 | .npmrc 常用配置生成器（registry / scope / 安装策略） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121708014202.md) |
 | 2026121708014203 | Dependabot 最小配置生成器（npm 与 GitHub Actions） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121708014203.md) |
 | 2026121708014204 | 图片等比缩放与居中裁剪 API（contain / cover） | API | Improvement | Pending | 2026-12-17 | - | [详情](./idea-details/2026121708014204.md) |
+| 2026121710041401 | HTTP/1.1 chunked 传输编码帧解析与构造器（chunk-size / extensions / trailers） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121710041401.md) |
 
