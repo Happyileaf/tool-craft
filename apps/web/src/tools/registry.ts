@@ -47647,6 +47647,110 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'oci-image-reference-parser',
+    name: 'OCI 镜像引用解析器',
+    nameEn: 'OCI Image Reference Parser',
+    description:
+      '在浏览器本地拆解并校验单个 OCI / Docker 镜像引用，识别 registry、repository、tag 与 sha256 digest，自动补全 Docker Hub 默认值并输出规范化结果。',
+    descriptionEn:
+      'Parse and validate a single OCI/Docker image reference locally in your browser. Extract registry, repository, tag, and sha256 digest, apply Docker Hub defaults, and produce a normalized reference.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/oci-image-reference-parser',
+    iconName: 'HardDrive',
+    tags: ['OCI', 'Docker', '镜像', 'Registry', 'Digest', '容器'],
+    tagsEn: ['OCI', 'Docker', 'Image', 'Registry', 'Digest', 'Container'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'nginx:1.27-alpine',
+    doc: {
+      zh: {
+        whatIsIt:
+          'OCI 镜像引用解析器是一款纯浏览器本地运行的容器镜像地址校验工具。粘贴单个 OCI / Docker 镜像引用后，它会拆分 registry、repository、tag 和 digest，检查命名与格式错误，并给出便于复制的规范化引用，全程不会连接 registry 或发送网络请求。',
+        coreFeatures: [
+          '自动识别 docker.io 默认 registry，并为 Docker Hub 单段 repository 补全 library 命名空间',
+          '支持自定义域名、registry:5000、localhost 与方括号 IPv6 registry 地址',
+          '支持普通嵌套 repository、tag、sha256 64 位十六进制 digest，以及 tag + digest 组合',
+          '无 tag 且无 digest 时补全 latest；存在 digest 时不额外添加 tag，组合引用中的 tag 与 digest 均保留',
+          '明确提示大写 repository、非法 tag、非法 digest、空路径段、空输入与非法端口等问题',
+          '实时展示结构化字段和规范化结果，可一键复制，所有计算均在当前设备完成',
+        ],
+        howToUse: [
+          '将单个镜像引用粘贴到输入框，例如 nginx:1.27-alpine 或 ghcr.io/acme/web:1.0@sha256:…',
+          '查看实时解析出的 registry、repository、tag 与 digest；缺少的可选字段会显示为未设置',
+          '如果输入有误，根据错误提示修正对应字符、分隔符、端口或 digest 长度',
+          '在「规范化引用」卡片核对补全后的地址，点击「复制」获取完整结果',
+        ],
+        useCases: [
+          '编写 Docker Compose、Kubernetes 清单或 CI/CD 配置前核对镜像地址',
+          '排查镜像拉取失败时的 registry、仓库命名空间、标签与摘要拼写问题',
+          '在脚本、SBOM 或部署审计流程中统一镜像引用的展示形式',
+        ],
+        privacyNote:
+          '解析与校验完全由浏览器中的本地纯函数完成，不会查询 registry、发起网络请求或上传粘贴的镜像引用。',
+        faqs: [
+          {
+            question: '为什么 nginx 会变成 docker.io/library/nginx:latest？',
+            answer:
+              'nginx 这类不含 registry 首段的单段名称属于 Docker Hub 官方镜像。工具按惯例使用 docker.io，并为单段 repository 补上 library；没有 tag 或 digest 时再补 latest，因此规范化结果为 docker.io/library/nginx:latest。',
+          },
+          {
+            question: '为什么有 digest 时没有添加 latest？',
+            answer:
+              'digest 已唯一指定镜像内容，额外添加默认 latest 没有必要，也可能造成误解。若原引用显式包含 tag 和 digest，例如 web:1.0@sha256:…，两者都会保留。',
+          },
+          {
+            question: '工具会验证镜像是否真实存在吗？',
+            answer:
+              '不会。本工具只校验和规范化引用字符串，不连接 Docker Hub、GHCR 或任何其他 registry，因此无法判断镜像、tag 或 digest 是否真实存在，也不会检查访问权限。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The OCI Image Reference Parser is a browser-local validation tool for container image addresses. Paste a single OCI/Docker image reference to split it into registry, repository, tag, and digest, detect naming and formatting errors, and copy a normalized reference without contacting a registry or making network requests.',
+        coreFeatures: [
+          'Defaults the registry to docker.io and adds the library namespace for single-component Docker Hub repositories',
+          'Supports custom domains, registry:5000, localhost, and bracketed IPv6 registry addresses',
+          'Handles nested repositories, tags, sha256 digests with 64 hexadecimal characters, and combined tag + digest references',
+          'Adds latest only when neither tag nor digest is present; preserves both tag and digest and never adds a default tag to a digest-only reference',
+          'Reports clear errors for uppercase repositories, invalid tags or digests, empty path components, empty input, invalid ports, and other malformed input',
+          'Shows structured fields and a normalized reference live, with one-click copying and all computation performed on your device',
+        ],
+        howToUse: [
+          'Paste one image reference, such as nginx:1.27-alpine or ghcr.io/acme/web:1.0@sha256:…, into the input field',
+          'Inspect the parsed registry, repository, tag, and digest; missing optional fields are marked as unset',
+          'Follow the error message to correct characters, separators, ports, or digest length when validation fails',
+          'Review the completed address in the Normalized Reference card and click Copy to obtain the full result',
+        ],
+        useCases: [
+          'Checking image addresses before writing Docker Compose, Kubernetes manifests, or CI/CD configuration',
+          'Troubleshooting registry, namespace, tag, and digest spelling errors behind image pull failures',
+          'Standardizing how image references are displayed in scripts, SBOMs, and deployment audits',
+        ],
+        privacyNote:
+          'Parsing and validation run entirely in local pure functions in your browser. The tool does not query a registry, make network requests, or upload the image references you paste.',
+        faqs: [
+          {
+            question: 'Why does nginx become docker.io/library/nginx:latest?',
+            answer:
+              'A single-component name such as nginx refers to an official Docker Hub image. The tool applies the docker.io default and adds the library namespace; when neither tag nor digest is present, it also adds latest. The normalized result is docker.io/library/nginx:latest.',
+          },
+          {
+            question: 'Why is latest not added when a digest is present?',
+            answer:
+              'A digest already identifies immutable image content, so adding a default latest tag is unnecessary and potentially misleading. If the original reference explicitly contains both a tag and a digest, such as web:1.0@sha256:…, both are preserved.',
+          },
+          {
+            question: 'Does the tool verify that the image actually exists?',
+            answer:
+              'No. It only validates and normalizes the reference string. It does not connect to Docker Hub, GHCR, or any other registry, so it cannot determine whether an image, tag, or digest exists or whether you have permission to access it.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
