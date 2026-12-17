@@ -445,4 +445,5 @@
 | 2026121720014402 | Android DEX 文件头与索引区只读解析器（校验值、表数量与偏移） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121720014402.md) |
 | 2026121722020401 | 静态路由表最长前缀匹配与命中过程模拟器（IPv4 / 下一跳 / 匹配列表） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020401.md) |
 | 2026121722020402 | CoAP 报文头与 Option 离线解析器（RFC 7252） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020402.md) |
+| 2026121722020403 | STUN 消息与常见属性离线解析器（RFC 5389 / RFC 8489） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020403.md) |
 
