@@ -17,10 +17,10 @@
 - **新增**：涂料与乳胶漆用量计算器（paint-coverage-calculator）— 按房间尺寸、墙面/天花板模式、多个洞口、遍数、涂布率和损耗计算施工面积与采购升数，按桶容量向上取整并可估算材料成本；对浮点边界和超面积洞口给出明确校验
 - **新增**：robots.txt 匹配调试器（robots-txt-match-debugger）— 解析 User-agent 分组及 Allow/Disallow，按具体 UA 最长前缀、规则路径长度和等长 Allow 优先判定完整 URL 或 path?query，支持 *、结尾 $ 与命中规则链展示；不抓取目标站点
 - **新增**：TypeScript paths 别名调试器（tsconfig-paths-debugger）— 解析单份 JSONC tsconfig 的 baseUrl/paths，按精确键、最长前缀和声明顺序解释模块匹配，展示星号捕获、全部 replacement 候选、baseUrl 拼接及未命中原因；不读取文件系统、不处理 extends，20 个 Vitest 用例，纯本地零依赖
-- **新增**：3D 打印成本估算器（3d-print-cost-calculator）— 按耗材克数、元/kg 单价、打印时长、平均功率、电价、损耗率和整数批量计算材料、电费、单件及批量总成本，提供非法数值和边界校验，35 个 Vitest 用例，纯本地零依赖
-- **新增**：图像直方图分析器（image-histogram-analyzer）— 本地 Canvas 解码图片，统计 RGB/亮度 256 级分布、均值、总体标准差、中位数、黑白场和欠曝/过曝比例，支持单通道及对数纵轴，透明像素单独计数并限制文件与像素规模，6 个 Vitest 用例，不上传图片
-- **新增**：systemd Service 生成器（systemd-service-generator）— 通过表单生成 Unit/Service/Install 文本，覆盖依赖、命令、用户目录、重启策略、环境变量、WantedBy 和基础加固，校验环境变量名并拒绝 CR/LF/NUL，处理参数引用及 %/反斜杠转义；不执行命令或连接 systemd，16 个 Vitest 用例
-- **新增**：嵌套 JSON → CSV 导出器（json-nested-csv-exporter）— 点路径展开嵌套对象，对象数组逐项复制外层字段，多数组按声明顺序形成笛卡尔积，异构键取并集表头，标量/混合数组保留 JSON 单元格，支持 RFC 4180 转义、分隔符和 BOM，带多重展开上限，23 个 Vitest 用例，纯本地零依赖
+- **新增**：3D 打印成本估算器（3d-print-cost-calculator）— 提供可编辑 PLA/PETG/ABS/ASA/TPU 密度与参考价预设，支持切片克数或体积 × 密度两种重量来源及填充/支撑额外比例，结合元/kg 单价、时长、平均功率、电价、损耗和整数批量计算材料、电费、单件及批量成本，48 个 Vitest 用例，纯本地零依赖
+- **新增**：图像直方图分析器（image-histogram-analyzer）— 本地 Canvas 解码图片，统计 RGB/亮度 256 级分布、均值、总体标准差、中位数、黑白场和欠曝/过曝比例，支持单通道及对数纵轴、统一黑白点线性拉伸与前后预览/统计对照，透明像素单独计数并限制文件与像素规模，9 个 Vitest 用例，不上传图片
+- **新增**：systemd Service 生成器（systemd-service-generator）— 通过表单生成 Unit/Service/Install 文本，覆盖 After/Wants/Requires、启动/停止/重载命令、用户目录、重启策略、StandardOutput、环境变量、WantedBy/RequiredBy 和基础加固，校验安全 .service 文件名并展示 daemon-reload、enable --now 复制命令，拒绝 CR/LF/NUL 并处理参数引用及 %/反斜杠转义；不执行命令或连接 systemd，35 个 Vitest 用例
+- **新增**：嵌套 JSON → CSV 导出器（json-nested-csv-exporter）— 点路径展开嵌套对象，对象数组可展开为多行或整体序列化为 JSON 单元格，展开模式下多数组按声明顺序形成笛卡尔积，异构键取并集表头，标量/混合数组保留 JSON，支持 RFC 4180 转义、分隔符和 BOM，带多重展开上限，26 个 Vitest 用例，纯本地零依赖
 
 ## 2026-12-16 ：【Agent自主迭代】新增文件指纹、ABI 选择器、线缆压降、URL 清理、HTTP Range，以及 WAV、SQLite、ICMP、IPFS、ETag 共 10 个工具
 

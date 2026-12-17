@@ -48291,9 +48291,9 @@ sqrt(area) + 2 * r`,
     name: '3D 打印成本估算器',
     nameEn: '3D Printing Cost Calculator',
     description:
-      '按耗材克数与单价、打印时长、功率、电价和损耗估算单件及批量 3D 打印成本，所有计算在本地完成。',
+      '按切片克数或体积密度、填充支撑增量、耗材单价、时长、功率、电价和损耗估算单件及批量 3D 打印成本。',
     descriptionEn:
-      'Estimate unit and batch 3D printing cost from filament weight and price, print time, power draw, electricity rate and waste, locally in your browser.',
+      'Estimate unit and batch cost from slicer grams or volume × density, infill/support additions, filament price, print time, power, tariff and waste.',
     category: ToolCategoryEnum.TIME_MATH,
     path: '/tools/3d-print-cost-calculator',
     iconName: 'Calculator',
@@ -48305,15 +48305,15 @@ sqrt(area) + 2 * r`,
     doc: {
       zh: {
         whatIsIt:
-          '3D 打印成本估算器把单件耗材、打印耗电、损耗和数量放在同一个计算模型中。输入切片软件常见的耗材克数、预计时长以及打印机平均功率，即可查看每件材料成本、电费、总成本和批量报价参考。它不读取 G-code，也不假设特定材料或机型。',
+          '3D 打印成本估算器把单件耗材、填充支撑增量、打印耗电、损耗和数量放在同一个模型中。可直接输入切片克数，或用打印体积与材料密度估算基础重量，再结合时长和平均功率查看单件、批量成本。材料预设仅为可编辑的常见参考值，不是实时报价；工具不读取 G-code。',
         coreFeatures: [
-          '材料费按克数、元/kg 单价和损耗率计算，损耗计入材料采购量',
-          '电费按打印小时、平均功率和电价独立计算，便于区分耗材与能源成本',
+          '支持 PLA/PETG/ABS/ASA/TPU 可编辑参考预设，基础重量可选切片克数或体积 × 密度',
+          '填充与支撑按基础重量的额外百分比计算；若切片克数已包含它们，应将两项设为 0',
           '同时展示单件材料、单件电费、单件合计、批量总成本和总耗材金额',
           '对空值、非数字、负数、越界值和非整数批量给出明确错误，不输出误导性结果',
         ],
         howToUse: [
-          '填写切片软件估算的单件耗材克数与打印时长',
+          '选择切片克数或体积 × 密度作为重量来源，并按需设置尚未包含在基础重量中的填充、支撑比例',
           '输入耗材每千克价格、打印机平均功率和当地电价',
           '设置损耗率与批量数量；没有损耗时填 0，不计算电费时可将功率或时长设为 0',
           '核对单件与批量结果，并按需复制成本摘要',
@@ -48330,7 +48330,7 @@ sqrt(area) + 2 * r`,
           {
             question: '损耗率如何计入价格？',
             answer:
-              '材料成本 = 克数 ÷ 1000 × 元/kg ×（1 + 损耗率 ÷ 100）。因此 10% 损耗会使材料成本在净重基础上增加十分之一。',
+              '材料成本 = 计入填充/支撑后的克数 ÷ 1000 × 元/kg ×（1 + 损耗率 ÷ 100）。因此 10% 损耗会在该重量基础上增加十分之一的材料预算。',
           },
           {
             question: '电费是否包含打印机预热和待机？',
@@ -48346,15 +48346,15 @@ sqrt(area) + 2 * r`,
       },
       en: {
         whatIsIt:
-          '3D Printing Cost Calculator combines filament, electricity, waste and quantity in one direct-cost model. Enter the filament weight and estimated time from your slicer plus the average printer power to inspect material cost, energy cost, total per unit and batch totals. It does not parse G-code or assume a specific material or machine.',
+          '3D Printing Cost Calculator combines filament, infill/support additions, electricity, waste and quantity. Enter slicer grams or estimate base weight from volume and density, then inspect unit and batch totals using print time and average power. Material presets are editable common references, not live quotes. G-code is not parsed.',
         coreFeatures: [
-          'Calculates material cost from grams, price per kilogram and waste allowance',
-          'Computes electricity separately from print hours, average power and energy tariff',
+          'Editable PLA/PETG/ABS/ASA/TPU reference presets; use slicer grams or volume × density for base weight',
+          'Adds infill and support percentages on top of base weight; set both to 0 when slicer grams already include them',
           'Shows material, electricity and total per unit along with batch material and overall totals',
           'Reports invalid, missing, negative or out-of-range values instead of producing misleading estimates',
         ],
         howToUse: [
-          'Enter the per-unit filament grams and print time estimated by your slicer',
+          'Choose slicer grams or volume × density, then set any infill/support percentages not already included in the base weight',
           'Fill in filament price per kilogram, average printer power and electricity rate',
           'Set waste percentage and batch quantity; use zero waste or zero power/time when appropriate',
           'Review unit and batch figures and copy the cost summary if needed',
@@ -48371,7 +48371,7 @@ sqrt(area) + 2 * r`,
           {
             question: 'How is waste included?',
             answer:
-              'Material cost = grams ÷ 1000 × price per kg × (1 + waste ÷ 100). At 10%, the material allowance is one tenth of the net weight.',
+              'Material cost = weight after infill/support ÷ 1000 × price per kg × (1 + waste ÷ 100). At 10%, the material allowance adds one tenth of that weight.',
           },
           {
             question: 'Does electricity include preheating and standby?',
@@ -48411,12 +48411,12 @@ sqrt(area) + 2 * r`,
           '提供 RGB 叠加、单通道和亮度直方图，可切换对数纵轴观察低频次分布',
           '统计各通道像素数、均值、总体标准差和由直方图累计频数求得的中位数',
           '分别统计严格 0/255 裁切、近黑 ≤5/近白 ≥250，以及亮度低于 16 和高于 240 的比例',
-          '透明像素单独计数，alpha=0 不参与颜色统计；限制文件大小和解码像素数以避免浏览器过载',
+          '支持统一黑白点线性拉伸，切换原图与拉伸预览并重新计算直方图和通道统计；透明像素单独计数，并限制文件与解码像素规模',
         ],
         howToUse: [
           '选择或拖入 PNG、JPEG、WebP、GIF、AVIF 图片，具体解码支持取决于浏览器',
           '在预览旁选择 RGB、R、G、B 或亮度视图，按需开启对数纵轴',
-          '查看通道统计表和暗部、亮部、欠曝、过曝指标',
+          '查看通道统计表和暗部、亮部、欠曝、过曝指标；输入黑白点后可应用线性拉伸并对照前后统计',
           '更换图片即可重新分析；超大文件或无法解码的图片会显示明确错误',
         ],
         useCases: [
@@ -48452,12 +48452,12 @@ sqrt(area) + 2 * r`,
           'Shows RGB overlay, individual channels and luminance histograms with an optional logarithmic Y axis',
           'Reports pixel count, mean, population standard deviation and cumulative-bin median for each channel',
           'Measures strict 0/255 clipping, near-black ≤5 / near-white ≥250 and luminance below 16 or above 240',
-          'Counts transparent pixels separately and excludes alpha=0; file-size and decoded-pixel limits protect the browser',
+          'Apply a shared black/white-point linear stretch and compare recomputed previews and statistics; transparent pixels are counted separately with file-size and pixel limits',
         ],
         howToUse: [
           'Select or drop a PNG, JPEG, WebP, GIF or AVIF image; decoding support depends on your browser',
           'Choose RGB, R, G, B or luminance view and enable logarithmic scale when useful',
-          'Review channel statistics and shadow, highlight, underexposure and overexposure indicators',
+          'Review channel statistics and exposure indicators, then optionally apply black/white-point stretching to compare recomputed before/after results',
           'Load another image at any time; oversized or undecodable files produce a clear error',
         ],
         useCases: [
@@ -48509,7 +48509,7 @@ sqrt(area) + 2 * r`,
         whatIsIt:
           'systemd Service 生成器把常见服务配置整理为可复制、可下载的 .service 文本。它覆盖 Description、依赖、启动与停止命令、运行用户、工作目录、重启策略、环境变量、EnvironmentFile、WantedBy 以及两个基础加固开关。工具只做单向文本生成和基础安全检查，不连接 systemd，也不验证真实主机上的路径与指令。',
         coreFeatures: [
-          '实时生成 [Unit]、[Service] 和可选 [Install] 区块，支持多选依赖与多项环境配置',
+          '实时生成 [Unit]、[Service] 和可选 [Install] 区块，覆盖 Requires、ExecReload、StandardOutput、RequiredBy 及多项环境配置',
           '命令参数逐项保留空格并按 systemd 双引号规则转义，也可直接解析带引号的命令字符串',
           '拒绝 CR/LF/NUL 指令注入，校验环境变量名、RestartSec、必填启动命令与枚举值',
           '对反斜杠、百分号和引号进行转义，避免输入被误解为 specifier 或破坏命令行结构',
@@ -48518,7 +48518,7 @@ sqrt(area) + 2 * r`,
           '填写服务描述、启动命令和参数；参数中的空格会作为同一个 argv 保留',
           '按需填写 After/Wants、运行用户、用户组、工作目录与停止命令',
           '选择重启策略并设置 RestartSec，添加环境变量或 EnvironmentFile',
-          '选择 WantedBy 和可选加固项，检查预览后复制或下载 .service 文件，并由管理员审核后部署',
+          '选择 WantedBy/RequiredBy 和可选加固项，检查预览后复制或下载 .service 文件，再复制安装命令交由管理员审核执行',
         ],
         useCases: [
           '为 Node.js、Python、Go 或其他常驻程序创建基础 systemd 单元',
@@ -48532,7 +48532,7 @@ sqrt(area) + 2 * r`,
           {
             question: '生成后可以直接启动服务吗？',
             answer:
-              '生成结果只是基础草稿。请由管理员核对可执行文件的绝对路径、权限、用户、端口、环境文件和发行版的 systemd 版本，再放入系统单元目录并执行 daemon-reload、enable 和 start 等操作。',
+              '生成结果只是基础草稿。请由管理员核对可执行文件的绝对路径、权限、用户、端口、环境文件和发行版的 systemd 版本，再放入系统单元目录并执行工具展示的 daemon-reload、enable --now 等操作。',
           },
           {
             question: '工具会校验所有 systemd 指令吗？',
@@ -48550,7 +48550,7 @@ sqrt(area) + 2 * r`,
         whatIsIt:
           'systemd Service Generator turns common service settings into copyable and downloadable .service text. It covers Description, dependencies, ExecStart/ExecStop, user, working directory, restart policy, environment variables, EnvironmentFile, WantedBy and two basic hardening switches. It performs one-way text generation and basic safety checks only; it does not connect to systemd or validate paths on a real host.',
         coreFeatures: [
-          'Generates [Unit], [Service] and optional [Install] blocks live with multi-value dependencies and environment entries',
+          'Generates [Unit], [Service] and optional [Install] blocks live with Requires, ExecReload, StandardOutput, RequiredBy and environment entries',
           'Preserves spaces per command argument and applies systemd-compatible quoting; also parses quoted command strings',
           'Rejects CR/LF/NUL injection and validates environment names, RestartSec, required ExecStart and enum values',
           'Escapes backslashes, percent signs and quotes to reduce specifier expansion and command-line ambiguity',
@@ -48559,7 +48559,7 @@ sqrt(area) + 2 * r`,
           'Enter a description, executable and arguments; spaces in one argument remain part of that argv item',
           'Optionally set After/Wants, User, Group, WorkingDirectory and ExecStop',
           'Choose a restart policy and RestartSec, then add environment variables or EnvironmentFile entries',
-          'Select WantedBy and optional hardening, review the preview, then copy or download the .service file for administrator review',
+          'Select WantedBy/RequiredBy and optional hardening, review and download the unit, then copy the administrator-reviewed install commands',
         ],
         useCases: [
           'Create a baseline systemd unit for Node.js, Python, Go or other long-running programs',
