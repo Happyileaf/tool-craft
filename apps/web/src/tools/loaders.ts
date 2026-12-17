@@ -518,4 +518,5 @@ export const toolLoaders: Record<
   'placeholder-image-generator': () => import('./placeholder-image-generator'),
   'favicon-generator': () => import('./favicon-generator'),
   'openapi-endpoint-inventory': () => import('./openapi-endpoint-inventory'),
+  'npm-audit-summary': () => import('./npm-audit-summary'),
 };

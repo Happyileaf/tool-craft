@@ -49121,6 +49121,214 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'npm-audit-summary',
+    name: 'npm audit 修复优先级摘要',
+    nameEn: 'npm Audit Summary & Fix Priorities',
+    description:
+      '解析 npm audit --json v2 报告，汇总漏洞级别、直接/传递依赖与修复状态，查看依赖链和 advisory，并导出筛选结果。',
+    descriptionEn:
+      'Parse npm audit --json v2 reports, summarize severity, direct/transitive dependencies and fix availability, inspect dependency chains and advisories, and export filtered results.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/npm-audit-summary',
+    iconName: 'ShieldCheck',
+    tags: [
+      'npm',
+      'audit',
+      '依赖安全',
+      '漏洞',
+      '修复优先级',
+      'Node.js',
+      'JSON',
+    ],
+    tagsEn: [
+      'npm',
+      'audit',
+      'dependency security',
+      'vulnerabilities',
+      'fix priority',
+      'Node.js',
+      'JSON',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@scope/http-client": {
+      "name": "@scope/http-client",
+      "severity": "high",
+      "isDirect": true,
+      "range": "<2.3.1",
+      "via": [
+        {
+          "source": 1098765,
+          "title": "请求头注入",
+          "url": "https://example.invalid/advisory/1098765",
+          "severity": "high",
+          "range": "<2.3.1"
+        }
+      ],
+      "effects": [
+        "app-shell"
+      ],
+      "nodes": [
+        "node_modules/@scope/http-client"
+      ],
+      "fixAvailable": {
+        "name": "@scope/http-client",
+        "version": "2.3.1",
+        "isSemVerMajor": false
+      }
+    },
+    "legacy-query": {
+      "name": "legacy-query",
+      "severity": "critical",
+      "isDirect": false,
+      "range": "*",
+      "via": [
+        {
+          "source": "GHSA-example-legacy",
+          "title": "反序列化代码执行",
+          "url": "https://example.invalid/advisory/legacy",
+          "severity": "critical",
+          "range": "*"
+        }
+      ],
+      "effects": [
+        "@scope/http-client"
+      ],
+      "nodes": [
+        "node_modules/@scope/http-client/node_modules/legacy-query",
+        "node_modules/legacy-query"
+      ],
+      "fixAvailable": false
+    },
+    "xml-parser": {
+      "name": "xml-parser",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": "<4.0.0",
+      "via": [
+        "xml-parser"
+      ],
+      "effects": [],
+      "nodes": [
+        "node_modules/xml-parser"
+      ],
+      "fixAvailable": {
+        "name": "xml-parser",
+        "version": "4.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "unresolved-transitive": {
+      "severity": "low",
+      "via": [],
+      "effects": [
+        "build-tool"
+      ]
+    }
+  }
+}`,
+    doc: {
+      zh: {
+        whatIsIt:
+          '只读分析已有的 npm audit --json 输出，按 vulnerabilities 中的包条目汇总严重级别、直接与传递依赖、修复可用性和依赖路径，帮助安排修复顺序。明确支持 auditReportVersion 2，不执行 npm、不请求漏洞库，也不会自动升级依赖。',
+        coreFeatures: [
+          '汇总 critical、high、moderate、low、info，以及缺失或无法识别的严重级别。',
+          '区分直接依赖、传递依赖和层级未知，统计可修复、无修复、修复未知与 major 修复。',
+          '按关键词、严重级别、依赖层级和修复状态组合筛选，并按级别、层级、修复状态、路径数量或包名排序。',
+          '展开受影响版本、via/advisory、effects、物理 nodes 路径及可识别的包序列，并展示修复建议。',
+          '将当前筛选与排序结果导出为 JSON、CSV 或 Markdown；缺失字段保留为未知，不伪造成零或安全。',
+        ],
+        howToUse: [
+          '在项目中自行运行 npm audit --json，并将完整输出粘贴到输入框，或选择本地 JSON 文件。',
+          '确认摘要中的漏洞包数量、严重级别、依赖层级和修复状态；计数单位是漏洞包，不是 advisory 数量。',
+          '使用筛选和排序缩小范围，展开条目查看 advisory、受影响范围、依赖路径与建议目标版本。',
+          '导出当前结果，并在升级前核对 advisory、major 破坏性变更及兼容性，运行测试验证。',
+        ],
+        useCases: [
+          '发布前快速了解 npm 依赖漏洞的整体分布和直接依赖暴露面。',
+          '优先处理严重、直接依赖、存在修复方案或有多条安装路径的漏洞包。',
+          '定位传递依赖的 nested node_modules 路径，判断应升级父依赖还是等待上游修复。',
+          '生成经过筛选的漏洞清单、CSV 表格或 Markdown 修复记录。',
+        ],
+        privacyNote:
+          '所有解析、统计和导出均在当前浏览器页面本地完成。工具不执行 npm，不上传报告，不请求 advisory URL，也不自动修改依赖。',
+        faqs: [
+          {
+            question: '是否支持 auditReportVersion 1？',
+            answer:
+              '当前明确支持 auditReportVersion 2 的 vulnerabilities 对象模型。v1 报告可能包含不同结构，会被拒绝而不是猜测转换。',
+          },
+          {
+            question: '为什么“未知”没有被计入低危或无漏洞？',
+            answer:
+              '缺失的 severity、isDirect、fixAvailable、via 或 nodes 表示报告未提供相应信息，不能据此推断为安全、无修复或零条路径。工具会单独标记未知，并与显式空数组区分。',
+          },
+          {
+            question: 'vulnerabilities 为空是否代表项目绝对安全？',
+            answer:
+              '不一定。这仅表示当前报告没有列出漏洞包；仍应结合完整 audit 输出、依赖范围和其他安全检查复核。',
+          },
+          {
+            question: '工具会自动执行 npm audit fix 或升级吗？',
+            answer:
+              '不会。工具只展示报告中的修复信息和评估建议，不执行安装、升级或任何依赖修改命令。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Analyze an existing npm audit --json report locally. It aggregates package entries in vulnerabilities by severity, direct/transitive relationship, fix availability, and dependency paths to help prioritize remediation. It explicitly supports auditReportVersion 2 and never runs npm, queries advisory databases, or upgrades dependencies automatically.',
+        coreFeatures: [
+          'Summarize critical, high, moderate, low, and info findings, plus missing or unrecognized severities.',
+          'Distinguish direct, transitive, and unknown dependency relationships; count available, unavailable, unknown, and major fixes.',
+          'Combine keyword, severity, dependency relationship, and fix-status filters; sort by severity, relationship, fix status, path count, or package name.',
+          'Inspect affected ranges, via/advisory details, effects, physical nodes paths, recognizable package chains, and remediation guidance.',
+          'Export the filtered and sorted results as JSON, CSV, or Markdown. Missing fields remain unknown instead of becoming zero or safe.',
+        ],
+        howToUse: [
+          'Run npm audit --json yourself in the project, then paste the complete output or choose a local JSON file.',
+          'Review package counts, severities, dependency relationships, and fix status. Counts refer to vulnerability packages, not individual advisories.',
+          'Filter and sort the list, then expand an entry to review advisories, affected ranges, dependency paths, and suggested target versions.',
+          'Export the current view. Before upgrading, verify advisories, potential major breaking changes, compatibility, and test results.',
+        ],
+        useCases: [
+          'Understand npm dependency exposure and direct-dependency risk before a release.',
+          'Prioritize severe, direct, fixable packages or packages with multiple installation paths.',
+          'Trace transitive dependencies through nested node_modules paths and decide whether to update a parent package or wait for an upstream fix.',
+          'Create a filtered vulnerability inventory, CSV spreadsheet, or Markdown remediation record.',
+        ],
+        privacyNote:
+          'Parsing, aggregation, and export happen locally in the current browser page. The tool does not run npm, upload reports, fetch advisory URLs, or modify dependencies.',
+        faqs: [
+          {
+            question: 'Is auditReportVersion 1 supported?',
+            answer:
+              'The tool explicitly supports the auditReportVersion 2 vulnerabilities object model. v1 reports may have a different shape and are rejected rather than guessed or converted.',
+          },
+          {
+            question: 'Why are unknown values not counted as low severity or no vulnerability?',
+            answer:
+              'Missing severity, isDirect, fixAvailable, via, or nodes fields mean that the report did not provide that information. They cannot imply safety, no fix, or zero paths. The tool marks them separately and distinguishes them from explicit empty arrays.',
+          },
+          {
+            question: 'Does an empty vulnerabilities object prove that the project is secure?',
+            answer:
+              'No. It only means that the current report lists no vulnerable packages. Review the complete audit output, dependency scope, and other security checks as well.',
+          },
+          {
+            question: 'Does the tool run npm audit fix or upgrade packages?',
+            answer:
+              'No. It only presents fix information from the report and evaluation guidance. It never executes install, upgrade, or dependency-modification commands.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
