@@ -449,4 +449,5 @@
 | 2026121722020404 | SOCKS5 握手与请求报文离线解析器（RFC 1928） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020404.md) |
 | 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020405.md) |
 | 2026121800020301 | COBS 字节成帧编解码器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020301.md) |
+| 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020302.md) |
 
