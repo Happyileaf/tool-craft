@@ -47866,6 +47866,95 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'dependabot-config-generator',
+    name: 'Dependabot 最小配置生成器',
+    nameEn: 'Dependabot Minimal Config Generator',
+    description:
+      '可视化生成 Dependabot version: 2 的最小 YAML，支持 npm 与 GitHub Actions 多更新项、目录、检查频率和 PR 上限校验。',
+    descriptionEn:
+      'Build a minimal Dependabot version: 2 YAML visually with multiple npm and GitHub Actions updates, directories, schedules, and PR limit validation.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/dependabot-config-generator',
+    iconName: 'ShieldCheck',
+    tags: ['Dependabot', 'GitHub', 'npm', 'GitHub Actions', 'YAML', '依赖更新'],
+    tagsEn: ['Dependabot', 'GitHub', 'npm', 'GitHub Actions', 'YAML', 'Dependency Updates'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Dependabot 最小配置生成器通过表单维护多个 update 项，快速生成适用于 .github/dependabot.yml 的 version: 2 基础配置，并在输出前检查目录、重复项和 PR 数量上限。',
+        coreFeatures: [
+          '支持 npm 与 github-actions 生态，可添加和删除多个更新项',
+          '可配置 directory，以及 daily、weekly、monthly 检查频率',
+          'open-pull-requests-limit 限制为 1–100 的整数',
+          '校验必填目录、绝对路径、单行安全字符和重复的 ecosystem + directory',
+          '确定性手写 YAML 输出，特殊目录使用双引号转义，支持一键复制',
+        ],
+        howToUse: [
+          '填写 npm 更新项的 directory，选择检查频率并设置开放 PR 上限',
+          '按需添加 github-actions 或其他 npm 更新项，也可以删除多余项',
+          '修正所有校验错误后，在预览区复制 YAML 并保存到仓库的 .github/dependabot.yml',
+        ],
+        useCases: [
+          '为前端 npm 项目启用每周依赖更新',
+          '为 GitHub Actions 工作流配置独立的版本更新检查',
+          '在 monorepo 中为不同目录生成多个 Dependabot update 项',
+        ],
+        privacyNote:
+          '配置编辑、校验和 YAML 生成全部在浏览器本地完成，不上传目录或仓库信息，也不请求在线服务。',
+        faqs: [
+          {
+            question: '为什么校验失败时没有 YAML 预览？',
+            answer:
+              '为避免把看似可用但字段无效或存在重复更新项的配置复制到仓库，只要存在校验错误，工具就会隐藏成功输出并列出具体问题。',
+          },
+          {
+            question: '这个工具会完成完整 Dependabot Schema 校验吗？',
+            answer:
+              '不会。它只校验当前提供的最少字段及重复项，不覆盖分组、忽略规则、registry、rebase 等高级选项，也不替代 GitHub 对最终配置的检查。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Dependabot Minimal Config Generator maintains multiple update entries through a visual form and produces a basic version: 2 configuration for .github/dependabot.yml. It validates directories, duplicate entries, and pull request limits before showing output.',
+        coreFeatures: [
+          'Support npm and github-actions ecosystems with multiple addable and removable updates',
+          'Configure directories with daily, weekly, or monthly schedules',
+          'Restrict open-pull-requests-limit to an integer from 1 through 100',
+          'Validate required absolute directories, safe single-line characters, and duplicate ecosystem + directory pairs',
+          'Deterministic handwritten YAML with double-quoted escaping for special directories and one-click copying',
+        ],
+        howToUse: [
+          'Enter the npm update directory, choose a schedule, and set the open pull request limit',
+          'Add github-actions or additional npm updates as needed, and remove entries you do not need',
+          'Resolve all validation errors, then copy the preview into .github/dependabot.yml in your repository',
+        ],
+        useCases: [
+          'Enable weekly dependency updates for a frontend npm project',
+          'Configure separate version updates for GitHub Actions workflows',
+          'Create multiple Dependabot updates for directories in a monorepo',
+        ],
+        privacyNote:
+          'Editing, validation, and YAML generation run entirely in your browser. Directory and repository information is not uploaded, and no online service is requested.',
+        faqs: [
+          {
+            question: 'Why is no YAML preview shown when validation fails?',
+            answer:
+              'To prevent copying a seemingly valid configuration with invalid fields or duplicate updates, the tool hides the successful output and lists each concrete problem until all errors are resolved.',
+          },
+          {
+            question: 'Does this tool perform full Dependabot Schema validation?',
+            answer:
+              'No. It validates only the minimal fields exposed here and duplicate entries. It does not cover groups, ignore rules, registries, rebasing, or other advanced options, and it does not replace GitHub validation of the final file.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

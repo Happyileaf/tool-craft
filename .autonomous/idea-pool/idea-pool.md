@@ -437,7 +437,7 @@
 | 2026121706012105 | 涂料与乳胶漆用量估算器（洞口扣除 / 遍数 / 包装规格） | Web Tool | Existing Gap | Claimed | 2026-12-17 | trae-agent | [详情](./idea-details/2026121706012105.md) |
 | 2026121708014201 | 工具目录只读检索 API（关键词 / 分类 / 工具元数据） | API | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121708014201.md) |
 | 2026121708014202 | .npmrc 常用配置生成器（registry / scope / 安装策略） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121708014202.md) |
-| 2026121708014203 | Dependabot 最小配置生成器（npm 与 GitHub Actions） | Web Tool | Existing Gap | Claimed | 2026-12-17 | trae-agent | [详情](./idea-details/2026121708014203.md) |
+| 2026121708014203 | Dependabot 最小配置生成器（npm 与 GitHub Actions） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121708014203.md) |
 | 2026121708014204 | 图片等比缩放与居中裁剪 API（contain / cover） | API | Improvement | Pending | 2026-12-17 | - | [详情](./idea-details/2026121708014204.md) |
 | 2026121710041401 | HTTP/1.1 chunked 传输编码帧解析与构造器（chunk-size / extensions / trailers） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121710041401.md) |
 | 2026121710041402 | 3D 打印成本与预计耗材估算器（材料 / 电费 / 损耗） | Web Tool | Exploration | Pending | 2026-12-17 | - | [详情](./idea-details/2026121710041402.md) |
