@@ -48387,6 +48387,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'image-histogram-analyzer',
+    name: '图像直方图分析器',
+    nameEn: 'Image Histogram Analyzer',
+    description:
+      '在本地读取图片，查看 RGB 与亮度直方图、通道均值、标准差、中位数及黑白场和欠曝/过曝比例。',
+    descriptionEn:
+      'Inspect RGB and luminance histograms, channel mean, standard deviation, median, clipping and under/overexposure ratios locally.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/image-histogram-analyzer',
+    iconName: 'Barcode',
+    tags: ['图片', '直方图', '曝光', 'RGB', '亮度', '通道统计'],
+    tagsEn: ['image', 'histogram', 'exposure', 'RGB', 'luminance', 'channel statistics'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '图像直方图分析器把本地图片解码为像素数据，统计 R、G、B 和加权亮度在 0–255 各级的分布，并给出均值、总体标准差、中位数与曝光参考比例。它适合在调色、检查扫描件或对比曝光时快速判断像素是否集中在暗部、亮部或两端裁切。图片不会上传。',
+        coreFeatures: [
+          '提供 RGB 叠加、单通道和亮度直方图，可切换对数纵轴观察低频次分布',
+          '统计各通道像素数、均值、总体标准差和由直方图累计频数求得的中位数',
+          '分别统计严格 0/255 裁切、近黑 ≤5/近白 ≥250，以及亮度低于 16 和高于 240 的比例',
+          '透明像素单独计数，alpha=0 不参与颜色统计；限制文件大小和解码像素数以避免浏览器过载',
+        ],
+        howToUse: [
+          '选择或拖入 PNG、JPEG、WebP、GIF、AVIF 图片，具体解码支持取决于浏览器',
+          '在预览旁选择 RGB、R、G、B 或亮度视图，按需开启对数纵轴',
+          '查看通道统计表和暗部、亮部、欠曝、过曝指标',
+          '更换图片即可重新分析；超大文件或无法解码的图片会显示明确错误',
+        ],
+        useCases: [
+          '检查照片是否存在大面积死黑、高光溢出或曝光过度',
+          '比较调整前后的 RGB 与亮度分布变化',
+          '判断扫描件或导出图片是否偏暗、偏亮或对比度不足',
+          '从像素层面了解图片通道统计，而不是只提取少数主色',
+        ],
+        privacyNote:
+          '图片仅在当前浏览器中通过 Canvas 解码和统计，不上传服务器，也不会保存到远端。',
+        faqs: [
+          {
+            question: '亮度和中位数如何计算？',
+            answer:
+              '亮度使用 0.2126R + 0.7152G + 0.0722B；中位数由 256 个亮度/通道 bin 的累计频数计算，偶数个像素时取中间两个 bin 的平均值。标准差为总体标准差。',
+          },
+          {
+            question: '透明像素会参与统计吗？',
+            answer:
+              'alpha=0 的完全透明像素不参与颜色和亮度统计，并会单独显示数量；半透明像素保留其原始 RGB，不与白色或黑色背景合成。',
+          },
+          {
+            question: '欠曝和过曝比例等于专业曝光判定吗？',
+            answer:
+              '不等于。这里只按固定亮度阈值计算像素比例，不识别场景主体、肤色或 HDR 高光细节，应结合图片预览和实际用途判断。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Image Histogram Analyzer decodes a local image into pixels and plots R, G, B and weighted luminance distributions across 0–255. It reports mean, population standard deviation, median and exposure ratios to help identify shadows, highlights or clipping while color grading and inspecting scans. Images are never uploaded.',
+        coreFeatures: [
+          'Shows RGB overlay, individual channels and luminance histograms with an optional logarithmic Y axis',
+          'Reports pixel count, mean, population standard deviation and cumulative-bin median for each channel',
+          'Measures strict 0/255 clipping, near-black ≤5 / near-white ≥250 and luminance below 16 or above 240',
+          'Counts transparent pixels separately and excludes alpha=0; file-size and decoded-pixel limits protect the browser',
+        ],
+        howToUse: [
+          'Select or drop a PNG, JPEG, WebP, GIF or AVIF image; decoding support depends on your browser',
+          'Choose RGB, R, G, B or luminance view and enable logarithmic scale when useful',
+          'Review channel statistics and shadow, highlight, underexposure and overexposure indicators',
+          'Load another image at any time; oversized or undecodable files produce a clear error',
+        ],
+        useCases: [
+          'Check photos for blocked shadows, blown highlights or excessive exposure',
+          'Compare RGB and luminance distributions before and after adjustments',
+          'Determine whether a scan or exported image is too dark, bright or low in contrast',
+          'Inspect detailed channel statistics rather than extracting only a few dominant colors',
+        ],
+        privacyNote:
+          'Images are decoded and analyzed with Canvas in the current browser only. They are not uploaded or stored remotely.',
+        faqs: [
+          {
+            question: 'How are luminance and median calculated?',
+            answer:
+              'Luminance uses 0.2126R + 0.7152G + 0.0722B. Median comes from cumulative frequencies in the 256 bins; for an even pixel count it averages the two middle bins. Standard deviation is the population standard deviation.',
+          },
+          {
+            question: 'Are transparent pixels included?',
+            answer:
+              'Pixels with alpha=0 are excluded from color and luminance statistics and counted separately. Semi-transparent pixels retain their original RGB without compositing onto a white or black background.',
+          },
+          {
+            question: 'Do the exposure ratios provide a professional exposure verdict?',
+            answer:
+              'No. They are pixel ratios under fixed luminance thresholds and do not recognize subjects, skin tones or HDR highlight detail. Use them together with the preview and the intended output.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

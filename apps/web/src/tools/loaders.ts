@@ -512,4 +512,5 @@ export const toolLoaders: Record<
   'robots-txt-match-debugger': () => import('./robots-txt-match-debugger'),
   'tsconfig-paths-debugger': () => import('./tsconfig-paths-debugger'),
   '3d-print-cost-calculator': () => import('./3d-print-cost-calculator'),
+  'image-histogram-analyzer': () => import('./image-histogram-analyzer'),
 };
