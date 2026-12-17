@@ -50006,6 +50006,113 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'directory-manifest-diff',
+    name: '本地目录文件清单差异比较器',
+    nameEn: 'Directory Manifest Diff',
+    description:
+      '选择两个本地目录，仅按相对路径、大小和修改时间识别新增、删除、修改与未变文件，支持重复路径诊断、时间容差、筛选和 CSV 导出，不读取文件内容。',
+    descriptionEn:
+      'Compare two local directories by relative path, size, and modification time to find added, removed, modified, and unchanged files. Includes duplicate-path diagnostics, timestamp tolerance, filters, and CSV export without reading file contents.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/directory-manifest-diff',
+    iconName: 'FileSearch',
+    tags: ['目录比较', '文件清单', '差异对比', '修改时间', '文件大小', 'CSV'],
+    tagsEn: [
+      'directory diff',
+      'file manifest',
+      'folder comparison',
+      'mtime',
+      'file size',
+      'CSV',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '本地目录文件清单差异比较器用于对比两个目录的文件元数据。选择左右目录后，工具会移除浏览器提供的首层目录名，按目录内相对路径对齐文件，并列出仅左侧、仅右侧、修改和未变四类结果。它不会读取文件内容，也不会上传目录。',
+        coreFeatures: [
+          '仅使用相对路径、字节大小和最后修改时间，不调用 file.text()、arrayBuffer() 或哈希计算',
+          '大小始终精确比较；修改时间支持完全一致、±1000 ms、±2000 ms 容差或忽略，分别标记大小和时间变化',
+          '检测同一侧重复相对路径并排除出比较，避免模糊覆盖；同时提示无法取得相对路径的文件',
+          '按状态和路径搜索筛选，查看左右大小、时间及差值，并导出带公式注入防护的完整 CSV',
+        ],
+        howToUse: [
+          '分别点击左侧和右侧的选择目录按钮，授权浏览器读取目录文件列表；也可以重新选择目录',
+          '等待清单解析完成，确认文件数量、重复路径和截断提示；每侧最多处理前 50,000 个可比较文件',
+          '选择修改时间比较方式，查看汇总卡片、差异状态、大小与时间变化；可按状态筛选或搜索相对路径',
+          '点击导出 CSV 获取当前完整比较结果；CSV 使用 UTF-8 BOM，便于表格软件识别中文',
+        ],
+        useCases: [
+          '核对备份盘、构建产物或同步目录是否缺少文件，以及哪些文件的大小或修改时间不同',
+          '比较两次静态资源导出的文件清单，快速定位新增、删除和发生变化的资源路径',
+          '在不上传目录、不读取文件正文的前提下，先进行一次轻量级本地清单审查',
+        ],
+        privacyNote:
+          '目录枚举、路径对齐和比较全部在浏览器本地完成。工具只读取 File.webkitRelativePath、size 和 lastModified 等元数据，不读取文件内容，不发送网络请求，也不会获得磁盘绝对路径。',
+        faqs: [
+          {
+            question: '修改时间相同是否代表文件内容相同？',
+            answer:
+              '不代表。本工具只比较路径、大小和修改时间，不读取内容或计算哈希。大小不同会标记修改；大小和时间都相同只表示清单层面未发现差异，不能证明字节内容一致。需要严格内容校验时，请使用文件哈希工具。',
+          },
+          {
+            question: '为什么要去掉首层目录名？',
+            answer:
+              '浏览器选择目录时提供的相对路径通常包含所选目录的根名称。去掉首层后，比较的是两个目录内部的结构，例如 backup-a/report.csv 与 backup-b/report.csv 都按 report.csv 对齐。工具不会尝试对齐不同层级的任意子目录。',
+          },
+          {
+            question: '重复路径、空目录和超过 50,000 项时如何处理？',
+            answer:
+              '同一侧出现重复相对路径时，这些路径会列入重复诊断且不参与自动比较。空目录没有文件项，因此不会显示在文件清单中。每侧最多处理 50,000 个文件，超出部分会明确提示并停止继续纳入，不会静默宣称已完整比较。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Directory Manifest Diff compares file metadata from two local folders. After selecting a left and right directory, the tool removes the browser-provided top-level folder name, aligns files by their relative path within each folder, and lists left-only, right-only, modified, and unchanged entries. It never reads file contents or uploads the folders.',
+        coreFeatures: [
+          'Uses only relative paths, byte sizes, and last-modified timestamps; never calls file.text(), arrayBuffer(), or hashing functions',
+          'Compares sizes exactly; timestamp modes include exact match, ±1000 ms, ±2000 ms tolerance, and ignore, with separate size and mtime change flags',
+          'Detects duplicate relative paths on either side and excludes them from ambiguous matching, while reporting files without a usable relative path',
+          'Filter by status or path search, inspect left/right sizes, timestamps and deltas, and export formula-guarded CSV',
+        ],
+        howToUse: [
+          'Click Select Directory on each side and grant access to the folder file list; either selection can be replaced later',
+          'Review file counts, duplicate paths, and truncation warnings. Up to the first 50,000 comparable files are processed per side',
+          'Choose the timestamp comparison mode, then review summary cards, statuses, size changes, and timestamp changes. Filter by status or search paths as needed',
+          'Click Export CSV for the complete comparison. The CSV includes a UTF-8 BOM for spreadsheet compatibility',
+        ],
+        useCases: [
+          'Check backup drives, build outputs, or synchronized folders for missing files and differences in size or modification time',
+          'Compare two static asset manifests to locate added, removed, and changed resource paths',
+          'Perform a lightweight local manifest review without uploading folders or reading their contents',
+        ],
+        privacyNote:
+          'Directory enumeration, path alignment, and comparison all happen locally in your browser. The tool reads only metadata such as File.webkitRelativePath, size, and lastModified; it does not read file contents, send network requests, or obtain absolute disk paths.',
+        faqs: [
+          {
+            question: 'Does the same modification time prove identical contents?',
+            answer:
+              'No. This tool compares only paths, sizes, and timestamps, not contents or hashes. A size difference marks a modification, but equal size and timestamp only mean no difference was found at the manifest level. Use a file hash tool when strict content verification is required.',
+          },
+          {
+            question: 'Why is the top-level folder name removed?',
+            answer:
+              'Browser-provided relative paths usually include the selected root folder name. Removing it compares the structures inside the two folders: for example, backup-a/report.csv and backup-b/report.csv both align as report.csv. The tool does not search arbitrary nested levels for matching paths.',
+          },
+          {
+            question: 'How are duplicate paths, empty folders, and over 50,000 entries handled?',
+            answer:
+              'Duplicate relative paths on the same side are listed as diagnostics and excluded from automatic comparison. Empty folders have no file entries and therefore do not appear as rows. Each side processes at most 50,000 files; excess items produce a visible warning rather than a silent claim that the comparison was complete.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

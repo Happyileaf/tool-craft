@@ -524,4 +524,5 @@ export const toolLoaders: Record<
   'go-test-json-summary': () => import('./go-test-json-summary'),
   'known-hosts-diagnostics': () => import('./known-hosts-diagnostics'),
   'ndjson-field-drift-checker': () => import('./ndjson-field-drift-checker'),
+  'directory-manifest-diff': () => import('./directory-manifest-diff'),
 };
