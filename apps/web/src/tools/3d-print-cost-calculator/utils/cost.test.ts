@@ -3,12 +3,15 @@ import {
   DEFAULT_PRINT_COST_INPUT,
   FIELD_LABELS,
   LIMITS,
+  MATERIAL_PRESETS,
+  getMaterialPreset,
   type PrintCostInput,
 } from "../constants";
 import {
   calculateElectricityCost,
   calculateMaterialCost,
   calculatePrintCost,
+  calculateVolumeMaterialGrams,
   validatePrintCostInput,
   type PrintCostField,
 } from "./cost";
@@ -197,5 +200,192 @@ describe("非法输入给出明确错误且不输出结果", () => {
     expect(result.unit).toBeNull();
     expect(result.batch).toBeNull();
     expect(result.errors).toHaveLength(3);
+  });
+});
+
+describe("材料预设与换算", () => {
+  it("提供 PLA/PETG/ABS/ASA/TPU 的常见密度和参考单价", () => {
+    expect(MATERIAL_PRESETS.map((preset) => preset.id)).toEqual([
+      "PLA",
+      "PETG",
+      "ABS",
+      "ASA",
+      "TPU",
+    ]);
+
+    for (const preset of MATERIAL_PRESETS) {
+      expect(preset.densityGPerCm3).toBeGreaterThan(0);
+      expect(preset.referencePricePerKg).toBeGreaterThan(0);
+      expect(getMaterialPreset(preset.id)).toEqual(preset);
+    }
+  });
+
+  it("体积乘密度得到基础克重，单位为 g", () => {
+    expect(calculateVolumeMaterialGrams(100, 1.24)).toBeCloseTo(124, 12);
+    expect(calculateVolumeMaterialGrams(0, 1.24)).toBe(0);
+    expect(calculateVolumeMaterialGrams(100, 0)).toBe(0);
+  });
+});
+
+describe("填充与支撑额外比例", () => {
+  it("按基础克重分别增加填充和支撑，再计损耗与材料费", () => {
+    const result = calculatePrintCost(
+      input({
+        materialGrams: 100,
+        infillPercent: 20,
+        supportPercent: 10,
+        wastePercent: 10,
+        materialPricePerKg: 100,
+      }),
+    );
+
+    expect(result.errors).toEqual([]);
+    expect(result.weight?.baseGrams).toBe(100);
+    expect(result.weight?.infillGrams).toBeCloseTo(20, 12);
+    expect(result.weight?.supportGrams).toBeCloseTo(10, 12);
+    expect(result.weight?.gramsBeforeWaste).toBeCloseTo(130, 12);
+    expect(result.weight?.wasteGrams).toBeCloseTo(13, 12);
+    expect(result.weight?.finalGrams).toBeCloseTo(143, 12);
+    expect(result.unit?.materialCost).toBeCloseTo(14.3, 12);
+  });
+
+  it("比例为 0 表示切片克数已包含填充/支撑，不额外增加重量", () => {
+    const result = calculatePrintCost(
+      input({ infillPercent: 0, supportPercent: 0, wastePercent: 0 }),
+    );
+
+    expect(result.weight?.gramsBeforeWaste).toBe(120);
+    expect(result.weight?.finalGrams).toBe(120);
+    expect(result.unit?.materialCost).toBeCloseTo(24, 12);
+  });
+
+  it("省略新增比例与密度时，旧克数用法结果保持不变", () => {
+    const legacyInput = input();
+    delete legacyInput.infillPercent;
+    delete legacyInput.supportPercent;
+    delete legacyInput.printVolumeCm3;
+    delete legacyInput.materialDensityGPerCm3;
+
+    const result = calculatePrintCost(legacyInput);
+
+    expect(result.errors).toEqual([]);
+    expect(result.weight?.infillPercent).toBe(0);
+    expect(result.weight?.supportPercent).toBe(0);
+    expect(result.weight?.finalGrams).toBeCloseTo(132, 12);
+    expect(result.unit?.materialCost).toBeCloseTo(26.4, 12);
+  });
+});
+
+describe("体积重量来源", () => {
+  it("体积模式不要求切片克数，并以体积和密度计算材料及批量成本", () => {
+    const result = calculatePrintCost(
+      input({
+        weightSource: "volume",
+        materialGrams: undefined,
+        printVolumeCm3: 100,
+        materialDensityGPerCm3: 1.24,
+        infillPercent: 0,
+        supportPercent: 0,
+        wastePercent: 0,
+        materialPricePerKg: 100,
+        quantity: 2,
+      }),
+    );
+
+    expect(result.errors).toEqual([]);
+    expect(result.weight?.source).toBe("volume");
+    expect(result.weight?.baseGrams).toBeCloseTo(124, 12);
+    expect(result.weight?.finalGrams).toBeCloseTo(124, 12);
+    expect(result.unit?.materialCost).toBeCloseTo(12.4, 12);
+    expect(result.batch?.materialCost).toBeCloseTo(24.8, 12);
+  });
+
+  it("体积模式下留空切片克数也有效；克数模式不要求体积和密度", () => {
+    expect(
+      validatePrintCostInput(
+        input({
+          weightSource: "volume",
+          materialGrams: null,
+          printVolumeCm3: 100,
+          materialDensityGPerCm3: 1.24,
+        }),
+      ),
+    ).toEqual([]);
+
+    expect(
+      validatePrintCostInput(
+        input({
+          weightSource: "grams",
+          printVolumeCm3: null,
+          materialDensityGPerCm3: null,
+        }),
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe("新增参数非法输入", () => {
+  it("体积模式缺少体积或密度时给出中文错误且不输出成本", () => {
+    const missingVolume = calculatePrintCost(
+      input({
+        weightSource: "volume",
+        materialGrams: undefined,
+        printVolumeCm3: null,
+        materialDensityGPerCm3: 1.24,
+      }),
+    );
+    const missingDensity = calculatePrintCost(
+      input({
+        weightSource: "volume",
+        materialGrams: undefined,
+        printVolumeCm3: 100,
+        materialDensityGPerCm3: null,
+      }),
+    );
+
+    expect(missingVolume.errors).toContain("打印体积必须是有效数字");
+    expect(missingDensity.errors).toContain("材料密度必须是有效数字");
+    expect(missingVolume.unit).toBeNull();
+    expect(missingDensity.unit).toBeNull();
+    expect(missingVolume.weight).toBeNull();
+    expect(missingDensity.weight).toBeNull();
+  });
+
+  it.each([
+    ["printVolumeCm3", "打印体积"],
+    ["materialDensityGPerCm3", "材料密度"],
+    ["infillPercent", "填充比例"],
+    ["supportPercent", "支撑比例"],
+  ] as const)("%s 为 NaN、负数或超上限时提示明确范围", (field, label) => {
+    const nanErrors = validatePrintCostInput(input({ [field]: Number.NaN }));
+    const negativeErrors = validatePrintCostInput(input({ [field]: -1 }));
+    const max = LIMITS[field].max;
+    const upperErrors = validatePrintCostInput(input({ [field]: max + 1 }));
+
+    expect(nanErrors).toContain(`${label}必须是有效数字`);
+    expect(negativeErrors.join("\n")).toMatch(
+      new RegExp(`${label}需在 0–${max}`),
+    );
+    expect(upperErrors.join("\n")).toMatch(
+      new RegExp(`${label}需在 0–${max}`),
+    );
+  });
+
+  it("无穷大、非法重量来源和非法材料类型无效", () => {
+    expect(
+      validatePrintCostInput(
+        input({ printVolumeCm3: Number.POSITIVE_INFINITY }),
+      ),
+    ).toContain("打印体积必须是有效数字");
+    expect(
+      validatePrintCostInput(
+        input({ weightSource: "unknown" as PrintCostInput["weightSource"] }),
+      ),
+    ).toContain("重量来源必须是切片克数或打印体积");
+    expect(
+      validatePrintCostInput(
+        input({ material: "unknown" as PrintCostInput["material"] }),
+      ),
+    ).toContain("耗材类型无效，请选择常见材料或自定义");
   });
 });

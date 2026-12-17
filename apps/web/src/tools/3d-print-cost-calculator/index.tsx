@@ -9,6 +9,8 @@ import {
   Descriptions,
   InputNumber,
   Row,
+  Segmented,
+  Select,
   Statistic,
   message,
 } from "antd";
@@ -18,9 +20,13 @@ import { copyToClipboard } from "@/lib/utils";
 import {
   DEFAULT_PRINT_COST_INPUT,
   LIMITS,
+  MATERIAL_PRESETS,
+  type NumericPrintCostField,
   type PrintCostInput,
+  type PrintMaterialId,
+  type PrintWeightSource,
 } from "./constants";
-import { calculatePrintCost, type PrintCostField } from "./utils/cost";
+import { calculatePrintCost } from "./utils/cost";
 import styles from "./index.module.css";
 
 function formatMoney(value: number): string {
@@ -30,17 +36,52 @@ function formatMoney(value: number): string {
 const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
   const [values, setValues] = React.useState<PrintCostInput>({
     ...DEFAULT_PRINT_COST_INPUT,
+    weightSource: "grams",
+    material: "custom",
+    printVolumeCm3: null,
+    materialDensityGPerCm3: 1.24,
+    infillPercent: 0,
+    supportPercent: 0,
   });
   const [copying, setCopying] = React.useState(false);
   const [messageApi, contextHolder] = message.useMessage();
   const result = React.useMemo(() => calculatePrintCost(values), [values]);
 
-  const updateField = (field: PrintCostField, value: number | null) => {
+  const updateField = (field: NumericPrintCostField, value: number | null) => {
     setValues((current) => ({ ...current, [field]: value }));
   };
 
+  const updateMaterialParameter = (
+    field: "materialPricePerKg" | "materialDensityGPerCm3",
+    value: number | null,
+  ) => {
+    setValues((current) => ({
+      ...current,
+      [field]: value,
+      material: "custom",
+    }));
+  };
+
+  const handleMaterialChange = (material: PrintMaterialId) => {
+    const preset = MATERIAL_PRESETS.find((item) => item.id === material);
+    setValues((current) => ({
+      ...current,
+      material,
+      ...(preset
+        ? {
+            materialDensityGPerCm3: preset.densityGPerCm3,
+            materialPricePerKg: preset.referencePricePerKg,
+          }
+        : {}),
+    }));
+  };
+
+  const handleWeightSourceChange = (weightSource: PrintWeightSource) => {
+    setValues((current) => ({ ...current, weightSource }));
+  };
+
   const handleCopy = async () => {
-    if (!result.unit || !result.batch) {
+    if (!result.unit || !result.batch || !result.weight) {
       return;
     }
 
@@ -49,6 +90,7 @@ const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
       await copyToClipboard(
         [
           "3D 打印成本估算",
+          `单件计价克重（含填充、支撑与损耗）：${result.weight?.finalGrams.toFixed(2)} g`,
           `单件材料费：${formatMoney(result.unit.materialCost)}`,
           `单件电费：${formatMoney(result.unit.electricityCost)}`,
           `单件合计：${formatMoney(result.unit.totalCost)}`,
@@ -72,26 +114,111 @@ const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
       <Card title="打印与材料参数">
         <div className={styles.fieldGrid}>
           <label className={styles.field}>
-            <span>耗材克数（单件）</span>
+            <span>耗材类型</span>
+            <Select<PrintMaterialId>
+              value={values.material ?? "custom"}
+              onChange={handleMaterialChange}
+              options={[
+                ...MATERIAL_PRESETS.map((preset) => ({
+                  value: preset.id,
+                  label: `${preset.label} · ${preset.densityGPerCm3} g/cm³ · ${preset.referencePricePerKg} 元/kg`,
+                })),
+                { value: "custom", label: "自定义 / 手动输入" },
+              ]}
+            />
+          </label>
+
+          <div className={`${styles.field} ${styles.wideField}`}>
+            <span>基础重量来源（单件）</span>
+            <Segmented<PrintWeightSource>
+              value={values.weightSource ?? "grams"}
+              onChange={handleWeightSourceChange}
+              options={[
+                { value: "grams", label: "切片软件克数" },
+                { value: "volume", label: "打印体积 × 材料密度" },
+              ]}
+            />
+          </div>
+
+          {values.weightSource === "volume" ? (
+            <label className={styles.field}>
+              <span>打印体积（单件）</span>
+              <InputNumber
+                min={LIMITS.printVolumeCm3.min}
+                max={LIMITS.printVolumeCm3.max}
+                step={1}
+                value={values.printVolumeCm3}
+                onChange={(value) => updateField("printVolumeCm3", value)}
+                addonAfter="cm³"
+                placeholder="如 100"
+              />
+            </label>
+          ) : (
+            <label className={styles.field}>
+              <span>切片克数（单件基础重量）</span>
+              <InputNumber
+                min={LIMITS.materialGrams.min}
+                max={LIMITS.materialGrams.max}
+                step={1}
+                value={values.materialGrams}
+                onChange={(value) => updateField("materialGrams", value)}
+                addonAfter="g"
+                placeholder="如 120"
+              />
+            </label>
+          )}
+
+          <label className={styles.field}>
+            <span>材料密度{values.weightSource === "volume" ? "（必填）" : ""}</span>
             <InputNumber
-              min={LIMITS.materialGrams.min}
-              max={LIMITS.materialGrams.max}
-              step={1}
-              value={values.materialGrams}
-              onChange={(value) => updateField("materialGrams", value)}
-              addonAfter="g"
-              placeholder="如 120"
+              min={LIMITS.materialDensityGPerCm3.min}
+              max={LIMITS.materialDensityGPerCm3.max}
+              step={0.01}
+              value={values.materialDensityGPerCm3}
+              onChange={(value) =>
+                updateMaterialParameter("materialDensityGPerCm3", value)
+              }
+              addonAfter="g/cm³"
+              placeholder="如 1.24"
             />
           </label>
 
           <label className={styles.field}>
-            <span>耗材单价</span>
+            <span>填充比例（额外）</span>
+            <InputNumber
+              min={LIMITS.infillPercent.min}
+              max={LIMITS.infillPercent.max}
+              step={5}
+              value={values.infillPercent}
+              onChange={(value) => updateField("infillPercent", value)}
+              addonAfter="%"
+              placeholder="0–100"
+            />
+          </label>
+
+          <label className={styles.field}>
+            <span>支撑比例（额外）</span>
+            <InputNumber
+              min={LIMITS.supportPercent.min}
+              max={LIMITS.supportPercent.max}
+              step={5}
+              value={values.supportPercent}
+              onChange={(value) => updateField("supportPercent", value)}
+              addonAfter="%"
+              placeholder="0–100"
+            />
+          </label>
+
+          <label className={styles.field}>
+            <span>耗材单价（可手动修改）</span>
             <InputNumber
               min={LIMITS.materialPricePerKg.min}
               max={LIMITS.materialPricePerKg.max}
               step={1}
               value={values.materialPricePerKg}
-              onChange={(value) => updateField("materialPricePerKg", value)}
+              onChange={(value) =>
+                updateMaterialParameter("materialPricePerKg", value)
+              }
               addonAfter="元/kg"
               placeholder="如 200"
             />
@@ -163,7 +290,14 @@ const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
           </label>
         </div>
         <p className={styles.hint}>
-          克数与打印时长均按单件填写；批量成本按相同参数乘以数量估算。
+          材料预设只填入常见密度与参考单价，价格不是实时报价，均可手动修改。
+          克数/体积与打印时长均按单件填写；批量成本按相同参数乘以数量估算。
+        </p>
+        <p className={styles.hint}>
+          填充与支撑比例是相对基础重量的<strong>额外百分比</strong>
+          ，分别增加“基础克数 × 比例”的材料；若切片克数已包含填充/支撑则填
+          0。损耗率再对计入填充与支撑后的重量计损耗。体积模式下，基础克重 =
+          打印体积 × 材料密度。
         </p>
       </Card>
 
@@ -182,7 +316,7 @@ const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
         />
       ) : null}
 
-      {result.unit && result.batch ? (
+      {result.unit && result.batch && result.weight ? (
         <Card
           title="成本估算结果"
           extra={
@@ -195,6 +329,34 @@ const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
             </Button>
           }
         >
+          <div className={styles.weightSummary}>
+            <div>
+              <span>单件基础重量</span>
+              <strong>{result.weight.baseGrams.toFixed(2)} g</strong>
+              <small>
+                {result.weight.source === "volume"
+                  ? "体积 × 密度，未计填充/支撑/损耗"
+                  : "切片克数，未计额外填充/支撑/损耗"}
+              </small>
+            </div>
+            <div>
+              <span>填充 + 支撑后</span>
+              <strong>{result.weight.gramsBeforeWaste.toFixed(2)} g</strong>
+              <small>
+                填充 {result.weight.infillGrams.toFixed(2)} g + 支撑{" "}
+                {result.weight.supportGrams.toFixed(2)} g
+              </small>
+            </div>
+            <div className={styles.finalWeight}>
+              <span>最终计价克重（含损耗）</span>
+              <strong>{result.weight.finalGrams.toFixed(2)} g</strong>
+              <small>
+                损耗 {result.weight.wasteGrams.toFixed(2)} g（
+                {result.weight.wastePercent}%）
+              </small>
+            </div>
+          </div>
+
           <Row gutter={[16, 24]}>
             <Col xs={24} md={12}>
               <section className={styles.resultSection}>
@@ -270,6 +432,21 @@ const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
             column={{ xs: 1, sm: 2, lg: 4 }}
             items={[
               {
+                key: "beforeWaste",
+                label: "损耗前克重（含填充/支撑）",
+                children: `${result.weight.gramsBeforeWaste.toFixed(2)} g`,
+              },
+              {
+                key: "finalWeight",
+                label: "单件最终计价克重（含损耗）",
+                children: `${result.weight.finalGrams.toFixed(2)} g`,
+              },
+              {
+                key: "batchWeight",
+                label: "整批计价克重",
+                children: `${(result.weight.finalGrams * (values.quantity ?? 0)).toFixed(2)} g`,
+              },
+              {
                 key: "waste",
                 label: "耗材损耗率",
                 children: `${values.wastePercent}%`,
@@ -300,9 +477,16 @@ const PrintCostCalculator: React.FC<ToolComponentProps> = () => {
           column={1}
           items={[
             {
+              key: "weight",
+              label: "计价克重",
+              children:
+                "基础克重 = 切片克数，或打印体积（cm³）× 密度（g/cm³）；填充/支撑增量 = 基础克重 × 对应比例。损耗前克重 = 基础克重 + 填充增量 + 支撑增量；最终计价克重 = 损耗前克重 ×（1 + 损耗率 ÷ 100）。若切片克数已包含填充/支撑，两项额外比例应填 0。",
+            },
+            {
               key: "material",
               label: "材料成本",
-              children: "克数 ÷ 1000 × 耗材单价（元/kg）×（1 + 损耗率 ÷ 100）",
+              children:
+                "损耗前克重 ÷ 1000 × 耗材单价（元/kg）×（1 + 损耗率 ÷ 100），即最终计价克重 ÷ 1000 × 单价。",
             },
             {
               key: "electricity",

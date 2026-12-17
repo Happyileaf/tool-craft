@@ -26,6 +26,59 @@
   width: 100%;
 }
 
+.wideField {
+  grid-column: span 2;
+}
+
+.wideField :global(.ant-segmented) {
+  align-self: flex-start;
+}
+
+.weightSummary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.weightSummary > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-secondary, rgba(0, 0, 0, 0.08));
+  border-radius: 8px;
+  background: var(--color-fill-quaternary, rgba(0, 0, 0, 0.02));
+}
+
+.weightSummary span {
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.65));
+  font-size: 12px;
+}
+
+.weightSummary strong {
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.weightSummary small {
+  color: var(--color-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.weightSummary .finalWeight {
+  border-color: rgba(22, 119, 255, 0.35);
+  background: rgba(22, 119, 255, 0.06);
+}
+
+@media (max-width: 900px) {
+  .weightSummary {
+    grid-template-columns: 1fr;
+  }
+}
+
 .hint {
   margin: 16px 0 0;
   color: var(--color-text-tertiary, rgba(0, 0, 0, 0.45));
@@ -65,6 +118,14 @@
 @media (max-width: 576px) {
   .fieldGrid {
     grid-template-columns: 1fr;
+  }
+
+  .wideField {
+    grid-column: auto;
+  }
+
+  .wideField :global(.ant-segmented) {
+    width: 100%;
   }
 
   .resultSection {
