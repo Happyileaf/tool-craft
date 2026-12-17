@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121710041402 | 3D 打印成本与预计耗材估算器（材料 / 电费 / 损耗） | Web Tool | Exploration | `3d-print-cost-calculator` / [PR #328](https://github.com/Happyileaf/tool-craft/pull/328) | 2026-12-17 | [详情](./idea-details/2026121710041402.md) |
+| 2026121704012402 | TypeScript paths 别名解析与匹配调试器（baseUrl / patterns / 命中过程） | Web Tool | Existing Gap | `tsconfig-paths-debugger` / [PR #328](https://github.com/Happyileaf/tool-craft/pull/328) | 2026-12-17 | [详情](./idea-details/2026121704012402.md) |
+| 20261117020632 | 图像直方图与通道统计分析器（image histogram & channel statistics analyzer） | Web Tool | Existing Gap | `image-histogram-analyzer` / [PR #328](https://github.com/Happyileaf/tool-craft/pull/328) | 2026-12-17 | [详情](./idea-details/20261117020632.md) |
+| 20261030200911 | systemd .service 单元文件生成器（systemd service unit generator） | Web Tool | Exploration | `systemd-service-generator` / [PR #328](https://github.com/Happyileaf/tool-craft/pull/328) | 2026-12-17 | [详情](./idea-details/20261030200911.md) |
+| 20261021180804 | JSON to CSV flatten 导出（嵌套数组展开） | Web Tool | Existing Gap | `json-nested-csv-exporter` / [PR #328](https://github.com/Happyileaf/tool-craft/pull/328) | 2026-12-17 | [详情](./idea-details/20261021180804.md) |
 | 2026121502015001 | 无量纲浓度与比率单位换算器（ppm / ppb / ppt / 百分比 / 千分比 / 基点 bp 互转） | Web Tool | Exploration | `dimension-ratio-converter` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015001.md) |
 | 2026121502015002 | 三维立体几何计算器（常见几何体体积 / 表面积 / 容量互求） | Web Tool | Exploration | `solid-geometry-calculator` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015002.md) |
 | 2026121502015003 | 中英文标点与排版规范化转换器（弯引号 / 破折号 / 省略号 / 空格的双向整理） | Web Tool | Existing Gap | `punctuation-normalizer` / [PR #305](https://github.com/Happyileaf/tool-craft/pull/305) | 2026-12-15 | [详情](./idea-details/2026121502015003.md) |
