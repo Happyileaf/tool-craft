@@ -48690,6 +48690,138 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'placeholder-image-generator',
+    name: '占位图片生成器',
+    nameEn: 'Placeholder Image Generator',
+    description:
+      '自定义尺寸、颜色和文字，本地生成 SVG/PNG 占位图并复制 Data URI。',
+    descriptionEn:
+      'Generate SVG/PNG placeholder images with custom dimensions, colors, and text, then copy data URIs locally.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/placeholder-image-generator',
+    iconName: 'Image',
+    tags: [
+      '占位图',
+      '占位图片',
+      '图片生成',
+      'SVG',
+      'PNG',
+      'Data URI',
+      '设计稿',
+      '前端开发',
+    ],
+    tagsEn: [
+      'placeholder',
+      'placeholder image',
+      'image generator',
+      'SVG',
+      'PNG',
+      'Data URI',
+      'mockup',
+      'frontend',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '1200 × 630',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一个纯本地的占位图片生成工具，可设置图片宽高、背景色、文字颜色和自定义文字，实时预览并导出 SVG、PNG 或 SVG Data URI，适合在设计稿和页面开发中快速替代尚未准备好的图片。',
+        coreFeatures: [
+          '支持 1–4096 px 的整数宽度和高度，并提供明确的边界校验。',
+          '支持 #RGB 与 #RRGGBB 背景色、文字颜色及原生颜色选择器。',
+          '可输入最多 120 个字符的自定义文字，长文字自动缩小，留空时仅显示背景。',
+          '实时生成独立 SVG 和经过编码的 Data URI，可复制代码文本或下载 SVG。',
+          '需要位图时可通过 Canvas 导出 PNG，Canvas 不参与日常预览。',
+        ],
+        howToUse: [
+          '输入占位图的宽度和高度。',
+          '选择或输入背景色与文字颜色，并填写需要显示的文字。',
+          '在预览区确认效果，然后切换 SVG 代码或 Data URI。',
+          '复制所需文本，或点击“下载 SVG”“下载 PNG”保存文件。',
+        ],
+        useCases: [
+          '前端页面尚未接入真实图片时，快速生成符合布局尺寸的占位资源。',
+          '产品原型、线框图和设计稿中标记图片、封面或广告位。',
+          '生成可直接嵌入 HTML、CSS 或 Markdown 的轻量 SVG Data URI。',
+          '为演示文稿、测试数据和响应式布局准备不同尺寸的图片。',
+        ],
+        privacyNote:
+          '所有配置、SVG、Data URI 和 PNG 均在你的浏览器内生成，不上传图片、文字或颜色配置，也不依赖外部图片服务。',
+        faqs: [
+          {
+            question: 'SVG 和 PNG 有什么区别？',
+            answer:
+              'SVG 是可无损缩放、可直接复制代码的矢量格式，文件通常更轻量；PNG 是固定像素尺寸的位图，适合需要位图资源的场景。',
+          },
+          {
+            question: '为什么尺寸和文字输入会提示错误？',
+            answer:
+              '宽高必须是 1–4096 之间的整数；颜色须为 #RGB 或 #RRGGBB；文字最多 120 个字符且不能包含 XML 控制字符。按提示修正后即可恢复预览和导出。',
+          },
+          {
+            question: '可以生成不包含文字的纯色占位图吗？',
+            answer:
+              '可以，将自定义文字清空即可。此时 SVG 只包含背景矩形，图片的无障碍标签会使用当前宽高。',
+          },
+          {
+            question: '生成的图片会被上传或保存到服务器吗？',
+            answer:
+              '不会。生成和下载均在浏览器本地完成，工具不会发起网络请求来处理你的配置或图片。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A fully local placeholder image generator with configurable dimensions, background and text colors, and custom labels. Preview and export SVG, PNG, or SVG data URIs for mockups and pages that do not have final image assets yet.',
+        coreFeatures: [
+          'Accepts integer widths and heights from 1 to 4096 px with clear validation.',
+          'Supports #RGB and #RRGGBB colors for both background and text, plus a native color picker.',
+          'Add up to 120 characters of custom text with automatic sizing, or leave it empty for a background-only image.',
+          'Generates standalone SVG and encoded data URIs in real time, with text copying and SVG download.',
+          'Exports PNG through Canvas only when requested; Canvas is not used for regular previews.',
+        ],
+        howToUse: [
+          'Enter the placeholder width and height.',
+          'Choose or enter background and text colors, then fill in the label text.',
+          'Check the live preview and switch between SVG code and data URI.',
+          'Copy the text you need or click Download SVG or Download PNG.',
+        ],
+        useCases: [
+          'Replace missing images with correctly sized assets during frontend development.',
+          'Mark image, cover, or advertising slots in prototypes, wireframes, and design mockups.',
+          'Create lightweight SVG data URIs for direct use in HTML, CSS, or Markdown.',
+          'Prepare images in multiple sizes for presentations, test data, and responsive layouts.',
+        ],
+        privacyNote:
+          'All settings, SVG, data URIs, and PNG files are generated in your browser. Your text, colors, and images are never uploaded, and no external image service is used.',
+        faqs: [
+          {
+            question: 'What is the difference between SVG and PNG?',
+            answer:
+              'SVG is a scalable vector format whose code can be copied directly and usually produces lightweight files. PNG is a fixed-size raster format for workflows that require bitmap images.',
+          },
+          {
+            question: 'Why do I see an input validation error?',
+            answer:
+              'Width and height must be integers from 1 to 4096, colors must use #RGB or #RRGGBB, and text must contain at most 120 characters without XML control characters. Correct the indicated field to restore preview and export.',
+          },
+          {
+            question: 'Can I create a solid-color placeholder without text?',
+            answer:
+              'Yes. Clear the custom text field to generate only the background rectangle. The accessible label will then use the current width and height.',
+          },
+          {
+            question: 'Are generated images uploaded or stored on a server?',
+            answer:
+              'No. Generation and downloads happen entirely in your browser. The tool does not send your settings or images to a server for processing.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

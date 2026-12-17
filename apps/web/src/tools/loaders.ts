@@ -515,4 +515,5 @@ export const toolLoaders: Record<
   'image-histogram-analyzer': () => import('./image-histogram-analyzer'),
   'systemd-service-generator': () => import('./systemd-service-generator'),
   'json-nested-csv-exporter': () => import('./json-nested-csv-exporter'),
+  'placeholder-image-generator': () => import('./placeholder-image-generator'),
 };
