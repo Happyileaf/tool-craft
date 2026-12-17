@@ -517,4 +517,5 @@ export const toolLoaders: Record<
   'json-nested-csv-exporter': () => import('./json-nested-csv-exporter'),
   'placeholder-image-generator': () => import('./placeholder-image-generator'),
   'favicon-generator': () => import('./favicon-generator'),
+  'openapi-endpoint-inventory': () => import('./openapi-endpoint-inventory'),
 };

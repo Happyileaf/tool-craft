@@ -1,0 +1,333 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 1320px;
+  min-width: 0;
+}
+
+.intro {
+  max-width: 900px;
+  margin: 0 !important;
+  line-height: 1.75;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.editor {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.inputMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.overLimit {
+  color: #cf1322;
+  font-weight: 700;
+}
+
+.warningList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 220px;
+  margin: 0;
+  padding-left: 20px;
+  overflow: auto;
+  line-height: 1.6;
+}
+
+.apiHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 2px 2px 0;
+}
+
+.apiHeading :global(.ant-typography) {
+  margin: 0;
+}
+
+.apiHeading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metricGrid > :global(.ant-card) {
+  min-width: 0;
+  border-color: rgb(148 163 184 / 24%);
+  background: linear-gradient(145deg, rgb(248 250 252 / 90%), rgb(255 255 255 / 100%));
+}
+
+.metricGrid :global(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 16px;
+}
+
+.metricGrid span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.metricGrid strong {
+  color: #0f172a;
+  font-size: clamp(22px, 2.4vw, 29px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.metricGrid small {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.6fr) repeat(3, minmax(130px, 0.8fr)) auto;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filters :global(.ant-select) {
+  width: 100%;
+}
+
+.methodTag {
+  min-width: 58px;
+  margin-inline-end: 0;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.pathButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pathButton:hover .pathText {
+  color: #1677ff;
+}
+
+.pathText {
+  color: #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summaryText {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.operationId,
+.detailId {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.operationId {
+  color: #475569;
+}
+
+.detailId {
+  color: #64748b;
+}
+
+.selectedRow > td {
+  background: rgb(22 119 255 / 6%) !important;
+}
+
+.detailContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.detailTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.detailTitleRow code {
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.operationSummary {
+  margin: -4px 0 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.operationDescription {
+  margin: -8px 0 0;
+  color: #64748b;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.detailSection {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.detailSection h4 {
+  margin: 0 0 9px;
+  color: #1e293b;
+  font-size: 13px;
+}
+
+.detailTableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.detailTable {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.detailTable th,
+.detailTable td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.detailTable th {
+  color: #64748b;
+  background: #f8fafc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.detailTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.refText {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.requestBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.requestBody p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.65;
+}
+
+@media (max-width: 1180px) {
+  .metricGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters :global(.ant-input-search) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filters :global(.ant-input-search) {
+    grid-column: auto;
+  }
+
+  .detailTable th,
+  .detailTable td {
+    padding: 8px 10px;
+  }
+}

@@ -48938,6 +48938,189 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'openapi-endpoint-inventory',
+    name: 'OpenAPI 端点与操作清单生成器',
+    nameEn: 'OpenAPI Endpoint Inventory',
+    description:
+      '从单文件 OpenAPI 3.x JSON 提取路径、方法、参数、请求体与响应，搜索筛选端点并导出 Markdown、CSV、JSON。',
+    descriptionEn:
+      'Extract paths, methods, parameters, request bodies and responses from OpenAPI 3.x JSON, then search, filter and export the inventory as Markdown, CSV or JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/openapi-endpoint-inventory',
+    iconName: 'ScrollText',
+    tags: [
+      'OpenAPI',
+      'Swagger',
+      'API',
+      '端点清单',
+      '接口盘点',
+      'operationId',
+      '请求参数',
+      '响应状态码',
+      '接口导出',
+    ],
+    tagsEn: [
+      'OpenAPI',
+      'Swagger',
+      'API',
+      'endpoint inventory',
+      'API audit',
+      'operationId',
+      'parameters',
+      'response codes',
+      'API export',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `{
+  "openapi": "3.0.3",
+  "info": { "title": "Bookstore API", "version": "1.2.0" },
+  "paths": {
+    "/books": {
+      "get": {
+        "operationId": "listBooks",
+        "summary": "List books",
+        "tags": ["books"],
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 20 } },
+          { "name": "X-Tenant", "in": "header", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "A list of books", "content": { "application/json": {} } },
+          "400": { "description": "Invalid query" }
+        }
+      },
+      "post": {
+        "operationId": "createBook",
+        "summary": "Create a book",
+        "tags": ["books"],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/BookInput" } } }
+        },
+        "responses": {
+          "201": { "description": "Created", "content": { "application/json": {} } },
+          "409": { "description": "Duplicate ISBN" }
+        }
+      }
+    },
+    "/books/{bookId}": {
+      "parameters": [
+        { "name": "bookId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+      ],
+      "get": {
+        "operationId": "getBook",
+        "summary": "Get a book by ID",
+        "tags": ["books"],
+        "responses": {
+          "200": { "description": "Book detail", "content": { "application/json": {} } },
+          "404": { "description": "Book not found" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteBook",
+        "summary": "Delete a book",
+        "tags": ["books", "admin"],
+        "deprecated": true,
+        "responses": { "204": { "description": "Deleted" }, "404": { "description": "Book not found" } }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Health check",
+        "responses": { "200": { "description": "Healthy" }, "503": { "description": "Unavailable" } }
+      }
+    }
+  }
+}`,
+    doc: {
+      zh: {
+        whatIsIt:
+          'OpenAPI 端点与操作清单生成器用于把单文件 OpenAPI 3.x JSON 转换为可搜索、可筛选、可导出的接口清单。它会提取路径、HTTP 方法、operationId、摘要、标签、参数、请求体和响应状态码，并提供方法、标签、响应码筛选及统计，适合接口盘点、联调核对和评审前检查。',
+        coreFeatures: [
+          '支持 GET、POST、PUT、PATCH、DELETE、OPTIONS、HEAD、TRACE，合并路径级与操作级参数。',
+          '按关键词、HTTP 方法、标签、未分组状态和响应码筛选，并展示参数、请求体与响应详情。',
+          '统计路径、标签、参数、请求体、响应、弃用操作以及缺失或重复的 operationId。',
+          '将当前筛选结果导出为带明细的 Markdown、适合表格软件的 CSV，以及包含统计信息的结构化 JSON。',
+          '对 JSON 语法错误、版本不支持、paths 结构错误、重复 operationId 等提供可读诊断。',
+        ],
+        howToUse: [
+          '粘贴 OpenAPI 3.x JSON，或点击“打开 JSON”选择本地 .json 文件。',
+          '查看解析诊断；致命结构错误需先修正，警告类问题不会阻止可用端点继续展示。',
+          '使用搜索框、方法、标签和响应码筛选端点，点击路径或操作查看参数、请求体及响应详情。',
+          '需要留存或分享时，点击 Markdown、CSV 或 JSON 导出；导出内容为当前筛选结果。',
+        ],
+        useCases: [
+          '快速盘点服务暴露的路径、方法和响应状态码，形成联调清单。',
+          '评审前核对 operationId、标签、必填参数、请求体和弃用接口。',
+          '按标签或响应码筛选接口，并导出 Markdown 文档或 CSV 表格供团队协作。',
+        ],
+        privacyNote:
+          '所有解析、筛选和导出均在浏览器本地完成，不会上传 OpenAPI 文档，也不会请求文档中的服务器或外部引用。',
+        faqs: [
+          {
+            question: '支持 YAML 或 Swagger 2.0 吗？',
+            answer:
+              '不支持。请先将 YAML 转换为 JSON，并将 Swagger 2.0 升级转换为 OpenAPI 3.x；本工具会对这两类输入给出明确提示。',
+          },
+          {
+            question: '会解析外部 $ref 或比较不同版本的 Schema 吗？',
+            answer:
+              '不会。工具只提取当前 JSON 中直接声明的内容并保留 $ref 文本，不拉取外部文件，也不做 Schema diff、兼容性或破坏性变更判断。',
+          },
+          {
+            question: '为什么重复 operationId 只显示警告？',
+            answer:
+              '重复或缺失 operationId 可能影响客户端代码生成，但不会妨碍端点盘点，因此清单仍会保留相关操作，同时显示诊断和统计提醒。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'OpenAPI Endpoint Inventory turns a single-file OpenAPI 3.x JSON document into a searchable, filterable and exportable API inventory. It extracts paths, HTTP methods, operation IDs, summaries, tags, parameters, request bodies and responses, with statistics for API reviews, integration checks and endpoint audits.',
+        coreFeatures: [
+          'Supports GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD and TRACE, merging path-level and operation-level parameters.',
+          'Filter by keywords, HTTP method, tag, untagged status or response code, and inspect parameters, request bodies and responses.',
+          'Count paths, tags, parameters, request bodies, responses, deprecated operations and missing or duplicate operation IDs.',
+          'Export the current filtered results as detailed Markdown, spreadsheet-friendly CSV or structured JSON with statistics.',
+          'Show readable diagnostics for JSON syntax errors, unsupported versions, invalid paths structures and duplicate operation IDs.',
+        ],
+        howToUse: [
+          'Paste OpenAPI 3.x JSON or click “Open JSON” to choose a local .json file.',
+          'Review diagnostics. Fatal structural errors must be fixed first, while warnings do not block usable endpoints.',
+          'Search and filter by method, tag or response code, then select an endpoint to inspect its details.',
+          'Click Markdown, CSV or JSON to export the current filtered inventory.',
+        ],
+        useCases: [
+          'Audit exposed paths, methods and response codes before integration work.',
+          'Review operation IDs, tags, required parameters, request bodies and deprecated endpoints.',
+          'Filter endpoints by tag or response code and share a Markdown document or CSV spreadsheet.',
+        ],
+        privacyNote:
+          'Parsing, filtering and exporting run entirely in your browser. Your OpenAPI document is not uploaded, and no servers or external references in the document are contacted.',
+        faqs: [
+          {
+            question: 'Does it support YAML or Swagger 2.0?',
+            answer:
+              'No. Convert YAML to JSON and upgrade Swagger 2.0 to OpenAPI 3.x first. The tool provides a clear diagnostic for both cases.',
+          },
+          {
+            question: 'Does it resolve external $ref values or compare schemas?',
+            answer:
+              'No. It extracts only declarations present in the current JSON and preserves $ref text. It does not fetch external files or perform schema diffs, compatibility checks or breaking-change analysis.',
+          },
+          {
+            question: 'Why are duplicate operation IDs warnings rather than fatal errors?',
+            answer:
+              'Duplicate or missing operation IDs can affect client generation but do not prevent endpoint inventory. The operations remain visible while diagnostics and statistics call attention to the issue.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
