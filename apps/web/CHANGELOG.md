@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-18 ：【Agent自主迭代】新增占位图片、Favicon、OpenAPI 端点清单、npm audit 摘要和 CODEOWNERS Owner 查询共 5 个工具
+## 2026-12-18 ：【Agent自主迭代】新增占位图片、Favicon、OpenAPI 端点清单、npm audit 摘要、CODEOWNERS Owner、Actions 耗时、Go 测试摘要、known_hosts 诊断、NDJSON 字段漂移和目录清单差异共 10 个工具
 
+- **新增**：GitHub Actions Run 耗时分析器（github-actions-run-timing）— 解析单次 Run 的 jobs JSON，计算 Job/Step 排队与执行耗时、失败步骤和最慢排行，支持筛选排序及 CSV/JSON 导出；不调用 GitHub API，缺失或非法时间明确报错
+- **新增**：Go test -json 事件摘要（go-test-json-summary）— 按 Package/Test 归并 Action/Output/Elapsed 事件，统计通过、失败、跳过与慢测试，支持失败输出查看、组合筛选排序及 CSV/JSON 导出；不执行 `go test`、不合并多次 Run
+- **新增**：OpenSSH known_hosts 诊断器（known-hosts-diagnostics）— 逐行检查主机字段、密钥类型与 Base64 公钥，识别重复主机密钥并按主机分组，展示严重级别、行号和修复建议，支持诊断 CSV 与摘要导出；不发起 SSH 连接或 DNS 查询，无法还原 hashed host 范围
+- **新增**：NDJSON 字段漂移检查器（ndjson-field-drift-checker）— 逐行统计顶层字段的出现率、缺失率、类型变化及首末行漂移，保留非法 JSON 和非对象行号，支持搜索排序及 CSV/JSON 导出；不递归推断嵌套 Schema，输入仅在本地 Worker 中处理
+- **新增**：本地目录文件清单差异比较器（directory-manifest-diff）— 仅读取目录项的相对路径、大小和修改时间，识别新增、删除、内容修改与未变条目，支持重复路径检测、mtime 容差、筛选及 CSV 导出；不读取或上传文件内容，不比较绝对路径
 - **新增**：占位图片生成器（placeholder-image-generator）— 自定义 1–4096 px 尺寸、背景/文字颜色和标签，实时预览并导出 SVG、PNG 或 Data URI，支持代码复制及文件下载，30 个 Vitest 用例，纯本地零依赖
 - **新增**：Favicon 生成器（favicon-generator）— 本地居中裁切并缩放图片，导出 16–512 px 常用 PNG 与包含 16/32/48/64 px 的标准 ICO，生成 favicon、Apple touch icon 和 PWA link 片段，限制文件及解码像素规模，48 个 Vitest 用例，图片不上传
 - **新增**：OpenAPI 端点与操作清单生成器（openapi-endpoint-inventory）— 从单文件 OpenAPI 3.x JSON 提取路径、方法、参数、请求体和响应码，支持搜索、组合筛选、统计、诊断与 Markdown/CSV/JSON 导出；不支持 YAML、不拉取外部 `$ref`、不做 Schema diff，27 个 Vitest 用例
