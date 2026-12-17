@@ -22,6 +22,10 @@ export const CONCLUSION_LABELS: Record<string, string> = {
   pending: '等待中',
 };
 
+export function getConclusionLabel(value: string): string {
+  return Object.hasOwn(CONCLUSION_LABELS, value) ? CONCLUSION_LABELS[value]! : value;
+}
+
 /** 结论筛选的常用选项；输入中出现的其他状态会动态补充。 */
 export const CONCLUSION_FILTER_VALUES = [
   'success',

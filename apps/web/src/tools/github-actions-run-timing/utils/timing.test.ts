@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SAMPLE_INPUT } from '../constants';
+import { DEFAULT_SAMPLE_INPUT, getConclusionLabel } from '../constants';
 import {
   collectSteps,
   filterJobs,
@@ -264,6 +264,12 @@ describe('展示与导出', () => {
     expect(formatDuration(null)).toBe('未知');
     expect(formatDuration(Number.NaN)).toBe('未知');
     expect(formatDuration(-1)).toBe('未知');
+  });
+
+  it('未知结论及原型链键原样展示，不读取继承属性', () => {
+    expect(getConclusionLabel('__proto__')).toBe('__proto__');
+    expect(getConclusionLabel('constructor')).toBe('constructor');
+    expect(getConclusionLabel('success')).toBe('成功');
   });
 
   it('CSV 转义逗号、双引号和换行，并使用 CRLF 与固定表头', () => {

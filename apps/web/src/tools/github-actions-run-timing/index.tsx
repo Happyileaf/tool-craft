@@ -27,8 +27,8 @@ import type { ToolComponentProps } from '../loaders';
 import { copyToClipboard } from '@/lib/utils';
 import {
   CONCLUSION_FILTER_VALUES,
-  CONCLUSION_LABELS,
   DEFAULT_SAMPLE_INPUT,
+  getConclusionLabel,
   TOP_STEPS_LIMIT,
   UNKNOWN_TEXT,
 } from './constants';
@@ -73,8 +73,11 @@ function ConclusionTag({ record }: { record: Pick<TimingRecord, 'status' | 'conc
   const outcome = getOutcome(record);
   const label = formatConclusion(record);
   return (
-    <Tag color={outcome ? conclusionColors[outcome] ?? 'default' : 'default'} title={outcome ?? undefined}>
-      {CONCLUSION_LABELS[label] ?? label}
+    <Tag
+      color={outcome && Object.hasOwn(conclusionColors, outcome) ? conclusionColors[outcome] : 'default'}
+      title={outcome ?? undefined}
+    >
+      {getConclusionLabel(label)}
     </Tag>
   );
 }
@@ -154,7 +157,7 @@ const GithubActionsRunTiming: React.FC<ToolComponentProps> = ({ defaultInput }) 
       { value: 'all', label: '全部结论' },
       ...[...values].map((value) => ({
         value,
-        label: CONCLUSION_LABELS[value] ?? value,
+        label: getConclusionLabel(value),
       })),
     ];
   }, [report]);
