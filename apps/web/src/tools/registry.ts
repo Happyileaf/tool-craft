@@ -47751,6 +47751,121 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'npmrc-config-generator',
+    name: 'npmrc 配置生成器',
+    nameEn: '.npmrc Config Generator',
+    description:
+      '通过表单生成常用 .npmrc：设置默认 registry、添加多个 scope 私有源，并明确输出 save-exact、package-lock、engine-strict 的 true/false；实时校验 URL、scope、重复项与换行注入，非法配置不生成结果。',
+    descriptionEn:
+      'Generate a common .npmrc file from a form: set the default registry, add multiple scoped registries, and explicitly emit true/false for save-exact, package-lock, and engine-strict. Validate URLs, scopes, duplicates, and newline injection live; invalid input never produces a success result.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/npmrc-config-generator',
+    iconName: 'FileCode',
+    tags: ['npm', '.npmrc', 'registry', 'scope', '依赖管理', '配置生成'],
+    tagsEn: ['npm', '.npmrc', 'Registry', 'Scope', 'Dependency Management', 'Config Generator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款在浏览器本地运行的常用 .npmrc 单向生成器。它将默认 registry、多个 @scope registry 以及 save-exact、package-lock、engine-strict 三个安装策略整理成简单表单，并逐行生成可复制的配置。工具不会读取、解析或合并已有的 npmrc，也不管理认证令牌，适合为新项目、团队规范或私有源配置生成一份干净的基础文件。',
+        coreFeatures: [
+          '公共 registry：校验 http/https 协议、URL 格式与主机名，默认使用 npm 官方源',
+          '多 scope 源：可添加任意数量的 scope registry，scope 可带或不带前导 @，输出时自动补齐',
+          '安装策略：save-exact、package-lock、engine-strict 均可明确选择 true（启用）或 false（不启用）',
+          '严格校验：检查空值、非法字符、重复 scope 以及公共和私有 registry 的合法性，并定位到具体字段',
+          '换行注入防护：registry 与 scope 中的 CR/LF 等危险字符会被拒绝，避免额外配置行被注入',
+          '安全输出：存在任何校验错误时停止生成并展示具体原因，不输出部分或误导性的成功配置',
+        ],
+        howToUse: [
+          '填写默认 registry URL；如使用镜像或本地私有源，可替换默认的 https://registry.npmjs.org/',
+          '如需为特定 scope 指定独立 registry，点击「添加 scope registry」，填写 scope 与对应 URL',
+          '为 save-exact、package-lock、engine-strict 分别选择 true 或 false，每个键都会明确写入结果',
+          '确认右侧预览无错误后点击「复制」，将内容保存到项目根目录的 .npmrc 或用户级 npm 配置文件',
+        ],
+        useCases: [
+          '为新项目生成统一的 npm 安装策略与官方源配置',
+          '让 @company、@team 等 scope 的包走企业私有 registry，其余包继续使用公共源',
+          '在 CI 或团队开发环境中明确锁定 package-lock、确切版本和 engines 严格检查行为',
+          '提交代码前检查 registry URL、scope 重复和换行注入，避免生成无法预期的 npm 配置',
+        ],
+        privacyNote:
+          '所有字段仅保存在当前页面的 React 状态中，校验和文本生成均在浏览器本地完成，不会上传配置，也不会读取或修改磁盘上的 npmrc 文件。',
+        faqs: [
+          {
+            question: '它会合并我现有的 .npmrc 吗？',
+            answer:
+              '不会。本工具只做单向生成，不提供已有 npmrc 的解析、导入或合并。输出仅包含当前表单中的公共 registry、scope registry 和三个布尔键；如需保留认证令牌等其他设置，请自行合并到现有文件。',
+          },
+          {
+            question: '为什么每个布尔项都必须输出 true 或 false？',
+            answer:
+              '显式写出 save-exact、package-lock 和 engine-strict 可以避免 npm 版本、用户级配置或团队默认值带来的歧义。选择 true 表示启用，选择 false 表示不启用，两者都会生成对应的 key=true/false 行。',
+          },
+          {
+            question: 'scope 不带 @ 可以吗？',
+            answer:
+              '可以。输入 acme 或 @acme 都会规范化为 @acme，并生成 @acme:registry=...。但 scope 不能为空、不能包含空白或斜杠、不能重复包含 @，规范化后重复的 scope 也会被判定为错误。',
+          },
+          {
+            question: '为什么报错时右侧没有可复制的配置？',
+            answer:
+              '只要任一字段非法，生成函数就会抛出包含全部字段问题的错误，界面也会清空成功预览并显示具体原因。这样可以避免把残缺配置或包含换行注入的文本误认为可用的 .npmrc；修正全部错误后会自动恢复预览。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A browser-local, one-way generator for common .npmrc files. It presents the default registry, multiple @scope registries, and three install policies — save-exact, package-lock, and engine-strict — as a simple form and emits copyable configuration line by line. It does not read, parse, or merge existing npmrc files and does not manage authentication tokens, making it suitable for producing a clean baseline for new projects, team standards, or private registries.',
+        coreFeatures: [
+          'Default registry: validate http/https schemes, URL syntax, and hostname, with the npm official registry as the default',
+          'Multiple scoped registries: add any number of scope/registry pairs; scopes may include the leading @ or have it added automatically',
+          'Install policies: explicitly choose true (enabled) or false (disabled) for save-exact, package-lock, and engine-strict',
+          'Detailed validation: detect empty values, invalid characters, duplicate scopes, and invalid public or scoped registry URLs with field-level messages',
+          'Newline-injection protection: reject dangerous characters such as CR/LF in registries and scopes so extra configuration lines cannot be injected',
+          'Safe output: any validation error blocks generation and explains the problem instead of emitting partial or misleading successful configuration',
+        ],
+        howToUse: [
+          'Enter the default registry URL; replace https://registry.npmjs.org/ with a mirror or local private registry if needed',
+          'To route a scope to a separate registry, click "Add scope registry" and enter its scope and URL',
+          'Choose true or false for save-exact, package-lock, and engine-strict; every key is written explicitly',
+          'When the preview is error-free, click "Copy" and save the content to the project-level .npmrc or your user-level npm configuration file',
+        ],
+        useCases: [
+          'Generate consistent npm registry and install-policy defaults for a new project',
+          'Route packages under @company, @team, or other scopes to an enterprise registry while keeping other packages on the public registry',
+          'Make package-lock, exact-version saves, and strict engines enforcement explicit in CI or team development environments',
+          'Check registry URLs, duplicate scopes, and newline injection before committing npm configuration',
+        ],
+        privacyNote:
+          'All fields stay in the current page\'s React state. Validation and text generation happen locally in your browser; configuration is never uploaded and no npmrc file on disk is read or modified.',
+        faqs: [
+          {
+            question: 'Will it merge with my existing .npmrc?',
+            answer:
+              'No. This tool only generates new content in one direction; it does not parse, import, or merge an existing npmrc. The output contains only the default registry, scoped registries, and three boolean keys from the form. If you need to preserve other settings such as authentication tokens, merge the result into your existing file yourself.',
+          },
+          {
+            question: 'Why does every boolean option appear as true or false?',
+            answer:
+              'Explicit values for save-exact, package-lock, and engine-strict remove ambiguity caused by npm versions, user-level settings, or team defaults. true enables the behavior and false disables it; either choice emits the corresponding key=true/false line.',
+          },
+          {
+            question: 'Can I enter a scope without the leading @?',
+            answer:
+              'Yes. Both acme and @acme are normalized to @acme and produce @acme:registry=.... A scope cannot be empty, contain whitespace or slashes, or contain more than one @. Scopes that duplicate another entry after normalization are also rejected.',
+          },
+          {
+            question: 'Why is there no copyable configuration when validation fails?',
+            answer:
+              'If any field is invalid, the generator throws an error containing all field issues, and the UI removes the successful preview and lists the reasons. This prevents partial configuration or text containing newline injection from being mistaken for a usable .npmrc. The preview returns automatically after all errors are fixed.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

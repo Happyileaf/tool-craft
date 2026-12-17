@@ -506,4 +506,5 @@ export const toolLoaders: Record<
   'terraform-plan-reviewer': () => import('./terraform-plan-reviewer'),
   'csv-key-diff': () => import('./csv-key-diff'),
   'oci-image-reference-parser': () => import('./oci-image-reference-parser'),
+  'npmrc-config-generator': () => import('./npmrc-config-generator'),
 };
