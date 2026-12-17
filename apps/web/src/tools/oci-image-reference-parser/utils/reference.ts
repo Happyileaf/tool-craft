@@ -186,11 +186,12 @@ export function parseImageReference(input: string): ImageReference {
     }
   }
 
-  validateRepository(repository);
-
-  if (DOCKER_HUB_REGISTRIES.has(registry) && !repository.includes('/')) {
+  if (DOCKER_HUB_REGISTRIES.has(registry.toLowerCase()) && !repository.includes('/')) {
     repository = `library/${repository}`;
   }
+
+  // 在补全 Docker Hub 的 library/ 命名空间后检查最终长度。
+  validateRepository(repository);
 
   const effectiveTag = tag ?? (digest === undefined ? 'latest' : undefined);
   const reference = `${registry}/${repository}${effectiveTag ? `:${effectiveTag}` : ''}${

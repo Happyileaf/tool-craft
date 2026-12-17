@@ -27,6 +27,20 @@ describe('parseImageReference', () => {
     });
   });
 
+  it('Docker Hub 别名忽略主机名大小写并补全 library', () => {
+    for (const input of ['INDEX.DOCKER.IO/nginx', 'Docker.io/nginx']) {
+      expect(parseImageReference(input)).toMatchObject({
+        repository: 'library/nginx',
+      });
+    }
+  });
+
+  it('补全 library 后仍校验 repository 的 255 字符上限', () => {
+    expect(() => parseImageReference('a'.repeat(255))).toThrow(
+      /repository 总长度不能超过 255/,
+    );
+  });
+
   it('识别 ghcr.io、普通嵌套仓库与带端口的 registry', () => {
     expect(parseImageReference('ghcr.io/acme/team/web:2.0.0')).toEqual({
       registry: 'ghcr.io',
