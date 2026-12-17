@@ -443,4 +443,5 @@
 | 20261217141644 | JSON Schema 约束驱动的示例数据生成器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217141644.md) |
 | 2026121720014401 | Python .pyc 字节码文件头解析器（PEP 552 失效模式与哈希校验字段） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121720014401.md) |
 | 2026121720014402 | Android DEX 文件头与索引区只读解析器（校验值、表数量与偏移） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121720014402.md) |
+| 2026121722020401 | 静态路由表最长前缀匹配与命中过程模拟器（IPv4 / 下一跳 / 匹配列表） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020401.md) |
 
