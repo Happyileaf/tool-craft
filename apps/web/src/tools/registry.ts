@@ -49329,6 +49329,141 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'codeowners-owner-lookup',
+    name: 'CODEOWNERS Owner 查询器',
+    nameEn: 'CODEOWNERS Owner Lookup',
+    description:
+      '在本地解析 CODEOWNERS，批量查询仓库路径的最终 Owner、最后生效规则与完整命中链，并检查非法 Owner 和可疑匹配语法。',
+    descriptionEn:
+      'Parse CODEOWNERS locally, batch-query final owners, the effective rule and full match chains for repository paths, with owner validation and syntax warnings.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/codeowners-owner-lookup',
+    iconName: 'AtSign',
+    tags: ['CODEOWNERS', '代码评审', 'Owner', 'GitHub', '路径匹配', '权限'],
+    tagsEn: ['CODEOWNERS', 'Code Review', 'Owner', 'GitHub', 'Path Matching', 'Permissions'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `# 每行一条规则；越靠后的命中规则优先级越高。
+* @default-team
+
+# 无斜杠 pattern 匹配任意层级的同名文件或目录
+*.ts @typescript-team
+/docs/ @docs-team
+
+# 含斜杠的 pattern 默认锚定仓库根；docs/* 不深入未列出的子目录
+src/* @src-team
+src/special.ts @special-user
+
+# 完整路径段 ** 可跨目录
+src/generated/** @bot-team
+
+# 空格需要转义
+docs/API\\ Guide.md @api-team
+
+# 无 Owner 规则会清除此前命中规则的 Owner
+/apps/legacy @legacy-team
+/apps/legacy/generated`,
+    doc: {
+      zh: {
+        whatIsIt:
+          'CODEOWNERS Owner 查询器用于在提交代码或调整评审规则前，快速判断一个或多个仓库路径最终会由谁负责。工具在浏览器本地解析 CODEOWNERS，按文件顺序计算全部命中规则，并展示最后生效的规则、去重后的最终 Owner 以及被覆盖的完整规则链。它实现的是明确标注边界的 GitHub 风格匹配子集，不连接 GitHub，也不验证用户或团队是否真实存在。',
+        coreFeatures: [
+          '支持空行、整行注释、行内注释、BOM、CRLF，以及使用反斜杠转义空格和 #。',
+          '支持 @user、@org/team、email 和无 Owner 规则；非法 Owner 或未完成转义的整行会被忽略并报告行号。',
+          '支持根 / 锚定、目录尾随 /、无斜杠名称匹配、* 与 ? 不跨目录，以及独立路径段 ** 的跨目录匹配。',
+          '按规则文件顺序执行，最后一条命中规则生效；无 Owner 的最后命中规则会清空此前 Owner。',
+          '支持逐行批量路径、统一为 /、规范化提示、结果统计、完整命中链和 CSV 导出。',
+          '对字符区间、花括号、取反、非独立 **、未知转义和可疑路径段等未完整支持或容易误解的语法给出警告。',
+        ],
+        howToUse: [
+          '将仓库中的 CODEOWNERS 内容粘贴到左侧编辑区，查看有效规则数量及语法诊断。',
+          '在右侧按每行一个路径输入待查询的仓库相对文件或目录路径。',
+          '查看每条路径的最终 Owner、最后命中规则和查询状态；展开命中链可核对所有按顺序匹配的规则。',
+          '需要留存或分享结果时导出 CSV；导出内容包含最终 Owner、生效规则和完整命中链。',
+        ],
+        useCases: [
+          '修改 CODEOWNERS 后，验证关键文件是否仍路由到预期的评审团队。',
+          '排查新增路径没有 Owner、Owner 被后续规则清空或规则顺序不符合预期的问题。',
+          '批量检查多个目录和文件，整理代码评审责任边界。',
+          '在不访问 GitHub、不上传仓库内容的环境中做本地规则预演。',
+        ],
+        privacyNote:
+          'CODEOWNERS 与查询路径仅在当前浏览器页面内处理，不会上传、持久化或发送到服务器；工具也不会联网验证 Owner、仓库或文件是否存在。',
+        faqs: [
+          {
+            question: '为什么最后一条规则没有 Owner？',
+            answer:
+              '无 Owner 的 pattern 是有效规则。如果它是某条路径的最后命中规则，就会覆盖并清空此前规则设置的 Owner；若完全没有任何规则命中，则会显示“无匹配规则”，两者含义不同。',
+          },
+          {
+            question: 'pattern 中的空格和 # 应该怎样写？',
+            answer:
+              '空格需写成反斜杠加空格，例如 docs/API\\ Guide.md。未转义的 # 会开始注释；如果 # 是文件名的一部分，应写成 \\#。',
+          },
+          {
+            question: '这里是否完整模拟 GitHub CODEOWNERS？',
+            answer:
+              '不是。本工具覆盖常用的根锚定、目录、*、?、独立 ** 和转义行为，但未完整实现字符区间、花括号展开、取反及所有特殊转义。可疑或未完整支持的语法会显示警告，关键结果仍应在目标 GitHub 仓库中验证。',
+          },
+          {
+            question: '会检查 @user 或 @org/team 是否存在吗？',
+            answer:
+              '不会。工具只检查 Owner 的基本语法形态，不调用 GitHub API，也不判断账号、团队、邮箱或仓库路径是否真实存在。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'CODEOWNERS Owner Lookup helps you determine who owns one or more repository paths before committing changes or adjusting review rules. It parses CODEOWNERS locally in the browser, evaluates every match in file order, and shows the effective last rule, deduplicated final owners, and the complete overridden match chain. It implements a clearly bounded GitHub-style matching subset and does not connect to GitHub or verify that users and teams exist.',
+        coreFeatures: [
+          'Handles blank lines, full-line and inline comments, BOM, CRLF, and backslash escaping for spaces and #.',
+          'Supports @user, @org/team, email, and ownerless rules; lines with invalid owners or unfinished escapes are ignored with line-number diagnostics.',
+          'Supports root / anchoring, trailing directory /, slashless name matching, * and ? within a path segment, and cross-directory matching for whole-segment **.',
+          'Applies rules in file order so the last match wins; a final ownerless match clears owners from earlier rules.',
+          'Provides one-path-per-line batch lookup, / normalization, path warnings, summary counts, full match chains, and CSV export.',
+          'Warns about unsupported or ambiguous syntax such as character classes, braces, negation, non-standalone **, unknown escapes, and suspicious path segments.',
+        ],
+        howToUse: [
+          'Paste your repository CODEOWNERS file into the left editor and review the valid rule count and diagnostics.',
+          'Enter repository-relative file or directory paths on separate lines in the query panel.',
+          'Review final owners, the last matched rule, and lookup status for each path; expand a result to inspect every match in file order.',
+          'Export CSV to retain or share final owners, the effective rule, and the complete match chain.',
+        ],
+        useCases: [
+          'Verify that critical files still route to the expected review team after editing CODEOWNERS.',
+          'Diagnose missing owners, owners cleared by later rules, and unexpected rule precedence.',
+          'Batch-check files and directories when mapping code review responsibilities.',
+          'Preview rule changes locally without accessing GitHub or uploading repository contents.',
+        ],
+        privacyNote:
+          'CODEOWNERS text and queried paths are processed only in the current browser page. They are not uploaded, persisted, or sent to a server, and no network requests are made to verify owners, repositories, or file existence.',
+        faqs: [
+          {
+            question: 'Why does the last rule have no owners?',
+            answer:
+              'An ownerless pattern is a valid rule. If it is the last match for a path, it clears owners assigned by earlier matching rules. If no rule matches at all, the result is “no matching rule” instead.',
+          },
+          {
+            question: 'How do I write spaces or # in a pattern?',
+            answer:
+              'Escape spaces with a backslash, for example docs/API\\ Guide.md. An unescaped # starts a comment; use \\# when # is part of a file name.',
+          },
+          {
+            question: 'Does this fully emulate GitHub CODEOWNERS?',
+            answer:
+              'No. It covers common anchoring, directory, *, ?, whole-segment **, and escaping behavior, but not every character-class, brace-expansion, negation, or special-escape semantic. Warnings identify suspicious or incompletely supported syntax, and critical results should still be verified in the target GitHub repository.',
+          },
+          {
+            question: 'Does it verify that @user or @org/team exists?',
+            answer:
+              'No. Only the basic shape of owner references is validated. The tool does not call the GitHub API or verify accounts, teams, email addresses, or whether repository paths actually exist.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

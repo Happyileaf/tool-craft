@@ -1,0 +1,553 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  color: var(--ant-color-text);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin-top: 6px;
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.toolbarActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.workspaceGrid > :global(.ant-card),
+.rightColumn,
+.panel {
+  min-width: 0;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  border-color: var(--ant-color-border-secondary);
+}
+
+.panel :global(.ant-card-head-title) {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.codeInput {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.codeInput:global(textarea) {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.ruleCount {
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.inputFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.errorText,
+.warningText,
+.successText {
+  font-weight: 600;
+}
+
+.errorText {
+  color: var(--ant-color-error);
+}
+
+.warningText {
+  color: var(--ant-color-warning);
+}
+
+.successText {
+  color: var(--ant-color-success);
+}
+
+.diagnostics {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 230px;
+  margin-top: 12px;
+  padding-top: 12px;
+  overflow-y: auto;
+  border-top: 1px solid var(--ant-color-border-secondary);
+}
+
+.diagnostic {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 7px;
+  align-items: start;
+  padding: 7px 9px;
+  font-size: 12px;
+  line-height: 1.65;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+.diagnostic > :global(.anticon) {
+  margin-top: 3px;
+}
+
+.diagnostic-error {
+  color: var(--ant-color-error-text);
+  background: var(--ant-color-error-bg);
+  border-color: var(--ant-color-error-border);
+}
+
+.diagnostic-warning {
+  color: var(--ant-color-warning-text);
+  background: var(--ant-color-warning-bg);
+  border-color: var(--ant-color-warning-border);
+}
+
+.diagnostic-info {
+  color: var(--ant-color-info-text);
+  background: var(--ant-color-info-bg);
+  border-color: var(--ant-color-info-border);
+}
+
+.diagnosticLine {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-weight: 700;
+}
+
+.cleanDiagnostics {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cleanDiagnostics > :global(.anticon) {
+  margin-top: 4px;
+  color: var(--ant-color-success);
+}
+
+.summaryCard :global(.ant-card-body) {
+  padding: 14px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 6px;
+  text-align: center;
+  background: var(--ant-color-fill-quaternary);
+  border-radius: 8px;
+}
+
+.stat strong {
+  color: var(--ant-color-text);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.stat span {
+  color: var(--ant-color-text-secondary);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.statSuccess strong {
+  color: var(--ant-color-success);
+}
+
+.statWarning strong {
+  color: var(--ant-color-warning);
+}
+
+.statError strong {
+  color: var(--ant-color-error);
+}
+
+.resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultCard {
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--ant-color-bg-container);
+  border: 1px solid var(--ant-color-border-secondary);
+  border-left: 3px solid var(--ant-color-border);
+  border-radius: 9px;
+}
+
+.resultCard.owners {
+  border-left-color: var(--ant-color-success);
+}
+
+.resultCard.noowners {
+  border-left-color: var(--ant-color-warning);
+}
+
+.resultCard.nomatch {
+  border-left-color: var(--ant-color-text-quaternary);
+}
+
+.resultCard.invalidpath {
+  border-left-color: var(--ant-color-error);
+}
+
+.resultHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pathBlock {
+  min-width: 0;
+}
+
+.pathLine {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+}
+
+.pathName {
+  display: block;
+  color: var(--ant-color-text);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.normalizedPath {
+  margin-top: 3px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.statusBadge {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-owners {
+  color: var(--ant-color-success-text);
+  background: var(--ant-color-success-bg);
+  border-color: var(--ant-color-success-border);
+}
+
+.badge-noowners {
+  color: var(--ant-color-warning-text);
+  background: var(--ant-color-warning-bg);
+  border-color: var(--ant-color-warning-border);
+}
+
+.badge-nomatch {
+  color: var(--ant-color-text-secondary);
+  background: var(--ant-color-fill-quaternary);
+}
+
+.badge-invalidpath {
+  color: var(--ant-color-error-text);
+  background: var(--ant-color-error-bg);
+  border-color: var(--ant-color-error-border);
+}
+
+.finalOwners {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.finalLabel {
+  padding-top: 3px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.ownerList {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ownerChip {
+  padding: 2px 8px;
+  color: var(--ant-color-primary-text);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  background: var(--ant-color-primary-bg);
+  border: 1px solid var(--ant-color-primary-border);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.emptyOwners,
+.decisionLine,
+.chainOwners {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.emptyOwners {
+  padding-top: 2px;
+}
+
+.decisionLine {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.decisionLine code,
+.chainRule code {
+  color: var(--ant-color-text);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.pathDiagnostics {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ant-color-warning-text);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.invalidMessage {
+  margin-top: 10px;
+  color: var(--ant-color-error-text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.chainDisclosure {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ant-color-border-secondary);
+}
+
+.chainDisclosure summary {
+  width: fit-content;
+  color: var(--ant-color-primary);
+  font-size: 12px;
+  line-height: 1.7;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chainItem {
+  padding: 8px 10px;
+  background: var(--ant-color-fill-quaternary);
+  border-radius: 7px;
+}
+
+.chainItem.chainFinal {
+  background: var(--ant-color-success-bg);
+  box-shadow: inset 2px 0 0 var(--ant-color-success);
+}
+
+.chainRule {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.chainLine {
+  color: var(--ant-color-text-tertiary);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chainState {
+  margin-left: auto;
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+}
+
+.chainFinal .chainState {
+  color: var(--ant-color-success-text);
+  font-weight: 600;
+}
+
+.chainOwners {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  padding-left: 30px;
+}
+
+.chainOwners code {
+  color: var(--ant-color-text-secondary);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 110px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.notesList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.notesList li::marker {
+  color: var(--ant-color-text-quaternary);
+}
+
+@media (max-width: 1000px) {
+  .workspaceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notesList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 18px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .resultCard {
+    padding: 12px;
+  }
+
+  .resultHeader {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .chainState {
+    margin-left: 0;
+  }
+
+  .chainOwners {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

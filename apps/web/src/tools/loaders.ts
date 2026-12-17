@@ -519,4 +519,5 @@ export const toolLoaders: Record<
   'favicon-generator': () => import('./favicon-generator'),
   'openapi-endpoint-inventory': () => import('./openapi-endpoint-inventory'),
   'npm-audit-summary': () => import('./npm-audit-summary'),
+  'codeowners-owner-lookup': () => import('./codeowners-owner-lookup'),
 };
