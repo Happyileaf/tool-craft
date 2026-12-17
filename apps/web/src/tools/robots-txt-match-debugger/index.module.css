@@ -1,0 +1,235 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.workspaceGrid > :global(.ant-card) {
+  min-width: 0;
+}
+
+.codeInput {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ant-color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hint {
+  margin-top: 7px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.verdict {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid;
+  border-radius: 10px;
+}
+
+.allow {
+  color: var(--ant-color-success-text);
+  background: var(--ant-color-success-bg);
+  border-color: var(--ant-color-success-border);
+}
+
+.disallow {
+  color: var(--ant-color-error-text);
+  background: var(--ant-color-error-bg);
+  border-color: var(--ant-color-error-border);
+}
+
+.verdictHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 18px;
+}
+
+.verdictHeading strong {
+  margin-right: 4px;
+}
+
+.verdictIcon {
+  font-size: 22px;
+}
+
+.verdictMeta {
+  margin-top: 9px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.verdictMeta code,
+.rulesNote code {
+  padding: 1px 5px;
+  color: var(--ant-color-text);
+  background: var(--ant-color-fill-quaternary);
+  border-radius: 4px;
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chainItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 18px;
+}
+
+.chainItem:not(:last-child)::after {
+  position: absolute;
+  top: 30px;
+  bottom: 0;
+  left: 14px;
+  width: 1px;
+  background: var(--ant-color-border-secondary);
+  content: '';
+}
+
+.chainItem:last-child {
+  padding-bottom: 0;
+}
+
+.chainIndex {
+  z-index: 1;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--ant-color-fill-quaternary);
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 50%;
+}
+
+.chainAllow .chainIndex {
+  color: var(--ant-color-success);
+  background: var(--ant-color-success-bg);
+  border-color: var(--ant-color-success-border);
+}
+
+.chainDisallow .chainIndex {
+  color: var(--ant-color-error);
+  background: var(--ant-color-error-bg);
+  border-color: var(--ant-color-error-border);
+}
+
+.chainContent {
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.chainTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ant-color-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.chainDetail {
+  margin-top: 4px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ruleRaw {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  color: var(--ant-color-text);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--ant-color-fill-quaternary);
+  border-radius: 6px;
+}
+
+.rulesNote {
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.privacyNote {
+  margin-top: 8px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .workspaceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .chainItem {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .chainIndex {
+    width: 25px;
+    height: 25px;
+  }
+
+  .chainItem:not(:last-child)::after {
+    left: 12px;
+  }
+
+  .verdictHeading {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

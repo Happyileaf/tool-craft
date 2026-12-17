@@ -417,7 +417,7 @@
 | 2026121622015103 | npm audit 报告摘要与依赖修复优先级视图（漏洞等级 / 依赖链 / 修复方式） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015103.md) |
 | 2026121622015104 | Webhook 验签失败诊断器（原始请求体 / 时间戳 / 平台签名规则） | Web Tool | Existing Gap | Pending | 2026-12-16 | - | [详情](./idea-details/2026121622015104.md) |
 | 20261217002500 | OCI / Docker 镜像引用解析与规范化器（Registry / Repository / Tag / Digest） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/20261217002500.md) |
-| 20261217002501 | robots.txt User-Agent 与 URL 匹配调试器（规则优先级 / 命中链 / 抓取允许判定） | Web Tool | Improvement | Claimed | 2026-12-17 | trae-agent | [详情](./idea-details/20261217002501.md) |
+| 20261217002501 | robots.txt User-Agent 与 URL 匹配调试器（规则优先级 / 命中链 / 抓取允许判定） | Web Tool | Improvement | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/20261217002501.md) |
 | 20261217002502 | OpenAPI 3.x 端点与操作清单生成器（路径 / 方法 / 参数 / 状态码 / 导出） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002502.md) |
 | 20261217002503 | DNS 区域文件记录解析与校验器（BIND 格式 / 常见记录 / 错误定位） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002503.md) |
 | 20261217002504 | JSON 格式化器重复对象键检测与定位增强（原始文本扫描 / JSON Pointer / 行列号） | Web Tool | Improvement | Pending | 2026-12-17 | - | [详情](./idea-details/20261217002504.md) |

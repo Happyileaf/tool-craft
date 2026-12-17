@@ -48082,6 +48082,109 @@ sqrt(area) + 2 * r`,
     },
   },
   },
+  {
+    slug: 'robots-txt-match-debugger',
+    name: 'robots.txt 匹配调试器',
+    nameEn: 'robots.txt Match Debugger',
+    description:
+      '粘贴 robots.txt，输入 User-Agent 与 URL 或 path?query，在本地判定 Allow / Disallow，并查看 User-agent 组选择、命中规则、匹配长度和最终优先级链。',
+    descriptionEn:
+      'Paste robots.txt, enter a User-Agent and URL or path?query to test Allow/Disallow locally, with selected group, matched rules, match lengths and the full priority chain.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/robots-txt-match-debugger',
+    iconName: 'Bot',
+    tags: ['robots.txt', 'SEO', '爬虫', '规则调试', 'User-Agent'],
+    tagsEn: ['robots.txt', 'SEO', 'Crawler', 'Rule Debugging', 'User-Agent'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'User-agent: *\nDisallow: /admin\nDisallow: /private/\nAllow: /private/public\n\nUser-agent: Googlebot\nDisallow: /search?private=1\nAllow: /public/\n\nSitemap: https://example.com/sitemap.xml',
+    doc: {
+      zh: {
+        whatIsIt:
+          'robots.txt 匹配调试器用于排查爬虫在某个 User-Agent 和目标 URL 下实际会命中哪条规则。粘贴现有 robots.txt 后，工具会解析 User-agent 组、连续多个 User-agent、Allow / Disallow、行内注释与空行，忽略 Sitemap 等无关指令，并按照常见 robots 路径匹配规则给出允许或禁止结论。整个过程只在浏览器本地进行，不会下载 robots.txt，也不会访问被测试的 URL。',
+        coreFeatures: [
+          'User-agent 组选择：具体 UA 按产品 token 完整前缀匹配并取最长候选，否则回退到 *，同组连续多个 User-agent 自动合并',
+          '路径优先级：比较规则值长度，最长匹配优先；等长时 Allow 优先于 Disallow，并列出全部命中规则的排序',
+          '通配与 URL：支持 * 任意字符序列、结尾 $ 固定末尾，完整 URL 提取 path + query，相对路径直接匹配并忽略 fragment',
+          '可解释命中链：展示所选组、UA 匹配长度、规则原文与行号、规则长度、实际匹配字符数、通配状态及最终决定',
+        ],
+        howToUse: [
+          '将站点正在使用的 robots.txt 粘贴到左侧文本框，注释、空行和 Sitemap 行可保留',
+          '输入完整 User-Agent（例如 Googlebot 或完整爬虫 UA）；留空时会明确按 * 回退处理',
+          '输入完整 http(s) URL，或直接输入 /path?query；fragment 会被忽略，非法 URL 会显示错误',
+          '查看允许 / 禁止结论，并沿命中组与规则链核对最终生效的规则、长度和优先级',
+        ],
+        useCases: [
+          '排查 Googlebot 或其他爬虫为何无法抓取某个目录、查询页面或静态资源',
+          '验证 Allow 例外是否能覆盖更长或更短的 Disallow 路径',
+          '调试包含 *、结尾 $、query 参数和多个 User-agent 分组的 robots.txt',
+          '在发布前确认新规则对指定路径的影响，而无需部署或发起真实爬虫请求',
+        ],
+        privacyNote:
+          'robots.txt、User-Agent 和 URL 仅用于当前浏览器内的纯本地计算；工具不抓取 URL、不请求 robots.txt，也不上传输入内容。',
+        faqs: [
+          {
+            question: '为什么同一个路径同时命中 Allow 和 Disallow？',
+            answer:
+              '这是正常现象。工具会列出所有命中规则：通常规则值更长、更具体的一条生效；如果两者长度相同，则 Allow 优先。命中链可帮助核对最终采用的规则。',
+          },
+          {
+            question: '为什么规则看起来匹配，却没有按预期禁止带查询参数的页面？',
+            answer:
+              '匹配对象包含 path 和 query，因此规则也需要考虑 ? 后的内容。普通路径采用前缀匹配；如果希望规则覆盖任意查询字符串，可在路径中使用 *，需要固定结尾时使用 $。',
+          },
+          {
+            question: '没有任何规则命中时是什么结果？',
+            answer:
+              '默认允许。若没有匹配的具体 User-agent 且不存在 * 组，也会按默认允许处理；空 User-Agent 同样只回退到 * 组，不会自动匹配 Googlebot 等具体组。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'robots.txt Match Debugger shows which rule applies for a given User-Agent and target URL. Paste an existing robots.txt file and the tool parses User-agent groups, consecutive User-agent lines, Allow/Disallow directives, inline comments and blank lines while ignoring unrelated directives such as Sitemap. It returns an allow or disallow decision using common robots path matching rules, entirely in your browser, without downloading robots.txt or visiting the tested URL.',
+        coreFeatures: [
+          'User-agent selection: longest specific product-token prefix wins, otherwise * is used; consecutive User-agent lines in one group are merged',
+          'Path precedence: the longest rule value wins, and Allow wins ties against Disallow, with every matching rule shown in priority order',
+          'Wildcards and URLs: * matches any sequence and a trailing $ anchors the end; full URLs use path + query, relative paths match directly and fragments are ignored',
+          'Explainable trace: selected group, UA match length, raw rule and line number, rule length, actual matched length, wildcard status and final decision',
+        ],
+        howToUse: [
+          'Paste your current robots.txt into the left editor; comments, blank lines and Sitemap entries may remain',
+          'Enter a full User-Agent such as Googlebot or a complete crawler UA; an empty UA explicitly falls back only to *',
+          'Enter a full http(s) URL or a relative /path?query; fragments are ignored and invalid URLs produce an error',
+          'Review the allow/disallow verdict and follow the group and rule chain to verify the winning rule, lengths and precedence',
+        ],
+        useCases: [
+          'Diagnose why Googlebot or another crawler cannot access a directory, query page or static asset',
+          'Verify whether an Allow exception overrides a shorter or longer Disallow path',
+          'Debug robots.txt files containing *, trailing $, query parameters and multiple User-agent groups',
+          'Check the effect of new rules before deployment without crawling the site or sending real crawler requests',
+        ],
+        privacyNote:
+          'robots.txt content, User-Agent and URL are processed locally in your browser only. The tool neither fetches URLs or robots.txt nor uploads your input.',
+        faqs: [
+          {
+            question: 'Why do both Allow and Disallow rules match the same path?',
+            answer:
+              'This is expected. The tool lists every match: the longer, more specific rule value normally wins, while Allow wins when lengths are equal. The match trace identifies the final rule used.',
+          },
+          {
+            question: 'Why does a rule not block a page with a query string as expected?',
+            answer:
+              'The matching target includes both path and query, so rules may need to account for text after ?. Ordinary paths use prefix matching; add * to cover arbitrary query text or a trailing $ to anchor the end.',
+          },
+          {
+            question: 'What happens when no rule matches?',
+            answer:
+              'Access is allowed by default. If no specific User-agent matches and there is no * group, the result is also default allow. An empty User-Agent falls back only to *, not to a named group such as Googlebot.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
