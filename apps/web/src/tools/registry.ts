@@ -49774,6 +49774,129 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'known-hosts-diagnostics',
+    name: 'OpenSSH known_hosts 诊断器',
+    nameEn: 'Known Hosts Diagnostics',
+    description:
+      '逐行检查 OpenSSH known_hosts 的字段、key type 与 Base64 公钥，识别完全重复的主机密钥，并按主机汇总不同公钥和密钥类型；支持搜索、级别筛选、CSV 导出与摘要复制。hashed host 和 marker 仅做基础检查并跳过主机维度分析。',
+    descriptionEn:
+      'Diagnose OpenSSH known_hosts line by line for missing fields, key type and Base64 public-key errors, exact duplicate host keys, and informational host groupings. Search, filter by severity, export CSV and copy a summary. Hashed hosts and markers receive basic checks only and skip host-level analysis.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/known-hosts-diagnostics',
+    iconName: 'KeyRound',
+    tags: ['SSH', 'known_hosts', 'OpenSSH', '主机密钥', '重复检测', 'Base64', '安全审计'],
+    tagsEn: [
+      'SSH',
+      'known_hosts',
+      'OpenSSH',
+      'host key',
+      'duplicate detection',
+      'Base64',
+      'security audit',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      '# OpenSSH known_hosts 诊断示例：注释行和空行会被忽略\n\nexample.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT 运维备注 可以包含空格\nexample.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT 完全重复的公钥\nexample.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmU 同 host+type 的另一把公钥\nexample.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBKzUZ+JGdulqK99vZ6c+RqTJIteoyfC1sKd873lTXBt5TnBMD07tUMQVYltMH/Qn8wFAotrBbvZ5/JTFTbnqkPQ= 同主机的另一种密钥类型\n[db.example.com]:2222,!internal.example.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDM5YfnWMi0NxRYpbUDst0FHDJf6CpJE0L5iEFlw43ndQMLT+EEyadXqt5CAOuOTetnkhUBwoAhbNz4OFCWSe5BVsgBQUA/GAY7eBDXoqPxdnFYy4Uu05vXpb9MwWa7bl0s1ZRWT9PQ3VFHbLZddN1QGYmA9GPr0jdqs0ffRBXhmzpX2ktCyezbnuqrndEA1l9NCfvR71CmGoVbK4qSbcJn7TaNZ7az60SLRmfFXyInd+4Fv0/+OinrnMl0VkC9crGpM3Fjs5JI2syUYbsRVJ1/ZQTs8vWcXQ+CjdGUboWm2s2bUSFTFWmeTouNQpVS9/c9ub2tUhPUQIVzSy3sHdKf 非标准端口与排除模式\nbroken.example.net ssh-ed25519 AAAA!!! invalid-base64\nmissing-key.example.net ssh-ed25519\n|1|fGhzaGVkU2FsdA==|hashedHostDigest ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT hashed host 跳过主机分组\n@cert-authority *.example.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT 证书权威行仅检查字段与编码\n@revoked revoked.example.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2d+G0hRw+2gHpUzsYJLiT+BmA1nEU4IPIR+BP6NSmT revoked 行跳过主机分组',
+    doc: {
+      zh: {
+        whatIsIt:
+          'OpenSSH known_hosts 诊断器用于在本地逐行检查 known_hosts 文本的结构和主机密钥重复情况。空行与注释行会被忽略，普通明文 host 列表、key type、Base64 公钥和 comment 按空白分隔解析；第 4 个核心字段之后的内容全部作为 comment。它适合在清理或迁移 known_hosts 前发现缺字段、坏 Base64、完全重复项，以及同一主机上的多把密钥和多种 key type。',
+        coreFeatures: [
+          '按物理行号展示记录，忽略空行、纯空白行和 # 注释，兼容 LF、CRLF 与 CR 行尾。',
+          '普通明文 host 按逗号列表原文比较，保留 ! 排除模式与 [host]:port 形式；至少需要 host、key type、Base64 公钥三个核心字段，后续字段均为 comment。',
+          '严格检查 key type 非空及 Base64 字符集、长度和 padding；无 padding 但长度合法的标准 Base64 也可解码。',
+          'host 列表、key type 与解码后公钥完全相同的后续记录标记为重复警告；同一 host+type 的不同公钥、同一 host 的多种 key type 仅给信息性分组提示。',
+          '提供总行数、非空记录、无错误有效记录、错误、警告和重复统计，支持按最高记录级别筛选及 host、key type、公钥、comment、问题全文搜索。',
+          '可打开本地 known_hosts 文件或粘贴文本，载入覆盖正常、错误、重复、hashed host 与 marker 的示例，并导出当前筛选结果的 CSV、复制统计摘要。',
+        ],
+        howToUse: [
+          '将 ~/.ssh/known_hosts 内容粘贴到输入框，或点击“打开 known_hosts”选择本地文件；也可以点击“载入示例”先查看各类诊断。',
+          '查看顶部统计与明细表。行号对应输入文本的物理行，一条记录可能包含多个问题，记录级别取其中最高严重级别。',
+          '使用级别下拉框和搜索框缩小范围，展开任意行可查看原始文本与完整问题说明。',
+          '点击“导出诊断 CSV”保存当前筛选结果，或点击“复制摘要”复制整份输入的统计信息。',
+        ],
+        useCases: [
+          '迁移或备份 known_hosts 前检查残缺行、粘贴损坏的公钥和重复条目。',
+          '清理主机密钥库存时识别同一明文 host 列表下的多把不同密钥或多种密钥类型。',
+          '排查文本合并、换行转换或复制粘贴造成的 Base64 格式问题，并将筛选后的诊断结果交给团队核对。',
+        ],
+        privacyNote:
+          '所有解析、Base64 解码、重复比较、筛选和导出均在浏览器主线程完成，不会上传 known_hosts，也不会连接其中的主机或发起其他网络请求。',
+        faqs: [
+          {
+            question: '支持 |1| 开头的 hashed host 吗？',
+            answer:
+              '只能识别并给出“跳过主机维度分析”的提示，同时检查该行字段、key type 和 Base64 公钥。本工具不解析哈希、不还原明文主机，也不将 hashed host 用于明文分组或重复判断，因此不能据此判断不同哈希行是否指向同一主机。',
+          },
+          {
+            question: '会完整解析 @cert-authority 或 @revoked 行吗？',
+            answer:
+              '不会。识别这两个可选 marker 后，只检查后续核心字段、key type 与 Base64，并明确提示已跳过主机维度分析；不解析证书权威范围、撤销语义或特殊主机匹配规则，也不把这些行当作普通明文 host 进行判重和分组。',
+          },
+          {
+            question: '为什么同一主机有多把密钥却没有报重复？',
+            answer:
+              '只有 host 列表原文、key type 和解码后的公钥字节都相同，才会把后续行标记为完全重复。同一 host+type 下的不同公钥以及同一 host 的不同 key type 只显示信息性分组提示，因为它们可能对应轮换密钥或不同算法，不能据此认定为冗余。',
+          },
+          {
+            question: '会验证主机身份或计算指纹吗？',
+            answer:
+              '不会。本工具只做 known_hosts 文本结构和公钥 Base64 编码层面的诊断，不连接服务器、不验证主机密钥是否可信、不计算指纹，也不解析 ssh_config 或检查实际 SSH 协商结果。Base64 可解码不代表公钥的 SSH wire format 或密码学有效性已被验证。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Known Hosts Diagnostics checks the structure of known_hosts text and duplicate host keys line by line in your browser. Blank lines and comments are ignored. Plaintext host lists, key type, Base64 public key and comment are split on whitespace, with every field after the third core field treated as the comment. Use it before cleaning or migrating known_hosts to find missing fields, invalid Base64 and exact duplicates, as well as multiple keys and key types associated with a host.',
+        coreFeatures: [
+          'Shows physical line numbers, ignores blank, whitespace-only and # comment lines, and supports LF, CRLF and CR line endings.',
+          'Compares plaintext host lists as comma-separated text, preserving ! negation and [host]:port forms. Requires at least host, key type and Base64 public key; all subsequent fields become the comment.',
+          'Validates that key type is non-empty and checks Base64 alphabet, length and padding. Unpadded standard Base64 with a valid length can also be decoded.',
+          'Marks later records with identical host list, key type and decoded public-key bytes as duplicate warnings. Different keys for the same host+type and multiple key types for the same host receive informational group findings only.',
+          'Reports total lines, non-empty records, valid records without errors, errors, warnings and duplicates. Filter by a record\'s highest severity or search host, key type, public key, comment and issue text.',
+          'Opens a local known_hosts file or accepts pasted text, loads an example covering valid, invalid, duplicate, hashed and marker rows, exports the current filtered results as CSV and copies summary statistics.',
+        ],
+        howToUse: [
+          'Paste the contents of ~/.ssh/known_hosts or click "Open known_hosts" to choose a local file. You can also click "Load sample" to inspect the diagnostic categories.',
+          'Review the summary and detail table. Line numbers refer to physical input lines; one record may have several findings, and its row severity is the highest finding severity.',
+          'Use the severity selector and search box to narrow results. Expand a row to inspect the original text and complete issue messages.',
+          'Click "Export diagnostic CSV" to save the current filtered rows, or "Copy summary" to copy statistics for the entire input.',
+        ],
+        useCases: [
+          'Find incomplete rows, damaged public keys and duplicate entries before migrating or backing up known_hosts.',
+          'Identify multiple distinct keys or key algorithms associated with the same plaintext host list while cleaning a host-key inventory.',
+          'Investigate Base64 problems caused by text merging, line-ending conversion or copy/paste, then share filtered diagnostic results for review.',
+        ],
+        privacyNote:
+          "All parsing, Base64 decoding, duplicate comparison, filtering and export run locally in the browser's main thread. Your known_hosts file is not uploaded, and the tool does not connect to any listed host or make other network requests.",
+        faqs: [
+          {
+            question: 'Are |1| hashed hosts supported?',
+            answer:
+              'They are recognized and receive an informational skipped-host-analysis finding while their fields, key type and Base64 public key are still checked. The tool does not parse hashes, recover plaintext hostnames, or use hashed rows for plaintext grouping or duplicate detection. It therefore cannot determine whether different hashed rows refer to the same host.',
+          },
+          {
+            question: 'Does it fully parse @cert-authority or @revoked lines?',
+            answer:
+              'No. These optional markers are recognized so the remaining core fields, key type and Base64 can be checked, with an explicit notice that host-level analysis is skipped. Certificate-authority scope, revocation semantics and special host matching rules are not parsed, and these rows are not treated as ordinary plaintext hosts for duplicate detection or grouping.',
+          },
+          {
+            question: 'Why are multiple keys for one host not reported as duplicates?',
+            answer:
+              'A later row is an exact duplicate only when its host-list text, key type and decoded public-key bytes all match. Different public keys for the same host+type, or different key types for the same host, produce informational group findings because they may represent key rotation or separate algorithms and are not necessarily redundant.',
+          },
+          {
+            question: 'Does it verify host identity or calculate fingerprints?',
+            answer:
+              'No. The tool only checks known_hosts text structure and public-key Base64 encoding. It does not connect to servers, trust or verify host keys, calculate fingerprints, parse ssh_config, or inspect actual SSH negotiation. Decodable Base64 does not prove that the SSH wire format or cryptographic validity of a public key is correct.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

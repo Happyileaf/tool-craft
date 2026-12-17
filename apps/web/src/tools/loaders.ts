@@ -522,4 +522,5 @@ export const toolLoaders: Record<
   'codeowners-owner-lookup': () => import('./codeowners-owner-lookup'),
   'github-actions-run-timing': () => import('./github-actions-run-timing'),
   'go-test-json-summary': () => import('./go-test-json-summary'),
+  'known-hosts-diagnostics': () => import('./known-hosts-diagnostics'),
 };
