@@ -48488,6 +48488,107 @@ sqrt(area) + 2 * r`,
       },
     },
   },
+  {
+    slug: 'systemd-service-generator',
+    name: 'systemd Service 生成器',
+    nameEn: 'systemd Service Generator',
+    description:
+      '通过中文表单生成 Unit、Service 与 Install 配置，覆盖启动命令、依赖、重启策略、环境变量和基础加固，并处理危险换行与转义。',
+    descriptionEn:
+      'Generate Unit, Service and Install configuration from a guided form, including commands, dependencies, restart policy, environment variables and basic hardening with injection checks.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/systemd-service-generator',
+    iconName: 'ScrollText',
+    tags: ['systemd', 'service', 'Linux', '守护进程', 'Unit', '开机自启'],
+    tagsEn: ['systemd', 'service', 'Linux', 'daemon', 'Unit', 'autostart'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'systemd Service 生成器把常见服务配置整理为可复制、可下载的 .service 文本。它覆盖 Description、依赖、启动与停止命令、运行用户、工作目录、重启策略、环境变量、EnvironmentFile、WantedBy 以及两个基础加固开关。工具只做单向文本生成和基础安全检查，不连接 systemd，也不验证真实主机上的路径与指令。',
+        coreFeatures: [
+          '实时生成 [Unit]、[Service] 和可选 [Install] 区块，支持多选依赖与多项环境配置',
+          '命令参数逐项保留空格并按 systemd 双引号规则转义，也可直接解析带引号的命令字符串',
+          '拒绝 CR/LF/NUL 指令注入，校验环境变量名、RestartSec、必填启动命令与枚举值',
+          '对反斜杠、百分号和引号进行转义，避免输入被误解为 specifier 或破坏命令行结构',
+        ],
+        howToUse: [
+          '填写服务描述、启动命令和参数；参数中的空格会作为同一个 argv 保留',
+          '按需填写 After/Wants、运行用户、用户组、工作目录与停止命令',
+          '选择重启策略并设置 RestartSec，添加环境变量或 EnvironmentFile',
+          '选择 WantedBy 和可选加固项，检查预览后复制或下载 .service 文件，并由管理员审核后部署',
+        ],
+        useCases: [
+          '为 Node.js、Python、Go 或其他常驻程序创建基础 systemd 单元',
+          '统一团队服务的重启策略、运行用户和环境变量写法',
+          '把已有的启动命令快速转换为可审阅的 Unit 文本',
+          '在不登录服务器的情况下草拟开机自启服务配置',
+        ],
+        privacyNote:
+          '所有表单内容仅在当前浏览器中转换为文本，不会发送到服务器，也不会执行命令或连接 systemd。',
+        faqs: [
+          {
+            question: '生成后可以直接启动服务吗？',
+            answer:
+              '生成结果只是基础草稿。请由管理员核对可执行文件的绝对路径、权限、用户、端口、环境文件和发行版的 systemd 版本，再放入系统单元目录并执行 daemon-reload、enable 和 start 等操作。',
+          },
+          {
+            question: '工具会校验所有 systemd 指令吗？',
+            answer:
+              '不会。它只校验本表单涉及的必填项、枚举、时间格式、环境变量名和危险控制字符，不验证指令在目标 systemd 版本上是否可用，也不替代 systemd-analyze verify。',
+          },
+          {
+            question: '为什么百分号和反斜杠被双写？',
+            answer:
+              '这是为了把用户输入按字面内容输出，降低 % specifier 展开和反斜杠转义带来的歧义。若你确实需要 systemd specifier，请在理解目标语义后由管理员手动调整。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'systemd Service Generator turns common service settings into copyable and downloadable .service text. It covers Description, dependencies, ExecStart/ExecStop, user, working directory, restart policy, environment variables, EnvironmentFile, WantedBy and two basic hardening switches. It performs one-way text generation and basic safety checks only; it does not connect to systemd or validate paths on a real host.',
+        coreFeatures: [
+          'Generates [Unit], [Service] and optional [Install] blocks live with multi-value dependencies and environment entries',
+          'Preserves spaces per command argument and applies systemd-compatible quoting; also parses quoted command strings',
+          'Rejects CR/LF/NUL injection and validates environment names, RestartSec, required ExecStart and enum values',
+          'Escapes backslashes, percent signs and quotes to reduce specifier expansion and command-line ambiguity',
+        ],
+        howToUse: [
+          'Enter a description, executable and arguments; spaces in one argument remain part of that argv item',
+          'Optionally set After/Wants, User, Group, WorkingDirectory and ExecStop',
+          'Choose a restart policy and RestartSec, then add environment variables or EnvironmentFile entries',
+          'Select WantedBy and optional hardening, review the preview, then copy or download the .service file for administrator review',
+        ],
+        useCases: [
+          'Create a baseline systemd unit for Node.js, Python, Go or other long-running programs',
+          'Standardize restart, user and environment declarations across a team',
+          'Convert an existing launch command into reviewable Unit text',
+          'Draft an autostart service without signing in to a server',
+        ],
+        privacyNote:
+          'Form content is transformed only in the current browser. It is not sent to a server, and no commands are executed or systemd connection made.',
+        faqs: [
+          {
+            question: 'Can I start the service directly from the generated file?',
+            answer:
+              'Treat the output as a draft. An administrator should verify absolute executable paths, permissions, user, ports, environment files and the systemd version, then install it and use daemon-reload, enable and start as appropriate.',
+          },
+          {
+            question: 'Does it validate every systemd directive?',
+            answer:
+              'No. It checks only required fields, enums, time syntax, environment names and dangerous control characters used by this form. It does not prove that a directive works on the target version or replace systemd-analyze verify.',
+          },
+          {
+            question: 'Why are percent signs and backslashes doubled?',
+            answer:
+              'This preserves the entered text literally and reduces ambiguity from % specifiers and backslash escaping. If you intentionally need systemd specifiers, an administrator should understand the target semantics and adjust the unit manually.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

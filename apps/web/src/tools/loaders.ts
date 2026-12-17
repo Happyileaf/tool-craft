@@ -513,4 +513,5 @@ export const toolLoaders: Record<
   'tsconfig-paths-debugger': () => import('./tsconfig-paths-debugger'),
   '3d-print-cost-calculator': () => import('./3d-print-cost-calculator'),
   'image-histogram-analyzer': () => import('./image-histogram-analyzer'),
+  'systemd-service-generator': () => import('./systemd-service-generator'),
 };
