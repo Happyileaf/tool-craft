@@ -284,6 +284,7 @@ describe("上限与完整转换", () => {
       arrayMode: "json",
       includeBom: false,
     });
+    if (!result) throw new Error("Expected CSV conversion result");
     expect(result.rows).toHaveLength(2);
     expect(result.headers).toEqual(["id", "orders"]);
     expect(result.csv).toContain('"[{""sku"":""A""},{""sku"":""B""}]"');
@@ -297,10 +298,10 @@ describe("上限与完整转换", () => {
     );
 
     expect(rows).toHaveLength(1);
-    expect(rows[0]["customer.addresses"]).toBe(
+    expect(rows[0]?.["customer.addresses"]).toBe(
       '[{"city":"上海"},{"city":"北京"}]',
     );
-    expect(rows[0]["customer.addresses.city"]).toBeUndefined();
+    expect(rows[0]?.["customer.addresses.city"]).toBeUndefined();
   });
 
   it("拒绝未知对象数组模式", () => {
