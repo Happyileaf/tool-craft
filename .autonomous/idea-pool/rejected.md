@@ -5,6 +5,7 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 20261107200157 | Markdown 表格 ↔ CSV / JSON / HTML / LaTeX 多向转换器 | Web Tool | Existing Gap | 评估 | 实现复杂度：按描述需完整支持五种来源解析与五种目标渲染，尤其任意 HTML table 的结构/实体、LaTeX 列规格与特殊字符、GFM/CSV 转义及往返一致性，整体达到 L，非本轮 S–M；可另提“CSV/JSON/GFM → HTML/LaTeX 导出”的 M 条目。 | 2026-12-17 | [详情](./idea-details/20261107200157.md) |
 | 20261031080660 | 数独（Sudoku）求解器与题目生成器（9×9，含多解/无解检测） | Web Tool | Exploration | 评估 | 复杂度未通过：求解/多解统计、终盘生成、对称挖洞、难度控制与唯一解保证整体 L | 2026-12-17 | [详情](./idea-details/20261031080660.md) |
 | 20261031201038 | 无 schema 的 Protobuf 线格式原始解码器 | Web Tool | Existing Gap | 评估 | 复杂度/范围可验收性未通过：length-delimited 无法唯一判定嵌套消息/字符串/bytes/packed，叠加递归解析与反向构造整体 L、验收预期不唯一 | 2026-12-17 | [详情](./idea-details/20261031201038.md) |
 | 20261108200231 | LRU / LFU 缓存淘汰策略模拟器（命中率对比与淘汰过程回放） | Web Tool | Existing Gap | 评估 | 复杂度未通过：Zipf 生成、LRU/LFU 双策略、同步回放、容量扫描双曲线及污染案例/频次衰减整体 L | 2026-12-17 | [详情](./idea-details/20261108200231.md) |
