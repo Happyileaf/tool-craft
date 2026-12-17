@@ -11,11 +11,11 @@
 - **新增**：npm package-lock 重复依赖分析器（npm-lockfile-analyzer）— 只读 v2/v3 packages 安装路径，正确识别 scoped 与嵌套包，统计实例数、版本分布和多版本包，支持 dev 过滤、名称搜索、路径展开及 JSON 导出；不执行 npm、不访问 registry
 - **新增**：Terraform Plan JSON 变更审阅器（terraform-plan-reviewer）— 映射 create/update/delete/replace/read/no-op，按动作、模块和地址筛选并优先展示删除与替换，仅列出 before/after 顶层字段的 added/changed/removed 状态，不展示或导出字段值，支持摘要 JSON 导出；不解析 HCL、不执行 Terraform
 - **新增**：CSV 主键行级差异对比器（csv-key-diff）— 支持 RFC 4180 引号、字段内换行、BOM 和多种分隔符，按单列或复合键进行顺序无关对齐，检测重复/空键及列结构错误，输出新增、删除、修改、未变和字段级 old/new，支持筛选及 CSV/JSON 导出
-- **新增**：OCI / Docker 镜像引用解析与规范化器（oci-image-reference-parser）— 拆解 registry、repository、tag 与 sha256 digest，识别 Docker Hub 默认 registry 和单段仓库并补全 library/latest，支持端口、IPv6、tag+digest 与严格引用校验；不访问 registry
-- **新增**：.npmrc 常用配置生成器（npmrc-config-generator）— 配置默认及多个 @scope registry、save-exact、package-lock、engine-strict 等安装策略，校验 URL、scope、重复项和换行注入，即时生成可复制或下载的 .npmrc；不执行 npm/pnpm、不处理令牌
-- **新增**：Dependabot 最小配置生成器（dependabot-config-generator）— 通过多个 npm 与 GitHub Actions 更新项生成 version: 2 YAML，配置目录、daily/weekly/monthly 频率和 1–100 的 PR 上限，校验必填目录与重复 ecosystem/directory；不扫描在线仓库
-- **新增**：涂料与乳胶漆用量计算器（paint-coverage-calculator）— 按房间尺寸、墙面/天花板模式、多个洞口、遍数、涂布率和损耗计算施工面积与采购升数，按桶容量向上取整并可估算材料成本；对浮点边界和超面积洞口给出明确校验
-- **新增**：robots.txt 匹配调试器（robots-txt-match-debugger）— 解析 User-agent 分组及 Allow/Disallow，按具体 UA 最长前缀、规则路径长度和等长 Allow 优先判定完整 URL 或 path?query，支持 *、结尾 $ 与命中规则链展示；不抓取目标站点
+- **新增**：OCI / Docker 镜像引用解析与规范化器 (oci-image-reference-parser) — 拆解 registry、repository、tag 与 sha256 digest，识别 Docker Hub 默认 registry 和单段仓库并补全 library/latest，支持端口、IPv6、tag+digest 与严格引用校验；不访问 registry
+- **新增**：.npmrc 常用配置生成器 (npmrc-config-generator) — 配置默认及多个 @scope registry、save-exact、package-lock、engine-strict 等安装策略，校验 URL、scope、重复项和换行注入，即时生成可复制或下载的 .npmrc；不执行 npm/pnpm、不处理令牌
+- **新增**：Dependabot 最小配置生成器 (dependabot-config-generator) — 通过多个 npm 与 GitHub Actions 更新项生成 version: 2 YAML，配置目录、daily/weekly/monthly 频率和 1–100 的 PR 上限，校验必填目录与重复 ecosystem/directory；不扫描在线仓库
+- **新增**：涂料与乳胶漆用量计算器 (paint-coverage-calculator) — 按房间尺寸、墙面/天花板模式、多个洞口、遍数、涂布率和损耗计算施工面积与采购升数，按桶容量向上取整并可估算材料成本；对浮点边界和超面积洞口给出明确校验
+- **新增**：robots.txt 匹配调试器 (robots-txt-match-debugger) — 解析 User-agent 分组及 Allow/Disallow，按具体 UA 最长前缀、规则路径长度和等长 Allow 优先判定完整 URL 或 path?query，支持 *、结尾 $ 与命中规则链展示；不抓取目标站点
 
 ## 2026-12-16 ：【Agent自主迭代】新增文件指纹、ABI 选择器、线缆压降、URL 清理、HTTP Range，以及 WAV、SQLite、ICMP、IPFS、ETag 共 10 个工具
 
