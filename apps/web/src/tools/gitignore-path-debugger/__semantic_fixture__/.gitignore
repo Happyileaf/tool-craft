@@ -1,0 +1,16 @@
+*.log
+!keep.log
+/root-only
+docs/
+build/
+!build/output.log
+build2/*
+!build2/keep.log
+**/node_modules/foo.js
+a/**/b
+doc/frotz
+doc/frotz/
+\#hash
+\!bang
+space\ 
+[abc].tmp
