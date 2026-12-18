@@ -539,4 +539,5 @@ export const toolLoaders: Record<
   'filename-portability-checker': () => import('./filename-portability-checker'),
   'nginx-error-log-clusterer': () => import('./nginx-error-log-clusterer'),
   'i18n-message-placeholder-checker': () => import('./i18n-message-placeholder-checker'),
+  'git-blame-author-age-summary': () => import('./git-blame-author-age-summary'),
 };

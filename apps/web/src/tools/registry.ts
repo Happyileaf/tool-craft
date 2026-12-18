@@ -9,6 +9,7 @@ import { SAMPLE_HTTP as HTTP_FILE_SAMPLE } from './http-file-variable-checker/co
 import { SAMPLE_REMOTE_INPUT as GIT_REMOTE_SAMPLE } from './git-remote-sanitizer/constants';
 import { DEFAULT_SAMPLE_INPUT as JSON_RPC_SAMPLE } from './json-rpc-message-validator/constants';
 import { SAMPLE_PATHS as FILENAME_PORTABILITY_SAMPLE } from './filename-portability-checker/constants';
+import { SAMPLE_BLAME as GIT_BLAME_SAMPLE } from './git-blame-author-age-summary/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50681,6 +50682,48 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Does it support ICU plural, select, and other nested syntax?', answer: 'No full ICU nested-branch or plural semantics are supported. It checks flat catalogs and explicit basic placeholders. Nested objects or arrays are reported as out of scope and their internal translations are not recursively compared.' },
           { question: 'Why are %s and %d treated as different placeholders?', answer: 'They generally require different runtime argument types. The checker preserves conversion and positional information so numeric, string, and ordering differences are not treated as equivalent. Repeated occurrences of the same placeholder do not create set differences.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-blame-author-age-summary',
+    name: 'Git Blame 作者与代码年龄汇总器',
+    nameEn: 'Git Blame Author & Code Age Summary',
+    description: '解析 git blame --line-porcelain 输出，按作者邮箱汇总行数、占比、提交数和首次/最后提交时间，并按代码年龄桶与提交查看明细，支持 CSV 导出。',
+    descriptionEn: 'Parse git blame --line-porcelain output to summarize lines, share, commits, and first/last author time by email, inspect age buckets and commit details, and export CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-blame-author-age-summary',
+    iconName: 'Clock',
+    tags: ['Git', 'git blame', '代码年龄', '作者统计', '提交历史', 'CSV 导出', '本地处理'],
+    tagsEn: ['Git', 'git blame', 'code age', 'author statistics', 'commit history', 'CSV export', 'local processing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_BLAME_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将粘贴的 git blame --line-porcelain 报告解析为作者和提交两个维度的统计。工具按 author-mail 聚合，按完整 commit SHA 去重，提供行数占比、首次与最后作者时间、年龄桶、文件列表及提交明细；不会执行 Git 命令或读取仓库。',
+        coreFeatures: ['解析完整和重复的 commit 头、边界提交、CRLF 及源码行中的制表符', '按作者邮箱汇总行数、占比、提交数和首次/最后作者时间', '按 UTC 日历日划分 0–30、31–90、91–365、1–3 年、3 年以上及未知年龄', '支持固定分析日期或当前时间、作者/提交 CSV 导出与解析警告提示'],
+        howToUse: ['在仓库中执行 git blame --line-porcelain <file>，将完整输出粘贴到输入框', '选择分析日期；留空并使用当前时间时，年龄以本次打开页面的当前时刻计算', '查看作者排行、年龄分布和提交明细，必要时按列排序或翻页', '导出作者或提交 CSV；解析警告和无法识别的头部会单独提示'],
+        useCases: ['快速了解文件各作者当前留存代码的行数与比例', '识别长期未更新的代码区域和高龄提交，辅助重构与升级排期', '在不共享仓库或远端地址的情况下，对脱敏后的 blame 文本做本地统计'],
+        privacyNote: 'Blame 文本仅在当前浏览器标签页内解析和聚合，不会上传代码、作者信息或仓库路径，也不会执行 Git 命令。复制和 CSV 下载仅由你主动触发。',
+        faqs: [
+          { question: '应该使用哪种 git blame 输出？', answer: '请使用 git blame --line-porcelain <file>。该格式在每个代码行前提供完整的提交头、作者、邮箱、时间、摘要和文件名。普通 git blame 输出缺少这些结构化字段，无法得到准确的作者与提交统计。' },
+          { question: '为什么同一作者可能出现多行？', answer: '工具优先按 author-mail 聚合；不同邮箱会被视为不同身份，且不会猜测或自动合并同名作者。缺少邮箱时归入未知作者。提交按完整 SHA 去重，因此同一提交的多个代码行只计一次提交。' },
+          { question: '代码年龄如何计算？', answer: '年龄取提交的 author-time，而不是 committer-time；以 epoch 秒和 UTC 日历日计算。可指定固定分析日期以便复现报告，或使用当前时间。缺少有效作者时间的提交和会计入未知桶，不会凭空补零。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse pasted git blame --line-porcelain reports into author and commit statistics. Aggregation uses author-mail, deduplicates full commit SHAs, and provides line share, first/last author time, age buckets, filenames, and commit details without running Git or reading your repository.',
+        coreFeatures: ['Parse complete and repeated commit headers, boundary commits, CRLF, and tabs in source lines', 'Summarize lines, share, commit count, and first/last author time by author email', 'Group UTC calendar-day ages into 0–30, 31–90, 91–365, 1–3 years, over 3 years, and unknown', 'Choose a fixed analysis date or current time, export author/commit CSV, and surface parse warnings'],
+        howToUse: ['Run git blame --line-porcelain <file> in your repository and paste the complete output', 'Choose an analysis date; leave it empty and use current time to calculate ages from the current page session', 'Review author rankings, age distribution, and commit details with sorting and pagination', 'Export author or commit CSV and inspect warnings for unrecognized or incomplete headers'],
+        useCases: ['Understand how many surviving lines each author owns in a file and their share', 'Find stale code areas and old commits to plan refactoring and dependency upgrades', 'Analyze sanitized blame text locally without sharing repository URLs or granting repository access'],
+        privacyNote: 'Blame text is parsed and aggregated only in the current browser tab. Code, author details, and repository paths are not uploaded, and no Git commands are executed. Clipboard and CSV downloads occur only when you initiate them.',
+        faqs: [
+          { question: 'Which git blame format should I paste?', answer: 'Use git blame --line-porcelain <file>. It includes complete commit headers, author details, timestamps, summaries, and filenames for each source line. Plain git blame output lacks enough structured data for accurate author and commit summaries.' },
+          { question: 'Why might one person appear more than once?', answer: 'The tool aggregates primarily by author-mail. Different emails remain distinct identities, and it does not guess or merge people by display name. Missing emails go to the unknown author group. Commits are deduplicated by full SHA, so multiple lines from one commit count as one commit.' },
+          { question: 'How is code age calculated?', answer: 'Age uses author-time rather than committer-time, measured in epoch seconds and UTC calendar days. Choose a fixed analysis date for reproducible reports or use the current time. Commits missing a valid author time are placed in the unknown bucket instead of being treated as zero days old.' },
         ],
       },
     },
