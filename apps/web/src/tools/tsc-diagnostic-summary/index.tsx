@@ -38,6 +38,7 @@ import type {
   ParseResult,
   TscDiagnostic,
   TscFilters,
+  WorkerResponse,
 } from "./utils/types";
 import { getToolMessages, warningText } from "./i18n";
 import styles from "./index.module.css";
@@ -64,27 +65,90 @@ export default function TscDiagnosticSummary({
   const text = getToolMessages(language);
   const [input, setInput] = useState(defaultInput ?? SAMPLE_INPUT);
   const [result, setResult] = useState<ParseResult | null>(null);
+  const [parseError, setParseError] = useState<string | null>(null);
   const [isParsing, setIsParsing] = useState(false);
+  const [workerFallback, setWorkerFallback] = useState(false);
   const [fileTruncated, setFileTruncated] = useState(false);
   const [filters, setFilters] = useState<TscFilters>({ ...DEFAULT_FILTERS });
   const [messageApi, contextHolder] = message.useMessage();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const fileReadIdRef = useRef(0);
+  const requestIdRef = useRef(0);
 
   useEffect(() => {
-    fileReadIdRef.current += 1;
+    const requestId = requestIdRef.current + 1;
+    requestIdRef.current = requestId;
+
     if (input.trim() === "") {
       setResult(null);
+      setParseError(null);
       setIsParsing(false);
       return;
     }
+
     setIsParsing(true);
-    const timer = window.setTimeout(() => {
-      setResult(parseTscDiagnostics(input));
+    setParseError(null);
+    let disposed = false;
+    let worker: Worker | null = null;
+
+    const parseOnMainThread = () => {
+      try {
+        setWorkerFallback(true);
+        const parsed = parseTscDiagnostics(input);
+        if (disposed) return;
+        setResult(parsed);
+        setParseError(null);
+      } catch (error) {
+        if (!disposed) {
+          setParseError(
+            error instanceof Error ? error.message : text.unknownParseError,
+          );
+        }
+      } finally {
+        if (!disposed) setIsParsing(false);
+      }
+    };
+
+    const finish = (response: WorkerResponse) => {
+      if (disposed || response.id !== requestId) return;
+      if (response.error) {
+        worker?.terminate();
+        worker = null;
+        parseOnMainThread();
+        return;
+      }
+      if (response.result) setResult(response.result);
       setIsParsing(false);
+    };
+
+    const timer = window.setTimeout(() => {
+      try {
+        worker = new Worker(new URL("./parser.worker.ts", import.meta.url), {
+          type: "module",
+        });
+        worker.onmessage = (event: MessageEvent<WorkerResponse>) =>
+          finish(event.data);
+        worker.onerror = (event) => {
+          event.preventDefault();
+          if (disposed) return;
+          worker?.terminate();
+          worker = null;
+          parseOnMainThread();
+        };
+        worker.postMessage({ id: requestId, input });
+      } catch {
+        worker?.terminate();
+        worker = null;
+        if (!disposed) parseOnMainThread();
+      }
     }, 140);
-    return () => window.clearTimeout(timer);
-  }, [input]);
+
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      worker?.terminate();
+    };
+  }, [input, text.unknownParseError]);
 
   useEffect(() => () => {
     fileReadIdRef.current += 1;
@@ -395,6 +459,17 @@ export default function TscDiagnosticSummary({
           <Spin size="small" />
           <Typography.Text type="secondary">{text.parsing}</Typography.Text>
         </div>
+      ) : null}
+      {workerFallback ? (
+        <Alert type="info" showIcon message={text.workerFallback} />
+      ) : null}
+      {parseError ? (
+        <Alert
+          type="error"
+          showIcon
+          message={text.parseErrorTitle}
+          description={parseError}
+        />
       ) : null}
 
       {fileTruncated ? (

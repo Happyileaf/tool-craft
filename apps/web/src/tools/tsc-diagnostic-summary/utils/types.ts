@@ -81,3 +81,15 @@ export interface TscFilters {
   file: string;
   severity: SeverityFilter;
 }
+
+export interface WorkerRequest {
+  id: number;
+  input: string;
+  limits?: Partial<TscLimits>;
+}
+
+export interface WorkerResponse {
+  id: number;
+  result?: ParseResult;
+  error?: string;
+}

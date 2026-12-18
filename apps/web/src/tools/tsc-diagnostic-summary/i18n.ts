@@ -16,6 +16,10 @@ const zh = {
   inputPlaceholder:
     "例如：src/app.ts(12,5): error TS2322: Type 'string' is not assignable to type 'number'.",
   parsing: "正在解析日志…",
+  workerFallback:
+    "Web Worker 启动或解析失败，已改用主线程解析；输入上限仍然生效。",
+  parseErrorTitle: "解析失败",
+  unknownParseError: "无法解析输入",
   emptyTitle: "等待 tsc 输出",
   emptyDescription:
     "粘贴编译日志或打开本地文件后，这里会显示错误码、文件分布、筛选结果和原始诊断。",
@@ -108,6 +112,10 @@ const en = {
   inputPlaceholder:
     "For example: src/app.ts(12,5): error TS2322: Type 'string' is not assignable to type 'number'.",
   parsing: "Parsing log…",
+  workerFallback:
+    "The Web Worker could not start or failed while parsing. The main thread was used instead; input limits still apply.",
+  parseErrorTitle: "Parsing failed",
+  unknownParseError: "Could not parse the input",
   emptyTitle: "Waiting for tsc output",
   emptyDescription:
     "Paste a compiler log or open a local file to see code and file summaries, filters, and raw diagnostics.",
