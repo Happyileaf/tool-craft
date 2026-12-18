@@ -10,6 +10,7 @@ import { SAMPLE_REMOTE_INPUT as GIT_REMOTE_SAMPLE } from './git-remote-sanitizer
 import { DEFAULT_SAMPLE_INPUT as JSON_RPC_SAMPLE } from './json-rpc-message-validator/constants';
 import { SAMPLE_PATHS as FILENAME_PORTABILITY_SAMPLE } from './filename-portability-checker/constants';
 import { SAMPLE_BLAME as GIT_BLAME_SAMPLE } from './git-blame-author-age-summary/constants';
+import { DEFAULT_LANGUAGE_ENTRIES as I18N_SAMPLE_ENTRIES } from './i18n-message-placeholder-checker/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50661,6 +50662,7 @@ docs/API\\ Guide.md @api-team
     isPopular: false,
     isNew: true,
     processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: I18N_SAMPLE_ENTRIES[0].json,
     doc: {
       zh: {
         whatIsIt: '同时比较最多 12 个语言的扁平 JSON 消息表，以指定基准语言检查缺失键、额外键、空消息和占位符差异。所有问题均带语言、消息键及可用的 JSON Pointer 或行列位置。',
