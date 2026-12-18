@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121808195301 | TypeScript 编译诊断摘要器（tsc 错误码 / 文件分布 / 严重级别） | Web Tool | Existing Gap | `tsc-diagnostic-summary` / [PR #340](https://github.com/Happyileaf/tool-craft/pull/340) | 2026-12-18 | [详情](./idea-details/2026121808195301.md) |
+| 2026121808195303 | esbuild metafile 产物体积与依赖模块排行分析器 | Web Tool | Existing Gap | `esbuild-metafile-analyzer` / [PR #340](https://github.com/Happyileaf/tool-craft/pull/340) | 2026-12-18 | [详情](./idea-details/2026121808195303.md) |
+| 2026121808195304 | Redis INFO 指标摘要器（内存 / 客户端 / 持久化 / 键空间） | Web Tool | Existing Gap | `redis-info-summary` / [PR #340](https://github.com/Happyileaf/tool-craft/pull/340) | 2026-12-18 | [详情](./idea-details/2026121808195304.md) |
+| 2026121808195306 | ffprobe JSON 媒体流信息摘要器（封装 / 视频 / 音频 / 字幕） | Web Tool | Existing Gap | `ffprobe-json-summary` / [PR #340](https://github.com/Happyileaf/tool-craft/pull/340) | 2026-12-18 | [详情](./idea-details/2026121808195306.md) |
+| 2026121808195307 | Lighthouse JSON 报告核心指标与失败审计摘要器 | Web Tool | Existing Gap | `lighthouse-report-summary` / [PR #340](https://github.com/Happyileaf/tool-craft/pull/340) | 2026-12-18 | [详情](./idea-details/2026121808195307.md) |
 | 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | `github-actions-run-timing` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012401.md) |
 | 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | `go-test-json-summary` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012402.md) |
 | 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | `known-hosts-diagnostics` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012403.md) |
