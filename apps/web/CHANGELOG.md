@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-18 ：【Agent自主迭代】新增 15 个研发、图像、媒体与报告分析工具
+## 2026-12-18 ：【Agent自主迭代】新增 20 个研发、图像、媒体、报告分析、配置调试与数据安全工具
 
+- **新增**：Env 键契约差异检查器（env-contract-diff）— 比较模板与当前 .env 的缺失、多余、空值、重复键及非法行，只输出键名、状态、行号和次数，不保存或导出字段值，支持分页及 JSON/CSV 报告，11 个 Vitest 用例
+- **新增**：Git Remote URL 解析与脱敏（git-remote-url-parser）— 解析 HTTP(S)、SSH、SCP-like 与 git:// 的协议、用户状态、主机、端口、多级 namespace 和仓库名，密码与 token 固定脱敏，仅为 HTTP(S) 生成 Web URL，53 个 Vitest 用例
+- **新增**：Python Traceback 摘要与异常链分析（python-traceback-summary）— 梳理多段异常、direct cause、during handling、调用帧和 SyntaxError 位置，启发式标记用户代码、标准库及第三方帧，支持帧筛选和安全 JSON 导出；不执行 Python 或读取源码，13 个 Vitest 用例
+- **新增**：.gitignore 路径调试器（gitignore-path-debugger）— 批量解释最终忽略状态、顺序匹配链、取反、目录继承和父目录阻断，支持锚定、目录尾斜杠、`*`、`?`、`**`、字符类及常用转义；不读取真实仓库或调用 Git，36 个 Vitest 用例
+- **新增**：CSV 公式注入风险单元格扫描器（csv-formula-injection-scanner）— 按 RFC 4180 定位 `=`、`+`、`-`、`@` 及不可见前导字符，展示逻辑数据行、物理行、列和触发预览，排除普通负数及常见负数日期，支持搜索筛选和带防护转义的风险报告；不改写或执行公式，46 个 Vitest 用例
 - **新增**：TypeScript 编译诊断摘要器（tsc-diagnostic-summary）— 解析 tsc 终端诊断并按错误码、文件和级别聚合，支持全文搜索、组合筛选、明细分页、CSV/JSON 导出及未识别行统计；不执行 tsc，大日志在 Worker 中解析，15 个 Vitest 用例
 - **新增**：esbuild 产物体积分析器（esbuild-metafile-analyzer）— 解析 metafile 的 outputs 与模块 bytesInOutput，展示占比、输入体积、跨 output 共享和 CSS 关联，支持 output 选择、模块搜索排序及 CSV/JSON 导出；不估算 gzip 体积、不重新计算共享代码归因，16 个 Vitest 用例
 - **新增**：Redis INFO 指标摘要器（redis-info-summary）— 按 section 解析 INFO 文本，汇总内存、客户端、命中率、持久化、过期驱逐和各 DB 键空间，支持原始字段搜索、section 筛选与 JSON 复制；不连接 Redis，缺失指标不伪造为 0，15 个 Vitest 用例
