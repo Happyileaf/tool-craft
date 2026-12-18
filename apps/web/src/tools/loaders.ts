@@ -534,4 +534,5 @@ export const toolLoaders: Record<
   'git-remote-url-parser': () => import('./git-remote-url-parser'),
   'python-traceback-summary': () => import('./python-traceback-summary'),
   'gitignore-path-debugger': () => import('./gitignore-path-debugger'),
+  'csv-formula-injection-scanner': () => import('./csv-formula-injection-scanner'),
 };

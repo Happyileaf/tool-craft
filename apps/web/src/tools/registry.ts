@@ -50486,6 +50486,50 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'csv-formula-injection-scanner',
+    name: 'CSV 公式注入风险单元格扫描器',
+    nameEn: 'CSV Formula Injection Scanner',
+    description: '本地只读解析 CSV，定位 =、+、-、@ 及不可见前导字符，展示数据行、物理行、列名、触发字符与值预览，并导出安全风险报告。',
+    descriptionEn: 'Parse CSV locally and read-only to locate =, +, -, @, and invisible prefixes. Inspect data rows, physical lines, columns, triggers, and previews, then export a safe findings report.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-formula-injection-scanner',
+    iconName: 'ShieldCheck',
+    tags: ['CSV', '公式注入', 'CSV Injection', '安全扫描', '风险单元格', '表格', '本地处理'],
+    tagsEn: ['CSV', 'Formula Injection', 'CSV Injection', 'Security Scan', 'Risk Cells', 'Spreadsheet', 'Local Processing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: 'name,note,phone,amount,date,formula\nAlice,"普通文本, 逗号",+8613800138000,-123,-2026-12-18,=CMD("calc")\nBob,"他说 ""你好""",@SUM(A1:A3),-1.5,-2026/12/18,+1+1\nCarol,"第一行\n第二行",-hello,-10%,2026-12-18,  =1+1',
+    doc: {
+      zh: {
+        whatIsIt: '对粘贴或选择的 CSV 做只读字段解析和确定性前缀检测，帮助定位可能被电子表格解释为公式的单元格。工具不执行公式、不改写原文件，也不声称完成完整的安全审计。',
+        coreFeatures: ['按 RFC 4180 处理引号内逗号、转义引号、CRLF/LF/CR 和引号内换行，并保留逻辑记录号、物理起始行及字符偏移', '检测 =、+、-、@ 以及前导 Tab、CR、LF、NUL、零宽字符等，区分高风险与需要人工确认的文本', '排除普通负数、小数、千分位、百分比、科学计数法和常见负数日期，减少正常数值误报', '提供统计、全文搜索、列筛选、仅看风险行和逐行风险明细展开，显示数据行号与物理行号', '导出包含位置、触发字符、原因和截断预览的 UTF-8 BOM CSV；报告中的用户文本前置单引号并进行 CSV 转义', '大文件在本地 Worker 中扫描；限制 10 MiB、50,000 数据行、500 列和 1,000,000 个数据单元格'],
+        howToUse: ['粘贴 CSV 文本或选择本地文件，选择首行是否作为表头', '等待扫描完成，查看风险统计、列分布和数据行', '按关键词或列筛选，展开数据行查看每个风险单元格及触发位置', '按需导出风险报告；原始 CSV 不会被修改或上传'],
+        useCases: ['导出报表、用户名单或订单数据交付前检查公式注入风险', '根据行号、列名和原始记录定位产生风险字符的源数据', '批量排查包含不可见前导字符或外部录入公式的值', '生成可交给数据负责人复核的风险单元格清单'],
+        privacyNote: '文件和文本仅在当前浏览器中读取，扫描由本地 Worker 完成，不上传服务器。工具不会执行单元格内容，也不会把清理结果写回原文件。',
+        faqs: [
+          { question: '为什么 -123、-10% 或负数日期没有报告？', answer: '这些内容符合普通负数、百分比、科学计数法或常见负数日期格式，工具将其作为安全数值排除。其他以 - 开头且不符合这些格式的文本仍会标记为需确认。' },
+          { question: '数据行号和物理起始行有什么区别？', answer: '数据行号按首行是否为表头之后的逻辑记录计数；物理起始行按原文换行计数。引号内换行不会增加逻辑记录号，但会使后续记录的物理行号增大。' },
+          { question: '为什么最多只保留 5,000 条风险明细？', answer: '为避免超大结果集耗尽浏览器内存，界面和报告最多保留 5,000 条风险明细；顶部汇总仍统计全部风险数量。应先修复或筛选数据，再分批扫描其余内容。' },
+          { question: '工具会清理或执行公式吗？', answer: '不会。它只解析和检测，不执行公式，也不修改原始 CSV。导出的风险报告通过前置单引号和 RFC 4180 转义降低报告自身被电子表格解释为公式的风险。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse pasted or selected CSV read-only and apply deterministic prefix checks to locate cells that spreadsheet software may interpret as formulas. It never executes formulas or rewrites the original file, and it is not a complete security audit.',
+        coreFeatures: ['Handle quoted commas, escaped quotes, CRLF/LF/CR, and quoted newlines according to RFC 4180, with logical record numbers, physical start lines, and character offsets', 'Detect =, +, -, @ and leading Tab, CR, LF, NUL, zero-width characters, and similar prefixes, distinguishing high risk from values needing review', 'Exclude ordinary negative numbers, decimals, thousands separators, percentages, scientific notation, and common negative dates to reduce false positives', 'Review totals, full-text search, column filters, risk-only rows, and expandable cell findings with both data-row and physical-line numbers', 'Export a UTF-8 BOM CSV containing locations, triggers, reasons, and truncated previews; prefix user text with an apostrophe and apply CSV escaping', 'Scan large input in a local Worker with limits of 10 MiB, 50,000 data rows, 500 columns, and 1,000,000 data cells'],
+        howToUse: ['Paste CSV text or choose a local file, then specify whether the first row is a header', 'Wait for the scan and review risk statistics, columns, and data rows', 'Filter by keyword or column and expand a row to inspect each risky cell and trigger position', 'Export the findings report when needed; the original CSV is neither modified nor uploaded'],
+        useCases: ['Check exported reports, user lists, or order data for formula injection before delivery', 'Trace source data using row numbers, column names, and original record previews', 'Batch-review values containing invisible prefixes or externally entered formula text', 'Produce a cell-level findings list for data owners to review'],
+        privacyNote: 'Files and text are read only in the current browser and scanned by a local Worker, without server upload. Cell contents are never executed and sanitized output is not written back to the source file.',
+        faqs: [
+          { question: 'Why are -123, -10%, and negative dates not reported?', answer: 'They match ordinary negative-number, percentage, scientific-notation, or common negative-date forms and are treated as safe numeric values. Other text beginning with - that does not match these forms is still marked for review.' },
+          { question: 'What is the difference between a data row and a physical start line?', answer: 'Data rows count logical records after the optional header, while physical start lines count line breaks in the source. Quoted newlines do not add logical records, but they increase the physical line number of later records.' },
+          { question: 'Why are only 5,000 findings retained?', answer: 'The limit prevents very large result sets from exhausting browser memory. The UI and report keep at most 5,000 finding details, while summary counts still include every risk. Fix or filter the data and scan remaining batches separately.' },
+          { question: 'Does the tool sanitize or execute formulas?', answer: 'No. It only parses and detects; it does not execute formulas or modify the source CSV. The exported report prefixes user text with an apostrophe and applies RFC 4180 escaping to reduce the chance that the report itself triggers a spreadsheet formula.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**
