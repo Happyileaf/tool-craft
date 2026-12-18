@@ -23,6 +23,11 @@ import { DEFAULT_BBCODE as BBCODE_SAMPLE } from './bbcode-html-converter/constan
 import { DEFAULT_CONFIG as CSS_SHAPE_SAMPLE } from './css-shape-generator/constants';
 import { DEFAULT_TEXT as SHA3_KECCAK_SAMPLE } from './sha3-keccak-hash/constants';
 import { SAMPLE_ECHO_REQUEST as ICMP_ECHO_SAMPLE } from './icmp-echo-codec/constants';
+import { SAMPLE_INPUT as TSC_DIAGNOSTIC_SAMPLE } from './tsc-diagnostic-summary/constants';
+import { DEFAULT_SAMPLE_INPUT as ESBUILD_METAFILE_SAMPLE } from './esbuild-metafile-analyzer/sample';
+import { SAMPLE_REDIS_INFO } from './redis-info-summary/constants';
+import { SAMPLE_PROBE_INPUT } from './ffprobe-json-summary/sample';
+import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-report-summary/sample';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50109,6 +50114,206 @@ docs/API\\ Guide.md @api-team
             answer:
               'Duplicate relative paths on the same side are listed as diagnostics and excluded from automatic comparison. Empty folders have no file entries and therefore do not appear as rows. Each side processes at most 50,000 files; excess items produce a visible warning rather than a silent claim that the comparison was complete.',
           },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'tsc-diagnostic-summary',
+    name: 'TypeScript 编译诊断摘要器',
+    nameEn: 'TypeScript Diagnostic Summary',
+    description: '汇总 tsc 错误码、文件与严重级别，筛选编译诊断并导出结构化结果。',
+    descriptionEn: 'Group TypeScript diagnostics by error code, file, and severity, then filter and export structured results.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/tsc-diagnostic-summary',
+    iconName: 'FileSearch',
+    tags: ['TypeScript', 'tsc', '编译错误', 'CI', '诊断'],
+    tagsEn: ['TypeScript', 'tsc', 'Compiler Errors', 'CI', 'Diagnostics'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: TSC_DIAGNOSTIC_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将 `tsc --pretty false` 及 CI 日志中的 TypeScript 诊断整理为可搜索、可筛选的错误清单和分布统计，快速定位阻塞构建的文件与高频错误码。',
+        coreFeatures: ['解析文件、行列、错误级别、TS 错误码及多行消息', '按错误码、文件和严重级别聚合计数', '支持全文搜索、组合筛选、原始上下文和未识别行提示', '可复制 JSON、导出 CSV，所有解析均在浏览器本地完成'],
+        howToUse: ['运行 tsc 时使用 --pretty false，并复制完整输出', '粘贴日志或上传文本文件，也可先载入示例', '按错误码、文件或严重级别筛选并查看诊断明细', '复制结构化 JSON 或导出 CSV 供团队排障'],
+        useCases: ['CI 类型检查失败后快速归纳高频错误', '大型 Monorepo 中定位受影响最多的文件', '迁移 TypeScript 配置或升级依赖时跟踪错误分布'],
+        privacyNote: '日志解析、筛选和导出均在当前浏览器内完成，不会上传源码路径、错误消息或 CI 日志。',
+        faqs: [
+          { question: '会执行 tsc 或修改项目吗？', answer: '不会。本工具只解析你提供的已有文本，不运行 TypeScript 编译器、不读取项目文件，也不提供自动修复。' },
+          { question: '支持带颜色的终端输出吗？', answer: '建议使用 --pretty false 生成纯文本。带 ANSI 颜色或其他构建器附加格式的行可能无法识别，界面会显示未识别行数量。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn TypeScript diagnostics from `tsc --pretty false` and CI logs into a searchable, filterable list with error-code and file distributions.',
+        coreFeatures: ['Parse files, line and column, severity, TS codes, and multiline messages', 'Aggregate counts by error code, file, and severity', 'Combine search and filters with raw context and unmatched-line feedback', 'Copy JSON or export CSV entirely in your browser'],
+        howToUse: ['Run tsc with --pretty false and copy its complete output', 'Paste the log or upload a text file, or load the sample', 'Filter by code, file, or severity and inspect diagnostics', 'Copy structured JSON or export CSV for troubleshooting'],
+        useCases: ['Summarize failures after a CI type-check job', 'Find files most affected in a large monorepo', 'Track error clusters during TypeScript upgrades or configuration migrations'],
+        privacyNote: 'Parsing, filtering, and export happen in your browser. Source paths, messages, and CI logs are never uploaded.',
+        faqs: [
+          { question: 'Does it run tsc or change my project?', answer: 'No. It only parses text you provide. It does not run the compiler, inspect project configuration, or apply fixes.' },
+          { question: 'Can it parse colored terminal output?', answer: 'Use --pretty false for plain text. ANSI-colored lines or formats added by other build tools may be unmatched, and the tool reports their count.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'esbuild-metafile-analyzer',
+    name: 'esbuild 产物体积分析器',
+    nameEn: 'esbuild Metafile Analyzer',
+    description: '解析 esbuild metafile，按输出查看字节数、模块体积占比、共享模块与入口关系，并导出排行。',
+    descriptionEn: 'Analyze esbuild metafiles by output, module bytes, share, shared usage, and entry relationships, then export rankings.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/esbuild-metafile-analyzer',
+    iconName: 'Table2',
+    tags: ['esbuild', 'metafile', 'Bundle', '产物体积', '依赖分析', '性能优化'],
+    tagsEn: ['esbuild', 'metafile', 'Bundle Size', 'Dependencies', 'Build Analysis'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: ESBUILD_METAFILE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '读取 esbuild 使用 `--metafile` 生成的 JSON，按 output 分析产物体积、模块贡献和输入关系，找到占用体积较大的模块。',
+        coreFeatures: ['汇总 output 原始字节、入口、模块数与可归属模块字节', '按 bytesInOutput、占比或输入体积查看和搜索模块', '识别跨 output 共享模块及 CSS 关联文件', '支持模块 CSV 与分析结果 JSON 导出，解析在 Worker 中进行'],
+        howToUse: ['构建时为 esbuild 添加 --metafile=meta.json', '粘贴或上传 metafile JSON，也可先载入示例', '选择 output 并搜索、排序模块，查看共享次数和输出关系', '导出当前模块 CSV 或完整分析 JSON'],
+        useCases: ['定位 JavaScript 或 CSS bundle 中的大模块', '比较入口产物之间共享的依赖', '排查构建体积突增和重复打包来源'],
+        privacyNote: 'metafile 仅在浏览器本地解析，不会上传路径、依赖关系或构建数据；Worker 不可用时回退到主线程。',
+        faqs: [
+          { question: '这里的体积是 gzip 或 Brotli 体积吗？', answer: '不是。bytes 和 bytesInOutput 来自 metafile，表示构建输出中的原始字节，不代表压缩后或网络传输体积。' },
+          { question: '为什么共享模块在不同 output 中重复出现？', answer: '每个 output 分别报告自己的模块贡献，因此跨 output 汇总可能重复计算。本工具按所选 output 展示，不把共享模块强行只归因一次。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Open the JSON generated by esbuild with `--metafile` to inspect output size, module contribution, and input relationships.',
+        coreFeatures: ['Summarize raw output bytes, entry points, module counts, and attributable bytes', 'Search modules by bytesInOutput, output share, or input bytes', 'Identify shared modules and linked CSS outputs', 'Export module CSV or analysis JSON with Worker-based parsing'],
+        howToUse: ['Build with --metafile=meta.json', 'Paste or upload the metafile JSON, or load the sample', 'Select an output, then search and sort modules', 'Export the current module CSV or full analysis JSON'],
+        useCases: ['Find large modules in JavaScript or CSS bundles', 'Inspect dependencies shared between entry outputs', 'Investigate sudden bundle growth or duplicated dependencies'],
+        privacyNote: 'Metafiles are parsed locally in your browser. Paths, dependency graphs, and build data are not uploaded. The tool falls back to the main thread if Worker startup fails.',
+        faqs: [
+          { question: 'Are these gzip or Brotli sizes?', answer: 'No. bytes and bytesInOutput come from the metafile and represent raw build-output bytes, not compressed or transfer size.' },
+          { question: 'Why does a shared module appear in multiple outputs?', answer: 'Each output reports its own module contribution, so summing across outputs can count code more than once. The analyzer keeps the selected output separate instead of assigning shared code to only one output.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'redis-info-summary',
+    name: 'Redis INFO 指标摘要器',
+    nameEn: 'Redis INFO Summary',
+    description: '离线解析 Redis INFO，集中查看内存、客户端、命中率、持久化、驱逐和各数据库键空间，并检索原始指标。',
+    descriptionEn: 'Parse Redis INFO offline to inspect memory, clients, hit rate, persistence, eviction, and keyspace, with raw metric search.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/redis-info-summary',
+    iconName: 'Database',
+    tags: ['Redis', 'INFO', '内存', 'Keyspace', '缓存', '运维'],
+    tagsEn: ['Redis', 'INFO', 'Memory', 'Keyspace', 'Cache', 'Operations'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: SAMPLE_REDIS_INFO,
+    doc: {
+      zh: {
+        whatIsIt: '将 `redis-cli INFO` 或监控采集的文本整理为关键运行指标、持久化状态和数据库键空间，同时保留可搜索的原始字段。',
+        coreFeatures: ['按 section 解析注释、空行、key:value 与含冒号的值', '展示版本、运行时长、客户端、内存、碎片率和命中率', '汇总 RDB/AOF、过期与驱逐指标以及各 DB 键数', '支持原始字段搜索、section 筛选和 JSON 复制，大输出由 Worker 解析'],
+        howToUse: ['通过 redis-cli INFO 或监控系统复制完整输出', '粘贴文本或上传文件，也可先载入示例', '查看核心指标和 keyspace，或在原始字段中搜索', '复制整理后的 JSON 用于排障记录'],
+        useCases: ['快速巡检 Redis 内存和客户端连接', '排查缓存命中率下降、键过期与驱逐', '检查 RDB/AOF 持久化状态及各数据库规模'],
+        privacyNote: '全部解析在当前浏览器完成，不连接 Redis，也不会上传实例地址、指标或键空间信息。',
+        faqs: [
+          { question: '会连接我的 Redis 或执行命令吗？', answer: '不会。工具只解析你粘贴或上传的已有 INFO 文本，不建立网络连接，也不执行 CONFIG、INFO 或其他 Redis 命令。' },
+          { question: '为什么某些指标显示未知？', answer: '只有输入中存在且可计算的字段才会生成对应结果。例如缺少 keyspace_hits 或 keyspace_misses 时不会把命中率伪造为 0；不同 Redis 版本和 section 的字段可能不同。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn `redis-cli INFO` or monitoring text into key runtime metrics, persistence status, and per-database keyspace while retaining searchable raw fields.',
+        coreFeatures: ['Parse comments, blank lines, key:value rows, and values containing colons', 'Inspect version, uptime, clients, memory, fragmentation, and hit rate', 'Summarize RDB/AOF, expiry, eviction, and per-DB key counts', 'Search raw fields, filter sections, and copy JSON with Worker parsing'],
+        howToUse: ['Copy the complete output from redis-cli INFO or your monitor', 'Paste the text or upload a file, or load the sample', 'Review core metrics and keyspace, or search raw fields', 'Copy structured JSON for a troubleshooting record'],
+        useCases: ['Quickly inspect Redis memory and client connections', 'Investigate lower cache hit rates, expiry, and eviction', 'Check RDB/AOF persistence and database sizes'],
+        privacyNote: 'Parsing happens entirely in your browser. It never connects to Redis or uploads instance addresses, metrics, or keyspace data.',
+        faqs: [
+          { question: 'Does it connect to Redis or run commands?', answer: 'No. It only parses INFO text you paste or upload. It opens no network connection and runs no Redis commands.' },
+          { question: 'Why are some metrics shown as unknown?', answer: 'Derived values are shown only when the required fields exist and can be calculated. Missing keyspace_hits or keyspace_misses, for example, never becomes a fabricated 0% hit rate. Fields vary by Redis version and enabled sections.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ffprobe-json-summary',
+    name: 'ffprobe 媒体流摘要器',
+    nameEn: 'ffprobe JSON Summary',
+    description: '解析 ffprobe JSON，汇总封装格式、时长、码率及视频、音频、字幕和数据流参数，支持筛选与导出。',
+    descriptionEn: 'Parse ffprobe JSON to summarize container, duration, bitrate, and video, audio, subtitle, and data stream details.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/ffprobe-json-summary',
+    iconName: 'Video',
+    tags: ['ffprobe', 'FFmpeg', '视频', '音频', '字幕', '媒体元数据'],
+    tagsEn: ['ffprobe', 'FFmpeg', 'Video', 'Audio', 'Subtitles', 'Media Metadata'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: SAMPLE_PROBE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: '读取 ffprobe 的 `-show_format -show_streams` JSON，将容器与各路媒体流的重要参数整理成清晰、可搜索的摘要。',
+        coreFeatures: ['展示封装格式、时长、大小和总码率', '提取编码、profile、分辨率、帧率、像素格式与码率', '汇总音频采样率、声道，以及字幕语言和默认/强制标记', '支持流类型筛选、搜索、精简 JSON/CSV 导出和 Worker 解析'],
+        howToUse: ['运行 ffprobe -v quiet -print_format json -show_format -show_streams 并保存输出', '粘贴或上传 JSON，也可先载入示例', '按视频、音频、字幕或数据流筛选并查看详细参数', '复制精简 JSON 或导出 CSV 供记录与比较'],
+        useCases: ['检查视频编码、分辨率和帧率是否符合发布要求', '确认音轨、字幕语言及默认轨道', '排查媒体容器时长、码率和流参数异常'],
+        privacyNote: '工具只在本地解析 ffprobe 已生成的 JSON，不上传报告或媒体文件，也不会读取你设备上的视频、音频。',
+        faqs: [
+          { question: '会直接探测或上传我的媒体文件吗？', answer: '不会。本工具不调用 ffprobe，也不访问本地媒体内容；它只读取你提供的 JSON 文本。请先自行运行 ffprobe 生成报告。' },
+          { question: '为什么某些参数显示未知？', answer: '不同封装和编码器提供的字段并不完整。缺失或非法数值会显示为未知，而不是猜测为 0；有效的 0 会被保留。帧率等 rational 值会换算为易读数值，同时保留原始信息。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Read ffprobe `-show_format -show_streams` JSON and turn container details and per-stream media parameters into a searchable summary.',
+        coreFeatures: ['Inspect container format, duration, size, and overall bitrate', 'Extract codec, profile, resolution, frame rate, pixel format, and bitrate', 'Summarize audio sample rate and channels plus subtitle language and disposition', 'Filter stream types, search, export compact JSON/CSV, and parse in a Worker'],
+        howToUse: ['Run ffprobe -v quiet -print_format json -show_format -show_streams and save its output', 'Paste or upload the JSON, or load the sample', 'Filter video, audio, subtitle, or data streams and inspect details', 'Copy compact JSON or export CSV for records and comparison'],
+        useCases: ['Verify video codec, resolution, and frame rate for delivery', 'Check audio tracks, subtitle languages, and default tracks', 'Investigate container duration, bitrate, and stream metadata'],
+        privacyNote: 'Only the existing ffprobe JSON is parsed locally. Reports and media files are not uploaded, and the tool does not read videos or audio from your device.',
+        faqs: [
+          { question: 'Does it probe or upload my media directly?', answer: 'No. It does not run ffprobe or access media content. It reads only JSON text that you provide. Generate the report with ffprobe first.' },
+          { question: 'Why are some values shown as unknown?', answer: 'Containers and encoders do not expose the same fields. Missing or invalid numbers remain unknown rather than becoming zero; valid zero values are preserved. Rational frame rates are converted to readable values while source details remain available.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'lighthouse-report-summary',
+    name: 'Lighthouse 报告摘要器',
+    nameEn: 'Lighthouse Report Summary',
+    description: '离线提炼 Lighthouse JSON 的类别得分、Core Web Vitals 与低分审计，按类别筛选并复制 Markdown 或 JSON。',
+    descriptionEn: 'Summarize Lighthouse category scores, Core Web Vitals, and failing audits from JSON, then export Markdown or JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/lighthouse-report-summary',
+    iconName: 'Gauge',
+    tags: ['Lighthouse', 'Core Web Vitals', '性能', '无障碍', 'SEO', '审计'],
+    tagsEn: ['Lighthouse', 'Core Web Vitals', 'Performance', 'Accessibility', 'SEO', 'Audits'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: LIGHTHOUSE_REPORT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '读取 Lighthouse 生成的 JSON 报告，将类别得分、关键性能指标和需要优先处理的低分审计整理为可筛选、可复制的摘要。',
+        coreFeatures: ['展示 Performance、Accessibility、Best Practices、SEO、PWA 得分', '提取 LCP、INP/TBT、CLS、FCP、Speed Index 等核心指标', '按类别、分数阈值和关键词筛选低分或失败审计', '有限展示审计节点，支持 Markdown/JSON 复制和 Worker 解析'],
+        howToUse: ['在 Lighthouse 报告中选择保存为 JSON，或使用 CLI 的 JSON 输出', '粘贴或上传报告，也可先载入示例', '按类别、得分阈值或关键词筛选审计并查看节点摘要', '复制 Markdown 用于 Issue、周报，或复制 JSON 继续处理'],
+        useCases: ['快速查看性能、无障碍和 SEO 审计结果', '整理需要优先修复的低分审计及受影响元素', '比较多次 Lighthouse 运行的关键指标和失败项'],
+        privacyNote: '报告仅在浏览器本地解析，不上传 URL、审计结果或节点信息；工具不会重新访问被审计页面或运行新的 Lighthouse 测试。',
+        faqs: [
+          { question: '会重新运行 Lighthouse 或访问我的网站吗？', answer: '不会。它只解析你提供的既有 JSON 报告，不发起网站请求，也不执行 Chrome 或 Lighthouse。' },
+          { question: '为什么没有列出全部审计？', answer: '默认只显示低分或失败审计，并限制最多 100 条结果及每条审计的节点数量，以保持大报告流畅。可调整分数阈值、类别和关键词；完整信息仍以原始 Lighthouse 报告为准。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn a Lighthouse JSON report into a filterable summary of category scores, key performance metrics, and low-scoring audits.',
+        coreFeatures: ['Show Performance, Accessibility, Best Practices, SEO, and PWA scores', 'Extract LCP, INP/TBT, CLS, FCP, Speed Index, and related metrics', 'Filter low-scoring or failed audits by category, score threshold, and text', 'Inspect limited audit nodes and copy Markdown/JSON with Worker parsing'],
+        howToUse: ['Save a Lighthouse report as JSON or use CLI JSON output', 'Paste or upload the report, or load the sample', 'Filter by category, score threshold, or keyword and inspect audit nodes', 'Copy Markdown for issues and reports, or JSON for further processing'],
+        useCases: ['Review performance, accessibility, and SEO results at a glance', 'Prioritize low-scoring audits and affected elements', 'Compare key metrics and failing audits across Lighthouse runs'],
+        privacyNote: 'Reports are parsed locally in your browser. URLs, audit results, and node details are not uploaded. The tool does not revisit the audited page or run a new Lighthouse test.',
+        faqs: [
+          { question: 'Does it rerun Lighthouse or visit my site?', answer: 'No. It parses only the existing JSON report you provide. It does not request websites or launch Chrome or Lighthouse.' },
+          { question: 'Why are not all audits listed?', answer: 'By default it focuses on low-scoring or failed audits and limits results to 100 audits and a small number of nodes per audit to keep large reports responsive. Adjust the score threshold, category, and search as needed; use the original report for complete details.' },
         ],
       },
     },
