@@ -533,4 +533,5 @@ export const toolLoaders: Record<
   'jstack-thread-summary': () => import('./jstack-thread-summary'),
   'python-traceback-summary': () => import('./python-traceback-summary'),
   'csp-violation-report-aggregator': () => import('./csp-violation-report-aggregator'),
+  'http-file-variable-checker': () => import('./http-file-variable-checker'),
 };

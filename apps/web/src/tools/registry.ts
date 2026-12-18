@@ -4,6 +4,7 @@ import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/cons
 import { DEFAULT_SAMPLE_INPUT as JSTACK_SAMPLE_INPUT } from './jstack-thread-summary/constants';
 import { SAMPLE_TRACEBACK as PYTHON_TRACEBACK_SAMPLE } from './python-traceback-summary/sample';
 import { DEFAULT_SAMPLE_INPUT as CSP_REPORT_SAMPLE } from './csp-violation-report-aggregator/sample';
+import { SAMPLE_HTTP as HTTP_FILE_SAMPLE } from './http-file-variable-checker/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50437,6 +50438,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Which report formats are supported?', answer: 'It handles a csp-report wrapper, a direct report, a Reporting API object or array, a regular JSON array, and NDJSON. Invalid lines or entries show their location and reason while valid reports remain included.' },
           { question: 'How are affected documents counted?', answer: 'Document URLs are normalized and deduplicated within each group. Missing document URLs remain in a missing-value group and are never inferred. Representative samples do not increment counts again.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'http-file-variable-checker',
+    name: '.http 请求清单与变量检查器',
+    nameEn: '.http Request Inventory & Variable Checker',
+    description: '静态检查 .http 请求集合，提取请求、变量定义与引用，定位未定义变量、重复定义和请求分段问题。',
+    descriptionEn: 'Statically inspect .http request collections, inventory requests, definitions, and references, and find undefined variables, duplicate definitions, and section errors.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/http-file-variable-checker',
+    iconName: 'List',
+    tags: ['HTTP', '.http', 'REST Client', '环境变量', '请求清单', '静态检查'],
+    tagsEn: ['HTTP', '.http', 'REST Client', 'Variables', 'Request inventory', 'Linter'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: HTTP_FILE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '解析 JetBrains/VS Code 风格的 .http 文本，将多个请求、变量定义和引用整理成清单与诊断。无需发送请求即可发现未定义变量、重复定义、空分段和缺失请求行，并默认遮蔽变量值。',
+        coreFeatures: ['按 ### 分段提取方法、URL、名称和行号', '统计变量定义、引用位置、内置变量和未定义引用', '检查重复定义、空段、缺失请求行和异常请求行', '按请求、变量和诊断浏览，导出不含秘密的 JSON/CSV'],
+        howToUse: ['粘贴或上传 .http/.rest 文件，也可载入示例', '在请求页查看方法、URL 和所属分段', '打开变量或诊断页定位未定义引用与重复定义', '点击位置核对行号；需要时临时显示变量值，导出前检查内容'],
+        useCases: ['运行请求集合前找出拼写错误和遗漏的环境变量', '梳理多人维护的 API 请求文件及变量来源', '定位合并请求文件后出现的重复定义和损坏分段'],
+        privacyNote: '文件只在浏览器本地解析，不会发送其中的请求或执行脚本。变量值默认遮蔽，JSON/CSV 导出不包含变量值和原始正文；仍应检查 URL、请求名称及其他字段中是否含有秘密。',
+        faqs: [
+          { question: '会执行请求前脚本或发送 HTTP 请求吗？', answer: '不会。该工具只做静态文本分析，不发送请求，也不执行 response handler、断言或脚本。脚本区域不会作为普通 URL 或请求正文变量执行。' },
+          { question: '支持哪些内置变量？', answer: '支持常见的 $uuid、$guid、$timestamp、$isoTimestamp、$randomInt 等 $ 开头内置变量白名单。其他无法确认的 $ 变量可能被报告为未定义，请以你的客户端扩展为准。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse JetBrains/VS Code-style .http text into an inventory of requests, variable definitions, and references. Find undefined variables, duplicate definitions, empty sections, and missing request lines without sending anything; variable values are masked by default.',
+        coreFeatures: ['Extract methods, URLs, names, and line numbers from ### sections', 'Inventory definitions, reference locations, built-ins, and undefined names', 'Check duplicates, empty sections, missing request lines, and malformed request lines', 'Browse requests, variables, and diagnostics; export JSON/CSV without secrets'],
+        howToUse: ['Paste or upload a .http/.rest file, or load the sample', 'Review methods, URLs, and sections on the requests tab', 'Open variables or diagnostics to locate undefined references and duplicates', 'Use line numbers to inspect source; temporarily reveal values if needed and review exports'],
+        useCases: ['Find typos and missing environment variables before running a collection', 'Inventory API requests and variable ownership in shared files', 'Locate duplicate definitions and broken sections after merging request files'],
+        privacyNote: 'Files are parsed locally. The tool never sends their requests or executes scripts. Values are masked by default and JSON/CSV exports omit variable values and raw bodies; still review URLs, request names, and other fields for secrets.',
+        faqs: [
+          { question: 'Does it run pre-request scripts or send HTTP requests?', answer: 'No. It performs static text analysis only. It does not send requests or execute response handlers, assertions, or scripts. Script regions are not treated as executable content or ordinary request URLs.' },
+          { question: 'Which built-in variables are recognized?', answer: 'Common $-prefixed client variables such as $uuid, $guid, $timestamp, $isoTimestamp, and $randomInt are whitelisted. Unknown $ variables may be reported as undefined; check your HTTP client extensions.' },
         ],
       },
     },
