@@ -1,6 +1,7 @@
 import { ToolCategoryEnum, ToolProcessingEnum } from './constants';
 import type { ToolMeta } from './types';
 import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/constants';
+import { DEFAULT_SAMPLE_INPUT as JSTACK_SAMPLE_INPUT } from './jstack-thread-summary/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50314,6 +50315,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Does it rerun Lighthouse or visit my site?', answer: 'No. It parses only the existing JSON report you provide. It does not request websites or launch Chrome or Lighthouse.' },
           { question: 'Why are not all audits listed?', answer: 'By default it focuses on low-scoring or failed audits and limits results to 100 audits and a small number of nodes per audit to keep large reports responsive. Adjust the score threshold, category, and search as needed; use the original report for complete details.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'jstack-thread-summary',
+    name: 'JVM jstack 线程摘要器',
+    nameEn: 'JVM jstack Thread Summary',
+    description: '解析 jstack / jcmd 线程转储，统计线程状态、定位 BLOCKED 线程与锁等待，并导出当前筛选结果。',
+    descriptionEn: 'Parse jstack and jcmd thread dumps, summarize thread states, find blocked threads and lock waits, and export filtered results.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/jstack-thread-summary',
+    iconName: 'Gauge',
+    tags: ['JVM', 'jstack', '线程', '死锁排查', '锁', '性能'],
+    tagsEn: ['JVM', 'jstack', 'Threads', 'Lock contention', 'Diagnostics', 'Performance'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSTACK_SAMPLE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: '将单次 JVM 线程快照转换为可搜索、可筛选的线程清单和状态统计。提取线程名、守护状态、JVM 状态、调用栈以及 waiting to lock、parking、locked 等锁事件，帮助快速定位线程池耗尽和锁竞争。',
+        coreFeatures: ['统计 RUNNABLE、BLOCKED、WAITING、TIMED_WAITING 等状态', '按状态、锁事件和关键词筛选线程', '展开完整栈帧、锁对象和等待位置', '导出当前筛选结果为 JSON 或 CSV'],
+        howToUse: ['使用 jstack <pid> 或 jcmd <pid> Thread.print 获取文本快照', '粘贴或上传转储，也可载入示例', '查看状态分布并筛选 BLOCKED 或特定锁事件', '展开线程核对栈帧，复制或导出当前结果'],
+        useCases: ['排查线程池耗尽、大量等待和响应变慢', '定位锁竞争及等待同一锁对象的线程', '保存某次故障现场的结构化线程摘要'],
+        privacyNote: '全部解析在浏览器本地完成，不会连接 JVM、上传线程名或堆栈。工具只分析单次快照，不建立锁等待图，也不会自动判定死锁。',
+        faqs: [
+          { question: '支持哪些线程转储？', answer: '支持常见 jstack 输出和 jcmd Thread.print 文本，包括含空格的线程名、daemon、nid、java.lang.Thread.State 和常见锁事件。无法识别的前言或截断内容会给出提示，不影响其他线程。' },
+          { question: '为什么不直接给出死锁结论？', answer: '本工具聚焦线程状态和锁等待证据，不构建完整等待依赖图，因此不将多个 BLOCKED 线程直接推断为死锁。请结合原始转储中的 deadlock 段和应用逻辑确认。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn a single JVM thread snapshot into a searchable, filterable thread list with state counts, stack frames, and lock events such as waiting to lock, parking, and locked monitors.',
+        coreFeatures: ['Count RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, and other states', 'Filter by state, lock event, and text', 'Expand stack frames, lock objects, and wait locations', 'Export filtered results as JSON or CSV'],
+        howToUse: ['Capture text with jstack <pid> or jcmd <pid> Thread.print', 'Paste or upload the dump, or load the sample', 'Review state counts and filter BLOCKED or a lock event', 'Expand threads and copy or export the filtered results'],
+        useCases: ['Investigate exhausted thread pools, widespread waiting, and slow responses', 'Find lock contention and threads waiting on the same object', 'Save a structured summary of a failure snapshot'],
+        privacyNote: 'Parsing happens locally in your browser. It does not connect to the JVM or upload thread names or stacks. It analyzes one snapshot only and does not build a wait-for graph or automatically diagnose deadlocks.',
+        faqs: [
+          { question: 'Which thread dump formats are supported?', answer: 'Common jstack and jcmd Thread.print text output, including names with spaces, daemon markers, nid, java.lang.Thread.State, and common lock events. Unrecognized preambles or truncated sections produce warnings without discarding parsed threads.' },
+          { question: 'Why no automatic deadlock verdict?', answer: 'The tool presents thread states and lock-wait evidence but does not construct a complete wait-for graph. Confirm deadlocks using the original deadlock section and application behavior.' },
         ],
       },
     },

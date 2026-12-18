@@ -530,4 +530,5 @@ export const toolLoaders: Record<
   'known-hosts-diagnostics': () => import('./known-hosts-diagnostics'),
   'ndjson-field-drift-checker': () => import('./ndjson-field-drift-checker'),
   'directory-manifest-diff': () => import('./directory-manifest-diff'),
+  'jstack-thread-summary': () => import('./jstack-thread-summary'),
 };
