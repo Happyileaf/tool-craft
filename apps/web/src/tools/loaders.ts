@@ -537,4 +537,5 @@ export const toolLoaders: Record<
   'git-remote-sanitizer': () => import('./git-remote-sanitizer'),
   'json-rpc-message-validator': () => import('./json-rpc-message-validator'),
   'filename-portability-checker': () => import('./filename-portability-checker'),
+  'nginx-error-log-clusterer': () => import('./nginx-error-log-clusterer'),
 };

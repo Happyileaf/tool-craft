@@ -1,4 +1,5 @@
 import { ToolCategoryEnum, ToolProcessingEnum } from './constants';
+import { DEFAULT_SAMPLE_INPUT as NGINX_ERROR_SAMPLE } from './nginx-error-log-clusterer/constants';
 import type { ToolMeta } from './types';
 import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/constants';
 import { DEFAULT_SAMPLE_INPUT as JSTACK_SAMPLE_INPUT } from './jstack-thread-summary/constants';
@@ -50605,6 +50606,47 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'nginx-error-log-clusterer',
+    name: 'Nginx 错误日志模板聚类器',
+    nameEn: 'Nginx Error Log Clusterer',
+    description: '解析 Nginx error log，归一化 IP、URL 和动态字段，按错误模板聚合计数、首末时间与级别，并保留未识别行和原始日志。',
+    descriptionEn: 'Parse Nginx error logs, normalize dynamic values, cluster messages by template with counts and time ranges, and inspect unparsed and raw lines.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/nginx-error-log-clusterer',
+    iconName: 'ScrollText',
+    tags: ['Nginx', '错误日志', '日志聚类', '故障排查', '模板', '运维'],
+    tagsEn: ['Nginx', 'Error log', 'Log clustering', 'Troubleshooting', 'Template', 'Ops'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: NGINX_ERROR_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将常见单行 Nginx error log 转换为可统计的错误模板，合并仅 IP、URL、连接编号等动态值不同的同类错误，同时保留固定错误文本、错误码、级别和原始行。',
+        coreFeatures: ['提取时间、级别、进程/线程、连接编号及上游或文件阶段', '归一化已知字段、IP、URL、路径与独立数字，支持关闭数字归一化', '按模板统计次数、首末时间、行号范围、级别和示例', '支持级别过滤、原始行展开、未识别行查看及 JSON/CSV 报告导出'],
+        howToUse: ['粘贴 Nginx error log 文本，或载入包含典型错误和堆栈续行的样例', '查看总行数、已解析/未识别数量、级别分布和模板聚类', '按级别筛选并展开模板，核对首末时间及原始日志行', '复制或下载当前筛选结果的 JSON/CSV 报告'],
+        useCases: ['故障发生后从大量重复错误中找出主要错误模式', '比较连接上游失败、文件不存在、超时和客户端中断的数量', '定位某类错误首次和最后出现的时间，并回溯原始请求上下文'],
+        privacyNote: '日志解析、归一化和导出均在浏览器本地完成，不上传日志，也不连接 Nginx 服务器。',
+        faqs: [
+          { question: '会自动合并多行异常堆栈吗？', answer: '不会。当前版本按单行处理，无法识别标准 Nginx 头部的堆栈续行或其他文本会作为 unparsed 行单独保留，不会被静默丢弃或并入相邻错误。' },
+          { question: '为什么不同错误没有被合并成一个模板？', answer: '归一化会保留固定错误短语、函数名、错误码和 HTTP 版本，避免过度合并。可以尝试开关独立数字归一化；若日志格式包含额外自定义字段，未识别内容会保留在模板中。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn common single-line Nginx error logs into countable message templates. Merge errors that differ only in dynamic values such as IPs, URLs, and connection IDs while preserving fixed error text, codes, levels, and raw lines.',
+        coreFeatures: ['Extract timestamps, levels, process/thread IDs, connection IDs, and upstream or file stages', 'Normalize known fields, IPs, URLs, paths, and standalone numbers; optional number normalization', 'Show counts, first/last timestamps, line ranges, levels, and examples per template', 'Filter by level, expand raw lines, inspect unparsed entries, and export JSON/CSV reports'],
+        howToUse: ['Paste Nginx error logs or load the example with typical errors and a stack continuation line', 'Review total lines, parsed/unparsed counts, level distribution, and clusters', 'Filter by level and expand a template to inspect time ranges and raw entries', 'Copy or download JSON/CSV reports for the current filter'],
+        useCases: ['Identify dominant error patterns in noisy logs during an incident', 'Compare upstream connection failures, missing files, timeouts, and client disconnects', 'Find when an error first and last occurred and inspect the original request context'],
+        privacyNote: 'Parsing, normalization, and export happen locally in your browser. Logs are not uploaded and no Nginx server is contacted.',
+        faqs: [
+          { question: 'Are multi-line stack traces merged automatically?', answer: 'No. This version processes one line at a time. Stack continuation lines and other text without a recognized Nginx header remain visible as unparsed entries instead of being discarded or merged into a neighboring error.' },
+          { question: 'Why are different errors not merged into one template?', answer: 'Normalization preserves fixed error phrases, function names, error codes, and HTTP versions to avoid excessive merging. Try toggling standalone-number normalization. Additional custom fields remain part of the template when their format is not recognized.' },
+        ],
+      },
+    },
+  },
+
 ];
 
 /**
