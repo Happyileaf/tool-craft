@@ -1,0 +1,126 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.hint {
+  display: block;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--ant-color-border-secondary, rgb(0 0 0 / 8%));
+  border-radius: 10px;
+  background: var(--ant-color-fill-quaternary, rgb(0 0 0 / 2%));
+}
+
+.controlBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ant-color-border-secondary, rgb(0 0 0 / 8%));
+  border-radius: 8px;
+  background: var(--ant-color-bg-container, transparent);
+}
+
+.statValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  color: var(--ant-color-text-secondary, rgb(0 0 0 / 55%));
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.active .statValue {
+  color: var(--ant-color-primary, #1677ff);
+}
+
+.error .statValue {
+  color: var(--ant-color-error, #ff4d4f);
+}
+
+.warning .statValue {
+  color: var(--ant-color-warning, #d48806);
+}
+
+.conflict .statValue {
+  color: var(--ant-color-volcano, #d4380d);
+}
+
+.pathText {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.codeText {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.explanation {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.memberPath {
+  max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: 9px 10px;
+  }
+
+  .statValue {
+    font-size: 20px;
+  }
+}

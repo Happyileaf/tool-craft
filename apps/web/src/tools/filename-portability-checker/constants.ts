@@ -1,0 +1,16 @@
+export const SAMPLE_PATHS = [
+  'src/components/Button.tsx',
+  'src/components/button.tsx',
+  'docs/café.txt',
+  'docs/cafe\u0301.txt',
+  'docs/CON.txt',
+  'docs/report?.md',
+  'docs/draft.',
+  'docs/notes.txt ',
+  'assets/logo.png',
+  'assets/logo.PNG',
+  'duplicate.txt',
+  'duplicate.txt',
+  'src\\utils\\format.ts',
+  'control\tcharacter.txt',
+].join('\n');

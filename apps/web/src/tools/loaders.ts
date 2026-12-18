@@ -536,4 +536,5 @@ export const toolLoaders: Record<
   'http-file-variable-checker': () => import('./http-file-variable-checker'),
   'git-remote-sanitizer': () => import('./git-remote-sanitizer'),
   'json-rpc-message-validator': () => import('./json-rpc-message-validator'),
+  'filename-portability-checker': () => import('./filename-portability-checker'),
 };
