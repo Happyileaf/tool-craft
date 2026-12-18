@@ -50127,7 +50127,7 @@ docs/API\\ Guide.md @api-team
     tagsEn: ['TypeScript', 'tsc', 'Compiler Errors', 'CI', 'Diagnostics'],
     isPopular: false,
     isNew: true,
-    processing: ToolProcessingEnum.MAINTHREAD,
+    processing: ToolProcessingEnum.WORKER,
     defaultSampleInput: TSC_DIAGNOSTIC_SAMPLE,
     doc: {
       zh: {
