@@ -8,6 +8,7 @@ import { DEFAULT_SAMPLE_INPUT as CSP_REPORT_SAMPLE } from './csp-violation-repor
 import { SAMPLE_HTTP as HTTP_FILE_SAMPLE } from './http-file-variable-checker/constants';
 import { SAMPLE_REMOTE_INPUT as GIT_REMOTE_SAMPLE } from './git-remote-sanitizer/constants';
 import { DEFAULT_SAMPLE_INPUT as JSON_RPC_SAMPLE } from './json-rpc-message-validator/constants';
+import { SAMPLE_PATHS as FILENAME_PORTABILITY_SAMPLE } from './filename-portability-checker/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -48267,7 +48268,6 @@ sqrt(area) + 2 * r`,
         howToUse: [
           'Paste tsconfig.json or a fragment containing compilerOptions; parsing happens immediately',
           'Choose a sample import or enter a module specifier such as @components/Button',
-import { SAMPLE_PATHS as FILENAME_PORTABILITY_SAMPLE } from './filename-portability-checker/constants';
           'Inspect the winning match, wildcard capture and ordered candidate paths',
           'Copy a path when needed; expand inherited baseUrl and paths before pasting if your configuration uses extends',
         ],
