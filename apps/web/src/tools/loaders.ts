@@ -497,6 +497,7 @@ export const toolLoaders: Record<
   'esbuild-metafile-analyzer': () => import('./esbuild-metafile-analyzer'),
   'redis-info-summary': () => import('./redis-info-summary'),
   'ffprobe-json-summary': () => import('./ffprobe-json-summary'),
+  'lighthouse-report-summary': () => import('./lighthouse-report-summary'),
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
   'etag-conditionals': () => import('./etag-conditionals'),
   'magic-file-identifier': () => import('./magic-file-identifier'),

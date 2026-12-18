@@ -27,6 +27,7 @@ import { SAMPLE_INPUT as TSC_DIAGNOSTIC_SAMPLE } from './tsc-diagnostic-summary/
 import { DEFAULT_SAMPLE_INPUT as ESBUILD_METAFILE_SAMPLE } from './esbuild-metafile-analyzer/sample';
 import { SAMPLE_REDIS_INFO } from './redis-info-summary/constants';
 import { SAMPLE_PROBE_INPUT } from './ffprobe-json-summary/sample';
+import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-report-summary/sample';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50273,6 +50274,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Does it probe or upload my media directly?', answer: 'No. It does not run ffprobe or access media content. It reads only JSON text that you provide. Generate the report with ffprobe first.' },
           { question: 'Why are some values shown as unknown?', answer: 'Containers and encoders do not expose the same fields. Missing or invalid numbers remain unknown rather than becoming zero; valid zero values are preserved. Rational frame rates are converted to readable values while source details remain available.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'lighthouse-report-summary',
+    name: 'Lighthouse 报告摘要器',
+    nameEn: 'Lighthouse Report Summary',
+    description: '离线提炼 Lighthouse JSON 的类别得分、Core Web Vitals 与低分审计，按类别筛选并复制 Markdown 或 JSON。',
+    descriptionEn: 'Summarize Lighthouse category scores, Core Web Vitals, and failing audits from JSON, then export Markdown or JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/lighthouse-report-summary',
+    iconName: 'Gauge',
+    tags: ['Lighthouse', 'Core Web Vitals', '性能', '无障碍', 'SEO', '审计'],
+    tagsEn: ['Lighthouse', 'Core Web Vitals', 'Performance', 'Accessibility', 'SEO', 'Audits'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: LIGHTHOUSE_REPORT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '读取 Lighthouse 生成的 JSON 报告，将类别得分、关键性能指标和需要优先处理的低分审计整理为可筛选、可复制的摘要。',
+        coreFeatures: ['展示 Performance、Accessibility、Best Practices、SEO、PWA 得分', '提取 LCP、INP/TBT、CLS、FCP、Speed Index 等核心指标', '按类别、分数阈值和关键词筛选低分或失败审计', '有限展示审计节点，支持 Markdown/JSON 复制和 Worker 解析'],
+        howToUse: ['在 Lighthouse 报告中选择保存为 JSON，或使用 CLI 的 JSON 输出', '粘贴或上传报告，也可先载入示例', '按类别、得分阈值或关键词筛选审计并查看节点摘要', '复制 Markdown 用于 Issue、周报，或复制 JSON 继续处理'],
+        useCases: ['快速查看性能、无障碍和 SEO 审计结果', '整理需要优先修复的低分审计及受影响元素', '比较多次 Lighthouse 运行的关键指标和失败项'],
+        privacyNote: '报告仅在浏览器本地解析，不上传 URL、审计结果或节点信息；工具不会重新访问被审计页面或运行新的 Lighthouse 测试。',
+        faqs: [
+          { question: '会重新运行 Lighthouse 或访问我的网站吗？', answer: '不会。它只解析你提供的既有 JSON 报告，不发起网站请求，也不执行 Chrome 或 Lighthouse。' },
+          { question: '为什么没有列出全部审计？', answer: '默认只显示低分或失败审计，并限制最多 100 条结果及每条审计的节点数量，以保持大报告流畅。可调整分数阈值、类别和关键词；完整信息仍以原始 Lighthouse 报告为准。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn a Lighthouse JSON report into a filterable summary of category scores, key performance metrics, and low-scoring audits.',
+        coreFeatures: ['Show Performance, Accessibility, Best Practices, SEO, and PWA scores', 'Extract LCP, INP/TBT, CLS, FCP, Speed Index, and related metrics', 'Filter low-scoring or failed audits by category, score threshold, and text', 'Inspect limited audit nodes and copy Markdown/JSON with Worker parsing'],
+        howToUse: ['Save a Lighthouse report as JSON or use CLI JSON output', 'Paste or upload the report, or load the sample', 'Filter by category, score threshold, or keyword and inspect audit nodes', 'Copy Markdown for issues and reports, or JSON for further processing'],
+        useCases: ['Review performance, accessibility, and SEO results at a glance', 'Prioritize low-scoring audits and affected elements', 'Compare key metrics and failing audits across Lighthouse runs'],
+        privacyNote: 'Reports are parsed locally in your browser. URLs, audit results, and node details are not uploaded. The tool does not revisit the audited page or run a new Lighthouse test.',
+        faqs: [
+          { question: 'Does it rerun Lighthouse or visit my site?', answer: 'No. It parses only the existing JSON report you provide. It does not request websites or launch Chrome or Lighthouse.' },
+          { question: 'Why are not all audits listed?', answer: 'By default it focuses on low-scoring or failed audits and limits results to 100 audits and a small number of nodes per audit to keep large reports responsive. Adjust the score threshold, category, and search as needed; use the original report for complete details.' },
         ],
       },
     },
