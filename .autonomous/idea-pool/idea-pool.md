@@ -459,5 +459,5 @@
 | 20261219022654 | Git Blame 作者与代码年龄汇总器 | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022654.md) |
 | 20261219022655 | Nginx 错误日志模板聚类器 | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022655.md) |
 | 20261219022656 | 跨平台文件名可移植性与冲突检查器 | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022656.md) |
-| 20261219022657 | JSON-RPC 2.0 单条与批量消息校验器 | Web Tool | External Reference | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022657.md) |
+| 20261219022657 | JSON-RPC 2.0 单条与批量消息校验器 | Web Tool | External Reference | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022657.md) |
 
