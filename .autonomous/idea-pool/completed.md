@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121810011101 | JVM jstack 线程状态与锁阻塞摘要器 | Web Tool | Existing Gap | `jstack-thread-summary` / [PR #342](https://github.com/Happyileaf/tool-craft/pull/342) | 2026-12-19 | [详情](./idea-details/2026121810011101.md) |
+| 20261218141833 | .http 请求文件静态清单与变量引用检查器 | Web Tool | Existing Gap | `http-file-variable-checker` / [PR #342](https://github.com/Happyileaf/tool-craft/pull/342) | 2026-12-19 | [详情](./idea-details/20261218141833.md) |
+| 20261218141834 | Git remote URL 解析与凭据脱敏器 | Web Tool | Existing Gap | `git-remote-sanitizer` / [PR #342](https://github.com/Happyileaf/tool-craft/pull/342) | 2026-12-19 | [详情](./idea-details/20261218141834.md) |
+| 20261218161858 | Python Traceback 异常链与失败帧摘要器 | Web Tool | Existing Gap | `python-traceback-summary` / [PR #342](https://github.com/Happyileaf/tool-craft/pull/342) | 2026-12-19 | [详情](./idea-details/20261218161858.md) |
+| 20261218161859 | CSP 违规报告本地聚合与高频来源摘要器 | Web Tool | Existing Gap | `csp-violation-report-aggregator` / [PR #342](https://github.com/Happyileaf/tool-craft/pull/342) | 2026-12-19 | [详情](./idea-details/20261218161859.md) |
 | 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | `github-actions-run-timing` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012401.md) |
 | 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | `go-test-json-summary` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012402.md) |
 | 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | `known-hosts-diagnostics` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012403.md) |
