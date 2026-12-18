@@ -5,6 +5,7 @@ import { DEFAULT_SAMPLE_INPUT as JSTACK_SAMPLE_INPUT } from './jstack-thread-sum
 import { SAMPLE_TRACEBACK as PYTHON_TRACEBACK_SAMPLE } from './python-traceback-summary/sample';
 import { DEFAULT_SAMPLE_INPUT as CSP_REPORT_SAMPLE } from './csp-violation-report-aggregator/sample';
 import { SAMPLE_HTTP as HTTP_FILE_SAMPLE } from './http-file-variable-checker/constants';
+import { SAMPLE_REMOTE_INPUT as GIT_REMOTE_SAMPLE } from './git-remote-sanitizer/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50478,6 +50479,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Does it run pre-request scripts or send HTTP requests?', answer: 'No. It performs static text analysis only. It does not send requests or execute response handlers, assertions, or scripts. Script regions are not treated as executable content or ordinary request URLs.' },
           { question: 'Which built-in variables are recognized?', answer: 'Common $-prefixed client variables such as $uuid, $guid, $timestamp, $isoTimestamp, and $randomInt are whitelisted. Unknown $ variables may be reported as undefined; check your HTTP client extensions.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-remote-sanitizer',
+    name: 'Git remote URL 解析与凭据脱敏器',
+    nameEn: 'Git Remote URL Parser & Credential Sanitizer',
+    description: '批量解析 HTTPS、SSH、SCP-like 与 git:// 远程地址，提取仓库字段，移除内嵌令牌并生成可分享的 Web 仓库链接。',
+    descriptionEn: 'Parse HTTPS, SSH, SCP-like, and git:// remotes in bulk, inspect repository fields, remove embedded tokens, and generate shareable web repository links.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-remote-sanitizer',
+    iconName: 'EyeOff',
+    tags: ['Git', 'remote', '凭据脱敏', 'URL', 'SSH', '仓库地址'],
+    tagsEn: ['Git', 'remote', 'Secret redaction', 'URL', 'SSH', 'Repository'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_REMOTE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '逐行解析常见 Git remote 地址，展示协议、登录名、主机、端口、命名空间和仓库名，并生成去除 HTTP(S) userinfo 的安全 remote 文本。支持可选移除 SSH 登录名，以及为可识别的托管主机生成 Web 仓库地址。',
+        coreFeatures: ['支持 HTTP(S)、ssh://、git+ssh://、git:// 与 SCP-like 地址', '整体移除 HTTP(S) 用户名、密码和 token，错误不回显原始地址', '保留或按选项移除 SSH 登录名，批量复制脱敏 remote', '提取 owner/group/repo，并为已知常规托管主机生成 Web URL'],
+        howToUse: ['粘贴一行或多行 remote，每行一个地址，也可载入示例', '展开有效行核对主机、路径和仓库字段', '按需开启移除 SSH 登录名，复制单行或批量脱敏结果', '复制或打开 Web URL；无法可靠推断时查看原因提示'],
+        useCases: ['在 Issue、聊天或日志中分享 remote 前清理 HTTPS 凭据', '排查 SSH 端口、 subgroup、仓库名和 .git 后缀解析结果', '将批量 clone 地址整理为可访问的仓库网页链接'],
+        privacyNote: '解析仅在当前浏览器本地完成，不执行 git、不连接远端，也不持久化输入。查询串和片段会被拒绝以避免泄露其中的令牌；复制结果前仍应检查路径和用户名等信息。Web 链接只有主动点击时才由浏览器打开。',
+        faqs: [
+          { question: '为什么默认保留 git@ 中的 git？', answer: 'SSH/SCP-like 地址中的登录名可能是连接所需的路由用户名，并不一定是秘密，因此默认保留。开启“移除 SSH 登录名”后，ssh:// 会省略 user，SCP-like 地址会输出 host:path。HTTP(S) userinfo 则始终整体移除。' },
+          { question: '为什么有些地址没有 Web URL？', answer: 'git:// 不用于网页浏览；未知 SSH 主机的 Web 路径规则无法确认；缺少 owner/group 或以 ~ 开头的主目录路径也不能可靠推断。工具会说明原因，不会编造链接。HTTP(S) 主机会按原协议、端口和路径生成去除 .git 的地址。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse Git remotes line by line, inspect protocol, login, host, port, namespace, and repository, and produce sanitized remote text without HTTP(S) userinfo. Optionally remove SSH logins and generate web repository URLs for recognized hosting providers.',
+        coreFeatures: ['Support HTTP(S), ssh://, git+ssh://, git://, and SCP-like remotes', 'Remove HTTP(S) usernames, passwords, and tokens; errors never echo raw input', 'Keep or optionally remove SSH logins and copy sanitized remotes in bulk', 'Extract owner/group/repo and generate web URLs for known standard hosts'],
+        howToUse: ['Paste one or more remotes, one per line, or load the sample', 'Expand valid rows to verify host, path, and repository fields', 'Optionally remove SSH logins and copy one or many sanitized remotes', 'Copy or open web URLs; read the reason when a URL cannot be inferred'],
+        useCases: ['Clean HTTPS credentials before sharing a remote in an issue, chat, or log', 'Verify SSH ports, subgroups, repository names, and .git suffixes', 'Turn clone URLs into repository web links in bulk'],
+        privacyNote: 'Parsing happens locally. The tool does not execute git, contact remotes, or persist input. Query strings and fragments are rejected because they may contain tokens. Review paths and usernames before copying. Web links open only when you activate them.',
+        faqs: [
+          { question: 'Why is git@ retained by default?', answer: 'The login in an SSH/SCP-like remote may be required for routing and is not necessarily a secret, so it is retained by default. Enable “Remove SSH login” to omit it from ssh:// URLs and produce host:path for SCP-like remotes. HTTP(S) userinfo is always removed.' },
+          { question: 'Why is no web URL generated for some remotes?', answer: 'git:// is not a web browsing scheme, unknown SSH hosts have unconfirmed web path rules, and paths without an owner/group or beginning with ~ cannot be mapped reliably. The tool explains these cases instead of inventing a link. HTTP(S) hosts preserve the scheme, port, and path while removing .git.' },
         ],
       },
     },
