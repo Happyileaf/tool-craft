@@ -1,0 +1,226 @@
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.editorCard,
+.resultsCard {
+  min-width: 0;
+}
+
+.cardTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.editorFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.hint,
+.parseNote,
+.exportHint {
+  color: var(--color-text-secondary, rgba(0, 0, 0, 0.45));
+  font-size: 12px;
+}
+
+.hint {
+  margin: 0;
+}
+
+.valueToggleLabel {
+  font-size: 12px;
+}
+
+.privacyIcon {
+  color: var(--ant-color-success, #389e0d);
+}
+
+.valueWarning {
+  margin-top: 10px;
+  padding-block: 6px;
+  font-size: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+  border-radius: 10px;
+  background: var(--ant-color-bg-container, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat > span:first-child {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat > :global(.ant-typography) {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.stat .statDanger {
+  color: var(--ant-color-error, #cf1322);
+}
+
+.resultToolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search {
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.severitySelect {
+  width: 140px;
+}
+
+.exportHint {
+  display: block;
+  margin: 8px 0 14px;
+}
+
+.methodTag {
+  min-width: 62px;
+  margin-inline-end: 0;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nameCell,
+.diagnosticMessage {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mono {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.variableName {
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ant-color-text-quaternary, #bfbfbf);
+}
+
+.referenceList,
+.variableDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.referenceCaption {
+  font-size: 12px;
+}
+
+.referenceRow,
+.definitionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.referenceRow :global(.ant-tag),
+.definitionRow :global(.ant-tag) {
+  margin-inline-end: 0;
+}
+
+.definitionRow {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--ant-color-border-secondary, #f0f0f0);
+}
+
+.definitionValue {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ant-color-fill-quaternary, #fafafa);
+}
+
+.diagnosticMessage code {
+  color: var(--ant-color-text-tertiary, #8c8c8c);
+  font-size: 11px;
+}
+
+.parseNote {
+  display: block;
+  margin-top: 12px;
+}
+
+.emptyState {
+  padding-block: 28px;
+}
+
+@media (max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: 10px 12px;
+  }
+
+  .severitySelect {
+    flex: 1 1 130px;
+    width: auto;
+  }
+}

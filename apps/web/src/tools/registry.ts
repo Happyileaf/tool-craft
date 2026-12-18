@@ -1,6 +1,11 @@
 import { ToolCategoryEnum, ToolProcessingEnum } from './constants';
 import type { ToolMeta } from './types';
 import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/constants';
+import { DEFAULT_SAMPLE_INPUT as JSTACK_SAMPLE_INPUT } from './jstack-thread-summary/constants';
+import { SAMPLE_TRACEBACK as PYTHON_TRACEBACK_SAMPLE } from './python-traceback-summary/sample';
+import { DEFAULT_SAMPLE_INPUT as CSP_REPORT_SAMPLE } from './csp-violation-report-aggregator/sample';
+import { SAMPLE_HTTP as HTTP_FILE_SAMPLE } from './http-file-variable-checker/constants';
+import { SAMPLE_REMOTE_INPUT as GIT_REMOTE_SAMPLE } from './git-remote-sanitizer/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50314,6 +50319,206 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Does it rerun Lighthouse or visit my site?', answer: 'No. It parses only the existing JSON report you provide. It does not request websites or launch Chrome or Lighthouse.' },
           { question: 'Why are not all audits listed?', answer: 'By default it focuses on low-scoring or failed audits and limits results to 100 audits and a small number of nodes per audit to keep large reports responsive. Adjust the score threshold, category, and search as needed; use the original report for complete details.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'jstack-thread-summary',
+    name: 'JVM jstack 线程摘要器',
+    nameEn: 'JVM jstack Thread Summary',
+    description: '解析 jstack / jcmd 线程转储，统计线程状态、定位 BLOCKED 线程与锁等待，并导出当前筛选结果。',
+    descriptionEn: 'Parse jstack and jcmd thread dumps, summarize thread states, find blocked threads and lock waits, and export filtered results.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/jstack-thread-summary',
+    iconName: 'Gauge',
+    tags: ['JVM', 'jstack', '线程', '死锁排查', '锁', '性能'],
+    tagsEn: ['JVM', 'jstack', 'Threads', 'Lock contention', 'Diagnostics', 'Performance'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSTACK_SAMPLE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: '将单次 JVM 线程快照转换为可搜索、可筛选的线程清单和状态统计。提取线程名、守护状态、JVM 状态、调用栈以及 waiting to lock、parking、locked 等锁事件，帮助快速定位线程池耗尽和锁竞争。',
+        coreFeatures: ['统计 RUNNABLE、BLOCKED、WAITING、TIMED_WAITING 等状态', '按状态、锁事件和关键词筛选线程', '展开完整栈帧、锁对象和等待位置', '导出当前筛选结果为 JSON 或 CSV'],
+        howToUse: ['使用 jstack <pid> 或 jcmd <pid> Thread.print 获取文本快照', '粘贴或上传转储，也可载入示例', '查看状态分布并筛选 BLOCKED 或特定锁事件', '展开线程核对栈帧，复制或导出当前结果'],
+        useCases: ['排查线程池耗尽、大量等待和响应变慢', '定位锁竞争及等待同一锁对象的线程', '保存某次故障现场的结构化线程摘要'],
+        privacyNote: '全部解析在浏览器本地完成，不会连接 JVM、上传线程名或堆栈。工具只分析单次快照，不建立锁等待图，也不会自动判定死锁。',
+        faqs: [
+          { question: '支持哪些线程转储？', answer: '支持常见 jstack 输出和 jcmd Thread.print 文本，包括含空格的线程名、daemon、nid、java.lang.Thread.State 和常见锁事件。无法识别的前言或截断内容会给出提示，不影响其他线程。' },
+          { question: '为什么不直接给出死锁结论？', answer: '本工具聚焦线程状态和锁等待证据，不构建完整等待依赖图，因此不将多个 BLOCKED 线程直接推断为死锁。请结合原始转储中的 deadlock 段和应用逻辑确认。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn a single JVM thread snapshot into a searchable, filterable thread list with state counts, stack frames, and lock events such as waiting to lock, parking, and locked monitors.',
+        coreFeatures: ['Count RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, and other states', 'Filter by state, lock event, and text', 'Expand stack frames, lock objects, and wait locations', 'Export filtered results as JSON or CSV'],
+        howToUse: ['Capture text with jstack <pid> or jcmd <pid> Thread.print', 'Paste or upload the dump, or load the sample', 'Review state counts and filter BLOCKED or a lock event', 'Expand threads and copy or export the filtered results'],
+        useCases: ['Investigate exhausted thread pools, widespread waiting, and slow responses', 'Find lock contention and threads waiting on the same object', 'Save a structured summary of a failure snapshot'],
+        privacyNote: 'Parsing happens locally in your browser. It does not connect to the JVM or upload thread names or stacks. It analyzes one snapshot only and does not build a wait-for graph or automatically diagnose deadlocks.',
+        faqs: [
+          { question: 'Which thread dump formats are supported?', answer: 'Common jstack and jcmd Thread.print text output, including names with spaces, daemon markers, nid, java.lang.Thread.State, and common lock events. Unrecognized preambles or truncated sections produce warnings without discarding parsed threads.' },
+          { question: 'Why no automatic deadlock verdict?', answer: 'The tool presents thread states and lock-wait evidence but does not construct a complete wait-for graph. Confirm deadlocks using the original deadlock section and application behavior.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'python-traceback-summary',
+    name: 'Python Traceback 异常链摘要器',
+    nameEn: 'Python Traceback Exception Chain Summary',
+    description: '解析 Python traceback 的异常链与调用帧，突出最终异常、直接原因和最末失败位置，支持 Markdown 与 JSON 导出。',
+    descriptionEn: 'Parse Python traceback exception chains and frames, highlight the final exception and failure location, and export Markdown or JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/python-traceback-summary',
+    iconName: 'FileCode',
+    tags: ['Python', 'Traceback', '异常链', '堆栈', '调试', 'SyntaxError'],
+    tagsEn: ['Python', 'Traceback', 'Exception chain', 'Stack frames', 'Debugging', 'SyntaxError'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: PYTHON_TRACEBACK_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将包含连续异常、context/cause 链和无关日志的 Python Traceback 整理为清晰的异常序列。保留每个异常的类型、消息、调用帧和源码行，并突出最终异常及最末失败帧。',
+        coreFeatures: ['解析 File、行号、函数、源码行与多行异常消息', '识别 during handling 与 direct cause 异常链', '定位最终异常和最末失败帧，支持语法错误位置', '按关键词和异常筛选，复制 JSON 或 Markdown'],
+        howToUse: ['复制完整 Python traceback，包括异常链分隔语', '粘贴或上传文本，也可先载入多异常链示例', '按链顺序查看异常并展开调用帧', '复制 Markdown 用于 Issue，或导出 JSON 继续分析'],
+        useCases: ['阅读多层包装后才暴露的根因异常', '整理线上报错的失败帧和复现线索', '从混合应用日志中提取可核对的 Python 异常结构'],
+        privacyNote: 'Traceback 仅在当前浏览器本地解析，不会上传。工具不执行 Python、不访问源码仓库，也不会验证异常消息中的路径或敏感信息；分享导出内容前请自行检查。',
+        faqs: [
+          { question: '支持哪些异常链？', answer: '支持 During handling of the above exception 形成的 context 链，以及 The above exception was the direct cause 形成的 cause 链。异常组的嵌套文本会尽量按帧和异常段展示，但不等同于完整的 Python 异常对象语法树。' },
+          { question: '会自动定位并修复代码吗？', answer: '不会。它只整理 traceback 中已有的类型、消息、文件和行号，不读取源码、不推断修复方案。SyntaxError 等无法确定的信息会作为解析提示保留。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn Python tracebacks with chained exceptions and surrounding logs into an ordered exception list with types, messages, frames, source lines, and the final failure highlighted.',
+        coreFeatures: ['Parse File, line, function, source, and multiline exception messages', 'Recognize context and direct-cause exception chains', 'Locate the final exception and last failure frame, including syntax errors', 'Filter by text and exceptions, then copy JSON or Markdown'],
+        howToUse: ['Copy the complete Python traceback, including chain separators', 'Paste or upload text, or load the chained-exception sample', 'Follow the exception chain and inspect its frames', 'Copy Markdown for issues or export JSON for further analysis'],
+        useCases: ['Find the underlying exception behind layered wrappers', 'Collect failure frames and clues from production errors', 'Extract a inspectable Python exception structure from mixed logs'],
+        privacyNote: 'Tracebacks are parsed locally and not uploaded. The tool does not execute Python, access source repositories, or redact paths and secrets from messages. Review exports before sharing.',
+        faqs: [
+          { question: 'Which exception chains are supported?', answer: 'It handles context chains introduced by During handling of the above exception and direct-cause chains introduced by The above exception was the direct cause. Nested exception-group text is preserved as far as the line parser can determine, not as a complete Python exception object tree.' },
+          { question: 'Does it locate and fix the code automatically?', answer: 'No. It organizes the types, messages, files, and line numbers present in the traceback. It does not read source code or infer fixes; uncertain syntax-error details remain visible as parsing notes.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csp-violation-report-aggregator',
+    name: 'CSP 违规报告聚合器',
+    nameEn: 'CSP Violation Report Aggregator',
+    description: '本地解析 CSP 违规 JSON、Reporting API 与 NDJSON，按指令、被阻止资源、页面和来源聚合高频问题。',
+    descriptionEn: 'Parse CSP violation JSON, Reporting API payloads, and NDJSON locally; group frequent issues by directive, blocked resource, document, and source.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/csp-violation-report-aggregator',
+    iconName: 'ShieldCheck',
+    tags: ['CSP', 'Content Security Policy', '安全报告', 'Reporting API', 'XSS', '聚合'],
+    tagsEn: ['CSP', 'Content Security Policy', 'Security reports', 'Reporting API', 'XSS', 'Aggregation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CSP_REPORT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将分散的浏览器 CSP 违规报告转换为按高频原因排序的统计结果。兼容旧版 csp-report 包装、Reporting API 和逐行 JSON，统一 kebab-case 与 camelCase 字段，并保留无效输入的诊断。',
+        coreFeatures: ['解析旧版报告、Reporting API、JSON 数组及 NDJSON', '归一化 directive、blocked URI、document 和 source 字段', '统计报告数、受影响页面及高频分组，支持筛选和搜索', '查看代表样本与错误行，导出 JSON 或 CSV'],
+        howToUse: ['从报告服务、浏览器上报日志或本地记录中复制报告', '粘贴或上传 JSON/NDJSON，也可载入示例', '按指令、页面或关键词筛选并查看高频分组', '展开代表样本，导出当前分组用于修复排期'],
+        useCases: ['从大量重复上报中找出最常被阻止的脚本或资源', '上线 CSP Report-Only 后核对受影响页面和来源', '定位字段缺失、非法 JSON 等报告采集问题'],
+        privacyNote: '报告仅在浏览器本地处理，工具不会成为上报接收端点，也不会发送报告或修改网站 CSP。报告可能包含 URL、页面路径和来源信息，分享导出前请自行检查。',
+        faqs: [
+          { question: '支持哪些报告格式？', answer: '支持单个 csp-report 包装对象、直接报告对象、Reporting API 单对象或数组、普通 JSON 数组以及 NDJSON。无法解析的行或条目会显示位置和原因，其他有效报告仍会参与统计。' },
+          { question: '聚合中的“受影响页面”如何计算？', answer: '按归一化后的 documentURL 去重计数；缺失文档地址的报告归入缺失值，不会被猜测或补全。代表样本只用于查看，不会再次增加聚合计数。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn scattered browser CSP violation reports into frequency-ranked groups. It supports legacy csp-report wrappers, Reporting API payloads, and NDJSON, normalizes kebab-case and camelCase fields, and retains input diagnostics.',
+        coreFeatures: ['Parse legacy reports, Reporting API, JSON arrays, and NDJSON', 'Normalize directive, blocked URI, document, and source fields', 'Count reports, affected documents, and frequent groups', 'Inspect representative samples and errors; export JSON or CSV'],
+        howToUse: ['Copy reports from your reporting service or browser logs', 'Paste or upload JSON/NDJSON, or load the sample', 'Filter by directive, document, or text and inspect frequent groups', 'Open representative samples and export groups for remediation'],
+        useCases: ['Find the most frequently blocked scripts or resources among repeated reports', 'Review affected documents and sources after CSP Report-Only rollout', 'Identify malformed JSON and missing fields in report collection'],
+        privacyNote: 'Reports are processed locally. This tool is not a reporting endpoint and does not transmit reports or change your CSP. Reports can contain URLs, document paths, and source details; review exports before sharing.',
+        faqs: [
+          { question: 'Which report formats are supported?', answer: 'It handles a csp-report wrapper, a direct report, a Reporting API object or array, a regular JSON array, and NDJSON. Invalid lines or entries show their location and reason while valid reports remain included.' },
+          { question: 'How are affected documents counted?', answer: 'Document URLs are normalized and deduplicated within each group. Missing document URLs remain in a missing-value group and are never inferred. Representative samples do not increment counts again.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'http-file-variable-checker',
+    name: '.http 请求清单与变量检查器',
+    nameEn: '.http Request Inventory & Variable Checker',
+    description: '静态检查 .http 请求集合，提取请求、变量定义与引用，定位未定义变量、重复定义和请求分段问题。',
+    descriptionEn: 'Statically inspect .http request collections, inventory requests, definitions, and references, and find undefined variables, duplicate definitions, and section errors.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/http-file-variable-checker',
+    iconName: 'List',
+    tags: ['HTTP', '.http', 'REST Client', '环境变量', '请求清单', '静态检查'],
+    tagsEn: ['HTTP', '.http', 'REST Client', 'Variables', 'Request inventory', 'Linter'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: HTTP_FILE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '解析 JetBrains/VS Code 风格的 .http 文本，将多个请求、变量定义和引用整理成清单与诊断。无需发送请求即可发现未定义变量、重复定义、空分段和缺失请求行，并默认遮蔽变量值。',
+        coreFeatures: ['按 ### 分段提取方法、URL、名称和行号', '统计变量定义、引用位置、内置变量和未定义引用', '检查重复定义、空段、缺失请求行和异常请求行', '按请求、变量和诊断浏览，导出不含秘密的 JSON/CSV'],
+        howToUse: ['粘贴或上传 .http/.rest 文件，也可载入示例', '在请求页查看方法、URL 和所属分段', '打开变量或诊断页定位未定义引用与重复定义', '点击位置核对行号；需要时临时显示变量值，导出前检查内容'],
+        useCases: ['运行请求集合前找出拼写错误和遗漏的环境变量', '梳理多人维护的 API 请求文件及变量来源', '定位合并请求文件后出现的重复定义和损坏分段'],
+        privacyNote: '文件只在浏览器本地解析，不会发送其中的请求或执行脚本。变量值默认遮蔽，JSON/CSV 导出不包含变量值和原始正文；仍应检查 URL、请求名称及其他字段中是否含有秘密。',
+        faqs: [
+          { question: '会执行请求前脚本或发送 HTTP 请求吗？', answer: '不会。该工具只做静态文本分析，不发送请求，也不执行 response handler、断言或脚本。脚本区域不会作为普通 URL 或请求正文变量执行。' },
+          { question: '支持哪些内置变量？', answer: '支持常见的 $uuid、$guid、$timestamp、$isoTimestamp、$randomInt 等 $ 开头内置变量白名单。其他无法确认的 $ 变量可能被报告为未定义，请以你的客户端扩展为准。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse JetBrains/VS Code-style .http text into an inventory of requests, variable definitions, and references. Find undefined variables, duplicate definitions, empty sections, and missing request lines without sending anything; variable values are masked by default.',
+        coreFeatures: ['Extract methods, URLs, names, and line numbers from ### sections', 'Inventory definitions, reference locations, built-ins, and undefined names', 'Check duplicates, empty sections, missing request lines, and malformed request lines', 'Browse requests, variables, and diagnostics; export JSON/CSV without secrets'],
+        howToUse: ['Paste or upload a .http/.rest file, or load the sample', 'Review methods, URLs, and sections on the requests tab', 'Open variables or diagnostics to locate undefined references and duplicates', 'Use line numbers to inspect source; temporarily reveal values if needed and review exports'],
+        useCases: ['Find typos and missing environment variables before running a collection', 'Inventory API requests and variable ownership in shared files', 'Locate duplicate definitions and broken sections after merging request files'],
+        privacyNote: 'Files are parsed locally. The tool never sends their requests or executes scripts. Values are masked by default and JSON/CSV exports omit variable values and raw bodies; still review URLs, request names, and other fields for secrets.',
+        faqs: [
+          { question: 'Does it run pre-request scripts or send HTTP requests?', answer: 'No. It performs static text analysis only. It does not send requests or execute response handlers, assertions, or scripts. Script regions are not treated as executable content or ordinary request URLs.' },
+          { question: 'Which built-in variables are recognized?', answer: 'Common $-prefixed client variables such as $uuid, $guid, $timestamp, $isoTimestamp, and $randomInt are whitelisted. Unknown $ variables may be reported as undefined; check your HTTP client extensions.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-remote-sanitizer',
+    name: 'Git remote URL 解析与凭据脱敏器',
+    nameEn: 'Git Remote URL Parser & Credential Sanitizer',
+    description: '批量解析 HTTPS、SSH、SCP-like 与 git:// 远程地址，提取仓库字段，移除内嵌令牌并生成可分享的 Web 仓库链接。',
+    descriptionEn: 'Parse HTTPS, SSH, SCP-like, and git:// remotes in bulk, inspect repository fields, remove embedded tokens, and generate shareable web repository links.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-remote-sanitizer',
+    iconName: 'EyeOff',
+    tags: ['Git', 'remote', '凭据脱敏', 'URL', 'SSH', '仓库地址'],
+    tagsEn: ['Git', 'remote', 'Secret redaction', 'URL', 'SSH', 'Repository'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_REMOTE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '逐行解析常见 Git remote 地址，展示协议、登录名、主机、端口、命名空间和仓库名，并生成去除 HTTP(S) userinfo 的安全 remote 文本。支持可选移除 SSH 登录名，以及为可识别的托管主机生成 Web 仓库地址。',
+        coreFeatures: ['支持 HTTP(S)、ssh://、git+ssh://、git:// 与 SCP-like 地址', '整体移除 HTTP(S) 用户名、密码和 token，错误不回显原始地址', '保留或按选项移除 SSH 登录名，批量复制脱敏 remote', '提取 owner/group/repo，并为已知常规托管主机生成 Web URL'],
+        howToUse: ['粘贴一行或多行 remote，每行一个地址，也可载入示例', '展开有效行核对主机、路径和仓库字段', '按需开启移除 SSH 登录名，复制单行或批量脱敏结果', '复制或打开 Web URL；无法可靠推断时查看原因提示'],
+        useCases: ['在 Issue、聊天或日志中分享 remote 前清理 HTTPS 凭据', '排查 SSH 端口、 subgroup、仓库名和 .git 后缀解析结果', '将批量 clone 地址整理为可访问的仓库网页链接'],
+        privacyNote: '解析仅在当前浏览器本地完成，不执行 git、不连接远端，也不持久化输入。查询串和片段会被拒绝以避免泄露其中的令牌；复制结果前仍应检查路径和用户名等信息。Web 链接只有主动点击时才由浏览器打开。',
+        faqs: [
+          { question: '为什么默认保留 git@ 中的 git？', answer: 'SSH/SCP-like 地址中的登录名可能是连接所需的路由用户名，并不一定是秘密，因此默认保留。开启“移除 SSH 登录名”后，ssh:// 会省略 user，SCP-like 地址会输出 host:path。HTTP(S) userinfo 则始终整体移除。' },
+          { question: '为什么有些地址没有 Web URL？', answer: 'git:// 不用于网页浏览；未知 SSH 主机的 Web 路径规则无法确认；缺少 owner/group 或以 ~ 开头的主目录路径也不能可靠推断。工具会说明原因，不会编造链接。HTTP(S) 主机会按原协议、端口和路径生成去除 .git 的地址。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse Git remotes line by line, inspect protocol, login, host, port, namespace, and repository, and produce sanitized remote text without HTTP(S) userinfo. Optionally remove SSH logins and generate web repository URLs for recognized hosting providers.',
+        coreFeatures: ['Support HTTP(S), ssh://, git+ssh://, git://, and SCP-like remotes', 'Remove HTTP(S) usernames, passwords, and tokens; errors never echo raw input', 'Keep or optionally remove SSH logins and copy sanitized remotes in bulk', 'Extract owner/group/repo and generate web URLs for known standard hosts'],
+        howToUse: ['Paste one or more remotes, one per line, or load the sample', 'Expand valid rows to verify host, path, and repository fields', 'Optionally remove SSH logins and copy one or many sanitized remotes', 'Copy or open web URLs; read the reason when a URL cannot be inferred'],
+        useCases: ['Clean HTTPS credentials before sharing a remote in an issue, chat, or log', 'Verify SSH ports, subgroups, repository names, and .git suffixes', 'Turn clone URLs into repository web links in bulk'],
+        privacyNote: 'Parsing happens locally. The tool does not execute git, contact remotes, or persist input. Query strings and fragments are rejected because they may contain tokens. Review paths and usernames before copying. Web links open only when you activate them.',
+        faqs: [
+          { question: 'Why is git@ retained by default?', answer: 'The login in an SSH/SCP-like remote may be required for routing and is not necessarily a secret, so it is retained by default. Enable “Remove SSH login” to omit it from ssh:// URLs and produce host:path for SCP-like remotes. HTTP(S) userinfo is always removed.' },
+          { question: 'Why is no web URL generated for some remotes?', answer: 'git:// is not a web browsing scheme, unknown SSH hosts have unconfirmed web path rules, and paths without an owner/group or beginning with ~ cannot be mapped reliably. The tool explains these cases instead of inventing a link. HTTP(S) hosts preserve the scheme, port, and path while removing .git.' },
         ],
       },
     },

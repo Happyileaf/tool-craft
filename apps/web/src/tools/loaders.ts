@@ -530,4 +530,9 @@ export const toolLoaders: Record<
   'known-hosts-diagnostics': () => import('./known-hosts-diagnostics'),
   'ndjson-field-drift-checker': () => import('./ndjson-field-drift-checker'),
   'directory-manifest-diff': () => import('./directory-manifest-diff'),
+  'jstack-thread-summary': () => import('./jstack-thread-summary'),
+  'python-traceback-summary': () => import('./python-traceback-summary'),
+  'csp-violation-report-aggregator': () => import('./csp-violation-report-aggregator'),
+  'http-file-variable-checker': () => import('./http-file-variable-checker'),
+  'git-remote-sanitizer': () => import('./git-remote-sanitizer'),
 };
