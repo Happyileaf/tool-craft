@@ -533,4 +533,5 @@ export const toolLoaders: Record<
   'env-contract-diff': () => import('./env-contract-diff'),
   'git-remote-url-parser': () => import('./git-remote-url-parser'),
   'python-traceback-summary': () => import('./python-traceback-summary'),
+  'gitignore-path-debugger': () => import('./gitignore-path-debugger'),
 };

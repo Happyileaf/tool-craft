@@ -50444,6 +50444,48 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'gitignore-path-debugger',
+    name: '.gitignore 路径调试器',
+    nameEn: '.gitignore Path Debugger',
+    description: '逐行批量解释仓库路径为何被 .gitignore 忽略：查看最终生效规则、完整顺序匹配链、取反、目录继承与父目录阻断。',
+    descriptionEn: 'Explain why repository paths are ignored with the effective rule, ordered match chain, negations, directory inheritance, and blocked re-inclusion.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/gitignore-path-debugger',
+    iconName: 'EyeOff',
+    tags: ['gitignore', 'Git', '路径匹配', '调试', '忽略规则', 'glob'],
+    tagsEn: ['gitignore', 'Git', 'Path Matching', 'Debugging', 'Ignore Rules', 'glob'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'node_modules/\ndist/\n*.log\n!important.log\n/build/\n/docs/generated/\n!docs/generated/keep.md',
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器中解析一份以仓库根目录为基准的 .gitignore，对一个或多个仓库相对路径执行纯文本匹配，给出最终忽略状态、最后相关规则和完整顺序匹配链。',
+        coreFeatures: ['批量诊断路径，空行跳过但保留原始行号，非法路径单独报错', '逐条展示规则行号、pattern、取反、命中状态、原因及最终决定标记', '识别目录规则对后代的影响，并提示父目录被排除后子路径取反无法重新包含', '支持锚定、目录尾斜杠、*、?、**、字符类、常用转义和顺序覆盖', '支持目录查询切换、结果分页和长规则链分批展开'],
+        howToUse: ['粘贴仓库根目录 .gitignore，注释和空行不会进入匹配链但行号保持不变', '逐行输入仓库相对路径，目录以 / 结尾或在结果中勾选按目录匹配', '选择路径查看最终状态、最后相关规则和祖先目录阻断提示', '在完整匹配链中按原始顺序检查每条规则'],
+        useCases: ['排查 *.log 与 !keep.log 等规则为何最终忽略或重新包含文件', '确认 /root-only、doc/frotz 与无斜杠 frotz 的作用层级差异', '验证 build/、docs/、node_modules/ 等目录规则及取反阻断', '调试 **/node_modules/foo.js、a/**/b、字符类和转义文件名'],
+        privacyNote: '规则和路径仅在当前浏览器标签页内计算，不会上传、写入仓库、读取文件系统或调用 Git。最多解析 300 条有效规则、200 条路径。',
+        faqs: [
+          { question: '为什么写了 !build/output.log，文件仍然被忽略？', answer: '如果 build 或其祖先目录先被排除，Git 不会遍历该目录，子文件的取反无法重新包含它。需要先取反重新包含父目录；工具会显示阻断目录和规则行号。' },
+          { question: '为什么 docs/ 对 docs 文件和 docs/ 目录结果不同？', answer: '末尾 / 只匹配目录。未以 / 结尾且未标记目录的查询按普通文件处理；写成 docs/ 或启用目录选项后才命中。目录内文件仍可继承祖先排除状态。' },
+          { question: '会合并所有 .gitignore 或考虑已跟踪文件吗？', answer: '不会。首版只模拟一份根目录 .gitignore，不读取子目录规则、info/exclude、全局配置、索引或真实文件。已跟踪文件不受普通忽略规则影响，必要时请用 git check-ignore -v 复核。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse one root-relative .gitignore and evaluate repository-relative paths locally. Get the final ignore state, last relevant rule, and complete ordered match chain for one or more paths.',
+        coreFeatures: ['Diagnose paths in batch with original line numbers and isolated invalid-path errors', 'Show rule line, pattern, negation, match state, reason, and final-decision marker for every rule', 'Explain directory inheritance and warn when an excluded parent prevents child re-inclusion', 'Support anchoring, trailing slashes, *, ?, **, character classes, common escapes, and ordered overrides', 'Toggle directory queries, paginate results, and reveal long rule chains in batches'],
+        howToUse: ['Paste the root .gitignore; comments and blank lines preserve original rule numbers', 'Enter one repository-relative path per line, ending directories with / or enabling directory mode', 'Select a path to inspect its final state, effective rule, and ancestor blocking warning', 'Review every rule in source order in the complete match chain'],
+        useCases: ['Diagnose why *.log and !keep.log finally ignore or re-include a file', 'Compare /root-only, doc/frotz, and slash-free frotz at different depths', 'Verify directory rules and negation blocking for build/, docs/, and node_modules/', 'Debug **/node_modules/foo.js, a/**/b, character classes, and escaped filenames'],
+        privacyNote: 'Rules and paths are evaluated in the current tab. Nothing is uploaded or written, and the tool neither reads the filesystem nor invokes Git. Limits are 300 valid rules and 200 paths per batch.',
+        faqs: [
+          { question: 'Why does !build/output.log not re-include the file?', answer: 'If build or an ancestor was excluded first, Git does not traverse that directory, so a child negation cannot re-include the file. Re-include the parent first; the tool identifies the blocking directory and rule.' },
+          { question: 'Why do docs and docs/ differ with a docs/ rule?', answer: 'A trailing slash matches directories only. A query without the slash and without directory mode is treated as a regular file. Files below a directory can still inherit its exclusion.' },
+          { question: 'Does it merge every .gitignore or consider tracked files?', answer: 'No. It simulates one root .gitignore only, without nested rules, info/exclude, global configuration, the index, or real files. Tracked files are unaffected by ordinary ignore rules; use git check-ignore -v for confirmation.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**
