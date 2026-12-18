@@ -442,7 +442,7 @@
 | 2026121800020301 | COBS 字节成帧编解码器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020301.md) |
 | 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121800020302.md) |
 | 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121802012405.md) |
-| 2026121808195301 | TypeScript 编译诊断摘要器（tsc 错误码 / 文件分布 / 严重级别） | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195301.md) |
+| 2026121808195301 | TypeScript 编译诊断摘要器（tsc 错误码 / 文件分布 / 严重级别） | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195301.md) |
 | 2026121808195302 | CSV 公式注入风险单元格扫描器（行号 / 列名 / 命中前缀） | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121808195302.md) |
 | 2026121808195303 | esbuild metafile 产物体积与依赖模块排行分析器 | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195303.md) |
 | 2026121808195304 | Redis INFO 指标摘要器（内存 / 客户端 / 持久化 / 键空间） | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195304.md) |

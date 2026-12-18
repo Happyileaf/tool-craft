@@ -23,6 +23,7 @@ import { DEFAULT_BBCODE as BBCODE_SAMPLE } from './bbcode-html-converter/constan
 import { DEFAULT_CONFIG as CSS_SHAPE_SAMPLE } from './css-shape-generator/constants';
 import { DEFAULT_TEXT as SHA3_KECCAK_SAMPLE } from './sha3-keccak-hash/constants';
 import { SAMPLE_ECHO_REQUEST as ICMP_ECHO_SAMPLE } from './icmp-echo-codec/constants';
+import { SAMPLE_INPUT as TSC_DIAGNOSTIC_SAMPLE } from './tsc-diagnostic-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50109,6 +50110,46 @@ docs/API\\ Guide.md @api-team
             answer:
               'Duplicate relative paths on the same side are listed as diagnostics and excluded from automatic comparison. Empty folders have no file entries and therefore do not appear as rows. Each side processes at most 50,000 files; excess items produce a visible warning rather than a silent claim that the comparison was complete.',
           },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'tsc-diagnostic-summary',
+    name: 'TypeScript 编译诊断摘要器',
+    nameEn: 'TypeScript Diagnostic Summary',
+    description: '汇总 tsc 错误码、文件与严重级别，筛选编译诊断并导出结构化结果。',
+    descriptionEn: 'Group TypeScript diagnostics by error code, file, and severity, then filter and export structured results.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/tsc-diagnostic-summary',
+    iconName: 'FileSearch',
+    tags: ['TypeScript', 'tsc', '编译错误', 'CI', '诊断'],
+    tagsEn: ['TypeScript', 'tsc', 'Compiler Errors', 'CI', 'Diagnostics'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: TSC_DIAGNOSTIC_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将 `tsc --pretty false` 及 CI 日志中的 TypeScript 诊断整理为可搜索、可筛选的错误清单和分布统计，快速定位阻塞构建的文件与高频错误码。',
+        coreFeatures: ['解析文件、行列、错误级别、TS 错误码及多行消息', '按错误码、文件和严重级别聚合计数', '支持全文搜索、组合筛选、原始上下文和未识别行提示', '可复制 JSON、导出 CSV，所有解析均在浏览器本地完成'],
+        howToUse: ['运行 tsc 时使用 --pretty false，并复制完整输出', '粘贴日志或上传文本文件，也可先载入示例', '按错误码、文件或严重级别筛选并查看诊断明细', '复制结构化 JSON 或导出 CSV 供团队排障'],
+        useCases: ['CI 类型检查失败后快速归纳高频错误', '大型 Monorepo 中定位受影响最多的文件', '迁移 TypeScript 配置或升级依赖时跟踪错误分布'],
+        privacyNote: '日志解析、筛选和导出均在当前浏览器内完成，不会上传源码路径、错误消息或 CI 日志。',
+        faqs: [
+          { question: '会执行 tsc 或修改项目吗？', answer: '不会。本工具只解析你提供的已有文本，不运行 TypeScript 编译器、不读取项目文件，也不提供自动修复。' },
+          { question: '支持带颜色的终端输出吗？', answer: '建议使用 --pretty false 生成纯文本。带 ANSI 颜色或其他构建器附加格式的行可能无法识别，界面会显示未识别行数量。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn TypeScript diagnostics from `tsc --pretty false` and CI logs into a searchable, filterable list with error-code and file distributions.',
+        coreFeatures: ['Parse files, line and column, severity, TS codes, and multiline messages', 'Aggregate counts by error code, file, and severity', 'Combine search and filters with raw context and unmatched-line feedback', 'Copy JSON or export CSV entirely in your browser'],
+        howToUse: ['Run tsc with --pretty false and copy its complete output', 'Paste the log or upload a text file, or load the sample', 'Filter by code, file, or severity and inspect diagnostics', 'Copy structured JSON or export CSV for troubleshooting'],
+        useCases: ['Summarize failures after a CI type-check job', 'Find files most affected in a large monorepo', 'Track error clusters during TypeScript upgrades or configuration migrations'],
+        privacyNote: 'Parsing, filtering, and export happen in your browser. Source paths, messages, and CI logs are never uploaded.',
+        faqs: [
+          { question: 'Does it run tsc or change my project?', answer: 'No. It only parses text you provide. It does not run the compiler, inspect project configuration, or apply fixes.' },
+          { question: 'Can it parse colored terminal output?', answer: 'Use --pretty false for plain text. ANSI-colored lines or formats added by other build tools may be unmatched, and the tool reports their count.' },
         ],
       },
     },

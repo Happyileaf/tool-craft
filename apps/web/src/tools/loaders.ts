@@ -493,6 +493,7 @@ export const toolLoaders: Record<
   'wav-riff-parser': () => import('./wav-riff-parser'),
   'sqlite-header-parser': () => import('./sqlite-header-parser'),
   'icmp-echo-codec': () => import('./icmp-echo-codec'),
+  'tsc-diagnostic-summary': () => import('./tsc-diagnostic-summary'),
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
   'etag-conditionals': () => import('./etag-conditionals'),
   'magic-file-identifier': () => import('./magic-file-identifier'),
