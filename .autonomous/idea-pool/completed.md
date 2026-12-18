@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261218141832 | 环境变量契约差异检查器（缺失键 / 多余键 / 空值状态） | Web Tool | Existing Gap | `env-contract-diff` / [PR #343](https://github.com/Happyileaf/tool-craft/pull/343) | 2026-12-18 | [详情](./idea-details/20261218141832.md) |
+| 20261218141834 | Git remote URL 解析与凭据脱敏器 | Web Tool | Existing Gap | `git-remote-url-parser` / [PR #343](https://github.com/Happyileaf/tool-craft/pull/343) | 2026-12-18 | [详情](./idea-details/20261218141834.md) |
+| 20261218161858 | Python Traceback 异常链与失败帧摘要器 | Web Tool | Existing Gap | `python-traceback-summary` / [PR #343](https://github.com/Happyileaf/tool-craft/pull/343) | 2026-12-18 | [详情](./idea-details/20261218161858.md) |
+| 2026121622015101 | .gitignore 路径命中与最终忽略状态调试器（规则优先级 / 取反回溯 / 命中链） | Web Tool | Existing Gap | `gitignore-path-debugger` / [PR #343](https://github.com/Happyileaf/tool-craft/pull/343) | 2026-12-18 | [详情](./idea-details/2026121622015101.md) |
+| 2026121808195302 | CSV 公式注入风险单元格扫描器（行号 / 列名 / 命中前缀） | Web Tool | Existing Gap | `csv-formula-injection-scanner` / [PR #343](https://github.com/Happyileaf/tool-craft/pull/343) | 2026-12-18 | [详情](./idea-details/2026121808195302.md) |
 | 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | `github-actions-run-timing` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012401.md) |
 | 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | `go-test-json-summary` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012402.md) |
 | 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | `known-hosts-diagnostics` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012403.md) |
