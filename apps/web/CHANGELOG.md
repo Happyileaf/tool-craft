@@ -4,13 +4,18 @@
 
 ## 日志
 
-## 2026-12-19 ：【Agent自主迭代】新增 5 个研发诊断、配置检查与报告聚合工具
+## 2026-12-19 ：【Agent自主迭代】新增 10 个研发诊断、配置检查、报告聚合、国际化与开发实用工具
 
 - **新增**：JVM jstack 线程摘要器（jstack-thread-summary）— 解析 jstack/jcmd 线程快照，统计线程状态、daemon、锁引用与栈帧，支持状态和锁等待筛选、线程搜索、分页及 JSON/CSV 导出；不连接 JVM、不构建等待图或自动判定死锁，12 个 Vitest 用例
 - **新增**：Python Traceback 异常链摘要器（python-traceback-summary）— 还原 cause/context 异常链、调用帧、最终异常与最末失败位置，支持语法错误、多行异常消息、搜索筛选及 Markdown/JSON 导出；不执行 Python、不读取本地源码，15 个 Vitest 用例
 - **新增**：CSP 违规报告聚合器（csp-violation-report-aggregator）— 兼容 legacy `csp-report`、直接报告、Reporting API 与 NDJSON，按指令、资源、页面和来源聚合计数，支持筛选排序、无效项诊断及 CSV/JSON 导出；不提供上报接收端点、不发送报告或改写 CSP，22 个 Vitest 用例
 - **新增**：.http 请求清单与变量检查器（http-file-variable-checker）— 静态提取请求、变量定义及 URL/Header/Body 引用，定位未定义变量、重复定义、空分段和非法请求行，支持诊断筛选与 JSON/CSV 导出；变量值默认遮蔽且不进入导出，不发送请求或执行脚本，18 个 Vitest 用例
 - **新增**：Git remote URL 解析与凭据脱敏器（git-remote-sanitizer）— 批量解析 HTTP(S)、SSH、SCP-like 与 `git://` 地址，提取主机、端口、命名空间和仓库字段，整体移除 HTTP(S) userinfo，可选移除 SSH 登录名，并为可识别托管主机生成 Web URL；不执行 git、不连接远端，39 个 Vitest 用例
+- **新增**：多语言消息占位符一致性检查器（i18n-message-placeholder-checker）— 比较最多 12 个扁平 JSON 语言包的缺失/额外键、空值与占位符差异，支持 `{name}`、`{{name}}`、printf 和位置参数，提供基准语言切换、筛选搜索、行列/JSON Pointer 定位及 JSON 报告；不支持 ICU 嵌套 plural/select、嵌套消息表或译文语义校验，43 个 Vitest 用例
+- **新增**：Git Blame 作者与代码年龄汇总器（git-blame-author-age-summary）— 解析 `git blame --line-porcelain`，按作者邮箱汇总留存行数、占比、提交数与首末作者时间，提供 UTC 日历日年龄桶、提交明细、固定分析日期及作者/提交 CSV 导出；不执行 Git、不做 mailmap 身份合并，17 个 Vitest 用例
+- **新增**：Nginx 错误日志模板聚类器（nginx-error-log-clusterer）— 解析常见 error log 时间、级别、PID/TID、连接与上游字段，归一化动态值并按消息模板统计频次、首末时间和级别分布，支持级别筛选、原始行/未识别行查看及 JSON/CSV 导出；不还原跨行堆栈、不分析访问日志，19 个 Vitest 用例
+- **新增**：跨平台文件名可移植性与冲突检查器（filename-portability-checker）— 批量检查 Windows 非法字符、控制字符、保留设备名、结尾点/空格、路径段长度，以及重复路径、同目录大小写和 NFC/NFD 归一化冲突，支持 Windows/POSIX 规则切换；不访问真实文件系统、不执行改名，23 个 Vitest 用例
+- **新增**：JSON-RPC 2.0 消息校验器（json-rpc-message-validator）— 校验单条对象及非空批量请求、通知、成功/错误响应，检查版本、`id`、`method`、`params`、`result`/`error` 互斥及错误码，提供消息分类统计、警告和 RFC 6901 JSON Pointer 定位；不实现传输层、方法注册或请求响应关联，49 个 Vitest 用例
 
 ## 2026-12-18 ：【Agent自主迭代】新增 15 个研发、图像、媒体与报告分析工具
 
