@@ -531,4 +531,5 @@ export const toolLoaders: Record<
   'ndjson-field-drift-checker': () => import('./ndjson-field-drift-checker'),
   'directory-manifest-diff': () => import('./directory-manifest-diff'),
   'jstack-thread-summary': () => import('./jstack-thread-summary'),
+  'python-traceback-summary': () => import('./python-traceback-summary'),
 };

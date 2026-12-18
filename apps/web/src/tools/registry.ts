@@ -2,6 +2,7 @@ import { ToolCategoryEnum, ToolProcessingEnum } from './constants';
 import type { ToolMeta } from './types';
 import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/constants';
 import { DEFAULT_SAMPLE_INPUT as JSTACK_SAMPLE_INPUT } from './jstack-thread-summary/constants';
+import { SAMPLE_TRACEBACK as PYTHON_TRACEBACK_SAMPLE } from './python-traceback-summary/sample';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50355,6 +50356,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Which thread dump formats are supported?', answer: 'Common jstack and jcmd Thread.print text output, including names with spaces, daemon markers, nid, java.lang.Thread.State, and common lock events. Unrecognized preambles or truncated sections produce warnings without discarding parsed threads.' },
           { question: 'Why no automatic deadlock verdict?', answer: 'The tool presents thread states and lock-wait evidence but does not construct a complete wait-for graph. Confirm deadlocks using the original deadlock section and application behavior.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'python-traceback-summary',
+    name: 'Python Traceback 异常链摘要器',
+    nameEn: 'Python Traceback Exception Chain Summary',
+    description: '解析 Python traceback 的异常链与调用帧，突出最终异常、直接原因和最末失败位置，支持 Markdown 与 JSON 导出。',
+    descriptionEn: 'Parse Python traceback exception chains and frames, highlight the final exception and failure location, and export Markdown or JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/python-traceback-summary',
+    iconName: 'FileCode',
+    tags: ['Python', 'Traceback', '异常链', '堆栈', '调试', 'SyntaxError'],
+    tagsEn: ['Python', 'Traceback', 'Exception chain', 'Stack frames', 'Debugging', 'SyntaxError'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: PYTHON_TRACEBACK_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将包含连续异常、context/cause 链和无关日志的 Python Traceback 整理为清晰的异常序列。保留每个异常的类型、消息、调用帧和源码行，并突出最终异常及最末失败帧。',
+        coreFeatures: ['解析 File、行号、函数、源码行与多行异常消息', '识别 during handling 与 direct cause 异常链', '定位最终异常和最末失败帧，支持语法错误位置', '按关键词和异常筛选，复制 JSON 或 Markdown'],
+        howToUse: ['复制完整 Python traceback，包括异常链分隔语', '粘贴或上传文本，也可先载入多异常链示例', '按链顺序查看异常并展开调用帧', '复制 Markdown 用于 Issue，或导出 JSON 继续分析'],
+        useCases: ['阅读多层包装后才暴露的根因异常', '整理线上报错的失败帧和复现线索', '从混合应用日志中提取可核对的 Python 异常结构'],
+        privacyNote: 'Traceback 仅在当前浏览器本地解析，不会上传。工具不执行 Python、不访问源码仓库，也不会验证异常消息中的路径或敏感信息；分享导出内容前请自行检查。',
+        faqs: [
+          { question: '支持哪些异常链？', answer: '支持 During handling of the above exception 形成的 context 链，以及 The above exception was the direct cause 形成的 cause 链。异常组的嵌套文本会尽量按帧和异常段展示，但不等同于完整的 Python 异常对象语法树。' },
+          { question: '会自动定位并修复代码吗？', answer: '不会。它只整理 traceback 中已有的类型、消息、文件和行号，不读取源码、不推断修复方案。SyntaxError 等无法确定的信息会作为解析提示保留。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn Python tracebacks with chained exceptions and surrounding logs into an ordered exception list with types, messages, frames, source lines, and the final failure highlighted.',
+        coreFeatures: ['Parse File, line, function, source, and multiline exception messages', 'Recognize context and direct-cause exception chains', 'Locate the final exception and last failure frame, including syntax errors', 'Filter by text and exceptions, then copy JSON or Markdown'],
+        howToUse: ['Copy the complete Python traceback, including chain separators', 'Paste or upload text, or load the chained-exception sample', 'Follow the exception chain and inspect its frames', 'Copy Markdown for issues or export JSON for further analysis'],
+        useCases: ['Find the underlying exception behind layered wrappers', 'Collect failure frames and clues from production errors', 'Extract a inspectable Python exception structure from mixed logs'],
+        privacyNote: 'Tracebacks are parsed locally and not uploaded. The tool does not execute Python, access source repositories, or redact paths and secrets from messages. Review exports before sharing.',
+        faqs: [
+          { question: 'Which exception chains are supported?', answer: 'It handles context chains introduced by During handling of the above exception and direct-cause chains introduced by The above exception was the direct cause. Nested exception-group text is preserved as far as the line parser can determine, not as a complete Python exception object tree.' },
+          { question: 'Does it locate and fix the code automatically?', answer: 'No. It organizes the types, messages, files, and line numbers present in the traceback. It does not read source code or infer fixes; uncertain syntax-error details remain visible as parsing notes.' },
         ],
       },
     },
