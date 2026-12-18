@@ -1,0 +1,136 @@
+const messages = {
+  intro: {
+    zh: '读取 esbuild `--metafile` JSON，按 output 查看原始字节、入口和模块体积贡献。所有解析均在浏览器本地完成，不读取构建产物，也不上传报告。',
+    en: 'Inspect esbuild `--metafile` JSON by output: raw bytes, entry points and module size contributions. Parsing stays in your browser; built assets are never read or uploaded.',
+  },
+  open: { zh: '上传 JSON', en: 'Open JSON' },
+  sample: { zh: '载入示例', en: 'Load sample' },
+  clear: { zh: '清空', en: 'Clear' },
+  inputTitle: { zh: 'Metafile JSON', en: 'Metafile JSON' },
+  inputHint: { zh: '支持 .json / .map 文本，单文件本地读取；最多 {count} 字符', en: 'Reads local .json files as text; up to {count} characters' },
+  inputAria: { zh: '粘贴 esbuild metafile JSON', en: 'Paste esbuild metafile JSON' },
+  inputPlaceholder: {
+    zh: '粘贴包含 outputs 与 inputs 的 metafile JSON…',
+    en: 'Paste metafile JSON containing outputs and inputs…',
+  },
+  fileReadError: { zh: '文件读取失败，请重试或直接粘贴内容。', en: 'Could not read that file. Try again or paste the JSON directly.' },
+  waitingTitle: { zh: '等待 metafile', en: 'Waiting for a metafile' },
+  waitingDescription: {
+    zh: '粘贴或上传 JSON 后，这里会显示 output 摘要、模块排行和引用关系。',
+    en: 'Paste or upload JSON to see output summaries, module rankings and references.',
+  },
+  emptyTitle: { zh: '这是一份空报告', en: 'This report is empty' },
+  emptyDescription: {
+    zh: 'outputs 和 inputs 都是空对象。请确认构建时已启用 metafile，且选择的是完整报告。',
+    en: 'Both outputs and inputs are empty objects. Make sure metafile generation was enabled and you selected the complete report.',
+  },
+  parseErrorTitle: { zh: '无法分析这份 metafile', en: 'Unable to analyze this metafile' },
+  parsing: { zh: '正在解析并聚合…', en: 'Parsing and aggregating…' },
+  workerFallback: {
+    zh: 'Worker 不可用或解析异常，已在主线程重试；大文件可能暂时影响响应。',
+    en: 'The worker was unavailable or failed; retried on the main thread. Large inputs may temporarily reduce responsiveness.',
+  },
+  'errors.input-too-large': {
+    zh: '输入超过 {count} 字符上限，请先裁剪 metafile。',
+    en: 'Input exceeds the {count}-character limit. Trim the metafile first.',
+  },
+  'errors.invalid-json': { zh: 'JSON 语法无效，请检查逗号、引号和文件是否完整。', en: 'Invalid JSON syntax. Check commas, quotes and that the file is complete.' },
+  'errors.invalid-root': { zh: '根节点必须是 JSON 对象。', en: 'The root value must be a JSON object.' },
+  'errors.missing-outputs': { zh: '缺少 outputs 对象；请提供 esbuild 生成的完整 metafile。', en: 'The outputs object is missing. Provide a complete esbuild metafile.' },
+  'errors.missing-inputs': { zh: '缺少 inputs 对象；请提供 esbuild 生成的完整 metafile。', en: 'The inputs object is missing. Provide a complete esbuild metafile.' },
+  'errors.invalid-outputs': { zh: 'outputs 必须是以产物路径为键的对象。', en: 'outputs must be an object keyed by output path.' },
+  'errors.invalid-inputs': { zh: 'inputs 必须是以模块路径为键的对象。', en: 'inputs must be an object keyed by input path.' },
+  rawParseDetail: { zh: '解析器详情', en: 'Parser detail' },
+  dataWarningTitle: { zh: '部分字段缺失或非法，已跳过对应值', en: 'Some fields are missing or invalid; affected values were skipped' },
+  dataWarningDescription: {
+    zh: '其余有效数据仍会展示。缺失字节显示为“—”，不会被当作 0；非法模块条目会被忽略。',
+    en: 'Valid data is still shown. Missing bytes appear as “—” rather than 0; invalid module entries are ignored.',
+  },
+  moreWarnings: { zh: '另有 {count} 条异常未展开。', en: '{count} additional warnings are not shown.' },
+  'warnings.invalid-output': { zh: 'output 条目必须是对象，已跳过。', en: 'Output entries must be objects and were skipped.' },
+  'warnings.invalid-output-bytes': { zh: 'output.bytes 缺失、为负数或不是有限数字。', en: 'output.bytes is missing, negative or not a finite number.' },
+  'warnings.invalid-output-inputs': { zh: 'output.inputs 缺失或不是对象，模块列表为空。', en: 'output.inputs is missing or not an object; module list is empty.' },
+  'warnings.invalid-output-module': { zh: 'output.inputs 中存在非法模块条目，已跳过。', en: 'Invalid entries in output.inputs were skipped.' },
+  'warnings.invalid-module-bytes': { zh: '模块 bytesInOutput 缺失、为负数或不是有限数字。', en: 'Module bytesInOutput is missing, negative or not a finite number.' },
+  'warnings.invalid-input': { zh: 'inputs 条目不是对象，已保留路径但无原始字节。', en: 'Input entry is not an object; its path is retained without source bytes.' },
+  'warnings.invalid-input-bytes': { zh: 'input.bytes 缺失、为负数或不是有限数字。', en: 'input.bytes is missing, negative or not a finite number.' },
+  'warnings.invalid-output-imports': { zh: 'output.imports 包含非法条目或格式不正确。', en: 'output.imports contains invalid entries or has an invalid shape.' },
+  occurrences: { zh: '出现 {count} 次', en: '{count} occurrences' },
+  totalOutputs: { zh: 'Outputs', en: 'Outputs' },
+  totalInputs: { zh: '输入模块（去重路径）', en: 'Input paths' },
+  totalModules: { zh: 'Output 模块关联', en: 'Output-module rows' },
+  sharedInputs: { zh: '跨 output 共享路径', en: 'Shared input paths' },
+  outputBytes: { zh: 'Output 原始字节合计', en: 'Total output bytes' },
+  outputBytesHint: { zh: '仅汇总有效 output.bytes；不是 gzip/brotli，也不是去重后的资源体积。', en: 'Valid output.bytes only; not gzip/brotli and not deduplicated asset weight.' },
+  overviewTitle: { zh: 'Output 摘要', en: 'Output overview' },
+  outputSearch: { zh: '搜索 output 路径', en: 'Search output paths' },
+  outputPath: { zh: 'Output', en: 'Output' },
+  bytes: { zh: '原始字节', en: 'Raw bytes' },
+  entryPoint: { zh: '入口', en: 'Entry point' },
+  moduleCount: { zh: '模块数', en: 'Modules' },
+  mappedBytes: { zh: '模块映射字节', en: 'Mapped bytes' },
+  analyze: { zh: '分析模块', en: 'Inspect' },
+  selected: { zh: '当前', en: 'Selected' },
+  noOutputs: { zh: '没有符合搜索条件的 output', en: 'No outputs match this search' },
+  outputRenderLimit: { zh: '为避免卡顿，摘要仅显示前 {count} 个 output；可通过搜索缩小范围。完整数据仍包含在 JSON 导出中。', en: 'Only the first {count} outputs are rendered to keep the page responsive. Search to narrow the list; JSON export still contains all outputs.' },
+  selectOutput: { zh: '选择 output', en: 'Select output' },
+  moduleTitle: { zh: '模块排行', en: 'Module breakdown' },
+  moduleSearch: { zh: '搜索当前 output 的模块路径', en: 'Search module paths in this output' },
+  modulePath: { zh: '输入模块', en: 'Input module' },
+  bytesInOutput: { zh: 'bytesInOutput', en: 'bytesInOutput' },
+  share: { zh: '占 output.bytes', en: 'Share of output.bytes' },
+  inputBytes: { zh: 'input.bytes', en: 'input.bytes' },
+  outputCount: { zh: '出现于 outputs', en: 'Output count' },
+  noModules: { zh: '当前 output 没有符合搜索条件的模块', en: 'No modules match the current search' },
+  moduleRenderLimit: { zh: '显示 {shown} / {filtered} 个匹配模块（当前 output 共 {total} 个）。为避免大报告卡顿，仅渲染按 bytesInOutput 排序后的前 {limit} 行；CSV 包含全部匹配行。', en: 'Showing {shown} / {filtered} matching modules ({total} in this output). Only the top {limit} rows by bytesInOutput are rendered to avoid freezing; CSV includes every matching row.' },
+  shareWarningTitle: { zh: '不要把模块字节和 output 字节强行对齐', en: 'Do not force module bytes to add up to output bytes' },
+  shareWarningDescription: {
+    zh: 'bytesInOutput 是 esbuild 报告的每 output 贡献值。共享模块可能在多个 output 中重复汇总；运行时、包装代码、CSS 处理及缺失字段也会造成差异。这里不做跨 output 共享归因，差值不是“未归属模块”的精确体积。',
+    en: 'bytesInOutput is reported per output. Shared modules may be counted in multiple outputs, while runtime wrappers, CSS processing and missing fields can also create differences. No cross-output attribution is attempted, and the gap is not an exact “unowned” size.',
+  },
+  mappedSummary: { zh: '模块映射合计 {mapped}；output.bytes 为 {bytes}。占比统一以 output.bytes 为分母。', en: 'Mapped module bytes: {mapped}; output.bytes: {bytes}. Every percentage uses output.bytes as its denominator.' },
+  incompleteMapping: { zh: '存在缺失或非法的 bytesInOutput，映射合计只包含有效数值。', en: 'Some bytesInOutput values are missing or invalid; mapped bytes include valid numbers only.' },
+  inputRelationshipHint: { zh: '上方模块表对应 output.inputs；展开有依赖的模块可查看 inputs.imports。', en: 'The module table represents output.inputs; expand a module to inspect its inputs.imports.' },
+  inputDependencies: { zh: '该输入的 imports', en: 'Input imports' },
+  noInputDependencies: { zh: '该输入未报告 imports。', en: 'No imports reported for this input.' },
+  moreInputImports: { zh: '另有 {count} 条 imports 未展开。', en: '{count} additional imports are not shown.' },
+  moreImports: { zh: '仅显示前 {count} 条 output imports。', en: 'Only the first {count} output imports are shown.' },
+  moreExports: { zh: '仅显示前 {count} 个 exports。', en: 'Only the first {count} exports are shown.' },
+  noValidOutputsTitle: { zh: '没有可分析的 output', en: 'No analyzable outputs' },
+  noValidOutputsDescription: { zh: 'outputs 为空或其中条目均非法；inputs 已读取，但无法生成产物模块排行。', en: 'outputs is empty or all entries are invalid. Inputs were read, but no output module breakdown can be built.' },
+  partialBytes: { zh: '部分 output 的 bytes 无效，合计仅含有效值。', en: 'Some output byte counts are invalid; the total includes valid values only.' },
+  relationshipsTitle: { zh: 'Output 引用关系', en: 'Output references' },
+  outputImports: { zh: 'Output imports', en: 'Output imports' },
+  exports: { zh: 'Exports', en: 'Exports' },
+  cssBundle: { zh: '关联 CSS', en: 'CSS bundle' },
+  external: { zh: '外部', en: 'external' },
+  noImports: { zh: '该 output 没有报告 imports。', en: 'No imports reported for this output.' },
+  noExports: { zh: '无 exports 信息或没有导出。', en: 'No exports reported.' },
+  copyCsv: { zh: '复制 CSV', en: 'Copy CSV' },
+  copyJson: { zh: '复制 JSON', en: 'Copy JSON' },
+  exportCsv: { zh: '导出 CSV', en: 'Export CSV' },
+  exportJson: { zh: '导出完整 JSON', en: 'Export full JSON' },
+  exportScope: { zh: 'CSV 仅包含当前 output 中匹配模块搜索的行；JSON 始终导出完整分析结果。', en: 'CSV contains rows from the selected output that match module search; JSON always exports the complete analysis.' },
+  copySuccess: { zh: '已复制到剪贴板', en: 'Copied to clipboard' },
+  copyError: { zh: '复制失败，请手动选择并复制。', en: 'Copy failed. Select and copy the content manually.' },
+  csvExported: { zh: 'CSV 已导出', en: 'CSV exported' },
+  jsonExported: { zh: '完整分析 JSON 已导出', en: 'Full analysis JSON exported' },
+  notAvailable: { zh: '未提供', en: 'Not provided' },
+  rawBytes: { zh: '{count} bytes', en: '{count} bytes' },
+} as const;
+
+export type MessageKey = keyof typeof messages;
+export type Translate = (key: MessageKey, params?: Record<string, string | number>) => string;
+
+export function createTranslator(language: string): Translate {
+  return (key, params) => {
+    const entry = messages[key];
+    let text: string = language === 'en' ? entry.en : entry.zh;
+    if (params) {
+      for (const [name, value] of Object.entries(params)) {
+        text = text.replaceAll(`{${name}}`, String(value));
+      }
+    }
+    return text;
+  };
+}

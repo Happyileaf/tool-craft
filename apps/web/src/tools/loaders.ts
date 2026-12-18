@@ -494,6 +494,7 @@ export const toolLoaders: Record<
   'sqlite-header-parser': () => import('./sqlite-header-parser'),
   'icmp-echo-codec': () => import('./icmp-echo-codec'),
   'tsc-diagnostic-summary': () => import('./tsc-diagnostic-summary'),
+  'esbuild-metafile-analyzer': () => import('./esbuild-metafile-analyzer'),
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
   'etag-conditionals': () => import('./etag-conditionals'),
   'magic-file-identifier': () => import('./magic-file-identifier'),
