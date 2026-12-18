@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261219022653 | 扁平多语言消息占位符一致性检查器 | Web Tool | Existing Gap | `i18n-message-placeholder-checker` / [PR #346](https://github.com/Happyileaf/tool-craft/pull/346) | 2026-12-19 | [详情](./idea-details/20261219022653.md) |
+| 20261219022654 | Git Blame 作者与代码年龄汇总器 | Web Tool | Existing Gap | `git-blame-author-age-summary` / [PR #346](https://github.com/Happyileaf/tool-craft/pull/346) | 2026-12-19 | [详情](./idea-details/20261219022654.md) |
+| 20261219022655 | Nginx 错误日志模板聚类器 | Web Tool | Existing Gap | `nginx-error-log-clusterer` / [PR #346](https://github.com/Happyileaf/tool-craft/pull/346) | 2026-12-19 | [详情](./idea-details/20261219022655.md) |
+| 20261219022656 | 跨平台文件名可移植性与冲突检查器 | Web Tool | Existing Gap | `filename-portability-checker` / [PR #346](https://github.com/Happyileaf/tool-craft/pull/346) | 2026-12-19 | [详情](./idea-details/20261219022656.md) |
+| 20261219022657 | JSON-RPC 2.0 单条与批量消息校验器 | Web Tool | External Reference | `json-rpc-message-validator` / [PR #346](https://github.com/Happyileaf/tool-craft/pull/346) | 2026-12-19 | [详情](./idea-details/20261219022657.md) |
 | 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | `github-actions-run-timing` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012401.md) |
 | 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | `go-test-json-summary` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012402.md) |
 | 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | `known-hosts-diagnostics` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012403.md) |
