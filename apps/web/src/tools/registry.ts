@@ -50646,7 +50646,45 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
-
+  {
+    slug: 'i18n-message-placeholder-checker',
+    name: '多语言消息占位符一致性检查器',
+    nameEn: 'I18n Message Placeholder Checker',
+    description: '比较多语言扁平 JSON 消息表的缺失键、空值和占位符集合，支持双花括号、printf 与位置参数，并定位到具体消息。',
+    descriptionEn: 'Compare flat JSON locale catalogs for missing keys, empty messages, and placeholder mismatches across brace, printf, and positional formats.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/i18n-message-placeholder-checker',
+    iconName: 'Braces',
+    tags: ['i18n', '国际化', '占位符', 'JSON', '翻译', '本地化'],
+    tagsEn: ['i18n', 'Internationalization', 'Placeholders', 'JSON', 'Translation', 'Localization'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt: '同时比较最多 12 个语言的扁平 JSON 消息表，以指定基准语言检查缺失键、额外键、空消息和占位符差异。所有问题均带语言、消息键及可用的 JSON Pointer 或行列位置。',
+        coreFeatures: ['检查缺失键、额外键、空字符串、纯空白和 null 消息', '识别 {name}、{{name}}、%s、%d、%1$s 等基础占位符及位置参数', '支持增删语言、切换基准语言、按问题类别过滤和关键字搜索', '提供九项统计、JSON 报告复制、输入大小和键数量保护'],
+        howToUse: ['在至少两个语言编辑器中填入语言标签和扁平 JSON，或先载入示例', '选择基准语言，查看键集合、空值和占位符问题', '按类别或关键字筛选，并依据消息键与位置修正译文', '复制结构化 JSON 报告用于团队协作或持续检查'],
+        useCases: ['发布前核对新增文案是否已翻译，以及各语言是否缺少相同消息', '发现译文遗漏 {name}、%d 或弄错 %1$s/%2$s 顺序等问题', '审查空翻译、多余键和跨语言占位符格式不一致'],
+        privacyNote: '语言包仅在浏览器内解析和比较，不会上传翻译内容或调用翻译服务；报告不包含消息正文。',
+        faqs: [
+          { question: '支持 ICU plural、select 等复杂语法吗？', answer: '不支持完整 ICU 嵌套分支和复数语义。本工具只检查扁平消息表及明确的基础占位符；嵌套对象或数组会被标记为超出范围，不会递归比较其内部译文。' },
+          { question: '为什么 %s 和 %d 被视为不同占位符？', answer: '它们通常要求不同类型的运行时参数。工具保留转换类型和位置参数信息，避免把数字、字符串及顺序差异误判为等价；重复出现的相同占位符不会导致集合差异。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Compare flat JSON catalogs in up to 12 languages against a selected baseline to find missing keys, extra keys, empty messages, and placeholder differences. Each issue includes locale, message key, and an available JSON Pointer or line/column location.',
+        coreFeatures: ['Detect missing keys, extra keys, empty strings, whitespace-only messages, and null', 'Recognize {name}, {{name}}, %s, %d, %1$s, and other basic positional placeholders', 'Add or remove locales, switch the baseline, filter by category, and search issues', 'Show nine statistics, copy JSON reports, and enforce input-size and key-count limits'],
+        howToUse: ['Enter a locale label and flat JSON in at least two editors, or load the example', 'Choose a baseline and review key, empty-value, and placeholder issues', 'Filter by category or keyword and fix translations using keys and locations', 'Copy the structured JSON report for collaboration or further checks'],
+        useCases: ['Verify that new copy is translated and all locales contain the same message keys before release', 'Find missing {name} or %d placeholders and swapped %1$s/%2$s positional arguments', 'Audit empty translations, extra keys, and inconsistent placeholder formats'],
+        privacyNote: 'Catalogs are parsed and compared in your browser. Translation content is not uploaded or sent to a translation service, and reports omit message bodies.',
+        faqs: [
+          { question: 'Does it support ICU plural, select, and other nested syntax?', answer: 'No full ICU nested-branch or plural semantics are supported. It checks flat catalogs and explicit basic placeholders. Nested objects or arrays are reported as out of scope and their internal translations are not recursively compared.' },
+          { question: 'Why are %s and %d treated as different placeholders?', answer: 'They generally require different runtime argument types. The checker preserves conversion and positional information so numeric, string, and ordering differences are not treated as equivalent. Repeated occurrences of the same placeholder do not create set differences.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**
