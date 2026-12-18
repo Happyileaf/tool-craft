@@ -532,4 +532,5 @@ export const toolLoaders: Record<
   'directory-manifest-diff': () => import('./directory-manifest-diff'),
   'jstack-thread-summary': () => import('./jstack-thread-summary'),
   'python-traceback-summary': () => import('./python-traceback-summary'),
+  'csp-violation-report-aggregator': () => import('./csp-violation-report-aggregator'),
 };

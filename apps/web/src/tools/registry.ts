@@ -3,6 +3,7 @@ import type { ToolMeta } from './types';
 import { SAMPLE_CSS as CSS_XPATH_SAMPLE_INPUT } from './css-xpath-converter/constants';
 import { DEFAULT_SAMPLE_INPUT as JSTACK_SAMPLE_INPUT } from './jstack-thread-summary/constants';
 import { SAMPLE_TRACEBACK as PYTHON_TRACEBACK_SAMPLE } from './python-traceback-summary/sample';
+import { DEFAULT_SAMPLE_INPUT as CSP_REPORT_SAMPLE } from './csp-violation-report-aggregator/sample';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50396,6 +50397,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Which exception chains are supported?', answer: 'It handles context chains introduced by During handling of the above exception and direct-cause chains introduced by The above exception was the direct cause. Nested exception-group text is preserved as far as the line parser can determine, not as a complete Python exception object tree.' },
           { question: 'Does it locate and fix the code automatically?', answer: 'No. It organizes the types, messages, files, and line numbers present in the traceback. It does not read source code or infer fixes; uncertain syntax-error details remain visible as parsing notes.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csp-violation-report-aggregator',
+    name: 'CSP 违规报告聚合器',
+    nameEn: 'CSP Violation Report Aggregator',
+    description: '本地解析 CSP 违规 JSON、Reporting API 与 NDJSON，按指令、被阻止资源、页面和来源聚合高频问题。',
+    descriptionEn: 'Parse CSP violation JSON, Reporting API payloads, and NDJSON locally; group frequent issues by directive, blocked resource, document, and source.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/csp-violation-report-aggregator',
+    iconName: 'ShieldCheck',
+    tags: ['CSP', 'Content Security Policy', '安全报告', 'Reporting API', 'XSS', '聚合'],
+    tagsEn: ['CSP', 'Content Security Policy', 'Security reports', 'Reporting API', 'XSS', 'Aggregation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CSP_REPORT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将分散的浏览器 CSP 违规报告转换为按高频原因排序的统计结果。兼容旧版 csp-report 包装、Reporting API 和逐行 JSON，统一 kebab-case 与 camelCase 字段，并保留无效输入的诊断。',
+        coreFeatures: ['解析旧版报告、Reporting API、JSON 数组及 NDJSON', '归一化 directive、blocked URI、document 和 source 字段', '统计报告数、受影响页面及高频分组，支持筛选和搜索', '查看代表样本与错误行，导出 JSON 或 CSV'],
+        howToUse: ['从报告服务、浏览器上报日志或本地记录中复制报告', '粘贴或上传 JSON/NDJSON，也可载入示例', '按指令、页面或关键词筛选并查看高频分组', '展开代表样本，导出当前分组用于修复排期'],
+        useCases: ['从大量重复上报中找出最常被阻止的脚本或资源', '上线 CSP Report-Only 后核对受影响页面和来源', '定位字段缺失、非法 JSON 等报告采集问题'],
+        privacyNote: '报告仅在浏览器本地处理，工具不会成为上报接收端点，也不会发送报告或修改网站 CSP。报告可能包含 URL、页面路径和来源信息，分享导出前请自行检查。',
+        faqs: [
+          { question: '支持哪些报告格式？', answer: '支持单个 csp-report 包装对象、直接报告对象、Reporting API 单对象或数组、普通 JSON 数组以及 NDJSON。无法解析的行或条目会显示位置和原因，其他有效报告仍会参与统计。' },
+          { question: '聚合中的“受影响页面”如何计算？', answer: '按归一化后的 documentURL 去重计数；缺失文档地址的报告归入缺失值，不会被猜测或补全。代表样本只用于查看，不会再次增加聚合计数。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn scattered browser CSP violation reports into frequency-ranked groups. It supports legacy csp-report wrappers, Reporting API payloads, and NDJSON, normalizes kebab-case and camelCase fields, and retains input diagnostics.',
+        coreFeatures: ['Parse legacy reports, Reporting API, JSON arrays, and NDJSON', 'Normalize directive, blocked URI, document, and source fields', 'Count reports, affected documents, and frequent groups', 'Inspect representative samples and errors; export JSON or CSV'],
+        howToUse: ['Copy reports from your reporting service or browser logs', 'Paste or upload JSON/NDJSON, or load the sample', 'Filter by directive, document, or text and inspect frequent groups', 'Open representative samples and export groups for remediation'],
+        useCases: ['Find the most frequently blocked scripts or resources among repeated reports', 'Review affected documents and sources after CSP Report-Only rollout', 'Identify malformed JSON and missing fields in report collection'],
+        privacyNote: 'Reports are processed locally. This tool is not a reporting endpoint and does not transmit reports or change your CSP. Reports can contain URLs, document paths, and source details; review exports before sharing.',
+        faqs: [
+          { question: 'Which report formats are supported?', answer: 'It handles a csp-report wrapper, a direct report, a Reporting API object or array, a regular JSON array, and NDJSON. Invalid lines or entries show their location and reason while valid reports remain included.' },
+          { question: 'How are affected documents counted?', answer: 'Document URLs are normalized and deduplicated within each group. Missing document URLs remain in a missing-value group and are never inferred. Representative samples do not increment counts again.' },
         ],
       },
     },
