@@ -50318,6 +50318,48 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'env-contract-diff',
+    name: 'Env 键契约差异检查器',
+    nameEn: 'Env Contract Diff',
+    description: '比较模板与当前 .env 的键契约，识别缺失、多余、空值和重复键及非法行；只输出键名、状态与行号，不保留或导出字段值。',
+    descriptionEn: 'Compare .env key contracts for missing, extra, empty, and duplicate keys plus invalid lines. Reports contain only keys, statuses, and locations, never values.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/env-contract-diff',
+    iconName: 'KeyRound',
+    tags: ['env', '环境变量', '配置比较', '键契约', '缺失检查', '隐私安全'],
+    tagsEn: ['env', 'environment variables', 'config diff', 'key contract', 'missing keys', 'privacy'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'APP_ENV=production\nDATABASE_URL=postgres://localhost/app\nAPI_TOKEN=replace-me\nFEATURE_FLAGS=auth,audit\nLOG_LEVEL=info\nOPTIONAL_CACHE=\nREQUIRED_FEATURE_FLAG=on',
+    doc: {
+      zh: {
+        whatIsIt: '比较模板环境变量与当前配置的键集合及空值状态，而不是比较具体值。可找出缺失、多余、当前为空、仅模板为空和已匹配的键，并定位重复键与非法行。',
+        coreFeatures: ['区分缺失、多余、当前为空、仅模板为空和已匹配五类状态，普通值变化不会产生差异告警', '支持空行、注释、可选 export、单双引号、无引号值及值内等号', '重复键保留全部行号，非法行标明侧别和行号且不中断其他键比较', '支持搜索、状态筛选、摘要卡片和分页，复制或导出 CSV 及完整 JSON', '结构化结果只含键名、状态、行号和计数，不包含字段值或原始输入行'],
+        howToUse: ['将基准 .env 粘贴到模板栏，将待检查配置粘贴到当前栏', '查看摘要与警告，优先处理缺失、当前为空及非法行', '搜索键名或按状态筛选，重复键可查看全部出现行号', '复制筛选后的 CSV，或下载包含诊断信息的完整 JSON'],
+        useCases: ['部署前对照 .env.example 检查各环境的必要变量和遗留键', '迁移服务或 CI/CD 配置时核对键集合，避免漏配或空值导致启动失败', '排查重复变量、拼写错误和非法行，并安全分享不含秘密值的报告'],
+        privacyNote: '解析、比较和导出均在浏览器内完成，不上传配置，也不写入持久化存储。解析结果不保存字段值，报告和导出不包含值或原始输入行。每侧最多 1,000,000 字符、20,000 行。',
+        faqs: [
+          { question: '键相同但值不同会报告吗？', answer: '不会。本工具只比较键契约和空值状态，不比较具体值。当前值为空时会单独标记，模板为空而当前非空则标记为仅模板为空。' },
+          { question: '重复键和非法行如何处理？', answer: '重复键保留全部行号，空值状态以最后一次有效赋值为准；非法行会跳过且不参与键集合比较，只报告侧别、行号和通用原因。' },
+          { question: '支持多行值或变量插值吗？', answer: '首版按单行 KEY=VALUE 解析，不支持跨行引号值、变量展开、命令替换或 shell 执行。行内可以包含等号及常见引号形式。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Compare a template environment file with current configuration by key set and emptiness rather than value. Find missing, extra, currently empty, template-only-empty, and matched keys, with duplicate and invalid-line diagnostics.',
+        coreFeatures: ['Distinguish missing, extra, currently empty, template-only-empty, and matched states without flagging ordinary value changes', 'Support blank lines, comments, optional export, quotes, unquoted values, and equals signs inside values', 'Retain all duplicate locations and report invalid-line side and number without stopping comparison', 'Search, filter, paginate, and copy or export filtered CSV and full JSON', 'Keep only keys, statuses, line numbers, and counts in structured results—never values or raw input lines'],
+        howToUse: ['Paste the baseline .env into Template and the configuration to inspect into Current', 'Review summaries and warnings, starting with missing keys, empty values, and invalid lines', 'Search or filter keys and inspect all locations of duplicate assignments', 'Copy filtered CSV or download full JSON including diagnostics'],
+        useCases: ['Compare environments with .env.example before deployment and find obsolete keys', 'Verify key sets during service or CI/CD migration and prevent missing configuration', 'Investigate duplicates, typos, and malformed lines, then share reports without secret values'],
+        privacyNote: 'Parsing, comparison, and export run in your browser. Configuration is not uploaded or persisted. Results omit values and raw input lines. Each side accepts up to 1,000,000 characters and 20,000 lines.',
+        faqs: [
+          { question: 'Will a changed value be reported when the key is unchanged?', answer: 'No. Only key contracts and emptiness are compared. Empty current values are flagged, while a non-empty current value with an empty template value is marked template-only-empty.' },
+          { question: 'How are duplicate keys and invalid lines handled?', answer: 'All duplicate line numbers are retained and the last valid assignment determines emptiness. Invalid lines are excluded from key comparison and report only their side, number, and generic reason.' },
+          { question: 'Are multiline values or variable interpolation supported?', answer: 'The first version parses one KEY=VALUE assignment per line. Multiline quoted values, expansion, command substitution, and shell execution are unsupported, though values may contain equals signs and common quotes.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

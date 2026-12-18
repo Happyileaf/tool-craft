@@ -450,7 +450,7 @@
 | 2026121808195306 | ffprobe JSON 媒体流信息摘要器（封装 / 视频 / 音频 / 字幕） | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195306.md) |
 | 2026121808195307 | Lighthouse JSON 报告核心指标与失败审计摘要器 | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195307.md) |
 | 2026121810011101 | JVM jstack 线程状态与锁阻塞摘要器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121810011101.md) |
-| 20261218141832 | 环境变量契约差异检查器（缺失键 / 多余键 / 空值状态） | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/20261218141832.md) |
+| 20261218141832 | 环境变量契约差异检查器（缺失键 / 多余键 / 空值状态） | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/20261218141832.md) |
 | 20261218141833 | .http 请求文件静态清单与变量引用检查器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/20261218141833.md) |
 | 20261218141834 | Git remote URL 解析与凭据脱敏器 | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/20261218141834.md) |
 | 20261218161858 | Python Traceback 异常链与失败帧摘要器 | Web Tool | Existing Gap | Claimed | 2026-12-18 | trae-agent | [详情](./idea-details/20261218161858.md) |
