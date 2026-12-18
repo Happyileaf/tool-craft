@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-19 ：【Agent自主迭代】新增 5 个研发诊断、配置检查与报告聚合工具
+
+- **新增**：JVM jstack 线程摘要器（jstack-thread-summary）— 解析 jstack/jcmd 线程快照，统计线程状态、daemon、锁引用与栈帧，支持状态和锁等待筛选、线程搜索、分页及 JSON/CSV 导出；不连接 JVM、不构建等待图或自动判定死锁，12 个 Vitest 用例
+- **新增**：Python Traceback 异常链摘要器（python-traceback-summary）— 还原 cause/context 异常链、调用帧、最终异常与最末失败位置，支持语法错误、多行异常消息、搜索筛选及 Markdown/JSON 导出；不执行 Python、不读取本地源码，15 个 Vitest 用例
+- **新增**：CSP 违规报告聚合器（csp-violation-report-aggregator）— 兼容 legacy `csp-report`、直接报告、Reporting API 与 NDJSON，按指令、资源、页面和来源聚合计数，支持筛选排序、无效项诊断及 CSV/JSON 导出；不提供上报接收端点、不发送报告或改写 CSP，22 个 Vitest 用例
+- **新增**：.http 请求清单与变量检查器（http-file-variable-checker）— 静态提取请求、变量定义及 URL/Header/Body 引用，定位未定义变量、重复定义、空分段和非法请求行，支持诊断筛选与 JSON/CSV 导出；变量值默认遮蔽且不进入导出，不发送请求或执行脚本，18 个 Vitest 用例
+- **新增**：Git remote URL 解析与凭据脱敏器（git-remote-sanitizer）— 批量解析 HTTP(S)、SSH、SCP-like 与 `git://` 地址，提取主机、端口、命名空间和仓库字段，整体移除 HTTP(S) userinfo，可选移除 SSH 登录名，并为可识别托管主机生成 Web URL；不执行 git、不连接远端，39 个 Vitest 用例
+
 ## 2026-12-18 ：【Agent自主迭代】新增 15 个研发、图像、媒体与报告分析工具
 
 - **新增**：TypeScript 编译诊断摘要器（tsc-diagnostic-summary）— 解析 tsc 终端诊断并按错误码、文件和级别聚合，支持全文搜索、组合筛选、明细分页、CSV/JSON 导出及未识别行统计；不执行 tsc，大日志在 Worker 中解析，15 个 Vitest 用例
