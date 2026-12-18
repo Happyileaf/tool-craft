@@ -449,4 +449,5 @@
 | 2026121808195305 | DTMF 双音多频拨号音生成器（WAV 导出） | Web Tool | Exploration | Pending | 2026-12-18 | - | [详情](./idea-details/2026121808195305.md) |
 | 2026121808195306 | ffprobe JSON 媒体流信息摘要器（封装 / 视频 / 音频 / 字幕） | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121808195306.md) |
 | 2026121808195307 | Lighthouse JSON 报告核心指标与失败审计摘要器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121808195307.md) |
+| 2026121810011101 | JVM jstack 线程状态与锁阻塞摘要器 | Web Tool | Existing Gap | Pending | 2026-12-18 | - | [详情](./idea-details/2026121810011101.md) |
 
