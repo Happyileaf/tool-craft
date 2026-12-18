@@ -495,6 +495,7 @@ export const toolLoaders: Record<
   'icmp-echo-codec': () => import('./icmp-echo-codec'),
   'tsc-diagnostic-summary': () => import('./tsc-diagnostic-summary'),
   'esbuild-metafile-analyzer': () => import('./esbuild-metafile-analyzer'),
+  'redis-info-summary': () => import('./redis-info-summary'),
   'ipfs-cid-inspector': () => import('./ipfs-cid-inspector'),
   'etag-conditionals': () => import('./etag-conditionals'),
   'magic-file-identifier': () => import('./magic-file-identifier'),

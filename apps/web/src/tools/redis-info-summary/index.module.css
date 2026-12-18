@@ -1,0 +1,188 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.intro {
+  margin-bottom: 0 !important;
+}
+
+.hint {
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+}
+
+.inputActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.copyButton {
+  margin-left: auto;
+}
+
+.fileInput {
+  display: none;
+}
+
+.editor {
+  font-family: var(--ant-font-family-code, monospace);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.parsing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group + .group {
+  margin-top: 22px;
+}
+
+.groupTitle {
+  margin: 0 0 10px;
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.derivedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.metricCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary);
+}
+
+.metricLabel {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.metricValue {
+  min-height: 26px;
+  color: var(--ant-color-text);
+  font-size: 18px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.metricValue strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.metricValue small {
+  display: block;
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.textValue {
+  font-size: 14px;
+}
+
+.metricKey {
+  color: var(--ant-color-text-tertiary);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.metricHint {
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.unknown {
+  color: var(--ant-color-text-tertiary);
+  font-size: 13px;
+}
+
+.limitAlert {
+  margin-bottom: 12px;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.searchInput {
+  flex: 1 1 280px;
+  max-width: 520px;
+}
+
+.sectionSelect {
+  flex: 0 1 240px;
+  min-width: 180px;
+}
+
+.mono,
+.rawValue {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.rawValue {
+  color: var(--ant-color-text-secondary);
+}
+
+.issueList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.issue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.issue code {
+  color: var(--ant-color-text-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.moreIssues {
+  display: block;
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .copyButton {
+    margin-left: 0;
+  }
+
+  .metricGrid,
+  .derivedGrid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

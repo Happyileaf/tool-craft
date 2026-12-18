@@ -25,6 +25,7 @@ import { DEFAULT_TEXT as SHA3_KECCAK_SAMPLE } from './sha3-keccak-hash/constants
 import { SAMPLE_ECHO_REQUEST as ICMP_ECHO_SAMPLE } from './icmp-echo-codec/constants';
 import { SAMPLE_INPUT as TSC_DIAGNOSTIC_SAMPLE } from './tsc-diagnostic-summary/constants';
 import { DEFAULT_SAMPLE_INPUT as ESBUILD_METAFILE_SAMPLE } from './esbuild-metafile-analyzer/sample';
+import { SAMPLE_REDIS_INFO } from './redis-info-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50191,6 +50192,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Are these gzip or Brotli sizes?', answer: 'No. bytes and bytesInOutput come from the metafile and represent raw build-output bytes, not compressed or transfer size.' },
           { question: 'Why does a shared module appear in multiple outputs?', answer: 'Each output reports its own module contribution, so summing across outputs can count code more than once. The analyzer keeps the selected output separate instead of assigning shared code to only one output.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'redis-info-summary',
+    name: 'Redis INFO 指标摘要器',
+    nameEn: 'Redis INFO Summary',
+    description: '离线解析 Redis INFO，集中查看内存、客户端、命中率、持久化、驱逐和各数据库键空间，并检索原始指标。',
+    descriptionEn: 'Parse Redis INFO offline to inspect memory, clients, hit rate, persistence, eviction, and keyspace, with raw metric search.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/redis-info-summary',
+    iconName: 'Database',
+    tags: ['Redis', 'INFO', '内存', 'Keyspace', '缓存', '运维'],
+    tagsEn: ['Redis', 'INFO', 'Memory', 'Keyspace', 'Cache', 'Operations'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: SAMPLE_REDIS_INFO,
+    doc: {
+      zh: {
+        whatIsIt: '将 `redis-cli INFO` 或监控采集的文本整理为关键运行指标、持久化状态和数据库键空间，同时保留可搜索的原始字段。',
+        coreFeatures: ['按 section 解析注释、空行、key:value 与含冒号的值', '展示版本、运行时长、客户端、内存、碎片率和命中率', '汇总 RDB/AOF、过期与驱逐指标以及各 DB 键数', '支持原始字段搜索、section 筛选和 JSON 复制，大输出由 Worker 解析'],
+        howToUse: ['通过 redis-cli INFO 或监控系统复制完整输出', '粘贴文本或上传文件，也可先载入示例', '查看核心指标和 keyspace，或在原始字段中搜索', '复制整理后的 JSON 用于排障记录'],
+        useCases: ['快速巡检 Redis 内存和客户端连接', '排查缓存命中率下降、键过期与驱逐', '检查 RDB/AOF 持久化状态及各数据库规模'],
+        privacyNote: '全部解析在当前浏览器完成，不连接 Redis，也不会上传实例地址、指标或键空间信息。',
+        faqs: [
+          { question: '会连接我的 Redis 或执行命令吗？', answer: '不会。工具只解析你粘贴或上传的已有 INFO 文本，不建立网络连接，也不执行 CONFIG、INFO 或其他 Redis 命令。' },
+          { question: '为什么某些指标显示未知？', answer: '只有输入中存在且可计算的字段才会生成对应结果。例如缺少 keyspace_hits 或 keyspace_misses 时不会把命中率伪造为 0；不同 Redis 版本和 section 的字段可能不同。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn `redis-cli INFO` or monitoring text into key runtime metrics, persistence status, and per-database keyspace while retaining searchable raw fields.',
+        coreFeatures: ['Parse comments, blank lines, key:value rows, and values containing colons', 'Inspect version, uptime, clients, memory, fragmentation, and hit rate', 'Summarize RDB/AOF, expiry, eviction, and per-DB key counts', 'Search raw fields, filter sections, and copy JSON with Worker parsing'],
+        howToUse: ['Copy the complete output from redis-cli INFO or your monitor', 'Paste the text or upload a file, or load the sample', 'Review core metrics and keyspace, or search raw fields', 'Copy structured JSON for a troubleshooting record'],
+        useCases: ['Quickly inspect Redis memory and client connections', 'Investigate lower cache hit rates, expiry, and eviction', 'Check RDB/AOF persistence and database sizes'],
+        privacyNote: 'Parsing happens entirely in your browser. It never connects to Redis or uploads instance addresses, metrics, or keyspace data.',
+        faqs: [
+          { question: 'Does it connect to Redis or run commands?', answer: 'No. It only parses INFO text you paste or upload. It opens no network connection and runs no Redis commands.' },
+          { question: 'Why are some metrics shown as unknown?', answer: 'Derived values are shown only when the required fields exist and can be calculated. Missing keyspace_hits or keyspace_misses, for example, never becomes a fabricated 0% hit rate. Fields vary by Redis version and enabled sections.' },
         ],
       },
     },
