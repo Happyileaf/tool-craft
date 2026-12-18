@@ -50402,6 +50402,48 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'python-traceback-summary',
+    name: 'Python Traceback 摘要与异常链分析',
+    nameEn: 'Python Traceback Summary',
+    description: '在浏览器本地解析 Python Traceback，梳理异常链、调用帧、源码位置与 SyntaxError 行列信息，支持帧筛选和 JSON 导出。',
+    descriptionEn: 'Parse Python tracebacks locally to inspect exception chains, stack frames, source positions, and SyntaxError details, with filtering and JSON export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/python-traceback-summary',
+    iconName: 'ScrollText',
+    tags: ['Python', 'Traceback', '异常', '调试', '堆栈', 'SyntaxError'],
+    tagsEn: ['Python', 'Traceback', 'Exception', 'Debugging', 'Stack Trace', 'SyntaxError'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: 'Traceback (most recent call last):\n  File "/app/main.py", line 12, in <module>\n    main()\n  File "/app/main.py", line 8, in main\n    raise ValueError("invalid input")\nValueError: invalid input',
+    doc: {
+      zh: {
+        whatIsIt: '把冗长的 Python 错误输出整理为可读的最终异常、异常链和调用帧列表，突出失败帧与语法错误位置，并支持按代码来源筛选。',
+        coreFeatures: ['按原始顺序展示多个 Traceback，识别 direct cause 与 during handling 关系', '提取文件、行号、函数、源码和输入行号，突出末帧及 SyntaxError 位置', '根据路径启发式分类用户代码、标准库、第三方包和未知来源', '支持隐藏标准库或第三方帧，展开查看多行源码', '复制未应用界面筛选的完整结构化 JSON，保留警告、统计和限制信息'],
+        howToUse: ['从 Python 终端、测试报告或日志复制完整 Traceback 并粘贴', '等待本地 Worker 解析，查看最终异常、统计和异常链', '展开调用帧查看源码，或隐藏标准库、第三方帧', '复制完整 JSON 继续处理或记录排障结果'],
+        useCases: ['排查本地开发、测试或 CI 日志中的 Python 异常', '理解包含 __cause__ 或 __context__ 的多层异常链', '从第三方库与业务代码混合的堆栈中定位用户调用帧'],
+        privacyNote: '解析在浏览器本地完成，不执行 Python、不读取本地源码文件，也不上传 Traceback。错误日志可能包含路径和业务数据，分享前仍应自行检查。',
+        faqs: [
+          { question: '为什么最终异常比前面的异常更重要？', answer: '最后一段通常是最终展示的异常，也是程序最后抛出的错误。工具保留前段异常及关系，便于同时排查最初原因和最终失败。' },
+          { question: '帧来源分类准确吗？', answer: '分类仅依据 site-packages、dist-packages、Python 安装目录、vendor 和冻结模块等路径特征，不会读取本地文件，自定义目录可能分类不准确。' },
+          { question: '显示的列号是源文件绝对列号吗？', answer: '不是。列号相对于去除展示缩进后的源码行，从 1 开始，仅在 caret 或 tilde 标记对齐可靠时填写，否则省略而不猜测。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn verbose Python error output into a readable final exception, exception chain, and call-frame list, with failure-frame and syntax-error highlights plus source filtering.',
+        coreFeatures: ['Display multiple tracebacks in input order with direct-cause and during-handling relationships', 'Extract files, lines, functions, source, and input locations, emphasizing final frames and syntax errors', 'Classify user, standard-library, third-party, and unknown code using path heuristics', 'Hide standard-library or third-party frames and expand multiline source', 'Copy complete structured JSON without UI filters, including warnings, stats, and limits'],
+        howToUse: ['Copy a complete traceback from a Python terminal, test report, or log', 'Wait for local Worker parsing and review the final exception, stats, and chain', 'Expand frames or hide standard-library and third-party frames', 'Copy full JSON for further processing or troubleshooting records'],
+        useCases: ['Investigate Python failures in local development, tests, or CI logs', 'Understand multi-stage exception chains involving __cause__ or __context__', 'Find application frames among mixed third-party and standard-library stacks'],
+        privacyNote: 'Parsing happens locally. The tool does not execute Python, read local source files, or upload tracebacks. Logs may contain sensitive paths or business data, so review them before sharing.',
+        faqs: [
+          { question: 'Why focus on the final exception?', answer: 'The last segment is usually the final exception raised by the program. Earlier segments and their relationships remain available to investigate original causes and consequences.' },
+          { question: 'Is frame-source classification exact?', answer: 'No. It uses path cues such as site-packages, dist-packages, Python installation directories, vendor directories, and frozen modules. Custom layouts may be classified incorrectly because local files are not inspected.' },
+          { question: 'Is the column an absolute source-file column?', answer: 'No. It is 1-based relative to the source line after traceback display indentation is removed, and appears only when marker alignment is reliable. Otherwise it is omitted.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

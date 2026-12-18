@@ -532,4 +532,5 @@ export const toolLoaders: Record<
   'directory-manifest-diff': () => import('./directory-manifest-diff'),
   'env-contract-diff': () => import('./env-contract-diff'),
   'git-remote-url-parser': () => import('./git-remote-url-parser'),
+  'python-traceback-summary': () => import('./python-traceback-summary'),
 };

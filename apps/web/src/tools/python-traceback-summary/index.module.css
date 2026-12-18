@@ -1,0 +1,309 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px;
+  min-width: 0;
+}
+
+.inputCard :global(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pageHeading,
+.summaryTop,
+.segmentHeading,
+.filterBar,
+.inputMeta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pageHeading {
+  align-items: flex-start;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 650;
+}
+
+.hint,
+.relationHint,
+.heuristicNote,
+.positionNote,
+.inputLine,
+.inputMeta {
+  color: rgba(0, 0, 0, 0.52);
+  font-size: 12px;
+}
+
+.hint {
+  max-width: 800px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.inputMeta {
+  justify-content: flex-start;
+  gap: 8px 20px;
+  line-height: 1.5;
+}
+
+.overLimit {
+  color: #cf1322;
+  font-weight: 600;
+}
+
+.summaryCard {
+  border-inline-start: 4px solid #cf1322;
+}
+
+.summaryCard :global(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summaryTop {
+  align-items: flex-start;
+}
+
+.finalException {
+  min-width: 0;
+}
+
+.summaryLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.finalException h2 {
+  margin: 0;
+  color: #b42318;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(17px, 2.2vw, 23px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.finalException p {
+  margin: 6px 0 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.syntaxAlert {
+  overflow-wrap: anywhere;
+}
+
+.statRow {
+  display: flex;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+
+.filterBar {
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.heuristicNote {
+  flex: 1;
+  min-width: 200px;
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.segment {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.rootSegment {
+  border-color: rgba(207, 19, 34, 0.35);
+  background: rgba(207, 19, 34, 0.018);
+}
+
+.segmentHeading {
+  margin-bottom: 12px;
+}
+
+.segmentTitleWrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.exceptionTitle,
+.missingTitle {
+  margin: 8px 0 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.exceptionTitle {
+  color: #8f1d17;
+}
+
+.missingTitle {
+  color: #ad6800;
+}
+
+.relationHint {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.mono,
+.filePath,
+.sourceCell code,
+.sourcePre,
+.warningList code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.mono {
+  font-size: 12px;
+}
+
+.muted {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.functionCell,
+.fileCell,
+.sourceCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.filePath {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.compactTag {
+  margin-inline-end: 0;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.inputLine {
+  white-space: nowrap;
+}
+
+.sourceCell {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sourceCell code {
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sourcePre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.045);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.failureRow > td {
+  background: rgba(250, 173, 20, 0.1) !important;
+}
+
+.rootSegment .failureRow > td {
+  background: rgba(255, 77, 79, 0.09) !important;
+}
+
+.endTag {
+  margin-inline-start: 0;
+}
+
+.warningList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  margin: 0;
+  padding-inline-start: 18px;
+  overflow: auto;
+}
+
+.warningList li {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.warningList code {
+  display: block;
+  margin-top: 2px;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .segment {
+    padding: 10px;
+  }
+
+  .summaryTop :global(.ant-space) {
+    align-items: flex-start !important;
+  }
+
+  .filterBar {
+    gap: 8px 14px;
+  }
+}
