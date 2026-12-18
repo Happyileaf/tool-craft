@@ -26,6 +26,7 @@ import { SAMPLE_ECHO_REQUEST as ICMP_ECHO_SAMPLE } from './icmp-echo-codec/const
 import { SAMPLE_INPUT as TSC_DIAGNOSTIC_SAMPLE } from './tsc-diagnostic-summary/constants';
 import { DEFAULT_SAMPLE_INPUT as ESBUILD_METAFILE_SAMPLE } from './esbuild-metafile-analyzer/sample';
 import { SAMPLE_REDIS_INFO } from './redis-info-summary/constants';
+import { SAMPLE_PROBE_INPUT } from './ffprobe-json-summary/sample';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50232,6 +50233,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Does it connect to Redis or run commands?', answer: 'No. It only parses INFO text you paste or upload. It opens no network connection and runs no Redis commands.' },
           { question: 'Why are some metrics shown as unknown?', answer: 'Derived values are shown only when the required fields exist and can be calculated. Missing keyspace_hits or keyspace_misses, for example, never becomes a fabricated 0% hit rate. Fields vary by Redis version and enabled sections.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ffprobe-json-summary',
+    name: 'ffprobe 媒体流摘要器',
+    nameEn: 'ffprobe JSON Summary',
+    description: '解析 ffprobe JSON，汇总封装格式、时长、码率及视频、音频、字幕和数据流参数，支持筛选与导出。',
+    descriptionEn: 'Parse ffprobe JSON to summarize container, duration, bitrate, and video, audio, subtitle, and data stream details.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/ffprobe-json-summary',
+    iconName: 'Video',
+    tags: ['ffprobe', 'FFmpeg', '视频', '音频', '字幕', '媒体元数据'],
+    tagsEn: ['ffprobe', 'FFmpeg', 'Video', 'Audio', 'Subtitles', 'Media Metadata'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: SAMPLE_PROBE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: '读取 ffprobe 的 `-show_format -show_streams` JSON，将容器与各路媒体流的重要参数整理成清晰、可搜索的摘要。',
+        coreFeatures: ['展示封装格式、时长、大小和总码率', '提取编码、profile、分辨率、帧率、像素格式与码率', '汇总音频采样率、声道，以及字幕语言和默认/强制标记', '支持流类型筛选、搜索、精简 JSON/CSV 导出和 Worker 解析'],
+        howToUse: ['运行 ffprobe -v quiet -print_format json -show_format -show_streams 并保存输出', '粘贴或上传 JSON，也可先载入示例', '按视频、音频、字幕或数据流筛选并查看详细参数', '复制精简 JSON 或导出 CSV 供记录与比较'],
+        useCases: ['检查视频编码、分辨率和帧率是否符合发布要求', '确认音轨、字幕语言及默认轨道', '排查媒体容器时长、码率和流参数异常'],
+        privacyNote: '工具只在本地解析 ffprobe 已生成的 JSON，不上传报告或媒体文件，也不会读取你设备上的视频、音频。',
+        faqs: [
+          { question: '会直接探测或上传我的媒体文件吗？', answer: '不会。本工具不调用 ffprobe，也不访问本地媒体内容；它只读取你提供的 JSON 文本。请先自行运行 ffprobe 生成报告。' },
+          { question: '为什么某些参数显示未知？', answer: '不同封装和编码器提供的字段并不完整。缺失或非法数值会显示为未知，而不是猜测为 0；有效的 0 会被保留。帧率等 rational 值会换算为易读数值，同时保留原始信息。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Read ffprobe `-show_format -show_streams` JSON and turn container details and per-stream media parameters into a searchable summary.',
+        coreFeatures: ['Inspect container format, duration, size, and overall bitrate', 'Extract codec, profile, resolution, frame rate, pixel format, and bitrate', 'Summarize audio sample rate and channels plus subtitle language and disposition', 'Filter stream types, search, export compact JSON/CSV, and parse in a Worker'],
+        howToUse: ['Run ffprobe -v quiet -print_format json -show_format -show_streams and save its output', 'Paste or upload the JSON, or load the sample', 'Filter video, audio, subtitle, or data streams and inspect details', 'Copy compact JSON or export CSV for records and comparison'],
+        useCases: ['Verify video codec, resolution, and frame rate for delivery', 'Check audio tracks, subtitle languages, and default tracks', 'Investigate container duration, bitrate, and stream metadata'],
+        privacyNote: 'Only the existing ffprobe JSON is parsed locally. Reports and media files are not uploaded, and the tool does not read videos or audio from your device.',
+        faqs: [
+          { question: 'Does it probe or upload my media directly?', answer: 'No. It does not run ffprobe or access media content. It reads only JSON text that you provide. Generate the report with ffprobe first.' },
+          { question: 'Why are some values shown as unknown?', answer: 'Containers and encoders do not expose the same fields. Missing or invalid numbers remain unknown rather than becoming zero; valid zero values are preserved. Rational frame rates are converted to readable values while source details remain available.' },
         ],
       },
     },
