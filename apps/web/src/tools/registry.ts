@@ -50360,6 +50360,48 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'git-remote-url-parser',
+    name: 'Git Remote URL 解析与脱敏',
+    nameEn: 'Git Remote URL Parser & Redactor',
+    description: '本地解析 HTTP(S)、SSH、SCP-like 与 git:// remote，提取主机、端口、多级 namespace 和仓库名，屏蔽 token 与密码并生成安全 Web 地址。',
+    descriptionEn: 'Parse HTTP(S), SSH, SCP-like, and git:// remotes locally. Extract hosts, ports, namespaces, and repository details, redact credentials, and derive safe web URLs.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-remote-url-parser',
+    iconName: 'Link2',
+    tags: ['Git', 'Remote', 'URL', '脱敏', 'Token', 'SSH', '仓库'],
+    tagsEn: ['Git', 'Remote', 'URL', 'Redact', 'Token', 'SSH', 'Repository'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'git@github.com:acme/platform/backend.git',
+    doc: {
+      zh: {
+        whatIsIt: '解析单个 Git remote 的协议、用户状态、主机、端口、owner、完整 namespace、仓库名和 .git 后缀，并提供不含认证信息的脱敏 remote 与安全 JSON。',
+        coreFeatures: ['覆盖 HTTP、HTTPS、SSH URL、SCP-like 与 git:// 常见地址', '支持 self-hosted 主机、显式端口、多级 subgroup、无 .git 后缀及 IPv6 方括号地址', '密码和 token 固定替换为 ***，HTTP(S) 与 git:// 用户名也默认屏蔽', '仅为可可靠推导的 HTTP(S) 地址生成 Web URL，并保留主机和端口', '结构化字段、脱敏 remote、Web 地址和安全 JSON 均可复制'],
+        howToUse: ['粘贴单个 Git remote，或选择常用样例', '查看结构化字段，按错误提示修正歧义或非法编码', '复制脱敏 remote 用于日志、工单或文档', '按需复制 HTTP(S) Web 地址或安全 JSON'],
+        useCases: ['排查 CI/CD、IDE 或克隆配置中的协议、端口和仓库路径', '在 issue、聊天或日志中分享 remote 前移除认证信息', '从多级 group/subgroup 路径提取 owner、namespace 和仓库名'],
+        privacyNote: '解析和脱敏均在当前浏览器完成，不执行 git、不连接远端。原始输入只保留在输入框，不进入安全报告或导出 JSON。',
+        faqs: [
+          { question: '为什么 SSH remote 没有 Web 地址？', answer: 'SSH 地址无法可靠说明网站协议、端口和路由，因此只为 HTTP(S) 生成 Web 地址，避免给出误导链接。' },
+          { question: '为什么 HTTP(S) 用户名也被屏蔽？', answer: '许多服务把 token 放在用户名位置，仅凭字符串无法区分普通用户名和访问令牌，因此默认全部屏蔽；SSH/SCP 普通用户名可保留。' },
+          { question: '支持 SCP-like 的 host:2222/owner/repo.git 端口吗？', answer: '标准 SCP-like 语法没有独立端口字段，这种写法可能与数字开头的 namespace 混淆。指定端口请使用 ssh://user@host:2222/owner/repo.git。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse a single Git remote into protocol, user status, host, port, owner, full namespace, repository, and .git suffix, with a redacted remote and credential-free JSON report.',
+        coreFeatures: ['Handle HTTP, HTTPS, SSH URLs, SCP-like syntax, and git:// remotes', 'Support self-hosted hosts, ports, nested subgroups, missing .git suffixes, and bracketed IPv6 hosts', 'Always replace passwords and tokens with ***; mask HTTP(S) and git:// usernames by default', 'Derive web URLs only for HTTP(S), preserving host and port', 'Copy structured details through safe JSON or copy the redacted remote, web URL, and JSON directly'],
+        howToUse: ['Paste one Git remote or select an example', 'Review extracted fields and correct syntax or encoding errors', 'Copy the redacted remote for logs, issues, or documentation', 'Copy the HTTP(S) web URL or safe JSON when needed'],
+        useCases: ['Inspect protocols, ports, and repository paths in CI/CD, IDE, or clone configuration', 'Remove credentials before sharing a remote in an issue, chat, or log', 'Extract owner, namespace, subgroups, and repository from nested paths'],
+        privacyNote: 'Parsing and redaction happen in your browser. The tool does not execute git or contact the remote host. Raw input stays in the input field and is excluded from safe reports and exported JSON.',
+        faqs: [
+          { question: 'Why is no web URL generated for SSH remotes?', answer: 'An SSH address does not reliably identify the web protocol, port, or route. Web URLs are generated only for HTTP(S) to avoid misleading links.' },
+          { question: 'Why are HTTP(S) usernames masked too?', answer: 'Tokens often appear in the username position. Since they cannot be reliably distinguished from ordinary usernames, all HTTP(S) usernames are masked by default; ordinary SSH/SCP usernames may remain.' },
+          { question: 'Does SCP-like syntax support host:2222/owner/repo.git?', answer: 'Standard SCP-like syntax has no separate port field and that form can be ambiguous. Use ssh://user@host:2222/owner/repo.git to specify a port.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

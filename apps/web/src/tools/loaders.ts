@@ -531,4 +531,5 @@ export const toolLoaders: Record<
   'ndjson-field-drift-checker': () => import('./ndjson-field-drift-checker'),
   'directory-manifest-diff': () => import('./directory-manifest-diff'),
   'env-contract-diff': () => import('./env-contract-diff'),
+  'git-remote-url-parser': () => import('./git-remote-url-parser'),
 };
