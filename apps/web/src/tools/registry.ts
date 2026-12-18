@@ -6,6 +6,7 @@ import { SAMPLE_TRACEBACK as PYTHON_TRACEBACK_SAMPLE } from './python-traceback-
 import { DEFAULT_SAMPLE_INPUT as CSP_REPORT_SAMPLE } from './csp-violation-report-aggregator/sample';
 import { SAMPLE_HTTP as HTTP_FILE_SAMPLE } from './http-file-variable-checker/constants';
 import { SAMPLE_REMOTE_INPUT as GIT_REMOTE_SAMPLE } from './git-remote-sanitizer/constants';
+import { DEFAULT_SAMPLE_INPUT as JSON_RPC_SAMPLE } from './json-rpc-message-validator/constants';
 import { DEFAULT_SAMPLE_INPUT as CHANGELOG_SAMPLE_INPUT } from './changelog-generator/constants';
 import { SAMPLE_PLAIN_LYRICS } from './lrc-parser/constants';
 import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
@@ -50519,6 +50520,46 @@ docs/API\\ Guide.md @api-team
         faqs: [
           { question: 'Why is git@ retained by default?', answer: 'The login in an SSH/SCP-like remote may be required for routing and is not necessarily a secret, so it is retained by default. Enable “Remove SSH login” to omit it from ssh:// URLs and produce host:path for SCP-like remotes. HTTP(S) userinfo is always removed.' },
           { question: 'Why is no web URL generated for some remotes?', answer: 'git:// is not a web browsing scheme, unknown SSH hosts have unconfirmed web path rules, and paths without an owner/group or beginning with ~ cannot be mapped reliably. The tool explains these cases instead of inventing a link. HTTP(S) hosts preserve the scheme, port, and path while removing .git.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'json-rpc-message-validator',
+    name: 'JSON-RPC 2.0 消息校验器',
+    nameEn: 'JSON-RPC 2.0 Message Validator',
+    description: '校验 JSON-RPC 2.0 请求、通知、成功响应、错误响应与批量消息，检查字段组合并用 JSON Pointer 定位问题。',
+    descriptionEn: 'Validate JSON-RPC 2.0 requests, notifications, responses, errors, and batches with field checks and JSON Pointer locations.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/json-rpc-message-validator',
+    iconName: 'Braces',
+    tags: ['JSON-RPC', 'JSON', 'API', '批量', '校验', '错误码'],
+    tagsEn: ['JSON-RPC', 'JSON', 'API', 'Batch', 'Validation', 'Error code'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSON_RPC_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器本地检查单条或批量 JSON-RPC 2.0 消息，区分请求、通知、成功响应和错误响应，并列出字段错误、警告与准确的 JSON Pointer 路径。',
+        coreFeatures: ['覆盖 method、params、id、result、error 及 error.code/message 的核心约束', '支持非空批量数组并按成员下标定位错误', '检查 result 与 error 互斥、响应 id 必需和错误对象结构', '提供消息类型统计、可复制 JSON 报告及扩展字段警告'],
+        howToUse: ['粘贴一条 JSON 对象或一个批量数组，也可载入合法样例', '查看消息类型计数、错误数和警告数', '按问题清单中的 JSON Pointer 修正对应字段', '复制结构化报告用于排查或分享'],
+        useCases: ['联调 JSON-RPC 客户端与服务端时检查请求和响应报文', '排查批量调用中的空数组、成员类型和字段组合错误', '核对错误响应中的整数 code、字符串 message 与 data 字段'],
+        privacyNote: '所有解析和校验均在当前浏览器中完成，不发送消息、不调用远端服务，也不持久化输入。',
+        faqs: [
+          { question: '会根据 id 关联请求和响应吗？', answer: '不会。本工具只检查单条消息及批量成员的结构，不维护请求上下文，也不判断响应 id 是否对应某个已发送请求。' },
+          { question: '未知字段为什么只提示警告？', answer: 'JSON-RPC 实现可能包含扩展字段，因此未知顶层或 error 字段会作为 warning 展示，而不会直接判定核心结构无效。params、result 和 error.data 内部的任意 JSON 不做递归限制。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Validate individual and batched JSON-RPC 2.0 messages locally, distinguish requests, notifications, success responses, and error responses, and locate issues with precise JSON Pointer paths.',
+        coreFeatures: ['Check method, params, id, result, error, and error.code/message constraints', 'Support non-empty batches with per-member array indexes', 'Verify result/error exclusivity, required response ids, and error object shape', 'Provide message counts, a copyable JSON report, and extension-field warnings'],
+        howToUse: ['Paste one JSON object or batch array, or load the valid example', 'Review message counts, errors, and warnings', 'Fix fields using the JSON Pointer column', 'Copy the structured report for debugging or sharing'],
+        useCases: ['Inspect requests and responses during JSON-RPC client/server integration', 'Find empty batches, invalid members, and incompatible field combinations', 'Verify integer error codes, string messages, and optional error data'],
+        privacyNote: 'Parsing and validation run entirely in your browser. Messages are not sent to a remote service or persisted.',
+        faqs: [
+          { question: 'Does it correlate responses with requests by id?', answer: 'No. It validates individual messages and batch members without maintaining request context or checking whether a response id matches an outstanding request.' },
+          { question: 'Why are unknown fields only warnings?', answer: 'Implementations may define extension fields. Unknown top-level or error fields therefore produce warnings without invalidating the core message. Arbitrary JSON inside params, result, and error.data is not recursively restricted.' },
         ],
       },
     },
