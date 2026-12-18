@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-18 ：【Agent自主迭代】新增占位图片、Favicon、OpenAPI 端点清单、npm audit 摘要、CODEOWNERS Owner、Actions 耗时、Go 测试摘要、known_hosts 诊断、NDJSON 字段漂移和目录清单差异共 10 个工具
+## 2026-12-18 ：【Agent自主迭代】新增 15 个研发、图像、媒体与报告分析工具
 
+- **新增**：TypeScript 编译诊断摘要器（tsc-diagnostic-summary）— 解析 tsc 终端诊断并按错误码、文件和级别聚合，支持全文搜索、组合筛选、明细分页、CSV/JSON 导出及未识别行统计；不执行 tsc，大日志在 Worker 中解析，15 个 Vitest 用例
+- **新增**：esbuild 产物体积分析器（esbuild-metafile-analyzer）— 解析 metafile 的 outputs 与模块 bytesInOutput，展示占比、输入体积、跨 output 共享和 CSS 关联，支持 output 选择、模块搜索排序及 CSV/JSON 导出；不估算 gzip 体积、不重新计算共享代码归因，16 个 Vitest 用例
+- **新增**：Redis INFO 指标摘要器（redis-info-summary）— 按 section 解析 INFO 文本，汇总内存、客户端、命中率、持久化、过期驱逐和各 DB 键空间，支持原始字段搜索、section 筛选与 JSON 复制；不连接 Redis，缺失指标不伪造为 0，15 个 Vitest 用例
+- **新增**：ffprobe 媒体流摘要器（ffprobe-json-summary）— 整理 format 与视频、音频、字幕、数据流的编码、分辨率、帧率、码率、采样率、声道、语言和 disposition，支持类型筛选、搜索及精简 JSON/CSV 导出；不调用 ffprobe、不读取或上传媒体文件，12 个 Vitest 用例
+- **新增**：Lighthouse 报告摘要器（lighthouse-report-summary）— 提炼类别得分、核心性能指标和低分审计，支持类别、分数阈值与关键词筛选及有限节点摘要，可复制 Markdown/JSON；不重新运行 Lighthouse，15 个 Vitest 用例
 - **新增**：GitHub Actions Run 耗时分析器（github-actions-run-timing）— 解析单次 Run 的 jobs JSON，计算 Job/Step 排队与执行耗时、失败步骤和最慢排行，支持筛选排序及 CSV/JSON 导出；不调用 GitHub API，缺失或非法时间明确报错
 - **新增**：Go test -json 事件摘要（go-test-json-summary）— 按 Package/Test 归并 Action/Output/Elapsed 事件，统计通过、失败、跳过与慢测试，支持失败输出查看、组合筛选排序及 CSV/JSON 导出；不执行 `go test`、不合并多次 Run
 - **新增**：OpenSSH known_hosts 诊断器（known-hosts-diagnostics）— 逐行检查主机字段、密钥类型与 Base64 公钥，识别重复主机密钥并按主机分组，展示严重级别、行号和修复建议，支持诊断 CSV 与摘要导出；不发起 SSH 连接或 DNS 查询，无法还原 hashed host 范围
