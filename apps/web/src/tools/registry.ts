@@ -50523,6 +50523,330 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'ansi-control-sequence-cleaner',
+    name: 'ANSI 终端控制序列清理器',
+    nameEn: 'ANSI Control Sequence Cleaner',
+    description: '清理 CI 日志和 CLI 输出中的 ANSI 颜色、光标、清屏、OSC 等转义序列，保留可见文本与换行，并查看分类统计和逐条明细。',
+    descriptionEn: 'Remove ANSI color, cursor, clear-screen, OSC, and other escape sequences from CI logs and CLI output while preserving visible text and newlines, with category counts and sequence details.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ansi-control-sequence-cleaner',
+    iconName: 'ScrollText',
+    tags: ['ANSI', '终端', 'CI 日志', '控制序列', 'ESC', '清理'],
+    tagsEn: ['ANSI', 'Terminal', 'CI logs', 'Control sequences', 'ESC', 'Cleaner'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '\x1b[36m[INFO]\x1b[0m build started\r\n\x1b[1;32m✓\x1b[0m 128 tests passed\r\n\x1b]8;;https://ci.example.com/build/42\x1b\\View build #42\x1b]8;;\x1b\\\r\n\x1b[2K\x1b[31m[ERROR]\x1b[0m 1 test failed\r\n\x1b[?25h',
+    doc: {
+      zh: {
+        whatIsIt: '将带 ANSI 转义的 CI 日志、构建输出和 CLI 文本转换为适合搜索、存档与分享的纯文本。工具只删除控制行为对应的完整序列，不执行光标移动或清屏命令，也不会模拟终端最终屏幕状态。',
+        coreFeatures: ['识别并分别统计 SGR 颜色样式、光标/清屏等 CSI、OSC 及其他转义', '保留可见字符、普通文本与换行，CRLF 统一为 LF 并保留单独 CR', '列出每个已移除序列的类型、结束符和可视化原始内容', '对孤立 ESC、未知双字节 ESC 与不完整序列保留原文并提示位置'],
+        howToUse: ['从终端或 CI 系统复制输出，粘贴到输入文本域', '查看只读清理结果、分类统计和序列明细', '如有警告，按字符位置核对保留下来的 ESC 或残缺内容', '复制结果或下载 UTF-8 文本文件；可随时载入示例或清空输入'],
+        useCases: ['把带颜色的构建日志粘贴到 Issue、工单或聊天前清理格式', '在不支持 ANSI 的编辑器中搜索、比较和归档 CLI 输出', '检查日志中出现了哪些颜色、光标、超链接或窗口标题控制序列'],
+        privacyNote: '全部解析在当前浏览器主线程完成，不上传日志、不发送网络请求，也不持久化输入。日志可能包含令牌、主机名、路径或其他敏感信息，复制和下载前请自行检查。',
+        faqs: [
+          { question: '为什么清理后的行顺序与终端屏幕不完全一样？', answer: '因为本工具只移除控制序列，不模拟终端。ESC[A、光标定位、清屏和擦除行等命令不会被执行，被覆盖或擦除的可见字符仍按原始字节顺序保留。若需要终端最终屏幕快照，应使用专门的终端模拟器。' },
+          { question: '孤立 ESC 或不完整序列会怎样处理？', answer: '不会为了“清理干净”而猜测并吞掉后续大段普通文本。末尾孤立 ESC、未知双字节 ESC、遇到换行或非法字符的不完整 CSI/OSC 等会保留相关原文，并显示警告和字符位置；其后的有效序列仍会继续识别。' },
+          { question: '换行和 OSC 超链接中的文字如何处理？', answer: 'LF 原样保留，CRLF 会统一为 LF，单独的 CR 不转换。OSC 序列本身会被删除，但超链接的可见标签文字位于序列之外，因此会保留；工具不会请求链接地址。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn ANSI-escaped CI logs, build output, and CLI text into plain text for search, archiving, and sharing. It removes complete control sequences without executing cursor or clear-screen commands or emulating the final terminal screen.',
+        coreFeatures: ['Count SGR styles, cursor/clear-screen and other CSI controls, OSC, and other escapes separately', 'Preserve visible characters, ordinary text, and line breaks; normalize CRLF to LF while retaining lone CR', 'List each removed sequence with its category, final command, and visible raw preview', 'Retain orphan, unknown, or incomplete sequences and warn with character positions'],
+        howToUse: ['Copy output from a terminal or CI system and paste it into the input area', 'Review the read-only cleaned text, category counts, and sequence table', 'When warnings appear, inspect the retained ESC or incomplete content at the reported positions', 'Copy the result or download a UTF-8 text file; load the sample or clear the input at any time'],
+        useCases: ['Prepare colored build logs for issues, tickets, or chat', 'Search, compare, and archive CLI output in editors without ANSI support', 'Inspect color, cursor, hyperlink, and window-title sequences present in logs'],
+        privacyNote: 'All parsing runs locally in the browser main thread. Logs are not uploaded, sent over the network, or persisted. They may contain tokens, hostnames, paths, or other secrets; review the result before copying or downloading.',
+        faqs: [
+          { question: 'Why does the cleaned text not exactly match the terminal screen?', answer: 'This tool removes sequences rather than emulating a terminal. Cursor movement, positioning, clear-screen, and erase-line commands are not executed, so visible characters that were overwritten or erased remain in their original byte order. Use a terminal emulator if you need a final screen snapshot.' },
+          { question: 'What happens to orphan or incomplete escape sequences?', answer: 'The tool does not guess and swallow large spans of following ordinary text. A trailing orphan ESC, unknown two-byte ESC, or incomplete CSI/OSC interrupted by a newline or invalid character is retained and reported with its position. Valid sequences after it are still recognized.' },
+          { question: 'How are newlines and OSC hyperlink labels handled?', answer: 'LF is preserved, CRLF is normalized to LF, and a lone CR remains unchanged. The OSC sequence itself is removed, while visible hyperlink label text outside the sequence is retained. The tool never requests the hyperlink URL.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'log-line-sampler',
+    name: '大文本日志随机抽样器',
+    nameEn: 'Log Line Sampler',
+    description: '按固定种子从大文本日志中进行可复现的随机无放回或系统等距抽样，保留原始行号与文本，支持复制和下载。',
+    descriptionEn: 'Sample large logs reproducibly with a fixed seed using random sampling without replacement or systematic selection, preserving original line numbers and text for copying or download.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/log-line-sampler',
+    iconName: 'Shuffle',
+    tags: ['日志', '随机抽样', '固定种子', '行号', '等距抽样', '排障'],
+    tagsEn: ['Logs', 'Random Sampling', 'Fixed Seed', 'Line Numbers', 'Systematic Sampling', 'Debugging'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `2026-12-19T08:00:01Z INFO api request started request_id=req-1001
+2026-12-19T08:00:02Z DEBUG cache hit key=user:42
+
+2026-12-19T08:00:03Z INFO database query completed duration_ms=18
+2026-12-19T08:00:04Z WARN retry attempt=2 upstream=payments
+2026-12-19T08:00:05Z ERROR request failed status=504 request_id=req-1008
+
+2026-12-19T08:00:06Z INFO worker job completed job_id=job-77
+2026-12-19T08:00:07Z DEBUG queue depth=12
+2026-12-19T08:00:08Z INFO health check ok
+2026-12-19T08:00:09Z WARN slow query duration_ms=820
+2026-12-19T08:00:10Z INFO api request completed status=200 request_id=req-1001
+2026-12-19T08:00:11Z ERROR disk usage high mount=/var/log usage_percent=91`,
+    doc: {
+      zh: {
+        whatIsIt: '大文本日志随机抽样器用于从大量逐行日志中快速选取少量可核对样本。它使用固定字符串或整数种子驱动确定性伪随机数生成器，在相同输入、行数、样本数量、种子和模式下得到完全一致的结果，同时保留每条日志的原始文本与从 1 开始的行号。',
+        coreFeatures: ['支持随机无放回抽样与系统等距抽样，抽取数量不会因重复选中而虚增', '种子可编辑且结果可复现，不使用 Math.random 影响抽样结果', '默认排除空白行，也可通过开关把空白行纳入候选，原始行号始终保留', '结果统一按原行号排序，可仅复制原始日志行或添加 [原始行号] 前缀，并支持下载'],
+        howToUse: ['粘贴逐行日志到输入框，或先载入内置示例；空输入会给出提示', '填写大于 0 的整数样本数和固定种子，并选择随机无放回或系统等距模式', '按需开启包含空白行，以及选择仅原文或带原始行号的输出格式', '查看总行数、候选数、已抽取数和重复行号检查，然后复制或下载抽样结果'],
+        useCases: ['从海量应用日志中抽取可复现样本，用于快速巡检和问题分类', '在 Issue 或故障复现记录中引用带原始行号的日志证据', '对大文件进行等距抽样，兼顾日志在文件前后段的分布', '使用相同种子与同事复现同一组日志样本，便于协作核对'],
+        privacyNote: '所有行扫描、随机数生成和抽样均在当前浏览器主线程完成，不上传日志、不发送网络请求，也不持久化输入。日志可能包含令牌、主机名、用户信息或其他敏感内容，复制和下载前请自行检查。',
+        faqs: [
+          { question: '为什么相同种子有时会得到相同结果？', answer: '相同输入和参数一定复现同一结果。不同种子也可能因为候选行或样本数量较少而恰好选中同一组行，这并不表示种子无效；增大候选规模或样本数量通常更容易观察到差异。' },
+          { question: '样本数大于候选行数时会重复抽取吗？', answer: '不会。工具会提示请求数量超过候选总数，并抽取全部候选行，不会为了凑足请求数量而重复。默认候选不包含仅含空白字符的行，因此候选数可能少于输入总行数。' },
+          { question: '下载结果使用什么换行和编码？', answer: '下载为 UTF-8 纯文本，结果行使用 LF 连接；CRLF 输入中的行尾 CR 会被移除，行内其他空白和原始字符保持不变。带行号模式仅在行首添加 [数字] 前缀。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Log Line Sampler selects a small, inspectable subset from large line-oriented logs. A fixed string or integer seed drives a deterministic PRNG, so identical input, line count, sample size, seed, and mode always produce the same result. Every selected entry retains its original text and one-based source line number.',
+        coreFeatures: ['Random sampling without replacement and systematic equidistant selection, with no duplicate selections inflating the sample count', 'Editable seeds and reproducible output; Math.random never affects selection', 'Exclude blank lines by default or include them with a switch while preserving original line numbers', 'Sort samples by source line number and copy or download raw log lines or lines prefixed with [line number]'],
+        howToUse: ['Paste one log entry per line or load the built-in sample; empty input displays guidance', 'Enter a positive integer sample size and fixed seed, then choose random without replacement or systematic mode', 'Optionally include blank lines and choose raw text or original line-number prefixes', 'Review total lines, candidates, selected count, and duplicate line-number check, then copy or download the result'],
+        useCases: ['Draw reproducible samples from large application logs for quick inspection and issue classification', 'Quote log evidence with original line numbers in issues or incident notes', 'Take equidistant samples that cover different parts of a large log file', 'Reproduce the same sample set with teammates using the same seed during collaborative investigation'],
+        privacyNote: 'Line scanning, random generation, and sampling all run on the browser main thread. Logs are not uploaded, transmitted, or persisted. They may contain tokens, hostnames, user data, or other sensitive information; review output before copying or downloading.',
+        faqs: [
+          { question: 'Why can different seeds sometimes produce the same result?', answer: 'The same input and parameters always reproduce the same output. Different seeds can also select the same set by coincidence when there are few candidates or requested samples. This does not mean the seed is ignored; larger candidate sets or sample sizes usually make differences easier to observe.' },
+          { question: 'Does it duplicate rows when the requested count exceeds candidates?', answer: 'No. The tool warns that the requested count exceeds the candidate total and selects every candidate once instead of repeating rows. By default, candidates exclude lines containing only whitespace, so the candidate count can be lower than the total line count.' },
+          { question: 'What line endings and encoding does the download use?', answer: 'The download is UTF-8 plain text with LF between output rows. Trailing CR characters from CRLF input are removed, while other whitespace and content within each line are preserved. Numbered mode only adds a [number] prefix at the start of each selected line.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'json-rpc-message-validator',
+    name: 'JSON-RPC 2.0 消息校验器',
+    nameEn: 'JSON-RPC 2.0 Message Validator',
+    description: '在浏览器本地校验单条或批量 JSON-RPC 2.0 消息，区分请求、通知、响应与错误对象，并定位到字段级 JSON Pointer。',
+    descriptionEn: 'Validate single or batch JSON-RPC 2.0 messages locally, distinguish requests, notifications, responses, and error objects, and locate fields with JSON Pointers.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/json-rpc-message-validator',
+    iconName: 'Braces',
+    tags: ['JSON-RPC', 'JSON', 'API', '校验', '批量', 'JSON Pointer', '错误码'],
+    tagsEn: ['JSON-RPC', 'JSON', 'API', 'Validation', 'Batch', 'JSON Pointer', 'Error codes'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSON.stringify(
+      [
+        { jsonrpc: '2.0', id: 1, method: 'sum', params: [1, 2] },
+        { jsonrpc: '2.0', method: 'progress', params: { percent: 50 } },
+        { jsonrpc: '2.0', id: 1, result: 3 },
+        {
+          jsonrpc: '2.0',
+          id: 2,
+          error: { code: -32602, message: 'Invalid params', data: { field: 'values' } },
+        },
+        { jsonrpc: '2.0', id: 'system', method: 'rpc.discover' },
+      ],
+      null,
+      2,
+    ),
+    doc: {
+      zh: {
+        whatIsIt: '用于检查 JSON-RPC 2.0 报文结构的本地静态工具。粘贴单个消息或批量数组后，它会识别 request、notification、response 与 error 对象，逐项报告版本、方法、参数、id、result/error 和错误码问题，但不会向任何服务发送消息。',
+        coreFeatures: ['支持单条对象、单元素数组和非空批量数组，逐条独立统计与诊断', '校验 jsonrpc、method、params、id、result/error 及 error.code/message', '识别标准错误码、Server error 范围和 rpc.* 保留方法前缀', '语法错误显示行列，结构错误提供可复制的稳定 JSON Pointer，并支持格式化、压缩和报告下载'],
+        howToUse: ['粘贴 JSON 文本，或载入包含请求、通知、成功响应、错误响应和系统扩展的示例', '查看总消息数、有效、无效与警告统计，展开单条消息的诊断', '点击字段旁的 JSON Pointer 复制路径，例如 /0/params 或 /error/code', '按需格式化或压缩输入，复制格式化 JSON，或下载纯文本校验报告'],
+        useCases: ['前后端联调前检查 JSON-RPC 请求和响应是否缺少必要字段', '排查批量调用中某一条消息的 params、id 或 result/error 结构错误', '核对 -32700 至 -32603、-32000 至 -32099 等错误码及 rpc.* 方法命名'],
+        privacyNote: '解析和校验完全在当前浏览器主线程完成，不发送 RPC 请求、不上传输入，也不持久化内容。消息可能包含业务参数、用户信息或令牌，复制和下载报告前请自行检查；报告不包含原始消息正文。',
+        faqs: [
+          { question: '会检查方法是否存在或 params 是否符合业务接口吗？', answer: '不会。本工具只依据 JSON-RPC 2.0 规范检查结构，不维护服务端方法列表，也不理解具体接口的参数 schema。方法存在性、参数业务类型、id 与请求的对应关系仍需由应用或服务端验证。' },
+          { question: '为什么空数组也会显示无效？', answer: 'JSON-RPC 2.0 规范明确规定空数组是无效的 Request 数组，服务器不应回复。非空批量中的每条消息则独立校验，一条无效不会阻止其他消息显示结果。' },
+          { question: '为什么 JSON 语法错误没有 JSON Pointer？', answer: 'Pointer 指向已经成功解析的 JSON 结构。语法错误发生时无法可靠确定字段树，因此只报告行列和原始解析错误，不伪造 /id、/params 等路径。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'A local structural checker for JSON-RPC 2.0 payloads. Paste one message or a batch array to identify requests, notifications, responses, and error objects, with diagnostics for version, method, params, ids, result/error, and error codes. No message is sent to any service.',
+        coreFeatures: ['Support single objects, one-item arrays, and non-empty batches with independent per-message results', 'Validate jsonrpc, method, params, id, result/error, and error.code/message', 'Recognize standard error codes, the Server error range, and reserved rpc.* method prefixes', 'Show line and column for syntax errors and copyable stable JSON Pointers for structural issues; format, minify, and download reports'],
+        howToUse: ['Paste JSON or load the sample containing a request, notification, success response, error response, and system extension', 'Review total, valid, invalid, and warning counts, then expand individual messages', 'Click a field JSON Pointer to copy paths such as /0/params or /error/code', 'Format or minify the input, copy formatted JSON, or download a plain-text validation report'],
+        useCases: ['Check requests and responses for missing required fields before API integration', 'Isolate params, id, or result/error mistakes in one item of a batch call', 'Review -32700 through -32603, -32000 through -32099, and rpc.* method naming'],
+        privacyNote: 'Parsing and validation run entirely on the browser main thread. Input is not uploaded, transmitted as RPC, or persisted. Messages may contain business parameters, personal data, or tokens; review them before copying or downloading. Reports do not include raw message bodies.',
+        faqs: [
+          { question: 'Does it verify that methods exist or params match an API schema?', answer: 'No. It checks only the JSON-RPC 2.0 structure. It does not maintain a server method registry or understand application parameter schemas. Method existence, business-level parameter types, and request-response id correlation remain the responsibility of your application or server.' },
+          { question: 'Why is an empty array invalid?', answer: 'The JSON-RPC 2.0 specification explicitly defines an empty array as an invalid Request array, and the server should not reply. Items in a non-empty batch are validated independently, so one invalid item does not hide the others.' },
+          { question: 'Why does a JSON syntax error have no JSON Pointer?', answer: 'A Pointer refers to a successfully parsed JSON tree. After a syntax failure, field locations cannot be determined reliably, so the tool reports the line, column, and parser message instead of inventing paths such as /id or /params.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'filename-portability-checker',
+    name: '跨平台文件名可移植性检查器',
+    nameEn: 'Filename Portability Checker',
+    description: '仅基于文本批量检查相对路径中的 Windows 非法字符、保留设备名、尾点空格、长度与目录穿越风险，并识别大小写折叠和 Unicode NFC/NFD 冲突。',
+    descriptionEn: 'Check relative paths as text for Windows illegal characters, reserved device names, trailing dots or spaces, length and traversal risks, plus case-folded and Unicode NFC/NFD collisions.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/filename-portability-checker',
+    iconName: 'HardDrive',
+    tags: ['文件名', '路径', 'Windows', 'macOS', 'Unicode', '大小写冲突', 'NFC', 'NFD', '跨平台'],
+    tagsEn: ['Filename', 'Path', 'Windows', 'macOS', 'Unicode', 'Case collision', 'NFC', 'NFD', 'Cross-platform'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `src/components/Button.tsx
+src/components/button.tsx
+docs/café.txt
+docs/cafe\u0301.txt
+CON.txt
+archive/report.
+folder /readme.md
+../shared/config.json
+assets/.env
+duplicate.txt
+duplicate.txt
+C:\\Projects\\app\\index.ts`,
+    doc: {
+      zh: {
+        whatIsIt: '跨平台文件名可移植性检查器用于在提交代码、同步资料或解压跨平台归档前，对一批相对文件路径做纯文本风险审查。它同时识别 / 与 \\ 分隔符并逐段分析，报告 Windows 兼容性问题、绝对路径和 . / .. 特殊段、完全重复条目，以及同目录下的大小写折叠与 Unicode NFC/NFD 规范化冲突。工具不会访问文件系统、读取文件或自动改名。',
+        coreFeatures: [
+          '检查 Windows 非法字符 < > : " / \\ | ? *，其中 / 与 \\ 只作为路径分隔符，不按文件名非法字符报告；同时检测 U+0000–U+001F 控制字符',
+          '识别 CON、PRN、AUX、NUL、COM1–COM9、LPT1–LPT9 及扩展名形式，并检查普通路径段末尾空格或点；.env 等点开头且并非点结尾的文件不会误报',
+          '按 UTF-16 code units 检查超过 255 的路径段，并对完整路径超过 260 的情况给出兼容性警告；这些阈值是保守提示，实际限制取决于文件系统、编码和平台配置',
+          '分别按完整相对路径的小写折叠键和 NFC/NFD 规范化键分组，展示冲突行、目录、规范键与全部冲突路径，不同目录不会因同名文件而误报',
+          '统计路径数、错误、警告、冲突组和非法路径数，支持按全部、错误、警告、冲突筛选及搜索，并可复制纯文本报告或下载 UTF-8 CSV',
+        ],
+        howToUse: [
+          '粘贴每行一个的相对路径，或点击“示例”载入覆盖典型问题的清单；CRLF 与 LF 行尾均可识别',
+          '查看顶部统计和提示，按错误、警告或冲突缩小范围，也可搜索路径、原始行号、规则或规范键',
+          '展开冲突行查看同组全部路径、目录和规范键，再根据每条建议在版本库或打包清单中手动调整',
+          '复制当前筛选结果的文本报告，或下载包含路径、位置、规则、建议和冲突组信息的 CSV；清空按钮会重置输入与筛选',
+        ],
+        useCases: [
+          '开源项目接收来自 Windows、macOS 和 Linux 贡献者的文件清单前检查命名兼容性',
+          '排查 Git、压缩包、网盘同步和 CI 产物中可能出现的覆盖、 checkout 失败或重复条目',
+          '比较设计资源、国际化文案和用户上传清单中的大小写及 Unicode 规范化冲突',
+          '在代码评审中为路径重命名、目录整理和跨平台归档规则提供可复制的问题证据',
+        ],
+        privacyNote: '所有解析、规范化、比较和报告生成均在当前浏览器主线程完成，不上传路径清单，不发送网络请求，也不访问磁盘或读取实际文件。路径可能包含项目名称、用户名或其他敏感信息，复制和下载报告前请自行检查。',
+        faqs: [
+          { question: '为什么 Linux 路径也会报告 Windows 问题？', answer: '工具固定报告 Windows 风险，并额外检查跨平台协作中的大小写与 Unicode 冲突。Linux 本身通常不禁止这些字符或保留设备名；如果项目只在受控 Linux 环境使用，可忽略不适用的 Windows 规则。这里的结果是兼容性提示，不是对当前操作系统的实际检测。' },
+          { question: '为什么 / 和 \\ 没有被当成非法字符？', answer: '输入约定为相对路径，因此这两个字符会同时作为分隔符并按段分析。只有段内的 < > : " | ? * 等字符会按 Windows 非法字符报告，冒号不做盘符、ADS 或设备路径豁免；首段形如 C: 的输入还会收到绝对/盘符路径警告。' },
+          { question: '大小写和 Unicode 冲突为什么分开显示？', answer: '两者的原因不同：大小写分组使用稳定的 toLowerCase 并统一分隔符，适合提示 Windows 与默认 macOS 大小写不敏感风险；Unicode 分组使用 String.normalize 比较 NFC/NFD，且仍区分大小写。macOS 可能同时受到两类规则影响，因此同一路径可以出现在不同类型的组中。toLowerCase 不是完整的 Unicode case folding，特殊文字仍需在目标系统验证。' },
+          { question: '255 和 260 是所有平台的硬限制吗？', answer: '不是。255 UTF-16 code units 是用于发现超长路径段的保守阈值，260 仅提示完整路径可能遇到旧版 Windows 长路径兼容问题。实际限制取决于文件系统、字符编码、路径前缀、应用清单和长路径设置；工具不会据此声称某个路径必然无法创建。' },
+          { question: '会自动修复路径或检查磁盘上的真实冲突吗？', answer: '不会。工具只分析粘贴的文本，不访问文件系统、不读取文件元数据，也不执行重命名。它无法确认目标磁盘是否大小写敏感、是否启用长路径支持，因此冲突组表示文本层面的潜在碰撞，最终应在实际目标平台验证。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'The Filename Portability Checker reviews batches of relative paths as text before commits, transfers, or cross-platform archive extraction. It recognizes both / and \\ separators and analyzes each segment, reporting Windows compatibility issues, absolute paths, special . / .. segments, exact duplicates, and same-directory collisions under case folding or Unicode NFC/NFD normalization. It never accesses the filesystem, reads files, or renames anything.',
+        coreFeatures: [
+          'Check Windows forbidden characters < > : " / \\ | ? *, treating / and \\ only as path separators rather than illegal filename characters, and detect U+0000–U+001F control characters',
+          'Recognize CON, PRN, AUX, NUL, COM1–COM9, LPT1–LPT9 with extensions, plus trailing spaces or dots in ordinary segments; dotfiles such as .env are not falsely flagged merely for starting with a dot',
+          'Flag segments longer than 255 UTF-16 code units and warn when a full path exceeds 260; these are conservative compatibility thresholds, while actual limits depend on the filesystem, encoding, and platform configuration',
+          'Group full relative paths by lowercase-folded and NFC/NFD-normalized keys, showing source lines, directory, canonical key, and every conflicting path without conflating identical filenames in different directories',
+          'Summarize paths, errors, warnings, conflict groups, and illegal paths; filter by all, errors, warnings, or conflicts, search results, copy a text report, or download UTF-8 CSV',
+        ],
+        howToUse: [
+          'Paste one relative path per line or load the built-in sample; both CRLF and LF line endings are supported',
+          'Review the summary and alerts, narrow results by errors, warnings, or conflicts, and search by path, original line number, rule, or canonical key',
+          'Expand a conflict row to inspect all group members, directory, and canonical key, then make intentional changes in your repository or packaging manifest',
+          'Copy a text report for the current filtered results or download CSV containing paths, locations, rules, suggestions, and conflict-group details; Clear resets both input and filters',
+        ],
+        useCases: [
+          'Check naming compatibility before accepting file lists from Windows, macOS, and Linux contributors',
+          'Investigate checkouts, archive extraction, cloud synchronization, and CI artifacts affected by overwritten or duplicate paths',
+          'Find case and Unicode normalization collisions in design assets, localization files, or uploaded manifests',
+          'Provide reproducible evidence for path renames, directory cleanup, and cross-platform packaging rules during code review',
+        ],
+        privacyNote: 'All parsing, normalization, comparison, and report generation run in the current browser main thread. Path lists are not uploaded, no network requests are made, and disks or actual files are not accessed. Paths may reveal project names, usernames, or other sensitive information; review them before copying or downloading reports.',
+        faqs: [
+          { question: 'Why are Linux paths checked against Windows rules?', answer: 'The tool deliberately reports Windows risks alongside case and Unicode collisions relevant to cross-platform collaboration. Linux generally does not forbid these characters or reserved device names. If a project is confined to a controlled Linux environment, irrelevant Windows findings can be ignored. These are compatibility warnings, not detection of the current operating system.' },
+          { question: 'Why are / and \\ not reported as illegal characters?', answer: 'Inputs are expected to be relative paths, so both characters are treated as separators and each segment is analyzed independently. Other forbidden characters inside a segment, including colon, are reported without drive-letter, Alternate Data Stream, or device-path exemptions. An initial segment such as C: also receives an absolute/drive-path warning.' },
+          { question: 'Why are case and Unicode conflicts separate?', answer: 'They have different causes. Case groups use stable toLowerCase and normalized separators to highlight Windows and default macOS case-insensitivity risks. Unicode groups compare NFC/NFD forms with String.normalize while remaining case-sensitive. macOS can be affected by both, so one path may appear in groups of both kinds. toLowerCase is not complete Unicode case folding, and unusual scripts still need validation on the target system.' },
+          { question: 'Are 255 and 260 hard limits on every platform?', answer: 'No. The 255 UTF-16 code-unit threshold identifies potentially long segments, while 260 only warns about legacy Windows full-path compatibility. Actual limits depend on the filesystem, character encoding, path prefixes, application manifests, and long-path settings. The tool does not claim that a path must fail.' },
+          { question: 'Can it automatically fix names or inspect real collisions on disk?', answer: 'No. It analyzes only pasted text, does not access the filesystem or file metadata, and never renames files. It cannot determine whether a target volume is case-sensitive or has long-path support enabled. Conflict groups therefore represent potential text-level collisions that should be verified on the intended platforms.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'i18n-placeholder-checker',
+    name: '多语言消息占位符一致性检查器',
+    nameEn: 'Flat i18n Placeholder Checker',
+    description: '比较扁平多语言 JSON 的键集合与消息占位符，定位缺键、多键、缺失或新增变量、printf 类型及位置参数差异。',
+    descriptionEn: 'Compare keys and placeholders across flat localization JSON files to find missing or extra keys and variables, printf type changes, and positional argument mismatches.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/i18n-placeholder-checker',
+    iconName: 'FileText',
+    tags: ['i18n', '国际化', '占位符', 'JSON', '本地化', '校验', 'printf'],
+    tagsEn: ['i18n', 'Localization', 'Placeholders', 'JSON', 'Validation', 'printf'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSON.stringify(
+      {
+        'messages.welcome': 'Welcome, {name}!',
+        'messages.summary': '{count} items in {{workspace}}',
+        'messages.progress': 'Progress: %d%%',
+        'messages.score': '%1$s scored %2$d points',
+      },
+      null,
+      2,
+    ),
+    doc: {
+      zh: {
+        whatIsIt: '用于在发布前比较基准语言与其他语言的扁平 JSON 消息表。工具逐键检查缺失和新增项，并识别单花括号、双花括号及常见 printf 占位符的名称、格式、重复次数和位置参数差异；所有结果都带有语言、消息键和 JSON Pointer。它不会把嵌套对象自动展开，也不执行 ICU plural/select 语义解析。',
+        coreFeatures: [
+          '支持最多 8 种语言，基准语言与对照语言独立解析，并分别报告 JSON 语法错误、非字符串值和不支持的嵌套对象或数组',
+          '比较 missing-key、extra-key、missing-placeholder、extra-placeholder、花括号机制及 printf 类型差异',
+          '识别 {name}、{{name}}、%s、%d、%i、%f 等格式，支持 %% 转义与 %1$s 位置参数，并检查位置与类型变化',
+          '统计每种语言的消息键和问题，支持按严重级别与关键词筛选、复制文本或 JSON 报告以及下载报告',
+        ],
+        howToUse: [
+          '在基准语言编辑器中粘贴扁平 JSON 对象，再为每个对照语言填写唯一语言代码并粘贴对应消息表',
+          '点击示例可恢复基准与中文对照数据；新增或删除对照语言后，比较结果会实时更新',
+          '查看问题级别、语言、消息键、JSON Pointer、预期值与实际值，并按错误、警告或键名筛选',
+          '复制或下载报告后，回到语言资源中补齐键和占位符；报告不会上传消息内容',
+        ],
+        useCases: [
+          '在翻译评审或发布前发现某一语言漏翻译、漏键或误删变量',
+          '排查 {name} 与 {{name}}、%s 与 %d 等替换格式被误改导致的渲染问题',
+          '比较多语言资源中位置参数顺序、重复占位符次数和新增变量',
+          '为代码评审提供包含 JSON Pointer 的可复制问题清单',
+        ],
+        privacyNote: '所有解析、占位符提取和比较均在当前浏览器主线程完成，不上传语言资源、不发送网络请求，也不持久化输入。文案可能包含未发布产品名称或业务信息，复制和下载报告前请自行检查。',
+        faqs: [
+          { question: '会自动展开嵌套的翻译资源吗？', answer: '不会。本版只接受顶层键对应字符串值的扁平 JSON。嵌套对象和数组会明确报告为不支持的值，不会按路径或数组下标递归合并，以免把不同项目的资源结构混为一谈。请先将资源扁平化为例如 messages.welcome 这样的键。' },
+          { question: '支持 ICU MessageFormat 的复数和选择语法吗？', answer: '不支持完整的 ICU plural、select 或嵌套参数语义。工具按基础花括号与 printf 规则提取 token，遇到无法可靠解析的 printf 形式会给出警告。复杂 ICU 文案仍应使用对应消息格式解析器和实际渲染测试验证。' },
+          { question: '为什么占位符名称相同仍可能报告问题？', answer: '工具区分 {name} 与 {{name}} 的语法机制，也区分 %s、%d 等 printf 格式。对于位置参数，还会比较每个位置上的格式；同一占位符的重复次数变化会作为警告，因为某些翻译可能合法地调整表达顺序或重复变量。' },
+          { question: '语言代码或 JSON 输入为空时还会比较吗？', answer: '空输入和空语言代码会给出明确提示，重复语言代码不会参与比较。JSON 语法错误只报告行列，不构造虚假的字段 Pointer；某一语言无法解析时，其他语言的独立诊断仍会保留。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Compare flat JSON message catalogs before release. The checker reports missing and extra keys across a baseline and target locales, then compares single- and double-brace placeholders as well as common printf tokens by name, format, occurrence count, and positional index. Every finding includes the locale, message key, and JSON Pointer. Nested objects are not flattened automatically, and ICU plural/select semantics are not evaluated.',
+        coreFeatures: [
+          'Analyze up to eight locales independently, with JSON syntax errors, non-string values, and unsupported nested objects or arrays reported per locale',
+          'Detect missing and extra keys and placeholders, missing variables, brace-mechanism changes, and printf type mismatches',
+          'Recognize {name}, {{name}}, %s, %d, %i, %f, and related formats, including %% escapes and %1$s positional arguments',
+          'Summarize keys and findings per locale, filter by severity or keyword, and copy or download text and JSON reports',
+        ],
+        howToUse: [
+          'Paste a flat JSON object into the baseline editor, then enter a unique locale code and matching catalog for each comparison language',
+          'Load the sample to restore English and Chinese messages, or add and remove comparison locales; analysis updates as you type',
+          'Review severity, locale, message key, JSON Pointer, expected value, and actual value, then filter by errors, warnings, or key text',
+          'Copy or download a report and update the localization resources; message contents are never uploaded',
+        ],
+        useCases: [
+          'Find untranslated or omitted keys and accidentally removed variables before release',
+          'Catch changes such as {name} to {{name}} or %s to %d that can break message rendering',
+          'Review positional argument order, repeated placeholder counts, and extra variables across locales',
+          'Provide code reviewers with reproducible findings and JSON Pointers',
+        ],
+        privacyNote: 'Parsing, placeholder extraction, and comparison run entirely in the browser main thread. Catalogs are not uploaded, no network requests are made, and inputs are not persisted. Messages may contain unreleased product names or business information; review reports before copying or downloading them.',
+        faqs: [
+          { question: 'Does it automatically flatten nested localization files?', answer: 'No. This version expects top-level keys whose values are strings. Nested objects and arrays are reported as unsupported instead of being recursively merged or indexed, avoiding assumptions about project-specific resource layouts. Flatten them into keys such as messages.welcome first.' },
+          { question: 'Does it understand ICU plural and select syntax?', answer: 'It does not implement full ICU plural, select, or nested-argument semantics. It extracts basic brace and printf tokens and warns about printf forms it cannot parse reliably. Validate complex ICU messages with the corresponding message-format parser and rendered output tests.' },
+          { question: 'Why can the same placeholder name still produce a finding?', answer: 'The checker distinguishes {name} from the {{name}} mechanism and printf formats such as %s and %d. Positional arguments are compared by index and format. Changes in the number of repeated occurrences are warnings because translations may intentionally reorder or repeat variables.' },
+          { question: 'What happens with an empty locale code or JSON input?', answer: 'Empty input and blank locale codes produce explicit findings, and duplicate locale codes are excluded from comparison. Syntax errors report line and column without inventing a field Pointer. Diagnostics for other locales remain available even when one catalog cannot be parsed.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -1,0 +1,51 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  color: rgb(107 114 128);
+  font-size: 13px;
+}
+
+.switchField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: rgb(55 65 81);
+}
+
+.hint {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.editors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.editors > :global(.ant-card) {
+  min-width: 0;
+}
+
+.stats {
+  margin-bottom: 12px;
+}
