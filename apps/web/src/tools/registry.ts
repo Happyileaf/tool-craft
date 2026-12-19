@@ -42,11 +42,82 @@ import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validato
 import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
+import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'env-contract-diff',
+    name: '环境变量契约差异检查器',
+    nameEn: 'Env Contract Diff',
+    description: '对比模板与当前 .env 的变量键集合，检查缺失、额外、空值、同侧重复和无效行；编辑时值始终遮蔽，报告仅含键名、状态、侧别与行号，不比较或导出具体值。',
+    descriptionEn: 'Compare variable keys between a template and current .env to find missing or extra keys, empty values, duplicates on either side, and invalid lines. Values stay masked, and reports contain only names, statuses, sides, and line numbers.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/env-contract-diff',
+    iconName: 'FileInput',
+    tags: ['环境变量', '.env', '配置契约', '缺失键', '重复定义', '隐私'],
+    tagsEn: ['Environment Variables', '.env', 'Config Contract', 'Missing Keys', 'Duplicate Definitions', 'Privacy'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: ENV_CONTRACT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '环境变量契约差异检查器用于对照模板/契约与当前配置中的变量名，检查模板有而当前缺失、当前额外存在、空值、同侧重复定义及无法解析的行。它只比较键的存在性并检查空值与基础语法，不比较两侧的值是否相同，也不判断变量类型、必填格式、密钥强度或最终生效值。编辑框中的值会遮蔽，结果和导出不包含变量值或原始行。',
+        coreFeatures: [
+          '支持空行、# 注释、行首 export、KEY=VALUE、单/双引号和常见行内注释，并报告缺少 =、无效变量名及引号或闭合引号后内容错误',
+          '按唯一键对比两侧集合，统计缺失、额外、空值、重复、无效行和共同键，同时显示每侧唯一键数、定义次数及错误数',
+          '保留问题相关的模板与当前物理行号，可按缺失、额外、空值、重复或无效类别筛选，并搜索变量名、状态、侧别或错误代码',
+          '复制完整 JSON 或 CSV 报告而非仅筛选结果；仅导出键名、类别、状态、侧别和行号，不包含值、原始行或内部诊断字段',
+        ],
+        howToUse: [
+          '在模板/契约和当前配置两侧分别粘贴 .env 文本，也可载入示例或一次清空；粘贴整段配置时会按当前选区合并原文',
+          '查看每侧解析摘要和统计卡片，定位缺失、额外、空值、重复及无效行；无效行只报告行号和通用原因，不回显原始内容',
+          '在结果表中核对所在侧和两侧行号，按需筛选类别或搜索；重复与空值检查覆盖该键的所有出现行',
+          '复制不含变量值的完整 JSON 或 CSV。报告不受当前筛选影响，也不会比较值是否变化；普通键盘编辑应限于安全前缀，避免修改遮蔽区域',
+        ],
+        useCases: [
+          '部署或启动前核对当前环境是否遗漏模板要求的变量，以及是否残留模板之外的配置键',
+          '排查同一 .env 中重复定义、空值、缺少等号、非法键名或未闭合引号，并保留原始行号供修改',
+          '在屏幕共享、工单或代码评审中分享配置契约检查结果，同时避免直接暴露数据库地址、令牌和其他变量值',
+        ],
+        privacyNote: '解析和比较只在当前浏览器本地进行，不上传输入，也不写入本地存储。编辑框对值及无法确认安全的非注释内容进行遮蔽，复制和导出仅包含键名、状态、侧别、行号及聚合计数；但变量名本身也可能敏感，分享前仍需确认。请勿在不可信设备或浏览器扩展环境中处理真实密钥。',
+        faqs: [
+          { question: '为什么 APP_KEY 两侧值不同却没有报告？', answer: '本工具是键级契约检查，不是值差异比较器。它只判断键是否存在、是否出现空值或重复以及行是否可解析，刻意不读取具体值的异同，以减少秘密泄露风险。' },
+          { question: '重复定义和空值如何计数与定位？', answer: '同一键在同一侧出现多次会生成该侧的重复问题并列出来源行；只要该键任一有效定义被判定为空，就会生成空值问题，并只列出空值所在行。集合层面的共同键、缺失和额外判断仍按唯一变量名进行。' },
+          { question: '是否支持完整 dotenv 语法？', answer: '不支持完整 dotenv 规范。当前支持常见注释、export 前缀、基本赋值和引号识别，不做转义展开、变量插值、多行值或各运行时特有语法校验；无效行不会作为有效变量参与键集合比较。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Env Contract Diff compares variable names in a template/contract and current configuration to find keys missing from current, extra current keys, empty values, duplicate definitions on one side, and unparseable lines. It checks key presence, emptiness, and basic syntax only. It does not compare values for equality or changes, validate types, required formats, secret strength, or the effective final value. Editor values are masked, and results and exports contain neither values nor raw lines.',
+        coreFeatures: [
+          'Support blank lines, # comments, leading export, KEY=VALUE, single/double quotes, and common inline comments; report missing =, invalid names, unclosed quotes, and invalid content after a closing quote',
+          'Compare unique key sets and count missing, extra, empty, duplicate, invalid, and common items, with per-side unique keys, definition occurrences, and error counts',
+          'Retain relevant template and current physical line numbers, filter by missing, extra, empty, duplicate, or invalid category, and search names, statuses, sides, or error codes',
+          'Copy a full JSON or CSV report rather than only filtered rows. Exports include keys, categories, statuses, sides, and line numbers, without values, raw lines, or internal diagnostic fields',
+        ],
+        howToUse: [
+          'Paste .env text into the template/contract and current sides, load the example, or clear both. Pasting a whole configuration merges it into the original text at the current selection',
+          'Review parsing summaries and statistics to locate missing, extra, empty, duplicate, and invalid entries. Invalid rows show only line numbers and a generic reason, never raw content',
+          'Check sides and line numbers in the results table, filter by category, or search. Duplicate and emptiness checks cover every occurrence of a key',
+          'Copy the complete value-free JSON or CSV report. Exports are not narrowed by current filters and values are never compared. Ordinary keyboard edits should stay in safe prefixes rather than masked regions',
+        ],
+        useCases: [
+          'Before deployment or startup, check whether current settings omit template-required variables or retain keys outside the contract',
+          'Find duplicate definitions, empty values, missing equals signs, invalid key names, and unclosed quotes while retaining original line numbers for correction',
+          'Share configuration-contract findings during screen sharing, in tickets, or code review without directly exposing database URLs, tokens, and other values',
+        ],
+        privacyNote: 'Parsing and comparison run locally in the current browser; inputs are not uploaded or written to local storage. The editor masks values and non-comment content that cannot be confirmed safe. Copies and exports contain only names, statuses, sides, line numbers, and aggregate counts. Variable names themselves may still be sensitive, and you should avoid processing real secrets on untrusted devices or with untrusted browser extensions.',
+        faqs: [
+          { question: 'Why is no issue reported when APP_KEY values differ?', answer: 'This is a key-level contract checker, not a value diff. It checks presence, emptiness, duplicates, and parseability while deliberately ignoring whether values are equal or changed, reducing exposure of secrets.' },
+          { question: 'How are duplicates and empty values counted and located?', answer: 'Multiple occurrences on one side produce a duplicate issue for that side with all source lines. If any valid occurrence of a key is empty, an empty-value issue lists only the empty occurrence lines. Common, missing, and extra set comparisons still use unique variable names.' },
+          { question: 'Does it support the full dotenv syntax?', answer: 'No. It supports common comments, export prefixes, basic assignments, and quote recognition, but not escape expansion, variable interpolation, multiline values, or runtime-specific syntax validation. Invalid lines do not participate as valid variables in key-set comparisons.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'time-interval-set-calculator',
     name: '时间区间集合计算器',

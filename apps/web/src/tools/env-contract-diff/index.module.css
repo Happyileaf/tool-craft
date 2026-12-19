@@ -1,0 +1,149 @@
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.privacy {
+  margin-bottom: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sourceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sourceCard {
+  min-width: 0;
+}
+
+.sourceMeta {
+  display: block;
+  margin-top: 8px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  padding: 12px 14px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 10px;
+  background: var(--ant-color-fill-quaternary);
+}
+
+.statValue {
+  display: block;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.statMissing .statValue {
+  color: var(--ant-color-error);
+}
+
+.statExtra .statValue {
+  color: var(--ant-color-warning);
+}
+
+.statInvalid .statValue,
+.statDuplicate .statValue {
+  color: var(--ant-color-error);
+}
+
+.resultHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.resultTitle {
+  margin: 0 !important;
+}
+
+.actions,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filters {
+  margin-bottom: 12px;
+}
+
+.search {
+  width: min(320px, 100%);
+}
+
+.count {
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.keyCell {
+  font-family: var(--ant-font-family-code, monospace);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lineNumbers {
+  font-family: var(--ant-font-family-code, monospace);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.emptyLine {
+  color: var(--ant-color-text-quaternary);
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .sourceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
