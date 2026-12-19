@@ -549,4 +549,5 @@ export const toolLoaders: Record<
   'pyc-header-parser': () => import('./pyc-header-parser'),
   'ipv4-longest-prefix-router': () => import('./ipv4-longest-prefix-router'),
   'gitmodules-status-checker': () => import('./gitmodules-status-checker'),
+  'json-number-precision-auditor': () => import('./json-number-precision-auditor'),
 };
