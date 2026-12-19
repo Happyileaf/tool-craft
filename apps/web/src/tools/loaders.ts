@@ -16,6 +16,7 @@ export const toolLoaders: Record<
   string,
   () => Promise<{ default: ComponentType<ToolComponentProps> }>
 > = {
+  'webauthn-authdata-decoder': () => import('./webauthn-authdata-decoder'),
   'hosts-file-conflict-checker': () => import('./hosts-file-conflict-checker'),
   'git-ref-name-validator': () => import('./git-ref-name-validator'),
   'json-formatter': () => import('./json-formatter'),

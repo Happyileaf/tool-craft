@@ -40,11 +40,82 @@ import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
 import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
 import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
+import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'webauthn-authdata-decoder',
+    name: 'WebAuthn authenticatorData 解码器',
+    nameEn: 'WebAuthn authenticatorData Decoder',
+    description: '解码 Hex 或 Base64URL 编码的 WebAuthn authenticatorData，查看 rpIdHash、flags、signCount、AAGUID、credentialId 及剩余字节的偏移、长度和原始值，并诊断截断与编码错误。',
+    descriptionEn: 'Decode Hex or Base64URL WebAuthn authenticatorData to inspect rpIdHash, flags, signCount, AAGUID, credentialId, and remaining bytes with offsets, lengths, raw values, truncation diagnostics, and encoding errors.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/webauthn-authdata-decoder',
+    iconName: 'Fingerprint',
+    tags: ['WebAuthn', 'FIDO2', 'authenticatorData', 'Base64URL', 'Hex', '凭据'],
+    tagsEn: ['WebAuthn', 'FIDO2', 'authenticatorData', 'Base64URL', 'Hex', 'Credential'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: WEBAUTHN_AUTHDATA_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'WebAuthn authenticatorData 解码器用于将 Hex 或 Base64URL 字节串解析为认证器数据的固定字段，并在 AT 标志存在时继续解析 attestedCredentialData 的 AAGUID、credentialIdLength 和 credentialId。它提供字段偏移、十进制长度、原始 Hex、逐位 flags、signCount 和未解析尾部；不解析 COSE credentialPublicKey、attestationObject 或扩展，也不验证签名、rpIdHash、BE/BS 一致性或计数器。',
+        coreFeatures: [
+          '兼容 Hex（允许空白和 0x 前缀）及 Base64URL（可带末尾 = 填充），成功解析后可在两种编码间无损转换',
+          '展示 32 字节 rpIdHash、flags 原始值与 8 个 bit 状态、大端 uint32 signCount，以及总字节数和剩余区域偏移',
+          'AT=1 时解析 AAGUID、大端 uint16 credentialIdLength 和 credentialId，并精确定位 AAGUID、长度字段或凭据 ID 的截断错误',
+          '提示保留标志位、ED 和 AT 的解析边界，区分未解析尾部与扩展或公钥，支持一键复制结构化 JSON，并展示原始小写 Hex',
+        ],
+        howToUse: [
+          '选择 Hex 或 Base64URL 编码，粘贴完整 authenticatorData；也可载入 AT=1 或无 AT 示例',
+          '查看编码或长度错误；若数据不足，根据所需字节数、实际可用长度和字段偏移定位截断位置',
+          '在字段表和 flags 表中检查各值、偏移与长度，展开核对 credentialId 及剩余字节的起始位置',
+          '复制 JSON 用于调试记录。需要查看原始字节时，可从页面底部复制小写 Hex 文本；切换输入编码会保留已成功解码的字节',
+        ],
+        useCases: [
+          '调试 WebAuthn 注册或登录响应时，快速核对 authenticatorData 长度、AT/ED/UP/UV 等标志和签名计数器',
+          '从注册数据中提取 AAGUID、credentialId 及其长度，定位字节偏移或 credentialIdLength 声明不一致导致的截断',
+          '在不发送真实认证响应到外部服务的情况下，本地检查测试向量并保存结构化解码结果',
+        ],
+        privacyNote: '解码完全在浏览器本地执行，不向服务器上传 authenticatorData，也不验证凭据或联系认证器。rpIdHash、credentialId、公钥及扩展可能与用户或凭据相关，复制 JSON、Hex 或调试截图前请先脱敏并确认分享对象。',
+        faqs: [
+          { question: '为什么 credentialId 后面的 COSE 公钥没有被解码？', answer: '本工具的边界是固定字段和 attestedCredentialData 头部。credentialId 之后的所有字节都保留为未解析剩余数据，其中可能包含 COSE credentialPublicKey 和/或扩展；要读取公钥算法、曲线、坐标或扩展内容，需要使用专门的 CBOR/COSE 或扩展解析流程。' },
+          { question: 'AT=0 时，偏移 37 之后是什么？', answer: '工具不会把这部分当作 AAGUID 或 credential data，而是全部显示为未解析尾部。它可能包含扩展，也可能为空，不能仅凭 ED 或 AT 标志就把每个字节认定为扩展。' },
+          { question: '解码成功是否代表 WebAuthn 响应可信？', answer: '不代表。成功只说明输入编码和当前支持的字段布局可解析。工具不校验 rpIdHash 是否匹配、签名是否有效、attestation 是否可信、BE/BS 是否一致，也不检查 signCount 是否回退；这些验证必须由依赖方按完整 WebAuthn 流程完成。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'WebAuthn authenticatorData Decoder parses Hex or Base64URL byte strings into fixed authenticator-data fields and, when the AT flag is set, the AAGUID, credentialIdLength, and credentialId header of attestedCredentialData. It shows offsets, decimal lengths, raw Hex, bit-by-bit flags, signCount, and an unparsed tail. It does not decode the COSE credentialPublicKey, attestationObject, or extensions, and does not verify signatures, rpIdHash, BE/BS consistency, or counters.',
+        coreFeatures: [
+          'Accept Hex with whitespace or a 0x prefix and Base64URL with optional trailing = padding, then losslessly convert successfully decoded bytes between encodings',
+          'Display the 32-byte rpIdHash, raw flags and all 8 bit states, big-endian uint32 signCount, total size, and remaining-region offset',
+          'With AT=1, parse AAGUID, big-endian uint16 credentialIdLength, and credentialId, with precise truncation errors for the AAGUID, length field, or credential ID',
+          'Explain reserved flag bits, ED, and AT parsing boundaries so unparsed bytes are not mislabeled as extensions or public keys; copy structured JSON and inspect raw lowercase Hex',
+        ],
+        howToUse: [
+          'Select Hex or Base64URL and paste the complete authenticatorData, or load an AT=1 or no-AT sample',
+          'Review encoding and length errors. For truncated data, use required and available byte counts plus field offsets to locate the problem',
+          'Inspect values, offsets, and lengths in the fields and flags tables, including credentialId and the start of remaining bytes',
+          'Copy JSON for debugging or use the raw lowercase Hex shown below. Switching input encoding preserves bytes only after a successful decode',
+        ],
+        useCases: [
+          'Check authenticatorData length, AT/ED/UP/UV flags, and sign count while debugging WebAuthn registration or authentication responses',
+          'Extract AAGUID, credentialId, and its length from registration data, or locate truncation caused by inconsistent offsets or credentialIdLength declarations',
+          'Inspect test vectors locally and save structured decoding results without sending real authentication responses to an external service',
+        ],
+        privacyNote: 'Decoding runs entirely in the browser; authenticatorData is not uploaded, credentials are not verified, and no authenticator is contacted. rpIdHash, credentialId, public keys, and extensions may be linked to users or credentials. Redact sensitive values and confirm the audience before sharing JSON, Hex, or screenshots.',
+        faqs: [
+          { question: 'Why is the COSE public key after credentialId not decoded?', answer: 'This tool intentionally covers fixed fields and the attestedCredentialData header only. Every byte after credentialId remains unparsed and may contain a COSE credentialPublicKey and/or extensions. A dedicated CBOR/COSE or extension parser is required for key algorithms, curves, coordinates, or extension values.' },
+          { question: 'What follows offset 37 when AT=0?', answer: 'The bytes are not interpreted as AAGUID or credential data; they appear entirely as an unparsed tail. They may contain extensions or be empty, and neither ED nor AT alone proves that every remaining byte is extension data.' },
+          { question: 'Does successful decoding mean the WebAuthn response is trustworthy?', answer: 'No. It means only that the input encoding and supported layout could be parsed. The tool does not verify rpIdHash, signatures, attestation trust, BE/BS consistency, or sign-count rollback. Relying parties must perform the complete WebAuthn verification procedure.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'hosts-file-conflict-checker',
     name: 'Hosts 语法与地址冲突诊断器',
