@@ -51222,6 +51222,46 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'cobs-codec',
+    name: 'COBS 编解码器',
+    nameEn: 'COBS Codec',
+    description: '在十六进制字节与 Consistent Overhead Byte Stuffing 编码之间双向转换，支持可选 00 帧分隔符和码块错误诊断。',
+    descriptionEn: 'Convert hexadecimal bytes to Consistent Overhead Byte Stuffing frames and back, with an optional 00 delimiter and block diagnostics.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/cobs-codec',
+    iconName: 'Binary',
+    tags: ['COBS', '串口', '嵌入式', '帧编码', '十六进制', '字节'],
+    tagsEn: ['COBS', 'serial', 'embedded', 'framing', 'hex', 'bytes'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '11 22 00 33',
+    doc: {
+      zh: {
+        whatIsIt: '在原始字节与 COBS 编码之间进行本地双向转换。输入使用可留白的十六进制表示，编码结果不含 00，可按需追加一个 00 作为帧尾。',
+        coreFeatures: ['标准 COBS 码块编码与解码', '可选追加帧分隔符，解码接受末尾单个 00', '检查奇数长度、非法十六进制字符、帧内 00 和截断码块', '大写十六进制结果一键复制'],
+        howToUse: ['选择编码或解码模式', '输入十六进制字节', '编码时按需开启追加 00 帧分隔符', '查看结果或具体错误，并复制输出'],
+        useCases: ['调试串口或嵌入式设备的 COBS 数据帧', '构造不含 00 分隔字节的测试报文', '定位截断或码长字段错误的编码数据'],
+        privacyNote: '所有字节转换均在浏览器本地完成，不上传输入数据。',
+        faqs: [
+          { question: 'COBS 会自动校验数据完整性吗？', answer: '不会。COBS 只消除帧内的 00 字节并提供码块结构，不包含 CRC 或其他完整性校验；需要检错时应在协议中另行加入校验字段。' },
+          { question: '输入可以直接粘贴文本或二进制文件吗？', answer: '本版接受十六进制字节文本，可用空格、换行分隔，也可带 0x 前缀；不直接读取文件或按 UTF-8 文本编码。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Convert raw bytes to COBS and back locally. Enter whitespace-tolerant hexadecimal bytes; encoded output contains no 00 and may optionally include one trailing 00 frame delimiter.',
+        coreFeatures: ['Standard COBS block encoding and decoding', 'Optional appended delimiter and one accepted trailing 00 when decoding', 'Detection of odd-length hex, invalid characters, interior zero bytes, and truncated blocks', 'One-click copy of uppercase hexadecimal output'],
+        howToUse: ['Choose encode or decode mode', 'Enter hexadecimal bytes', 'Append a 00 delimiter when encoding if needed', 'Review the result or error and copy the output'],
+        useCases: ['Debugging COBS frames from serial or embedded devices', 'Building test packets without an interior 00 delimiter', 'Locating truncated data or incorrect block-length bytes'],
+        privacyNote: 'All byte conversions run locally in your browser; input data is not uploaded.',
+        faqs: [
+          { question: 'Does COBS verify data integrity?', answer: 'No. COBS removes interior 00 bytes and structures blocks, but provides no CRC or other integrity check. Add a checksum field to your protocol when error detection is required.' },
+          { question: 'Can I paste text or open a binary file directly?', answer: 'This version accepts hexadecimal byte text separated by whitespace, optionally with a 0x prefix. It does not read files or encode UTF-8 text directly.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

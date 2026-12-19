@@ -545,4 +545,5 @@ export const toolLoaders: Record<
   'csv-profile': () => import('./csv-profile'),
   'nginx-location-tester': () => import('./nginx-location-tester'),
   'npm-scripts-graph': () => import('./npm-scripts-graph'),
+  'cobs-codec': () => import('./cobs-codec'),
 };
