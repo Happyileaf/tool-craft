@@ -542,4 +542,5 @@ export const toolLoaders: Record<
   'i18n-placeholder-checker': () => import('./i18n-placeholder-checker'),
   'gitignore-match-debugger': () => import('./gitignore-match-debugger'),
   'csv-split-merge': () => import('./csv-split-merge'),
+  'csv-profile': () => import('./csv-profile'),
 };

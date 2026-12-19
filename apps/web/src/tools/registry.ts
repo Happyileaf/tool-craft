@@ -35,6 +35,7 @@ import { SAMPLE_PROBE_INPUT } from './ffprobe-json-summary/sample';
 import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-report-summary/sample';
 import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merge/constants';
+import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50762,6 +50763,80 @@ C:\\Projects\\app\\index.ts`,
           { question: 'Why are case and Unicode conflicts separate?', answer: 'They have different causes. Case groups use stable toLowerCase and normalized separators to highlight Windows and default macOS case-insensitivity risks. Unicode groups compare NFC/NFD forms with String.normalize while remaining case-sensitive. macOS can be affected by both, so one path may appear in groups of both kinds. toLowerCase is not complete Unicode case folding, and unusual scripts still need validation on the target system.' },
           { question: 'Are 255 and 260 hard limits on every platform?', answer: 'No. The 255 UTF-16 code-unit threshold identifies potentially long segments, while 260 only warns about legacy Windows full-path compatibility. Actual limits depend on the filesystem, character encoding, path prefixes, application manifests, and long-path settings. The tool does not claim that a path must fail.' },
           { question: 'Can it automatically fix names or inspect real collisions on disk?', answer: 'No. It analyzes only pasted text, does not access the filesystem or file metadata, and never renames files. It cannot determine whether a target volume is case-sensitive or has long-path support enabled. Conflict groups therefore represent potential text-level collisions that should be verified on the intended platforms.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csv-profile',
+    name: 'CSV 数据画像与质量检查表',
+    nameEn: 'CSV Data Profiler & Quality Check',
+    description: '统计 CSV 每列缺失率、唯一值、类型、数值与日期范围、高频值，并定位重复行和列数异常。',
+    descriptionEn: 'Profile missingness, cardinality, inferred types, numeric and date ranges, frequent values, duplicate rows, and width anomalies in CSV.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-profile',
+    iconName: 'Table2',
+    tags: ['CSV', '数据画像', '数据质量', '缺失值', '重复行'],
+    tagsEn: ['CSV', 'Data Profiling', 'Data Quality', 'Missing Values', 'Duplicate Rows'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CSV_PROFILE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器中对一份 CSV 做确定性的数据质量画像。逐列查看缺失、唯一值、类型分布、数值与日期摘要、高频值和样例，同时检查重复记录及列数异常，帮助判断数据是否适合导入、分析或迁移。',
+        coreFeatures: [
+          '支持自动检测逗号、分号和 Tab，也可手动指定；严格模式拒绝异常行，非严格模式保留并定位问题行',
+          '空串和纯空白均计为缺失，唯一值与高频值排除缺失并保留原始文本，不做隐式归一化',
+          '推断整数、数值、布尔、日期和字符串，提供数值最小/最大/均值及日期起止范围',
+          '统计完全重复行、重复组和重复副本，展示异常行列数、缺失列及额外单元格；默认限制 500 万字符、10 万数据行和 100 万单元格',
+        ],
+        howToUse: [
+          '粘贴 CSV 或选择本地 UTF-8 文件，选择分隔符与异常行处理模式',
+          '运行分析并查看总览中的有效行、异常行、重复行和列数',
+          '展开各列查看缺失率、唯一值、推断类型、范围、高频值与原始样例',
+          '根据异常行号和重复行位置回到源数据修正，再重新分析；结果可复制为 JSON',
+        ],
+        useCases: [
+          '导入数据库或 BI 系统前检查空值、异常列和重复记录',
+          '快速了解陌生 CSV 的字段类型、取值范围和常见内容',
+          '确认多个批次导出的数据是否具有一致的结构和质量',
+          '定位字段内换行、未转义分隔符或缺失列造成的错行',
+        ],
+        privacyNote: 'CSV 内容只在当前浏览器内存中解析和聚合，不上传原始数据或画像结果，不连接数据库，也不发送网络请求。',
+        faqs: [
+          { question: '唯一值会忽略大小写或去除首尾空格吗？', answer: '不会。唯一值和高频值基于非缺失单元格的原始文本精确统计；空串和纯空白只作为缺失排除，不会先 trim 再合并不同写法。' },
+          { question: '重复行如何计算？', answer: '仅对列数与表头一致的有效行比较全部单元格原文。每个重复组的首次出现不计入“重复副本数”，后续每次出现计为一个重复副本；异常行不参与重复判定。' },
+          { question: '类型推断会修改原始数据吗？', answer: '不会。推断只用于摘要，原始文本仍用于唯一值、高频值和样例。混合类型列会标为 mixed，数值与日期统计只使用可明确识别的单元格。' },
+          { question: '为什么大文件提示超过处理上限？', answer: '为避免浏览器内存耗尽，默认限制为 500 万字符、10 万数据行和 100 万单元格，自动分隔符检测也受相同行数与单元格约束。请先拆分或抽样后再分析。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Build a deterministic quality profile of a CSV in the browser. Inspect missingness, cardinality, inferred types, numeric and date summaries, frequent values, and samples for every column, while locating duplicate records and width anomalies before import or analysis.',
+        coreFeatures: [
+          'Automatically detect comma, semicolon, or tab delimiters or choose manually; strict mode rejects malformed rows while lenient mode retains and locates them',
+          'Empty and whitespace-only strings count as missing; cardinality and frequent values exclude missing cells and preserve original text without normalization',
+          'Infer integers, numbers, booleans, dates, and strings, with numeric min/max/mean and date ranges',
+          'Count duplicate rows, duplicate groups, and extra copies, with expected and actual widths, missing headers, and extra cells. Defaults cap input at 5 million characters, 100,000 data rows, and 1 million cells',
+        ],
+        howToUse: [
+          'Paste CSV or choose a local UTF-8 file, then select a delimiter and malformed-row policy',
+          'Run analysis and review valid rows, anomalies, duplicates, and column counts in the overview',
+          'Expand columns for missing rates, cardinality, inferred types, ranges, frequent values, and raw samples',
+          'Use physical line numbers and duplicate locations to correct the source, rerun analysis, or copy the profile as JSON',
+        ],
+        useCases: [
+          'Check nulls, malformed widths, and duplicates before database or BI import',
+          'Understand field types, ranges, and common values in an unfamiliar CSV',
+          'Verify structural and quality consistency across export batches',
+          'Locate shifted rows caused by embedded newlines, unescaped delimiters, or missing fields',
+        ],
+        privacyNote: 'CSV content is parsed and aggregated only in current browser memory. Raw data and profiles are not uploaded, no database is connected, and no network requests are made.',
+        faqs: [
+          { question: 'Are unique values case-insensitive or trimmed?', answer: 'No. Unique and frequent values use the exact text of non-missing cells. Empty and whitespace-only values are excluded as missing, but other values are not trimmed or merged by case.' },
+          { question: 'How are duplicate rows counted?', answer: 'Only valid rows whose width matches the header are compared using all raw cell values. The first occurrence in each duplicate group is not an extra copy; every later occurrence is counted. Anomalous rows are excluded.' },
+          { question: 'Does type inference change my data?', answer: 'No. Inference is used only for summaries. Raw text still drives cardinality, frequent values, and samples. Mixed columns are marked mixed, and numeric or date statistics use only clearly recognized cells.' },
+          { question: 'Why does a large file hit a processing limit?', answer: 'To protect browser memory, defaults allow 5 million characters, 100,000 data rows, and 1 million cells. Delimiter auto-detection is bounded by the same row and cell limits. Split or sample the data before profiling.' },
         ],
       },
     },
