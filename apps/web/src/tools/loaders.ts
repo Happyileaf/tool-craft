@@ -539,4 +539,5 @@ export const toolLoaders: Record<
   'log-line-sampler': () => import('./log-line-sampler'),
   'json-rpc-message-validator': () => import('./json-rpc-message-validator'),
   'filename-portability-checker': () => import('./filename-portability-checker'),
+  'i18n-placeholder-checker': () => import('./i18n-placeholder-checker'),
 };
