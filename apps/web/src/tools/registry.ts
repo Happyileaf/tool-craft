@@ -50619,6 +50619,62 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'json-rpc-message-validator',
+    name: 'JSON-RPC 2.0 消息校验器',
+    nameEn: 'JSON-RPC 2.0 Message Validator',
+    description: '在浏览器本地校验单条或批量 JSON-RPC 2.0 消息，区分请求、通知、响应与错误对象，并定位到字段级 JSON Pointer。',
+    descriptionEn: 'Validate single or batch JSON-RPC 2.0 messages locally, distinguish requests, notifications, responses, and error objects, and locate fields with JSON Pointers.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/json-rpc-message-validator',
+    iconName: 'Braces',
+    tags: ['JSON-RPC', 'JSON', 'API', '校验', '批量', 'JSON Pointer', '错误码'],
+    tagsEn: ['JSON-RPC', 'JSON', 'API', 'Validation', 'Batch', 'JSON Pointer', 'Error codes'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSON.stringify(
+      [
+        { jsonrpc: '2.0', id: 1, method: 'sum', params: [1, 2] },
+        { jsonrpc: '2.0', method: 'progress', params: { percent: 50 } },
+        { jsonrpc: '2.0', id: 1, result: 3 },
+        {
+          jsonrpc: '2.0',
+          id: 2,
+          error: { code: -32602, message: 'Invalid params', data: { field: 'values' } },
+        },
+        { jsonrpc: '2.0', id: 'system', method: 'rpc.discover' },
+      ],
+      null,
+      2,
+    ),
+    doc: {
+      zh: {
+        whatIsIt: '用于检查 JSON-RPC 2.0 报文结构的本地静态工具。粘贴单个消息或批量数组后，它会识别 request、notification、response 与 error 对象，逐项报告版本、方法、参数、id、result/error 和错误码问题，但不会向任何服务发送消息。',
+        coreFeatures: ['支持单条对象、单元素数组和非空批量数组，逐条独立统计与诊断', '校验 jsonrpc、method、params、id、result/error 及 error.code/message', '识别标准错误码、Server error 范围和 rpc.* 保留方法前缀', '语法错误显示行列，结构错误提供可复制的稳定 JSON Pointer，并支持格式化、压缩和报告下载'],
+        howToUse: ['粘贴 JSON 文本，或载入包含请求、通知、成功响应、错误响应和系统扩展的示例', '查看总消息数、有效、无效与警告统计，展开单条消息的诊断', '点击字段旁的 JSON Pointer 复制路径，例如 /0/params 或 /error/code', '按需格式化或压缩输入，复制格式化 JSON，或下载纯文本校验报告'],
+        useCases: ['前后端联调前检查 JSON-RPC 请求和响应是否缺少必要字段', '排查批量调用中某一条消息的 params、id 或 result/error 结构错误', '核对 -32700 至 -32603、-32000 至 -32099 等错误码及 rpc.* 方法命名'],
+        privacyNote: '解析和校验完全在当前浏览器主线程完成，不发送 RPC 请求、不上传输入，也不持久化内容。消息可能包含业务参数、用户信息或令牌，复制和下载报告前请自行检查；报告不包含原始消息正文。',
+        faqs: [
+          { question: '会检查方法是否存在或 params 是否符合业务接口吗？', answer: '不会。本工具只依据 JSON-RPC 2.0 规范检查结构，不维护服务端方法列表，也不理解具体接口的参数 schema。方法存在性、参数业务类型、id 与请求的对应关系仍需由应用或服务端验证。' },
+          { question: '为什么空数组也会显示无效？', answer: 'JSON-RPC 2.0 规范明确规定空数组是无效的 Request 数组，服务器不应回复。非空批量中的每条消息则独立校验，一条无效不会阻止其他消息显示结果。' },
+          { question: '为什么 JSON 语法错误没有 JSON Pointer？', answer: 'Pointer 指向已经成功解析的 JSON 结构。语法错误发生时无法可靠确定字段树，因此只报告行列和原始解析错误，不伪造 /id、/params 等路径。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'A local structural checker for JSON-RPC 2.0 payloads. Paste one message or a batch array to identify requests, notifications, responses, and error objects, with diagnostics for version, method, params, ids, result/error, and error codes. No message is sent to any service.',
+        coreFeatures: ['Support single objects, one-item arrays, and non-empty batches with independent per-message results', 'Validate jsonrpc, method, params, id, result/error, and error.code/message', 'Recognize standard error codes, the Server error range, and reserved rpc.* method prefixes', 'Show line and column for syntax errors and copyable stable JSON Pointers for structural issues; format, minify, and download reports'],
+        howToUse: ['Paste JSON or load the sample containing a request, notification, success response, error response, and system extension', 'Review total, valid, invalid, and warning counts, then expand individual messages', 'Click a field JSON Pointer to copy paths such as /0/params or /error/code', 'Format or minify the input, copy formatted JSON, or download a plain-text validation report'],
+        useCases: ['Check requests and responses for missing required fields before API integration', 'Isolate params, id, or result/error mistakes in one item of a batch call', 'Review -32700 through -32603, -32000 through -32099, and rpc.* method naming'],
+        privacyNote: 'Parsing and validation run entirely on the browser main thread. Input is not uploaded, transmitted as RPC, or persisted. Messages may contain business parameters, personal data, or tokens; review them before copying or downloading. Reports do not include raw message bodies.',
+        faqs: [
+          { question: 'Does it verify that methods exist or params match an API schema?', answer: 'No. It checks only the JSON-RPC 2.0 structure. It does not maintain a server method registry or understand application parameter schemas. Method existence, business-level parameter types, and request-response id correlation remain the responsibility of your application or server.' },
+          { question: 'Why is an empty array invalid?', answer: 'The JSON-RPC 2.0 specification explicitly defines an empty array as an invalid Request array, and the server should not reply. Items in a non-empty batch are validated independently, so one invalid item does not hide the others.' },
+          { question: 'Why does a JSON syntax error have no JSON Pointer?', answer: 'A Pointer refers to a successfully parsed JSON tree. After a syntax failure, field locations cannot be determined reliably, so the tool reports the line, column, and parser message instead of inventing paths such as /id or /params.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

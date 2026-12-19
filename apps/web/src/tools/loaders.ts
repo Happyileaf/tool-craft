@@ -537,4 +537,5 @@ export const toolLoaders: Record<
   'git-remote-sanitizer': () => import('./git-remote-sanitizer'),
   'ansi-control-sequence-cleaner': () => import('./ansi-control-sequence-cleaner'),
   'log-line-sampler': () => import('./log-line-sampler'),
+  'json-rpc-message-validator': () => import('./json-rpc-message-validator'),
 };
