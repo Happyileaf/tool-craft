@@ -33,6 +33,7 @@ import { DEFAULT_SAMPLE_INPUT as ESBUILD_METAFILE_SAMPLE } from './esbuild-metaf
 import { SAMPLE_REDIS_INFO } from './redis-info-summary/constants';
 import { SAMPLE_PROBE_INPUT } from './ffprobe-json-summary/sample';
 import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-report-summary/sample';
+import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50760,6 +50761,80 @@ C:\\Projects\\app\\index.ts`,
           { question: 'Why are case and Unicode conflicts separate?', answer: 'They have different causes. Case groups use stable toLowerCase and normalized separators to highlight Windows and default macOS case-insensitivity risks. Unicode groups compare NFC/NFD forms with String.normalize while remaining case-sensitive. macOS can be affected by both, so one path may appear in groups of both kinds. toLowerCase is not complete Unicode case folding, and unusual scripts still need validation on the target system.' },
           { question: 'Are 255 and 260 hard limits on every platform?', answer: 'No. The 255 UTF-16 code-unit threshold identifies potentially long segments, while 260 only warns about legacy Windows full-path compatibility. Actual limits depend on the filesystem, character encoding, path prefixes, application manifests, and long-path settings. The tool does not claim that a path must fail.' },
           { question: 'Can it automatically fix names or inspect real collisions on disk?', answer: 'No. It analyzes only pasted text, does not access the filesystem or file metadata, and never renames files. It cannot determine whether a target volume is case-sensitive or has long-path support enabled. Conflict groups therefore represent potential text-level collisions that should be verified on the intended platforms.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'gitignore-match-debugger',
+    name: '.gitignore 命中与忽略状态调试器',
+    nameEn: '.gitignore Match Debugger',
+    description: '逐行解释 .gitignore 规则如何匹配路径，展示取反、目录继承、祖先排除和最终忽略判定。',
+    descriptionEn: 'Trace every matching .gitignore rule and explain negation, directory inheritance, blocked parents, and the final ignored state.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/gitignore-match-debugger',
+    iconName: 'FileText',
+    tags: ['Git', 'gitignore', '忽略规则', '路径匹配', '调试'],
+    tagsEn: ['Git', 'gitignore', 'Ignore Rules', 'Path Matching', 'Debugging'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: DEFAULT_GITIGNORE,
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器中粘贴单个 .gitignore 文件和一个或多个路径，逐阶段查看规则命中、覆盖、取反与祖先目录继承过程，解释路径最终为什么被忽略或重新包含。它是规则调试器，不是 Git 仓库扫描器。',
+        coreFeatures: [
+          '支持注释、转义空格与特殊字符、前导斜杠、目录结尾斜杠、! 取反以及 *、?、** 和字符类',
+          '按目录阶段展示每条规则的行号、原文、是否命中、覆盖或被祖先排除阻断',
+          '支持规则所在目录和仓库根目录两种路径基准，并逐行报告绝对路径、反斜杠和 .. 越界等输入错误',
+          '明确区分当前层最后匹配规则与真正决定祖先目录排除状态的规则',
+        ],
+        howToUse: [
+          '粘贴 .gitignore 内容，并填写该规则文件所在的仓库相对目录；仓库根目录留空',
+          '每行输入一个待测试的文件或目录路径，选择未以斜杠结尾的路径按文件还是目录处理',
+          '查看最终忽略状态、决定规则以及每个目录阶段的完整命中链',
+          '修改规则或路径后结果即时更新；可复制命中说明用于排查和代码评审',
+        ],
+        useCases: [
+          '排查为什么某个文件或目录没有按预期被忽略',
+          '验证 ! 取反规则是否被已排除的父目录阻断',
+          '在提交 .gitignore 变更前比较多条规则的先后顺序和匹配范围',
+          '向团队成员解释目录规则、锚定规则和 ** 通配符的实际效果',
+        ],
+        privacyNote: '规则和路径仅在当前浏览器标签页的内存中解析，不上传仓库信息，不发送网络请求，也不读取磁盘、Git index 或提交历史。',
+        faqs: [
+          { question: '为什么结果与 git check-ignore 不完全相同？', answer: '本工具只分析当前粘贴的一个规则文件，不读取仓库中的其他 .gitignore、.git/info/exclude、全局 exclude 或已跟踪文件状态，因此适合解释单文件规则，不能替代完整的 Git 仓库诊断。' },
+          { question: '为什么父目录被忽略后，! 无法恢复里面的文件？', answer: 'Git 不会遍历已被排除的目录，所以普通取反规则不能重新包含其后代。需要先在父目录层使用取反规则恢复遍历，再排除不需要的内容。工具会把这类后代取反标记为 blocked。' },
+          { question: '路径应该怎样填写？', answer: '默认使用仓库根相对路径，并要求目标位于所填规则目录内；也可以切换为相对规则目录的输入方式。请使用 / 分隔符，不要填写绝对路径或越出基准目录的 ..。' },
+          { question: '会检查文件是否已被 Git 跟踪吗？', answer: '不会。已跟踪文件不受后续 .gitignore 规则影响，但工具没有 index 和提交历史，无法知道跟踪状态；这里的 ignored 仅表示所给规则对路径的忽略判定。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Paste one .gitignore file and one or more paths to inspect rule matches, overrides, negation, and inherited parent-directory exclusion at every stage. The tool explains the final ignored or reinstated state without scanning a Git repository.',
+        coreFeatures: [
+          'Supports comments, escaped spaces and special characters, leading slash, trailing directory slash, ! negation, *, ?, **, and character classes',
+          'Shows line numbers, raw patterns, match status, overrides, and blocked negations for every directory stage',
+          'Accepts paths relative to the rule directory or repository root, with per-line errors for absolute paths, backslashes, and escaping .. segments',
+          'Distinguishes the last matching rule at a stage from the ancestor rule that actually carries an exclusion',
+        ],
+        howToUse: [
+          'Paste the .gitignore content and enter its repository-relative directory, leaving it empty for the repository root',
+          'Enter one file or directory path per line and choose whether paths without a trailing slash represent files or directories',
+          'Review the final state, decisive rule, and full match chain for each directory stage',
+          'Results update as you edit; copy the explanation for troubleshooting or code review',
+        ],
+        useCases: [
+          'Find why a file or directory is not ignored as expected',
+          'Check whether a ! rule is blocked by an excluded parent directory',
+          'Compare rule order and scope before committing .gitignore changes',
+          'Explain anchored patterns, directory-only rules, and ** behavior to teammates',
+        ],
+        privacyNote: 'Rules and paths are parsed only in the current browser tab. No repository data is uploaded, no network requests are made, and disks, the Git index, and commit history are not read.',
+        faqs: [
+          { question: 'Why can this differ from git check-ignore?', answer: 'The analyzer covers only the single pasted rule file. It does not read other .gitignore files, .git/info/exclude, global excludes, or tracked-file state. It explains this rule set rather than replacing full repository diagnostics.' },
+          { question: 'Why cannot ! restore a file inside an ignored parent?', answer: 'Git does not traverse an excluded directory, so an ordinary negation cannot re-include its descendants. Re-include the parent traversal first, then exclude unwanted children. The tool labels such descendant negations as blocked.' },
+          { question: 'How should paths be entered?', answer: 'Repository-root-relative paths are the default and must remain under the entered rule directory. Rule-directory-relative input is also available. Use / separators and avoid absolute paths or .. segments that escape the base.' },
+          { question: 'Does it check whether a file is already tracked?', answer: 'No. Tracked files are unaffected by later .gitignore rules, but the tool has no access to the index or history. Its ignored result describes only the supplied patterns.' },
         ],
       },
     },
