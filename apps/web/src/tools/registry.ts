@@ -41,11 +41,82 @@ import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-
 import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
 import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
+import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'time-interval-set-calculator',
+    name: '时间区间集合计算器',
+    nameEn: 'Time Interval Set Calculator',
+    description: '对两组 ISO 时间区间执行合并、交集、差集、对称差与覆盖空档计算，统一为半开区间 [start,end)，统计持续时间并导出 UTC JSON/CSV。',
+    descriptionEn: 'Merge two sets of ISO time intervals and calculate intersection, differences, symmetric difference, and coverage gaps using half-open [start,end) semantics, with duration totals and UTC JSON/CSV exports.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/time-interval-set-calculator',
+    iconName: 'Timer',
+    tags: ['时间区间', '集合运算', '交集', '差集', '空档', 'ISO 8601'],
+    tagsEn: ['Time Intervals', 'Set Operations', 'Intersection', 'Difference', 'Gaps', 'ISO 8601'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: TIME_INTERVAL_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '时间区间集合计算器用于对 A、B 两组时间区间进行规范化和集合运算。每行输入一个带 Z 或 ±HH:mm 显式时区的 ISO 日期时间区间，工具按半开区间 [start,end) 处理，合并重叠、包含、相邻及重复项，再计算交集、双向差集、对称差和总覆盖范围内的空档。所有结果以 UTC ISO 时间和毫秒时长展示，不处理日期、周期日程或时区转换规则库。',
+        coreFeatures: [
+          '逐行解析逗号或单个 Tab 分隔的开始、结束时间，校验真实日历日期、时刻、时区格式及结束必须晚于开始，并标明错误组和行号',
+          '分别合并 A、B 及 A∪B，计算 A∩B、A−B、B−A、A△B，以及最小起点至最大终点范围内未被 A∪B 覆盖的空档',
+          '显示有效输入数、错误行数、合并后区间数、覆盖范围与各结果总时长，时长精确到毫秒并可在超过 24 小时时显示天数',
+          '支持查看全部或单项运算，复制当前运算选择的结构化 JSON，或下载包含 operation、UTC 起止时间和时长字段的 CSV',
+        ],
+        howToUse: [
+          '在集合 A 和集合 B 中每行粘贴一个“开始ISO时间,结束ISO时间”，也可用 Tab 分隔；空白行会被忽略，逗号两侧允许空格',
+          '查看逐行错误提示；无效行不参与计算，其他有效行仍会保留，结束时间等于或早于开始时间的区间会被排除',
+          '在统计卡片和结果区检查合并、交集、差集、对称差及空档，结果表格统一显示 UTC 开始时间、不包含的结束时间和时长',
+          '选择全部运算或指定运算后复制 JSON、下载 CSV；导出只含有效计算结果和总体范围，不包含原始输入或错误行',
+        ],
+        useCases: [
+          '比较两个可用时间段集合，找出共同空闲窗口、仅一方可用的时间以及重复或相邻时段合并后的实际覆盖',
+          '分析日志、排班、预约或任务运行区间之间的重叠与差异，并统计总覆盖和内部空隙',
+          '将带不同 UTC 偏移的 ISO 时间统一为 UTC 结果，生成便于程序继续处理的 JSON 或表格 CSV',
+        ],
+        privacyNote: '解析、时间戳转换、集合运算和导出均在当前浏览器本地完成，不上传 A/B 输入，也不依赖时区数据库或网络服务。时间区间可能暴露工作安排、系统运行规律或客户活动，分享结果和导出文件前请自行检查。',
+        faqs: [
+          { question: '相邻区间和首尾相接的时间点如何处理？', answer: '所有区间采用 [start,end)，终点本身不包含。例如 00:00–01:00 与 01:00–02:00 的交集为空，但合并时会因相邻而合成 00:00–02:00；差集也不会在相接点产生零长度片段。' },
+          { question: '为什么总范围外的时间没有显示为空档？', answer: '空档只计算全部有效输入的最小开始时间到最大结束时间之间、A∪B 未覆盖的部分。最早开始之前和最晚结束之后不属于这个总体范围，因此不会生成无限或额外的首尾空档。' },
+          { question: '支持哪些时间格式，无效行如何处理？', answer: '支持 YYYY-MM-DDTHH:mm、可选秒及 1–3 位小数秒，并必须带 Z 或 ±HH:mm；不支持仅日期、无时区时间、空格分隔的日期时间或自然语言。错误会按组和行号列出且整行排除，其余有效区间继续计算。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Time Interval Set Calculator normalizes and performs set operations on two groups of intervals, A and B. Each line contains a start and end ISO datetime with an explicit Z or ±HH:mm offset. Intervals are treated as half-open [start,end), and overlapping, contained, adjacent, and duplicate ranges are merged before calculating intersection, directional differences, symmetric difference, and gaps within the overall coverage range. Results use UTC ISO timestamps and millisecond durations; dates, recurring schedules, and timezone-rule databases are not supported.',
+        coreFeatures: [
+          'Parse one comma- or Tab-separated start/end pair per line, validate real calendar dates, clock values, offset format, and end-after-start ordering, and report the group and line number',
+          'Merge A, B, and A∪B separately; calculate A∩B, A−B, B−A, A△B, and gaps not covered by A∪B between the minimum start and maximum end',
+          'Show valid input counts, error lines, merged interval counts, coverage, and total durations for each operation, with millisecond precision and a day prefix after 24 hours',
+          'View all operations or one selected operation, copy structured JSON for that selection, or download CSV with operation, UTC start/end, and duration fields',
+        ],
+        howToUse: [
+          'Paste one startISO,endISO pair per line into set A and set B, or use Tab as the separator. Blank lines are ignored and spaces around commas are allowed',
+          'Review line-specific errors. Invalid lines are excluded while other valid lines remain; intervals whose end equals or precedes start are rejected',
+          'Inspect unions, intersection, differences, symmetric difference, and gaps in the statistics and results. Tables show UTC start, exclusive UTC end, and duration',
+          'Choose all operations or one operation, then copy JSON or download CSV. Exports contain valid results and the overall range, not raw inputs or rejected lines',
+        ],
+        useCases: [
+          'Compare availability windows to find shared free time, intervals available to only one set, and actual coverage after merging duplicate or adjacent ranges',
+          'Analyze overlaps and differences among logs, shifts, bookings, or task execution intervals and measure total coverage and internal gaps',
+          'Normalize ISO timestamps with different UTC offsets to UTC results and generate JSON or spreadsheet-friendly CSV for further processing',
+        ],
+        privacyNote: 'Parsing, timestamp conversion, set operations, and export run locally in the browser. A/B inputs are not uploaded, and no timezone database or network service is used. Time intervals may reveal schedules, system behavior, or customer activity; review results and exported files before sharing.',
+        faqs: [
+          { question: 'How are adjacent intervals and shared endpoints handled?', answer: 'Every interval is [start,end), so the end instant is excluded. For example, 00:00–01:00 and 01:00–02:00 have no intersection, but merge into 00:00–02:00 because they are adjacent. Subtraction likewise produces no zero-length fragment at a shared endpoint.' },
+          { question: 'Why are times outside the overall range not shown as gaps?', answer: 'Gaps are calculated only between the earliest start and latest end of all valid inputs, wherever A∪B leaves uncovered time. Periods before the earliest start and after the latest end are outside that range, so no unbounded or additional leading/trailing gaps are created.' },
+          { question: 'Which datetime formats are accepted, and what happens to invalid lines?', answer: 'Accepted values use YYYY-MM-DDTHH:mm, optional seconds and 1–3 fractional digits, and a required Z or ±HH:mm offset. Date-only values, timezone-less datetimes, space-separated datetime components, and natural language are unsupported. Errors identify the group and line, and only the rejected line is excluded while valid intervals continue to participate.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'webauthn-authdata-decoder',
     name: 'WebAuthn authenticatorData 解码器',
