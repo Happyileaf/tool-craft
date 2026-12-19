@@ -16,6 +16,7 @@ export const toolLoaders: Record<
   string,
   () => Promise<{ default: ComponentType<ToolComponentProps> }>
 > = {
+  'git-ref-name-validator': () => import('./git-ref-name-validator'),
   'json-formatter': () => import('./json-formatter'),
   'image-resizer': () => import('./image-resizer'),
   'text-diff': () => import('./text-diff'),

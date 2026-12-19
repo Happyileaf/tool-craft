@@ -38,11 +38,82 @@ import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merg
 import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
 import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
+import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'git-ref-name-validator',
+    name: 'Git 引用名称批量校验器',
+    nameEn: 'Git Ref Name Validator',
+    description: '批量校验 branch、tag 或完整 Git ref 的命名规则，逐行定位非法字符、连续点、.lock 后缀等问题，并识别重复引用与文件/目录前缀冲突，支持复制 JSON 和 CSV 报告。',
+    descriptionEn: 'Validate batches of branch, tag, or full Git ref names, pinpoint invalid characters, double dots, .lock suffixes, and more, and detect duplicates and file/directory prefix conflicts with copyable JSON and CSV reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-ref-name-validator',
+    iconName: 'Tags',
+    tags: ['Git', '分支', '标签', '引用', '批量校验', '命名规范'],
+    tagsEn: ['Git', 'Branch', 'Tag', 'Ref', 'Batch Validation', 'Naming Rules'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_REF_NAME_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Git 引用名称批量校验器是一个纯本地静态检查工具，用于逐行检查 branch 短名、tag 短名或以 refs/ 开头的完整 ref。它会报告语法错误、重复完整 ref，以及同一引用命名空间内 foo 与 foo/bar 这类文件/目录前缀冲突，但不会调用 Git、读取仓库、连接远端或验证引用是否真实存在。',
+        coreFeatures: [
+          '支持 branch、tag 和 full ref 三种输入模式，并展示按 refs/heads/ 或 refs/tags/ 规范化后的完整引用名',
+          '保留原始行号，逐项给出非法字符、连续点、@{、尾部点或斜杠、连续斜杠、点开头路径段和 .lock 后缀等错误码',
+          '识别重复完整 ref 的警告，并检查同批次名称之间的文件/目录前缀冲突及关联行号',
+          '提供总数、通过、错误、警告和忽略空行统计，支持状态筛选、全文搜索以及复制 JSON、CSV 报告',
+        ],
+        howToUse: [
+          '每行粘贴一个引用名称，或点击“载入示例”；空行会被忽略但仍计入忽略数量，非空行不会自动去除首尾空格',
+          '根据输入类型选择 Branch、Tag 或 Full ref 模式；full 模式要求每行以 refs/ 开头',
+          '查看逐行状态、规范化完整 ref、错误码和具体原因，也可按状态筛选或搜索行号、名称和错误码',
+          '修正名称后重新检查，并按需复制包含摘要、行号和问题详情的 JSON 或 CSV 报告',
+        ],
+        useCases: [
+          '批量审查团队分支、发布标签或完整引用名，避免推送和 CI 创建引用时才发现命名错误',
+          '在迁移、清理或批量生成 Git 引用前，排查重复名称及 foo 与 foo/bar 前缀冲突',
+          '将带行号和稳定错误码的检查结果放入代码评审、故障排查或自动化检查记录',
+        ],
+        privacyNote: '所有解析、规则校验、批次比较和报告生成均在当前浏览器主线程完成，不上传引用清单，不执行 Git 命令，也不连接远端或持久化输入。引用名可能包含项目、客户或人员信息，复制报告前请自行检查。',
+        faqs: [
+          { question: '校验通过是否表示引用已经存在或可以推送？', answer: '不表示。这里只做名称语法和当前批次内部冲突检查，不读取本地或远端仓库，也不验证权限、现有引用、提交对象或服务端附加规则。通过仅表示未发现本工具覆盖的问题。' },
+          { question: '为什么首尾空格会被报错？', answer: '非空行按原文检查，不会自动 trim。空格、制表符等 ASCII 空白或控制字符属于本工具报告的问题；只有整行均为空白的行会作为空行忽略，并保留其他行的原始行号。' },
+          { question: '重复引用和 foo/bar 冲突有什么区别？', answer: '重复引用是多个输入解析为同一个完整 ref，以警告提示；foo 与 foo/bar 则无法在同一引用命名空间中同时作为文件和目录存在，因此双方会收到错误。不同完整引用命名空间不会仅因短名相同而被判为冲突。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Git Ref Name Validator is a local static checker for inspecting branch short names, tag short names, and full refs beginning with refs/ one line at a time. It reports syntax errors, duplicate full refs, and file/directory prefix conflicts such as foo versus foo/bar in the same ref namespace. It does not invoke Git, read repositories, contact remotes, or verify that a ref actually exists.',
+        coreFeatures: [
+          'Support branch, tag, and full ref input modes, showing normalized full names under refs/heads/ or refs/tags/ where applicable',
+          'Preserve source line numbers and report stable codes for forbidden characters, double dots, @{, trailing dots or slashes, consecutive slashes, dot-leading components, .lock suffixes, and more',
+          'Warn about duplicate full refs and detect file/directory prefix conflicts between names in the same batch, with related line numbers',
+          'Summarize total, passed, error, warning, and ignored blank-line counts; filter by status, search results, and copy JSON or CSV reports',
+        ],
+        howToUse: [
+          'Paste one ref name per line or load the sample. Blank lines are ignored and counted separately; leading and trailing spaces on non-blank lines are preserved',
+          'Choose Branch, Tag, or Full ref mode according to the input. Full mode requires every line to start with refs/',
+          'Review each row status, normalized full ref, error codes, and explanations; filter by status or search line numbers, names, and codes',
+          'Fix names and rerun the checks, then copy a JSON or CSV report containing summaries, line numbers, and issue details',
+        ],
+        useCases: [
+          'Review batches of team branches, release tags, or full refs before push or CI ref creation fails',
+          'Find duplicate names and foo versus foo/bar prefix conflicts before migrating, cleaning up, or generating Git refs',
+          'Include line-numbered findings and stable error codes in code review, troubleshooting, or CI inspection notes',
+        ],
+        privacyNote: 'All parsing, validation, batch comparison, and report generation run on the current browser main thread. Ref lists are not uploaded, no Git commands are executed, no remotes are contacted, and input is not persisted. Ref names may reveal projects, customers, or people; review reports before copying them.',
+        faqs: [
+          { question: 'Does a passing result mean the ref exists or can be pushed?', answer: 'No. The tool checks only name syntax and conflicts within the pasted batch. It does not inspect local or remote repositories, permissions, existing refs, commit objects, or additional server-side rules. Passing means only that no issue covered by this tool was found.' },
+          { question: 'Why are leading or trailing spaces reported?', answer: 'Non-blank lines are validated verbatim without trimming. ASCII whitespace or control characters such as spaces and tabs are reported. Only lines containing solely whitespace are ignored as blank lines, while original line numbers of other rows remain unchanged.' },
+          { question: 'What is the difference between a duplicate and a foo/bar conflict?', answer: 'A duplicate means multiple inputs resolve to the same full ref and is reported as a warning. foo and foo/bar cannot coexist in the same ref namespace as both a file and a directory, so both rows receive errors. Different full ref namespaces are not treated as conflicts merely because their short names match.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'json-formatter',
     name: 'JSON 格式化与校验器',
