@@ -1,0 +1,213 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inputCard,
+.resultsCard {
+  border-radius: 10px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  margin: 0 0 4px;
+}
+
+.pathInput {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inputMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 8px;
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px 14px 19px;
+  overflow: hidden;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
+  border-radius: 10px;
+}
+
+.statCard::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: rgb(156 163 175);
+  content: '';
+}
+
+.statCard[data-tone='red']::before {
+  background: rgb(239 68 68);
+}
+
+.statCard[data-tone='gold']::before {
+  background: rgb(245 158 11);
+}
+
+.statCard[data-tone='purple']::before {
+  background: rgb(139 92 246);
+}
+
+.statCard span {
+  color: rgb(75 85 99);
+  font-size: 12px;
+}
+
+.statCard strong {
+  color: rgb(17 24 39);
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.statCard small {
+  overflow: hidden;
+  color: rgb(107 114 128);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultsToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.resultsToolbar > :first-child {
+  min-width: 0;
+}
+
+.searchInput {
+  width: 280px;
+}
+
+.resultSummary {
+  margin-bottom: 10px;
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.detailCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pathText {
+  color: rgb(17 24 39);
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+
+.locationText {
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.suggestionText {
+  color: rgb(22 101 52);
+  font-size: 12px;
+}
+
+.conflictPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  color: rgb(88 28 135);
+  font-size: 12px;
+}
+
+.conflictPreview ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}
+
+.conflictDetails {
+  padding: 4px 12px 8px 48px;
+}
+
+.canonicalKey {
+  margin: 8px 0;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  background: rgb(249 250 251);
+  border-radius: 6px;
+}
+
+.conflictDetails ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .resultsToolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .sectionHeader {
+    flex-direction: column;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchInput {
+    width: 100%;
+  }
+
+  .resultsToolbar :global(.ant-space) {
+    width: 100%;
+  }
+
+  .conflictDetails {
+    padding-left: 12px;
+  }
+}

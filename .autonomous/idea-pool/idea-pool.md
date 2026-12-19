@@ -458,7 +458,7 @@
 | 20261219022653 | 扁平多语言消息占位符一致性检查器 | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022653.md) |
 | 20261219022654 | Git Blame 作者与代码年龄汇总器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219022654.md) |
 | 20261219022655 | Nginx 错误日志模板聚类器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219022655.md) |
-| 20261219022656 | 跨平台文件名可移植性与冲突检查器 | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022656.md) |
+| 20261219022656 | 跨平台文件名可移植性与冲突检查器 | Web Tool | Existing Gap | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022656.md) |
 | 20261219022657 | JSON-RPC 2.0 单条与批量消息校验器 | Web Tool | External Reference | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022657.md) |
 | 20261219061526 | npm scripts 调用链与缺失命令检查器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061526.md) |
 | 20261219061527 | 大文本日志可复现随机抽样器 | Web Tool | Exploration | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/20261219061527.md) |

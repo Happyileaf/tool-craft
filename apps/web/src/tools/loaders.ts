@@ -538,4 +538,5 @@ export const toolLoaders: Record<
   'ansi-control-sequence-cleaner': () => import('./ansi-control-sequence-cleaner'),
   'log-line-sampler': () => import('./log-line-sampler'),
   'json-rpc-message-validator': () => import('./json-rpc-message-validator'),
+  'filename-portability-checker': () => import('./filename-portability-checker'),
 };

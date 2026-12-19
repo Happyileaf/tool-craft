@@ -50675,6 +50675,95 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'filename-portability-checker',
+    name: '跨平台文件名可移植性检查器',
+    nameEn: 'Filename Portability Checker',
+    description: '仅基于文本批量检查相对路径中的 Windows 非法字符、保留设备名、尾点空格、长度与目录穿越风险，并识别大小写折叠和 Unicode NFC/NFD 冲突。',
+    descriptionEn: 'Check relative paths as text for Windows illegal characters, reserved device names, trailing dots or spaces, length and traversal risks, plus case-folded and Unicode NFC/NFD collisions.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/filename-portability-checker',
+    iconName: 'HardDrive',
+    tags: ['文件名', '路径', 'Windows', 'macOS', 'Unicode', '大小写冲突', 'NFC', 'NFD', '跨平台'],
+    tagsEn: ['Filename', 'Path', 'Windows', 'macOS', 'Unicode', 'Case collision', 'NFC', 'NFD', 'Cross-platform'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `src/components/Button.tsx
+src/components/button.tsx
+docs/café.txt
+docs/cafe\u0301.txt
+CON.txt
+archive/report.
+folder /readme.md
+../shared/config.json
+assets/.env
+duplicate.txt
+duplicate.txt
+C:\\Projects\\app\\index.ts`,
+    doc: {
+      zh: {
+        whatIsIt: '跨平台文件名可移植性检查器用于在提交代码、同步资料或解压跨平台归档前，对一批相对文件路径做纯文本风险审查。它同时识别 / 与 \\ 分隔符并逐段分析，报告 Windows 兼容性问题、绝对路径和 . / .. 特殊段、完全重复条目，以及同目录下的大小写折叠与 Unicode NFC/NFD 规范化冲突。工具不会访问文件系统、读取文件或自动改名。',
+        coreFeatures: [
+          '检查 Windows 非法字符 < > : " / \\ | ? *，其中 / 与 \\ 只作为路径分隔符，不按文件名非法字符报告；同时检测 U+0000–U+001F 控制字符',
+          '识别 CON、PRN、AUX、NUL、COM1–COM9、LPT1–LPT9 及扩展名形式，并检查普通路径段末尾空格或点；.env 等点开头且并非点结尾的文件不会误报',
+          '按 UTF-16 code units 检查超过 255 的路径段，并对完整路径超过 260 的情况给出兼容性警告；这些阈值是保守提示，实际限制取决于文件系统、编码和平台配置',
+          '分别按完整相对路径的小写折叠键和 NFC/NFD 规范化键分组，展示冲突行、目录、规范键与全部冲突路径，不同目录不会因同名文件而误报',
+          '统计路径数、错误、警告、冲突组和非法路径数，支持按全部、错误、警告、冲突筛选及搜索，并可复制纯文本报告或下载 UTF-8 CSV',
+        ],
+        howToUse: [
+          '粘贴每行一个的相对路径，或点击“示例”载入覆盖典型问题的清单；CRLF 与 LF 行尾均可识别',
+          '查看顶部统计和提示，按错误、警告或冲突缩小范围，也可搜索路径、原始行号、规则或规范键',
+          '展开冲突行查看同组全部路径、目录和规范键，再根据每条建议在版本库或打包清单中手动调整',
+          '复制当前筛选结果的文本报告，或下载包含路径、位置、规则、建议和冲突组信息的 CSV；清空按钮会重置输入与筛选',
+        ],
+        useCases: [
+          '开源项目接收来自 Windows、macOS 和 Linux 贡献者的文件清单前检查命名兼容性',
+          '排查 Git、压缩包、网盘同步和 CI 产物中可能出现的覆盖、 checkout 失败或重复条目',
+          '比较设计资源、国际化文案和用户上传清单中的大小写及 Unicode 规范化冲突',
+          '在代码评审中为路径重命名、目录整理和跨平台归档规则提供可复制的问题证据',
+        ],
+        privacyNote: '所有解析、规范化、比较和报告生成均在当前浏览器主线程完成，不上传路径清单，不发送网络请求，也不访问磁盘或读取实际文件。路径可能包含项目名称、用户名或其他敏感信息，复制和下载报告前请自行检查。',
+        faqs: [
+          { question: '为什么 Linux 路径也会报告 Windows 问题？', answer: '工具固定报告 Windows 风险，并额外检查跨平台协作中的大小写与 Unicode 冲突。Linux 本身通常不禁止这些字符或保留设备名；如果项目只在受控 Linux 环境使用，可忽略不适用的 Windows 规则。这里的结果是兼容性提示，不是对当前操作系统的实际检测。' },
+          { question: '为什么 / 和 \\ 没有被当成非法字符？', answer: '输入约定为相对路径，因此这两个字符会同时作为分隔符并按段分析。只有段内的 < > : " | ? * 等字符会按 Windows 非法字符报告，冒号不做盘符、ADS 或设备路径豁免；首段形如 C: 的输入还会收到绝对/盘符路径警告。' },
+          { question: '大小写和 Unicode 冲突为什么分开显示？', answer: '两者的原因不同：大小写分组使用稳定的 toLowerCase 并统一分隔符，适合提示 Windows 与默认 macOS 大小写不敏感风险；Unicode 分组使用 String.normalize 比较 NFC/NFD，且仍区分大小写。macOS 可能同时受到两类规则影响，因此同一路径可以出现在不同类型的组中。toLowerCase 不是完整的 Unicode case folding，特殊文字仍需在目标系统验证。' },
+          { question: '255 和 260 是所有平台的硬限制吗？', answer: '不是。255 UTF-16 code units 是用于发现超长路径段的保守阈值，260 仅提示完整路径可能遇到旧版 Windows 长路径兼容问题。实际限制取决于文件系统、字符编码、路径前缀、应用清单和长路径设置；工具不会据此声称某个路径必然无法创建。' },
+          { question: '会自动修复路径或检查磁盘上的真实冲突吗？', answer: '不会。工具只分析粘贴的文本，不访问文件系统、不读取文件元数据，也不执行重命名。它无法确认目标磁盘是否大小写敏感、是否启用长路径支持，因此冲突组表示文本层面的潜在碰撞，最终应在实际目标平台验证。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'The Filename Portability Checker reviews batches of relative paths as text before commits, transfers, or cross-platform archive extraction. It recognizes both / and \\ separators and analyzes each segment, reporting Windows compatibility issues, absolute paths, special . / .. segments, exact duplicates, and same-directory collisions under case folding or Unicode NFC/NFD normalization. It never accesses the filesystem, reads files, or renames anything.',
+        coreFeatures: [
+          'Check Windows forbidden characters < > : " / \\ | ? *, treating / and \\ only as path separators rather than illegal filename characters, and detect U+0000–U+001F control characters',
+          'Recognize CON, PRN, AUX, NUL, COM1–COM9, LPT1–LPT9 with extensions, plus trailing spaces or dots in ordinary segments; dotfiles such as .env are not falsely flagged merely for starting with a dot',
+          'Flag segments longer than 255 UTF-16 code units and warn when a full path exceeds 260; these are conservative compatibility thresholds, while actual limits depend on the filesystem, encoding, and platform configuration',
+          'Group full relative paths by lowercase-folded and NFC/NFD-normalized keys, showing source lines, directory, canonical key, and every conflicting path without conflating identical filenames in different directories',
+          'Summarize paths, errors, warnings, conflict groups, and illegal paths; filter by all, errors, warnings, or conflicts, search results, copy a text report, or download UTF-8 CSV',
+        ],
+        howToUse: [
+          'Paste one relative path per line or load the built-in sample; both CRLF and LF line endings are supported',
+          'Review the summary and alerts, narrow results by errors, warnings, or conflicts, and search by path, original line number, rule, or canonical key',
+          'Expand a conflict row to inspect all group members, directory, and canonical key, then make intentional changes in your repository or packaging manifest',
+          'Copy a text report for the current filtered results or download CSV containing paths, locations, rules, suggestions, and conflict-group details; Clear resets both input and filters',
+        ],
+        useCases: [
+          'Check naming compatibility before accepting file lists from Windows, macOS, and Linux contributors',
+          'Investigate checkouts, archive extraction, cloud synchronization, and CI artifacts affected by overwritten or duplicate paths',
+          'Find case and Unicode normalization collisions in design assets, localization files, or uploaded manifests',
+          'Provide reproducible evidence for path renames, directory cleanup, and cross-platform packaging rules during code review',
+        ],
+        privacyNote: 'All parsing, normalization, comparison, and report generation run in the current browser main thread. Path lists are not uploaded, no network requests are made, and disks or actual files are not accessed. Paths may reveal project names, usernames, or other sensitive information; review them before copying or downloading reports.',
+        faqs: [
+          { question: 'Why are Linux paths checked against Windows rules?', answer: 'The tool deliberately reports Windows risks alongside case and Unicode collisions relevant to cross-platform collaboration. Linux generally does not forbid these characters or reserved device names. If a project is confined to a controlled Linux environment, irrelevant Windows findings can be ignored. These are compatibility warnings, not detection of the current operating system.' },
+          { question: 'Why are / and \\ not reported as illegal characters?', answer: 'Inputs are expected to be relative paths, so both characters are treated as separators and each segment is analyzed independently. Other forbidden characters inside a segment, including colon, are reported without drive-letter, Alternate Data Stream, or device-path exemptions. An initial segment such as C: also receives an absolute/drive-path warning.' },
+          { question: 'Why are case and Unicode conflicts separate?', answer: 'They have different causes. Case groups use stable toLowerCase and normalized separators to highlight Windows and default macOS case-insensitivity risks. Unicode groups compare NFC/NFD forms with String.normalize while remaining case-sensitive. macOS can be affected by both, so one path may appear in groups of both kinds. toLowerCase is not complete Unicode case folding, and unusual scripts still need validation on the target system.' },
+          { question: 'Are 255 and 260 hard limits on every platform?', answer: 'No. The 255 UTF-16 code-unit threshold identifies potentially long segments, while 260 only warns about legacy Windows full-path compatibility. Actual limits depend on the filesystem, character encoding, path prefixes, application manifests, and long-path settings. The tool does not claim that a path must fail.' },
+          { question: 'Can it automatically fix names or inspect real collisions on disk?', answer: 'No. It analyzes only pasted text, does not access the filesystem or file metadata, and never renames files. It cannot determine whether a target volume is case-sensitive or has long-path support enabled. Conflict groups therefore represent potential text-level collisions that should be verified on the intended platforms.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**
