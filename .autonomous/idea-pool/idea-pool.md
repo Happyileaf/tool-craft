@@ -464,4 +464,5 @@
 | 20261219061528 | ANSI 终端控制序列清理与可见文本提取器 | Web Tool | Existing Gap | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/20261219061528.md) |
 | 20261219061529 | OpenSSH authorized_keys 选项与格式审计器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061529.md) |
 | 20261219061530 | Kubernetes Service 与工作负载选择器匹配检查器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061530.md) |
+| 2026122000023401 | Parquet Footer 元数据只读查看器（Schema / Row Group / Column Chunk） | Web Tool | Existing Gap | Pending | 2026-12-20 | | [详情](./idea-details/2026122000023401.md) |
 
