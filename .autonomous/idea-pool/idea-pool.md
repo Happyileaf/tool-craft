@@ -434,7 +434,7 @@
 | 2026121922022404 | Makefile 显式目标依赖分析器（依赖闭包 / 循环 / 未定义前置） | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/2026121922022404.md) |
 | 2026121922022405 | .gitmodules 与 git submodule status 一致性检查器 | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/2026121922022405.md) |
 | 2026121922022406 | JSON 大整数精度风险审计器（保留 number 原始词法 / JSON Pointer 定位） | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/2026121922022406.md) |
-| 2026121722020401 | 静态路由表最长前缀匹配与命中过程模拟器（IPv4 / 下一跳 / 匹配列表） | Web Tool | Existing Gap | Claimed | 2026-12-17 | trae-agent | [详情](./idea-details/2026121722020401.md) |
+| 2026121722020401 | 静态路由表最长前缀匹配与命中过程模拟器（IPv4 / 下一跳 / 匹配列表） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121722020401.md) |
 | 2026121722020402 | CoAP 报文头与 Option 离线解析器（RFC 7252） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020402.md) |
 | 2026121722020403 | STUN 消息与常见属性离线解析器（RFC 5389 / RFC 8489） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020403.md) |
 | 2026121722020404 | SOCKS5 握手与请求报文离线解析器（RFC 1928） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020404.md) |

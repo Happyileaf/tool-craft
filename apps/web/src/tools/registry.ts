@@ -51302,6 +51302,46 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'ipv4-longest-prefix-router',
+    name: 'IPv4 最长前缀路由模拟器',
+    nameEn: 'IPv4 Longest Prefix Router',
+    description: '录入静态 IPv4 路由表和目的地址，列出全部匹配前缀，按最长前缀、管理距离与出现顺序展示最终下一跳。',
+    descriptionEn: 'Enter a static IPv4 routing table and destination to list every matching prefix and select the next hop by longest prefix, administrative distance, and input order.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ipv4-longest-prefix-router',
+    iconName: 'Network',
+    tags: ['IPv4', '路由表', '最长前缀', 'CIDR', '下一跳', '网络调试'],
+    tagsEn: ['IPv4', 'routing table', 'longest prefix match', 'CIDR', 'next hop', 'network debugging'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '0.0.0.0/0 192.168.1.1 eth0 1\n10.0.0.0/8 10.0.0.1 eth1 10\n10.20.0.0/16 10.20.0.1 eth2 20\n10.20.30.0/24 10.20.30.1 eth3 1',
+    doc: {
+      zh: {
+        whatIsIt: '离线模拟静态 IPv4 路由查找。工具会列出所有包含目的地址的已解析前缀，并按前缀长度从长到短排列，展示最终下一跳、接口、管理距离与来源行。',
+        coreFeatures: ['支持 CIDR、下一跳、可选接口和管理距离', '列出全部匹配项及最终命中顺序', '同前缀按管理距离、再按输入行顺序决胜', '逐行报告非法地址、前缀和字段，主机位自动归一化并警告'],
+        howToUse: ['每行输入“CIDR 下一跳 [接口] [管理距离]”', '输入目的 IPv4 地址', '查看最终命中的路由及完整匹配列表', '根据行号和警告修正配置'],
+        useCases: ['理解最长前缀优先与默认路由回退', '排查多条静态路由或同前缀备份路径的选择结果', '在变更设备配置前离线验证路由表'],
+        privacyNote: '路由表与目的地址仅在浏览器内解析，不发送到服务器，也不进行真实网络转发。',
+        faqs: [
+          { question: '管理距离会优先于前缀长度吗？', answer: '不会。先选择最长匹配前缀；只有前缀长度相同的多条路由，才比较管理距离，数值小者优先。若二者仍相同，保留输入中先出现的一行。' },
+          { question: '会运行 BGP、OSPF 或真实转发吗？', answer: '不会。本工具只是静态文本路由表的查找模拟器，不学习动态路由、不连接设备，也不实现 NAT、防火墙或真实报文转发。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Simulate static IPv4 route lookup offline. Every parsed prefix containing the destination is listed from longest to shortest, with the winning next hop, interface, administrative distance, and source line.',
+        coreFeatures: ['CIDR, next hop, optional interface, and administrative distance', 'All matching routes and their final selection order', 'Same-prefix tie-breaking by distance then input order', 'Line-specific validation, host-bit normalization, and warnings'],
+        howToUse: ['Enter one “CIDR next-hop [interface] [distance]” route per line', 'Type the destination IPv4 address', 'Review the selected route and every match', 'Use line numbers and warnings to correct the table'],
+        useCases: ['Learning longest-prefix matching and default-route fallback', 'Troubleshooting multiple static routes or same-prefix backups', 'Checking a routing table offline before changing device configuration'],
+        privacyNote: 'The table and destination are parsed only in your browser. Nothing is sent to a server and no real packets are forwarded.',
+        faqs: [
+          { question: 'Does administrative distance override prefix length?', answer: 'No. The longest matching prefix wins first. Administrative distance is compared only among routes with the same prefix length, where lower wins. Full ties retain the earlier input line.' },
+          { question: 'Does it run BGP, OSPF, or actual forwarding?', answer: 'No. It is a lookup simulator for static text routes only. It does not learn dynamic routes, connect to devices, perform NAT or firewall checks, or forward packets.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

@@ -547,4 +547,5 @@ export const toolLoaders: Record<
   'npm-scripts-graph': () => import('./npm-scripts-graph'),
   'cobs-codec': () => import('./cobs-codec'),
   'pyc-header-parser': () => import('./pyc-header-parser'),
+  'ipv4-longest-prefix-router': () => import('./ipv4-longest-prefix-router'),
 };
