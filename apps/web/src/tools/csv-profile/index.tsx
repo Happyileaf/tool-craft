@@ -9,6 +9,7 @@ import {
   Input,
   Select,
   Space,
+  Spin,
   Switch,
   Table,
   Tag,
@@ -38,6 +39,7 @@ import {
   type CsvDelimiter,
   type CsvProfileResult,
 } from './utils/profile';
+import type { ProfileResponse } from './profile.worker';
 import styles from './index.module.css';
 
 export { DEFAULT_SAMPLE_INPUT } from './constants';
@@ -97,6 +99,22 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
   const [analysis, setAnalysis] = React.useState<AnalysisState>(() =>
     initialAnalysis(initialInput),
   );
+  const [analyzing, setAnalyzing] = React.useState(false);
+  const workerRef = React.useRef<Worker | null>(null);
+
+  const cancelWorker = React.useCallback(() => {
+    workerRef.current?.terminate();
+    workerRef.current = null;
+    setAnalyzing(false);
+  }, []);
+
+  React.useEffect(
+    () => () => {
+      workerRef.current?.terminate();
+      workerRef.current = null;
+    },
+    [],
+  );
 
   const analyze = (
     nextText: string,
@@ -111,27 +129,61 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
     const nextSourceName =
       options?.sourceName === undefined ? sourceName : options.sourceName;
 
+    cancelWorker();
     if (nextText.length === 0 && !nextSourceName) {
       setAnalysis({ result: null, error: null });
       return;
     }
 
+    setAnalysis({ result: null, error: null });
+    setAnalyzing(true);
+    let worker: Worker;
     try {
-      const result = profileCsv(nextText, {
-        delimiter: nextDelimiter,
-        strict: nextStrict,
-        source: nextSourceName || 'CSV',
+      worker = new Worker(new URL('./profile.worker.ts', import.meta.url), {
+        type: 'module',
       });
-      setAnalysis({ result, error: null });
     } catch (error) {
+      setAnalyzing(false);
       setAnalysis({
         result: null,
-        error: error instanceof Error ? error.message : 'CSV 画像生成失败',
+        error: error instanceof Error ? error.message : '无法启动本地分析线程',
       });
+      return;
     }
+    workerRef.current = worker;
+
+    worker.onmessage = (event: MessageEvent<ProfileResponse>) => {
+      if (workerRef.current !== worker) return;
+      workerRef.current = null;
+      worker.terminate();
+      setAnalyzing(false);
+      const response = event.data;
+      setAnalysis(
+        response.ok
+          ? { result: response.result, error: null }
+          : { result: null, error: response.error },
+      );
+    };
+    worker.onerror = (event) => {
+      if (workerRef.current !== worker) return;
+      workerRef.current = null;
+      worker.terminate();
+      setAnalyzing(false);
+      setAnalysis({
+        result: null,
+        error: event.message || 'Worker 处理失败，请缩小输入后重试',
+      });
+    };
+    worker.postMessage({
+      text: nextText,
+      delimiter: nextDelimiter,
+      strict: nextStrict,
+      source: nextSourceName || 'CSV',
+    });
   };
 
   const updateText = (nextText: string) => {
+    cancelWorker();
     setText(nextText);
     setSourceName(null);
     setAnalysis({ result: null, error: null });
@@ -144,6 +196,7 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
   };
 
   const clear = () => {
+    cancelWorker();
     setText('');
     setSourceName(null);
     setAnalysis({ result: null, error: null });
@@ -156,6 +209,7 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
       setSourceName(file.name);
       analyze(content, { sourceName: file.name });
     } catch {
+      cancelWorker();
       setSourceName(file.name);
       setAnalysis({ result: null, error: `无法读取文件「${file.name}」，请重试或改用粘贴` });
     }
@@ -368,6 +422,7 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
             <Button
               type="primary"
               icon={<BarChartOutlined />}
+              loading={analyzing}
               onClick={() => analyze(text)}
             >
               生成画像
@@ -396,6 +451,7 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
               options={DELIMITER_OPTIONS}
               style={{ width: 142 }}
               onChange={(value) => {
+                cancelWorker();
                 setDelimiter(value);
                 setAnalysis({ result: null, error: null });
               }}
@@ -405,6 +461,7 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
                 <Switch
                   checked={strict}
                   onChange={(checked) => {
+                    cancelWorker();
                     setStrict(checked);
                     setAnalysis({ result: null, error: null });
                   }}
@@ -426,7 +483,16 @@ const CsvProfile: React.FC<ToolComponentProps> = ({ defaultInput }) => {
         )}
       </Card>
 
-      {!analysis.result && !analysis.error && (
+      {analyzing && (
+        <Card>
+          <Space>
+            <Spin />
+            <span>正在本地解析并统计 CSV...</span>
+          </Space>
+        </Card>
+      )}
+
+      {!analyzing && !analysis.result && !analysis.error && (
         <Card>
           <Empty description={sourceName ? `文件「${sourceName}」内容为空` : '粘贴或导入 CSV 后生成画像'} />
         </Card>

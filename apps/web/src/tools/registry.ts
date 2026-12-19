@@ -50930,7 +50930,7 @@ C:\\Projects\\app\\index.ts`,
     tagsEn: ['CSV', 'Data Profiling', 'Data Quality', 'Missing Values', 'Duplicate Rows'],
     isPopular: false,
     isNew: true,
-    processing: ToolProcessingEnum.MAINTHREAD,
+    processing: ToolProcessingEnum.WORKER,
     defaultSampleInput: CSV_PROFILE_SAMPLE,
     doc: {
       zh: {
