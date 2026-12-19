@@ -39,11 +39,82 @@ import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/consta
 import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
 import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
+import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'hosts-file-conflict-checker',
+    name: 'Hosts 语法与地址冲突诊断器',
+    nameEn: 'Hosts Syntax & Address Conflict Checker',
+    description: '粘贴 hosts 文本，严格检查 IPv4、IPv6 与主机名语法，汇总重复 IP/主机名、完全重复映射及同一主机的多个地址，保留来源行号并支持筛选和报告导出。',
+    descriptionEn: 'Paste hosts text to strictly validate IPv4, IPv6, and hostname syntax. Review duplicate IP/hostname assignments, exact duplicate mappings, and multiple addresses per hostname with source line numbers, filters, and report export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/hosts-file-conflict-checker',
+    iconName: 'Wifi',
+    tags: ['Hosts', 'DNS', 'IPv4', 'IPv6', '主机名', '重复映射'],
+    tagsEn: ['Hosts', 'DNS', 'IPv4', 'IPv6', 'Hostname', 'Duplicate Mappings'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: SAMPLE_HOSTS_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: 'Hosts 语法与地址冲突诊断器用于分析粘贴的 hosts 文件内容，逐行检查 IP 和主机名，并按规范主机名聚合地址与来源位置。它可以发现无效地址、非法主机名、缺少主机名、重复 IP/主机名和完全重复映射；同一主机对应多个不同 IP 只作为中性提示，不会被直接判定为错误或冲突。工具不会自动读取、修改系统 hosts 文件，也不进行 DNS 查询或网络连通性验证。',
+        coreFeatures: [
+          '严格校验四段十进制 IPv4（拒绝前导零）和支持 :: 及嵌入式 IPv4 的 IPv6，拒绝方括号、端口和 zone id',
+          '按 ASCII 主机名规则检查标签长度、总长度和首尾字符，支持单个结尾 FQDN 点，比较时忽略大小写与结尾点',
+          '检测重复 IP + 主机名赋值及 IP 与主机名集合完全相同的映射，同时汇总同一主机的多个不同地址',
+          '按主机或异常行展示规范化地址、原始字段和全部来源行号，支持严重级别筛选、搜索及复制 JSON/CSV 结果',
+        ],
+        howToUse: [
+          '将 hosts 文本粘贴到输入框，或载入示例；空行、整行注释及首个 # 之后的行内注释会被忽略',
+          '查看统计卡片中的物理行、有效行、合法映射、规范主机名以及错误、警告和提示数量',
+          '在诊断表中展开主机行查看各来源行，按错误、警告、提示或正常级别筛选，也可搜索主机名、IP、行号和诊断',
+          '复制当前筛选结果的 JSON 或 CSV；导出内容仅含地址、主机名、行号和诊断，不包含原始整行或注释',
+        ],
+        useCases: [
+          '排查本地或测试环境 hosts 配置中的无效 IP、下划线主机名、缺少映射字段和意外重复记录',
+          '在合并多份 hosts 片段前核对同一主机的地址集合及映射出现位置，辅助人工判断是否存在覆盖或歧义',
+          '整理迁移前的主机名与地址对应关系，并导出带行号的诊断结果用于评审或工单',
+        ],
+        privacyNote: '分析完全在当前浏览器本地完成，不会上传 hosts 内容，不执行 DNS 查询或网络请求，也不会读取或改写 /etc/hosts、Windows hosts 等系统文件。输入可能包含内部域名和服务器地址，复制或导出报告前请自行确认分享范围。',
+        faqs: [
+          { question: '为什么同一主机有多个 IP 只显示提示？', answer: '一个主机名对应多个地址可能是有意配置，工具无法据此判断优劣、覆盖关系或你的预期，因此仅列出不同规范化地址和来源位置。只有重复赋值、完全重复映射及语法问题分别显示警告或错误。' },
+          { question: '工具会直接修复或应用 hosts 配置吗？', answer: '不会。它只解析你粘贴的文本并提供诊断，不能访问或修改系统文件，也不会生成已验证可直接替换的完整 hosts 文件。修改系统配置前请自行备份并确认权限和内容。' },
+          { question: '哪些 IPv4 和主机名会被拒绝？', answer: 'IPv4 必须是四个 0–255 的十进制段且不允许前导零；IPv6 不接受端口、方括号或 zone id。主机名仅接受 ASCII 字母、数字和连字符，标签为 1–63 字符、总长不超过 253，首尾必须为字母或数字；下划线、空标签等会报错。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Hosts Syntax & Address Conflict Checker analyzes pasted hosts content line by line, validates IP addresses and hostnames, and groups addresses and source locations by canonical hostname. It finds invalid addresses, invalid hostnames, missing hostnames, duplicate IP/hostname assignments, and exact duplicate mappings. Multiple different IPs for one hostname are neutral information, not an automatic error or conflict verdict. It never reads or modifies the system hosts file and performs no DNS or connectivity checks.',
+        coreFeatures: [
+          'Strictly validate four-part decimal IPv4 without leading zeroes and IPv6 with :: compression and embedded IPv4; brackets, ports, and zone IDs are rejected',
+          'Check ASCII hostname label length, total length, and boundary characters, allowing one trailing FQDN dot and ignoring case and that trailing dot during comparison',
+          'Detect repeated IP + hostname assignments and mappings with the same IP and hostname set, while collecting multiple distinct addresses for each host',
+          'Show normalized addresses, raw fields, and all source line numbers by hostname or malformed line, with severity filters, search, and copyable JSON/CSV results',
+        ],
+        howToUse: [
+          'Paste hosts text or load the example. Blank lines, full-line comments, and inline content after the first # are ignored',
+          'Review counts for physical lines, valid lines, valid mappings, canonical hosts, errors, warnings, and informational findings',
+          'Expand a host row to inspect each source, filter by error, warning, info, or OK severity, and search hostnames, IPs, line numbers, or diagnostics',
+          'Copy the current filtered results as JSON or CSV. Exports contain addresses, hostnames, line numbers, and diagnostics, but not raw full lines or comments',
+        ],
+        useCases: [
+          'Find invalid IPs, underscore hostnames, missing mapping fields, and unexpected duplicates in local or test hosts configuration',
+          'Review address sets and mapping locations before merging hosts fragments, helping humans assess possible overrides or ambiguity',
+          'Inventory hostname-to-address relationships before migration and export line-numbered findings for reviews or tickets',
+        ],
+        privacyNote: 'Analysis runs entirely in the current browser. Hosts content is not uploaded, no DNS queries or network requests are made, and system files such as /etc/hosts or the Windows hosts file are neither read nor modified. Input may reveal internal hostnames and server addresses; confirm the audience before copying or exporting reports.',
+        faqs: [
+          { question: 'Why are multiple IPs for one hostname only informational?', answer: 'Multiple addresses can be intentional, and the tool cannot determine suitability, override behavior, or your intent. It therefore lists distinct normalized addresses and source locations without treating them as an error. Repeated assignments, exact duplicate mappings, and syntax issues have their own warning or error severities.' },
+          { question: 'Can it fix or apply the hosts configuration?', answer: 'No. It only parses pasted text and presents diagnostics. It cannot access or modify system files and does not produce a verified drop-in replacement hosts file. Back up the original and verify permissions and content before changing system configuration.' },
+          { question: 'Which IPv4 addresses and hostnames are rejected?', answer: 'IPv4 must have four decimal octets from 0 through 255 with no leading zeroes; IPv6 ports, brackets, and zone IDs are rejected. Hostnames allow only ASCII letters, digits, and hyphens, with 1–63 characters per label and at most 253 overall; labels must start and end with alphanumeric characters. Underscores and empty labels are errors.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'git-ref-name-validator',
     name: 'Git 引用名称批量校验器',
