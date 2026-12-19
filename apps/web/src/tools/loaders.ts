@@ -535,4 +535,5 @@ export const toolLoaders: Record<
   'csp-violation-report-aggregator': () => import('./csp-violation-report-aggregator'),
   'http-file-variable-checker': () => import('./http-file-variable-checker'),
   'git-remote-sanitizer': () => import('./git-remote-sanitizer'),
+  'ansi-control-sequence-cleaner': () => import('./ansi-control-sequence-cleaner'),
 };

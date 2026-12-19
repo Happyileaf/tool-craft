@@ -50523,6 +50523,48 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'ansi-control-sequence-cleaner',
+    name: 'ANSI 终端控制序列清理器',
+    nameEn: 'ANSI Control Sequence Cleaner',
+    description: '清理 CI 日志和 CLI 输出中的 ANSI 颜色、光标、清屏、OSC 等转义序列，保留可见文本与换行，并查看分类统计和逐条明细。',
+    descriptionEn: 'Remove ANSI color, cursor, clear-screen, OSC, and other escape sequences from CI logs and CLI output while preserving visible text and newlines, with category counts and sequence details.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/ansi-control-sequence-cleaner',
+    iconName: 'ScrollText',
+    tags: ['ANSI', '终端', 'CI 日志', '控制序列', 'ESC', '清理'],
+    tagsEn: ['ANSI', 'Terminal', 'CI logs', 'Control sequences', 'ESC', 'Cleaner'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '\x1b[36m[INFO]\x1b[0m build started\r\n\x1b[1;32m✓\x1b[0m 128 tests passed\r\n\x1b]8;;https://ci.example.com/build/42\x1b\\View build #42\x1b]8;;\x1b\\\r\n\x1b[2K\x1b[31m[ERROR]\x1b[0m 1 test failed\r\n\x1b[?25h',
+    doc: {
+      zh: {
+        whatIsIt: '将带 ANSI 转义的 CI 日志、构建输出和 CLI 文本转换为适合搜索、存档与分享的纯文本。工具只删除控制行为对应的完整序列，不执行光标移动或清屏命令，也不会模拟终端最终屏幕状态。',
+        coreFeatures: ['识别并分别统计 SGR 颜色样式、光标/清屏等 CSI、OSC 及其他转义', '保留可见字符、普通文本与换行，CRLF 统一为 LF 并保留单独 CR', '列出每个已移除序列的类型、结束符和可视化原始内容', '对孤立 ESC、未知双字节 ESC 与不完整序列保留原文并提示位置'],
+        howToUse: ['从终端或 CI 系统复制输出，粘贴到输入文本域', '查看只读清理结果、分类统计和序列明细', '如有警告，按字符位置核对保留下来的 ESC 或残缺内容', '复制结果或下载 UTF-8 文本文件；可随时载入示例或清空输入'],
+        useCases: ['把带颜色的构建日志粘贴到 Issue、工单或聊天前清理格式', '在不支持 ANSI 的编辑器中搜索、比较和归档 CLI 输出', '检查日志中出现了哪些颜色、光标、超链接或窗口标题控制序列'],
+        privacyNote: '全部解析在当前浏览器主线程完成，不上传日志、不发送网络请求，也不持久化输入。日志可能包含令牌、主机名、路径或其他敏感信息，复制和下载前请自行检查。',
+        faqs: [
+          { question: '为什么清理后的行顺序与终端屏幕不完全一样？', answer: '因为本工具只移除控制序列，不模拟终端。ESC[A、光标定位、清屏和擦除行等命令不会被执行，被覆盖或擦除的可见字符仍按原始字节顺序保留。若需要终端最终屏幕快照，应使用专门的终端模拟器。' },
+          { question: '孤立 ESC 或不完整序列会怎样处理？', answer: '不会为了“清理干净”而猜测并吞掉后续大段普通文本。末尾孤立 ESC、未知双字节 ESC、遇到换行或非法字符的不完整 CSI/OSC 等会保留相关原文，并显示警告和字符位置；其后的有效序列仍会继续识别。' },
+          { question: '换行和 OSC 超链接中的文字如何处理？', answer: 'LF 原样保留，CRLF 会统一为 LF，单独的 CR 不转换。OSC 序列本身会被删除，但超链接的可见标签文字位于序列之外，因此会保留；工具不会请求链接地址。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn ANSI-escaped CI logs, build output, and CLI text into plain text for search, archiving, and sharing. It removes complete control sequences without executing cursor or clear-screen commands or emulating the final terminal screen.',
+        coreFeatures: ['Count SGR styles, cursor/clear-screen and other CSI controls, OSC, and other escapes separately', 'Preserve visible characters, ordinary text, and line breaks; normalize CRLF to LF while retaining lone CR', 'List each removed sequence with its category, final command, and visible raw preview', 'Retain orphan, unknown, or incomplete sequences and warn with character positions'],
+        howToUse: ['Copy output from a terminal or CI system and paste it into the input area', 'Review the read-only cleaned text, category counts, and sequence table', 'When warnings appear, inspect the retained ESC or incomplete content at the reported positions', 'Copy the result or download a UTF-8 text file; load the sample or clear the input at any time'],
+        useCases: ['Prepare colored build logs for issues, tickets, or chat', 'Search, compare, and archive CLI output in editors without ANSI support', 'Inspect color, cursor, hyperlink, and window-title sequences present in logs'],
+        privacyNote: 'All parsing runs locally in the browser main thread. Logs are not uploaded, sent over the network, or persisted. They may contain tokens, hostnames, paths, or other secrets; review the result before copying or downloading.',
+        faqs: [
+          { question: 'Why does the cleaned text not exactly match the terminal screen?', answer: 'This tool removes sequences rather than emulating a terminal. Cursor movement, positioning, clear-screen, and erase-line commands are not executed, so visible characters that were overwritten or erased remain in their original byte order. Use a terminal emulator if you need a final screen snapshot.' },
+          { question: 'What happens to orphan or incomplete escape sequences?', answer: 'The tool does not guess and swallow large spans of following ordinary text. A trailing orphan ESC, unknown two-byte ESC, or incomplete CSI/OSC interrupted by a newline or invalid character is retained and reported with its position. Valid sequences after it are still recognized.' },
+          { question: 'How are newlines and OSC hyperlink labels handled?', answer: 'LF is preserved, CRLF is normalized to LF, and a lone CR remains unchanged. The OSC sequence itself is removed, while visible hyperlink label text outside the sequence is retained. The tool never requests the hyperlink URL.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**
