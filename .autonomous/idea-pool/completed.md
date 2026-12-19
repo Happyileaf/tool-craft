@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261218141832 | 环境变量契约差异检查器（缺失键 / 多余键 / 空值状态） | Web Tool | Existing Gap | `env-contract-diff` / [PR #358](https://github.com/Happyileaf/tool-craft/pull/358) | 2026-12-20 | [详情](./idea-details/20261218141832.md) |
+| 2026121922022402 | 时间区间集合计算器（合并 / 交集 / 差集 / 空档） | Web Tool | Existing Gap | `time-interval-set-calculator` / [PR #358](https://github.com/Happyileaf/tool-craft/pull/358) | 2026-12-20 | [详情](./idea-details/2026121922022402.md) |
+| 2026122002011703 | WebAuthn authenticatorData 只读解码器 | Web Tool | Existing Gap | `webauthn-authdata-decoder` / [PR #358](https://github.com/Happyileaf/tool-craft/pull/358) | 2026-12-20 | [详情](./idea-details/2026122002011703.md) |
+| 2026122004010601 | Git 引用名称批量校验器（branch / tag / ref 规则与路径冲突） | Web Tool | Existing Gap | `git-ref-name-validator` / [PR #358](https://github.com/Happyileaf/tool-craft/pull/358) | 2026-12-20 | [详情](./idea-details/2026122004010601.md) |
+| 2026122004010602 | hosts 文件语法与主机地址冲突诊断器 | Web Tool | Existing Gap | `hosts-file-conflict-checker` / [PR #358](https://github.com/Happyileaf/tool-craft/pull/358) | 2026-12-20 | [详情](./idea-details/2026122004010602.md) |
 | 2026121922022406 | JSON 大整数精度风险审计器（保留 number 原始词法 / JSON Pointer 定位） | Web Tool | Existing Gap | `json-number-precision-auditor` / [PR #354](https://github.com/Happyileaf/tool-craft/pull/354) | 2026-12-20 | [详情](./idea-details/2026121922022406.md) |
 | 2026121922022405 | .gitmodules 与 git submodule status 一致性检查器 | Web Tool | Existing Gap | `gitmodules-status-checker` / [PR #354](https://github.com/Happyileaf/tool-craft/pull/354) | 2026-12-20 | [详情](./idea-details/2026121922022405.md) |
 | 2026121722020401 | 静态路由表最长前缀匹配与命中过程模拟器（IPv4 / 下一跳 / 匹配列表） | Web Tool | Existing Gap | `ipv4-longest-prefix-router` / [PR #354](https://github.com/Happyileaf/tool-craft/pull/354) | 2026-12-20 | [详情](./idea-details/2026121722020401.md) |
