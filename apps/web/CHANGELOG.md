@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-19 ：【Agent自主迭代】新增 5 个研发诊断、配置检查与报告聚合工具
+## 2026-12-19 ：【Agent自主迭代】新增 10 个研发诊断、配置检查、日志处理与国际化校验工具
 
+- **新增**：多语言消息占位符一致性检查器（i18n-placeholder-checker）— 比较最多 8 种扁平 JSON 语言资源的键集合及花括号、printf 占位符，定位缺键、多键、变量与位置参数差异，提供 JSON Pointer、筛选及报告导出；不展开嵌套资源、不执行 ICU 语义解析，22 个 Vitest 用例
+- **新增**：跨平台文件名可移植性检查器（filename-portability-checker）— 检查 Windows 非法字符、保留设备名、尾点空格、路径长度及绝对路径/穿越风险，识别同目录大小写与 Unicode 规范化冲突，支持筛选及 CSV 导出；不访问文件系统或自动改名，14 个 Vitest 用例
+- **新增**：JSON-RPC 2.0 消息校验器（json-rpc-message-validator）— 校验单条与批量请求、通知、响应及错误对象，提供消息级统计、JSON Pointer、语法错误行列、标准错误码说明及报告导出；不发送请求、不验证业务参数 Schema，28 个 Vitest 用例
+- **新增**：大文本日志随机抽样器（log-line-sampler）— 支持固定种子随机无放回与等距抽样，保留原始行号、空行策略及两种输出格式，按原行号排序并支持复制下载；相同输入与配置可复现，不使用 Math.random，15 个 Vitest 用例
+- **新增**：ANSI 终端控制序列清理器（ansi-control-sequence-cleaner）— 移除 SGR、CSI、OSC 等终端控制序列并分类统计，保留可见文本与换行，对不完整或未知 ESC 序列保留原文并警告；不模拟光标移动或最终屏幕状态，14 个 Vitest 用例
 - **新增**：JVM jstack 线程摘要器（jstack-thread-summary）— 解析 jstack/jcmd 线程快照，统计线程状态、daemon、锁引用与栈帧，支持状态和锁等待筛选、线程搜索、分页及 JSON/CSV 导出；不连接 JVM、不构建等待图或自动判定死锁，12 个 Vitest 用例
 - **新增**：Python Traceback 异常链摘要器（python-traceback-summary）— 还原 cause/context 异常链、调用帧、最终异常与最末失败位置，支持语法错误、多行异常消息、搜索筛选及 Markdown/JSON 导出；不执行 Python、不读取本地源码，15 个 Vitest 用例
 - **新增**：CSP 违规报告聚合器（csp-violation-report-aggregator）— 兼容 legacy `csp-report`、直接报告、Reporting API 与 NDJSON，按指令、资源、页面和来源聚合计数，支持筛选排序、无效项诊断及 CSV/JSON 导出；不提供上报接收端点、不发送报告或改写 CSP，22 个 Vitest 用例
