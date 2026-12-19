@@ -544,4 +544,5 @@ export const toolLoaders: Record<
   'csv-split-merge': () => import('./csv-split-merge'),
   'csv-profile': () => import('./csv-profile'),
   'nginx-location-tester': () => import('./nginx-location-tester'),
+  'npm-scripts-graph': () => import('./npm-scripts-graph'),
 };

@@ -37,6 +37,7 @@ import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merge/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
 import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
+import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50764,6 +50765,80 @@ C:\\Projects\\app\\index.ts`,
           { question: 'Why are case and Unicode conflicts separate?', answer: 'They have different causes. Case groups use stable toLowerCase and normalized separators to highlight Windows and default macOS case-insensitivity risks. Unicode groups compare NFC/NFD forms with String.normalize while remaining case-sensitive. macOS can be affected by both, so one path may appear in groups of both kinds. toLowerCase is not complete Unicode case folding, and unusual scripts still need validation on the target system.' },
           { question: 'Are 255 and 260 hard limits on every platform?', answer: 'No. The 255 UTF-16 code-unit threshold identifies potentially long segments, while 260 only warns about legacy Windows full-path compatibility. Actual limits depend on the filesystem, character encoding, path prefixes, application manifests, and long-path settings. The tool does not claim that a path must fail.' },
           { question: 'Can it automatically fix names or inspect real collisions on disk?', answer: 'No. It analyzes only pasted text, does not access the filesystem or file metadata, and never renames files. It cannot determine whether a target volume is case-sensitive or has long-path support enabled. Conflict groups therefore represent potential text-level collisions that should be verified on the intended platforms.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'npm-scripts-graph',
+    name: 'npm scripts 调用链与缺失命令检查器',
+    nameEn: 'npm Scripts Dependency & Missing Command Inspector',
+    description: '分析 package.json 中 npm scripts 的主动调用、pre/post 生命周期关联、缺失脚本、循环与可达路径。',
+    descriptionEn: 'Analyze explicit npm script calls, pre/post lifecycle links, missing targets, cycles, and reachable paths in package.json.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/npm-scripts-graph',
+    iconName: 'Link2',
+    tags: ['npm', 'package.json', 'scripts', '依赖图', '循环检测'],
+    tagsEn: ['npm', 'package.json', 'Scripts', 'Dependency Graph', 'Cycle Detection'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: NPM_SCRIPTS_GRAPH_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '将 package.json 的 scripts 转成可检查的调用关系图。识别脚本中的 npm run 和常用简写、pre/post 自动关联、缺失目标与循环，并支持从任一脚本查看直接和间接可达节点，帮助在执行前理解构建与测试链路。',
+        coreFeatures: [
+          '识别 npm run、run-script、npm test/start 等常用形式、环境变量前缀和常见参数，支持 --if-present 与 -- 后的参数隔离',
+          '区分主动调用边和 pre/post 生命周期关联；循环与可达性按实际执行语义分析，避免把 prebuild → build 误判为主动调用',
+          '汇总缺失脚本、必需与可选引用、自环和多节点环，并为动态命令、命令替换、未闭合 Shell 语法及外部 workspace/prefix 给出提醒',
+          '点击脚本查看命令原文、出入边、直接与间接路径；提供搜索、示例和 JSON 结果复制，环展示最多 100 个且明确标记截断',
+        ],
+        howToUse: [
+          '粘贴单个 package.json 内容，确保顶层存在非空 scripts 对象且每个脚本值为字符串',
+          '运行分析并查看脚本数、调用边、缺失目标、循环和警告总览',
+          '在关系图或脚本列表中选择节点，检查其命令、直接引用、间接可达路径与生命周期关联',
+          '根据缺失来源和环路径修正 package.json；动态 Shell 命令需结合警告人工确认',
+        ],
+        useCases: [
+          '清理或重构构建、测试、发布脚本前梳理调用链',
+          '查找拼写错误或已删除脚本留下的 npm run 引用',
+          '定位 pre/post 与嵌套 npm 调用共同造成的递归执行',
+          '审查项目脚本结构，识别孤立脚本、重复包装和过长依赖路径',
+        ],
+        privacyNote: 'package.json 只在当前浏览器本地解析，不会执行其中的脚本、运行 npm install、读取 node_modules 或上传依赖清单。复制结果由用户主动触发。',
+        faqs: [
+          { question: '会真正执行或安装脚本吗？', answer: '不会。工具只对 JSON 和命令文本做静态分析，不执行 npm、Shell、第三方命令，也不安装任何依赖。' },
+          { question: 'pre/post 边和普通调用边有什么区别？', answer: '普通边表示脚本文本中的显式 npm 调用；pre/post 边表示 npm 的自动生命周期关联。查看主动调用和可达路径时不会把 prebuild → build 当成 prebuild 主动调用 build，但执行递归分析会考虑运行主脚本前触发 pre 脚本。' },
+          { question: '为什么 npx、变量或第三方命令没有被当成脚本？', answer: '工具只追踪明确指向当前 package.json 自定义 scripts 的 npm 调用。npx、任意二进制、变量和命令替换无法在缺少运行环境时可靠确定目标，因此不会臆造节点，而会在可识别时给出动态命令或 Shell 警告。' },
+          { question: '会分析 workspace 或 --prefix 指向的其他包吗？', answer: '不会读取其他 package.json。遇到 --workspace、--workspaces 或 --prefix 等外部范围时会提示该调用可能指向当前清单之外，避免把它误报为本地缺失；请分别粘贴目标包的 scripts 分析。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turn package.json scripts into an inspectable relationship graph. Find explicit npm calls, pre/post lifecycle associations, missing targets, and cycles, then inspect direct and indirect reachable nodes from any script before running a build or test workflow.',
+        coreFeatures: [
+          'Recognizes npm run, run-script, common npm test/start shorthands, environment prefixes, common flags, --if-present, and arguments isolated by --',
+          'Separates explicit calls from pre/post lifecycle associations; cycle and reachability analysis follows execution semantics instead of treating prebuild → build as an explicit call',
+          'Summarizes missing scripts, required and optional references, self-cycles and multi-node cycles, with warnings for dynamic commands, substitutions, unclosed shell syntax, and external workspace/prefix scopes',
+          'Select a script to inspect its raw command, incoming and outgoing edges, and direct or indirect paths. Search, load an example, and copy JSON; up to 100 cycles are listed with an explicit truncation indicator',
+        ],
+        howToUse: [
+          'Paste one package.json whose top-level scripts object is non-empty and whose script values are strings',
+          'Run analysis and review counts for scripts, edges, missing targets, cycles, and warnings',
+          'Select a node in the graph or script list to inspect its command, references, reachable paths, and lifecycle associations',
+          'Fix missing sources and cycle paths in package.json, and review warnings for dynamic shell constructs that require manual confirmation',
+        ],
+        useCases: [
+          'Map build, test, and release workflows before cleaning up or refactoring scripts',
+          'Find npm run references left behind by renamed or deleted scripts',
+          'Diagnose recursive execution involving pre/post hooks and nested npm calls',
+          'Review script structure for orphaned entries, repetitive wrappers, and overly deep dependency chains',
+        ],
+        privacyNote: 'package.json is parsed locally in the current browser. Scripts are never executed, npm install is not run, node_modules is not read, and dependency manifests are not uploaded. Copying results is user-initiated.',
+        faqs: [
+          { question: 'Does it execute scripts or install packages?', answer: 'No. It performs static analysis of JSON and command text only. It does not run npm, shell commands, or third-party binaries, and it installs nothing.' },
+          { question: 'How do pre/post edges differ from ordinary calls?', answer: 'Ordinary edges represent explicit npm calls in a script command; pre/post edges represent automatic npm lifecycle associations. Explicit-call reachability does not treat prebuild → build as prebuild calling build, while execution-cycle analysis accounts for the pre script triggered before the main script.' },
+          { question: 'Why are npx, variables, and third-party commands not graph nodes?', answer: 'Only npm calls that clearly target custom scripts in the current package.json are traced. npx, arbitrary binaries, variables, and substitutions cannot be resolved reliably without a runtime environment, so the tool does not invent nodes; it emits dynamic-command or shell warnings when possible.' },
+          { question: 'Does it analyze other workspace or --prefix packages?', answer: 'No other package.json files are read. Calls with --workspace, --workspaces, --prefix, or similar external scopes are flagged as potentially outside the current manifest rather than falsely reported as locally missing. Analyze the target package separately.' },
         ],
       },
     },
