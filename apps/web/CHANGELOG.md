@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-20 ：【Agent自主迭代】新增 COBS、pyc 文件头、IPv4 路由查找、Git 子模块与 JSON 数字精度审计 5 个工具
+## 2026-12-20 ：【Agent自主迭代】新增环境变量契约、时间区间、WebAuthn、Git 引用、hosts 等 10 个工具
 
+- **新增**：环境变量契约差异检查器（env-contract-diff）— 比较模板与当前配置的键集合、空值、重复和无效行，报告仅含变量名、状态、侧别与行号，编辑值始终遮蔽且不进入复制或导出；不读取进程环境、不验证密钥有效性
+- **新增**：时间区间集合计算器（time-interval-set-calculator）— 对两组带时区的 ISO 半开区间执行合并、交集、双向差集、对称差与指定范围空档计算，输出 UTC ISO 时间、时长及 JSON/CSV；不引入时区数据库、重复日程或工作日历
+- **新增**：WebAuthn authenticatorData 解码器（webauthn-authdata-decoder）— 从 Hex 或 Base64URL 解析 rpIdHash、flags、signCount，AT 存在时继续解析 AAGUID、credentialId 及其长度，并定位截断、长度越界和剩余字节；不验签、不解析完整 COSE、attestationObject 或 extensions
+- **新增**：Git 引用名称批量校验器（git-ref-name-validator）— 按 branch、tag 或完整 ref 模式逐行定位非法字符、连续点、`.lock`、路径段及 `@{` 等问题，检查重复引用与 `foo`/`foo/bar` 文件目录冲突并导出报告；不执行 Git、不访问远端
+- **新增**：Hosts 语法与地址冲突诊断器（hosts-file-conflict-checker）— 严格校验 IPv4、IPv6 与主机名，汇总完全重复映射、同主机多地址及重复 IP/主机名，保留来源行号并支持筛选和导出；不做 DNS 查询、不读取或修改系统 hosts 文件
 - **新增**：COBS 帧编解码器（cobs-codec）— 在 Hex 字节与 Consistent Overhead Byte Stuffing 编码间双向转换，支持可选追加 00 帧分隔符并定位截断码块、帧内 00 等错误；不处理串口收发，所有数据留在浏览器本地
 - **新增**：Python .pyc 文件头解析器（pyc-header-parser）— 读取本地文件或 Hex 的前 16 字节，解析 magic、flags、时间戳或 PEP 552 哈希失效字段，提示截断头部、非法 flags 与异常 magic；不反序列化 marshal、不执行字节码
 - **新增**：IPv4 最长前缀路由查找器（ipv4-longest-prefix-router）— 解析静态路由表并按前缀长度、管理距离和输入顺序选择最终路由，展示全部匹配项、来源行、下一跳及主机位归一化警告；不运行 BGP/OSPF、不转发真实报文

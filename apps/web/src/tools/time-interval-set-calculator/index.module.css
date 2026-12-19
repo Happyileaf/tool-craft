@@ -1,0 +1,119 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inputGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.groupCard {
+  min-width: 0;
+}
+
+.inputStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inputHint {
+  color: rgb(107 114 128);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.errorList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  padding: 12px 14px;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 8px;
+}
+
+.statLabel {
+  color: rgb(107 114 128);
+  font-size: 13px;
+}
+
+.statValue {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.statMeta {
+  margin-top: 4px;
+  color: rgb(107 114 128);
+  font-size: 12px;
+}
+
+.overallRange {
+  margin-top: 12px;
+  color: rgb(107 114 128);
+  font-size: 12px;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.resultCard {
+  width: 100%;
+}
+
+.resultHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resultSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(107 114 128);
+}
+
+.timeCell {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.durationCell {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .inputGrid {
+    grid-template-columns: 1fr;
+  }
+}

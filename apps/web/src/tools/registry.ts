@@ -38,11 +38,366 @@ import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merg
 import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
 import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
+import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
+import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
+import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
+import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
+import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'env-contract-diff',
+    name: '环境变量契约差异检查器',
+    nameEn: 'Env Contract Diff',
+    description: '对比模板与当前 .env 的变量键集合，检查缺失、额外、空值、同侧重复和无效行；编辑时值始终遮蔽，报告仅含键名、状态、侧别与行号，不比较或导出具体值。',
+    descriptionEn: 'Compare variable keys between a template and current .env to find missing or extra keys, empty values, duplicates on either side, and invalid lines. Values stay masked, and reports contain only names, statuses, sides, and line numbers.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/env-contract-diff',
+    iconName: 'FileInput',
+    tags: ['环境变量', '.env', '配置契约', '缺失键', '重复定义', '隐私'],
+    tagsEn: ['Environment Variables', '.env', 'Config Contract', 'Missing Keys', 'Duplicate Definitions', 'Privacy'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: ENV_CONTRACT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '环境变量契约差异检查器用于对照模板/契约与当前配置中的变量名，检查模板有而当前缺失、当前额外存在、空值、同侧重复定义及无法解析的行。它只比较键的存在性并检查空值与基础语法，不比较两侧的值是否相同，也不判断变量类型、必填格式、密钥强度或最终生效值。编辑框中的值会遮蔽，结果和导出不包含变量值或原始行。',
+        coreFeatures: [
+          '支持空行、# 注释、行首 export、KEY=VALUE、单/双引号和常见行内注释，并报告缺少 =、无效变量名及引号或闭合引号后内容错误',
+          '按唯一键对比两侧集合，统计缺失、额外、空值、重复、无效行和共同键，同时显示每侧唯一键数、定义次数及错误数',
+          '保留问题相关的模板与当前物理行号，可按缺失、额外、空值、重复或无效类别筛选，并搜索变量名、状态、侧别或错误代码',
+          '复制完整 JSON 或 CSV 报告而非仅筛选结果；仅导出键名、类别、状态、侧别和行号，不包含值、原始行或内部诊断字段',
+        ],
+        howToUse: [
+          '在模板/契约和当前配置两侧分别粘贴 .env 文本，也可载入示例或一次清空；粘贴整段配置时会按当前选区合并原文',
+          '查看每侧解析摘要和统计卡片，定位缺失、额外、空值、重复及无效行；无效行只报告行号和通用原因，不回显原始内容',
+          '在结果表中核对所在侧和两侧行号，按需筛选类别或搜索；重复与空值检查覆盖该键的所有出现行',
+          '复制不含变量值的完整 JSON 或 CSV。报告不受当前筛选影响，也不会比较值是否变化；普通键盘编辑应限于安全前缀，避免修改遮蔽区域',
+        ],
+        useCases: [
+          '部署或启动前核对当前环境是否遗漏模板要求的变量，以及是否残留模板之外的配置键',
+          '排查同一 .env 中重复定义、空值、缺少等号、非法键名或未闭合引号，并保留原始行号供修改',
+          '在屏幕共享、工单或代码评审中分享配置契约检查结果，同时避免直接暴露数据库地址、令牌和其他变量值',
+        ],
+        privacyNote: '解析和比较只在当前浏览器本地进行，不上传输入，也不写入本地存储。编辑框对值及无法确认安全的非注释内容进行遮蔽，复制和导出仅包含键名、状态、侧别、行号及聚合计数；但变量名本身也可能敏感，分享前仍需确认。请勿在不可信设备或浏览器扩展环境中处理真实密钥。',
+        faqs: [
+          { question: '为什么 APP_KEY 两侧值不同却没有报告？', answer: '本工具是键级契约检查，不是值差异比较器。它只判断键是否存在、是否出现空值或重复以及行是否可解析，刻意不读取具体值的异同，以减少秘密泄露风险。' },
+          { question: '重复定义和空值如何计数与定位？', answer: '同一键在同一侧出现多次会生成该侧的重复问题并列出来源行；只要该键任一有效定义被判定为空，就会生成空值问题，并只列出空值所在行。集合层面的共同键、缺失和额外判断仍按唯一变量名进行。' },
+          { question: '是否支持完整 dotenv 语法？', answer: '不支持完整 dotenv 规范。当前支持常见注释、export 前缀、基本赋值和引号识别，不做转义展开、变量插值、多行值或各运行时特有语法校验；无效行不会作为有效变量参与键集合比较。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Env Contract Diff compares variable names in a template/contract and current configuration to find keys missing from current, extra current keys, empty values, duplicate definitions on one side, and unparseable lines. It checks key presence, emptiness, and basic syntax only. It does not compare values for equality or changes, validate types, required formats, secret strength, or the effective final value. Editor values are masked, and results and exports contain neither values nor raw lines.',
+        coreFeatures: [
+          'Support blank lines, # comments, leading export, KEY=VALUE, single/double quotes, and common inline comments; report missing =, invalid names, unclosed quotes, and invalid content after a closing quote',
+          'Compare unique key sets and count missing, extra, empty, duplicate, invalid, and common items, with per-side unique keys, definition occurrences, and error counts',
+          'Retain relevant template and current physical line numbers, filter by missing, extra, empty, duplicate, or invalid category, and search names, statuses, sides, or error codes',
+          'Copy a full JSON or CSV report rather than only filtered rows. Exports include keys, categories, statuses, sides, and line numbers, without values, raw lines, or internal diagnostic fields',
+        ],
+        howToUse: [
+          'Paste .env text into the template/contract and current sides, load the example, or clear both. Pasting a whole configuration merges it into the original text at the current selection',
+          'Review parsing summaries and statistics to locate missing, extra, empty, duplicate, and invalid entries. Invalid rows show only line numbers and a generic reason, never raw content',
+          'Check sides and line numbers in the results table, filter by category, or search. Duplicate and emptiness checks cover every occurrence of a key',
+          'Copy the complete value-free JSON or CSV report. Exports are not narrowed by current filters and values are never compared. Ordinary keyboard edits should stay in safe prefixes rather than masked regions',
+        ],
+        useCases: [
+          'Before deployment or startup, check whether current settings omit template-required variables or retain keys outside the contract',
+          'Find duplicate definitions, empty values, missing equals signs, invalid key names, and unclosed quotes while retaining original line numbers for correction',
+          'Share configuration-contract findings during screen sharing, in tickets, or code review without directly exposing database URLs, tokens, and other values',
+        ],
+        privacyNote: 'Parsing and comparison run locally in the current browser; inputs are not uploaded or written to local storage. The editor masks values and non-comment content that cannot be confirmed safe. Copies and exports contain only names, statuses, sides, line numbers, and aggregate counts. Variable names themselves may still be sensitive, and you should avoid processing real secrets on untrusted devices or with untrusted browser extensions.',
+        faqs: [
+          { question: 'Why is no issue reported when APP_KEY values differ?', answer: 'This is a key-level contract checker, not a value diff. It checks presence, emptiness, duplicates, and parseability while deliberately ignoring whether values are equal or changed, reducing exposure of secrets.' },
+          { question: 'How are duplicates and empty values counted and located?', answer: 'Multiple occurrences on one side produce a duplicate issue for that side with all source lines. If any valid occurrence of a key is empty, an empty-value issue lists only the empty occurrence lines. Common, missing, and extra set comparisons still use unique variable names.' },
+          { question: 'Does it support the full dotenv syntax?', answer: 'No. It supports common comments, export prefixes, basic assignments, and quote recognition, but not escape expansion, variable interpolation, multiline values, or runtime-specific syntax validation. Invalid lines do not participate as valid variables in key-set comparisons.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'time-interval-set-calculator',
+    name: '时间区间集合计算器',
+    nameEn: 'Time Interval Set Calculator',
+    description: '对两组 ISO 时间区间执行合并、交集、差集、对称差与覆盖空档计算，统一为半开区间 [start,end)，统计持续时间并导出 UTC JSON/CSV。',
+    descriptionEn: 'Merge two sets of ISO time intervals and calculate intersection, differences, symmetric difference, and coverage gaps using half-open [start,end) semantics, with duration totals and UTC JSON/CSV exports.',
+    category: ToolCategoryEnum.TIME_MATH,
+    path: '/tools/time-interval-set-calculator',
+    iconName: 'Timer',
+    tags: ['时间区间', '集合运算', '交集', '差集', '空档', 'ISO 8601'],
+    tagsEn: ['Time Intervals', 'Set Operations', 'Intersection', 'Difference', 'Gaps', 'ISO 8601'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: TIME_INTERVAL_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '时间区间集合计算器用于对 A、B 两组时间区间进行规范化和集合运算。每行输入一个带 Z 或 ±HH:mm 显式时区的 ISO 日期时间区间，工具按半开区间 [start,end) 处理，合并重叠、包含、相邻及重复项，再计算交集、双向差集、对称差和总覆盖范围内的空档。所有结果以 UTC ISO 时间和毫秒时长展示，不处理日期、周期日程或时区转换规则库。',
+        coreFeatures: [
+          '逐行解析逗号或单个 Tab 分隔的开始、结束时间，校验真实日历日期、时刻、时区格式及结束必须晚于开始，并标明错误组和行号',
+          '分别合并 A、B 及 A∪B，计算 A∩B、A−B、B−A、A△B，以及最小起点至最大终点范围内未被 A∪B 覆盖的空档',
+          '显示有效输入数、错误行数、合并后区间数、覆盖范围与各结果总时长，时长精确到毫秒并可在超过 24 小时时显示天数',
+          '支持查看全部或单项运算，复制当前运算选择的结构化 JSON，或下载包含 operation、UTC 起止时间和时长字段的 CSV',
+        ],
+        howToUse: [
+          '在集合 A 和集合 B 中每行粘贴一个“开始ISO时间,结束ISO时间”，也可用 Tab 分隔；空白行会被忽略，逗号两侧允许空格',
+          '查看逐行错误提示；无效行不参与计算，其他有效行仍会保留，结束时间等于或早于开始时间的区间会被排除',
+          '在统计卡片和结果区检查合并、交集、差集、对称差及空档，结果表格统一显示 UTC 开始时间、不包含的结束时间和时长',
+          '选择全部运算或指定运算后复制 JSON、下载 CSV；导出只含有效计算结果和总体范围，不包含原始输入或错误行',
+        ],
+        useCases: [
+          '比较两个可用时间段集合，找出共同空闲窗口、仅一方可用的时间以及重复或相邻时段合并后的实际覆盖',
+          '分析日志、排班、预约或任务运行区间之间的重叠与差异，并统计总覆盖和内部空隙',
+          '将带不同 UTC 偏移的 ISO 时间统一为 UTC 结果，生成便于程序继续处理的 JSON 或表格 CSV',
+        ],
+        privacyNote: '解析、时间戳转换、集合运算和导出均在当前浏览器本地完成，不上传 A/B 输入，也不依赖时区数据库或网络服务。时间区间可能暴露工作安排、系统运行规律或客户活动，分享结果和导出文件前请自行检查。',
+        faqs: [
+          { question: '相邻区间和首尾相接的时间点如何处理？', answer: '所有区间采用 [start,end)，终点本身不包含。例如 00:00–01:00 与 01:00–02:00 的交集为空，但合并时会因相邻而合成 00:00–02:00；差集也不会在相接点产生零长度片段。' },
+          { question: '为什么总范围外的时间没有显示为空档？', answer: '空档只计算全部有效输入的最小开始时间到最大结束时间之间、A∪B 未覆盖的部分。最早开始之前和最晚结束之后不属于这个总体范围，因此不会生成无限或额外的首尾空档。' },
+          { question: '支持哪些时间格式，无效行如何处理？', answer: '支持 YYYY-MM-DDTHH:mm、可选秒及 1–3 位小数秒，并必须带 Z 或 ±HH:mm；不支持仅日期、无时区时间、空格分隔的日期时间或自然语言。错误会按组和行号列出且整行排除，其余有效区间继续计算。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Time Interval Set Calculator normalizes and performs set operations on two groups of intervals, A and B. Each line contains a start and end ISO datetime with an explicit Z or ±HH:mm offset. Intervals are treated as half-open [start,end), and overlapping, contained, adjacent, and duplicate ranges are merged before calculating intersection, directional differences, symmetric difference, and gaps within the overall coverage range. Results use UTC ISO timestamps and millisecond durations; dates, recurring schedules, and timezone-rule databases are not supported.',
+        coreFeatures: [
+          'Parse one comma- or Tab-separated start/end pair per line, validate real calendar dates, clock values, offset format, and end-after-start ordering, and report the group and line number',
+          'Merge A, B, and A∪B separately; calculate A∩B, A−B, B−A, A△B, and gaps not covered by A∪B between the minimum start and maximum end',
+          'Show valid input counts, error lines, merged interval counts, coverage, and total durations for each operation, with millisecond precision and a day prefix after 24 hours',
+          'View all operations or one selected operation, copy structured JSON for that selection, or download CSV with operation, UTC start/end, and duration fields',
+        ],
+        howToUse: [
+          'Paste one startISO,endISO pair per line into set A and set B, or use Tab as the separator. Blank lines are ignored and spaces around commas are allowed',
+          'Review line-specific errors. Invalid lines are excluded while other valid lines remain; intervals whose end equals or precedes start are rejected',
+          'Inspect unions, intersection, differences, symmetric difference, and gaps in the statistics and results. Tables show UTC start, exclusive UTC end, and duration',
+          'Choose all operations or one operation, then copy JSON or download CSV. Exports contain valid results and the overall range, not raw inputs or rejected lines',
+        ],
+        useCases: [
+          'Compare availability windows to find shared free time, intervals available to only one set, and actual coverage after merging duplicate or adjacent ranges',
+          'Analyze overlaps and differences among logs, shifts, bookings, or task execution intervals and measure total coverage and internal gaps',
+          'Normalize ISO timestamps with different UTC offsets to UTC results and generate JSON or spreadsheet-friendly CSV for further processing',
+        ],
+        privacyNote: 'Parsing, timestamp conversion, set operations, and export run locally in the browser. A/B inputs are not uploaded, and no timezone database or network service is used. Time intervals may reveal schedules, system behavior, or customer activity; review results and exported files before sharing.',
+        faqs: [
+          { question: 'How are adjacent intervals and shared endpoints handled?', answer: 'Every interval is [start,end), so the end instant is excluded. For example, 00:00–01:00 and 01:00–02:00 have no intersection, but merge into 00:00–02:00 because they are adjacent. Subtraction likewise produces no zero-length fragment at a shared endpoint.' },
+          { question: 'Why are times outside the overall range not shown as gaps?', answer: 'Gaps are calculated only between the earliest start and latest end of all valid inputs, wherever A∪B leaves uncovered time. Periods before the earliest start and after the latest end are outside that range, so no unbounded or additional leading/trailing gaps are created.' },
+          { question: 'Which datetime formats are accepted, and what happens to invalid lines?', answer: 'Accepted values use YYYY-MM-DDTHH:mm, optional seconds and 1–3 fractional digits, and a required Z or ±HH:mm offset. Date-only values, timezone-less datetimes, space-separated datetime components, and natural language are unsupported. Errors identify the group and line, and only the rejected line is excluded while valid intervals continue to participate.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'webauthn-authdata-decoder',
+    name: 'WebAuthn authenticatorData 解码器',
+    nameEn: 'WebAuthn authenticatorData Decoder',
+    description: '解码 Hex 或 Base64URL 编码的 WebAuthn authenticatorData，查看 rpIdHash、flags、signCount、AAGUID、credentialId 及剩余字节的偏移、长度和原始值，并诊断截断与编码错误。',
+    descriptionEn: 'Decode Hex or Base64URL WebAuthn authenticatorData to inspect rpIdHash, flags, signCount, AAGUID, credentialId, and remaining bytes with offsets, lengths, raw values, truncation diagnostics, and encoding errors.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/webauthn-authdata-decoder',
+    iconName: 'Fingerprint',
+    tags: ['WebAuthn', 'FIDO2', 'authenticatorData', 'Base64URL', 'Hex', '凭据'],
+    tagsEn: ['WebAuthn', 'FIDO2', 'authenticatorData', 'Base64URL', 'Hex', 'Credential'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: WEBAUTHN_AUTHDATA_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'WebAuthn authenticatorData 解码器用于将 Hex 或 Base64URL 字节串解析为认证器数据的固定字段，并在 AT 标志存在时继续解析 attestedCredentialData 的 AAGUID、credentialIdLength 和 credentialId。它提供字段偏移、十进制长度、原始 Hex、逐位 flags、signCount 和未解析尾部；不解析 COSE credentialPublicKey、attestationObject 或扩展，也不验证签名、rpIdHash、BE/BS 一致性或计数器。',
+        coreFeatures: [
+          '兼容 Hex（允许空白和 0x 前缀）及 Base64URL（可带末尾 = 填充），成功解析后可在两种编码间无损转换',
+          '展示 32 字节 rpIdHash、flags 原始值与 8 个 bit 状态、大端 uint32 signCount，以及总字节数和剩余区域偏移',
+          'AT=1 时解析 AAGUID、大端 uint16 credentialIdLength 和 credentialId，并精确定位 AAGUID、长度字段或凭据 ID 的截断错误',
+          '提示保留标志位、ED 和 AT 的解析边界，区分未解析尾部与扩展或公钥，支持一键复制结构化 JSON，并展示原始小写 Hex',
+        ],
+        howToUse: [
+          '选择 Hex 或 Base64URL 编码，粘贴完整 authenticatorData；也可载入 AT=1 或无 AT 示例',
+          '查看编码或长度错误；若数据不足，根据所需字节数、实际可用长度和字段偏移定位截断位置',
+          '在字段表和 flags 表中检查各值、偏移与长度，展开核对 credentialId 及剩余字节的起始位置',
+          '复制 JSON 用于调试记录。需要查看原始字节时，可从页面底部复制小写 Hex 文本；切换输入编码会保留已成功解码的字节',
+        ],
+        useCases: [
+          '调试 WebAuthn 注册或登录响应时，快速核对 authenticatorData 长度、AT/ED/UP/UV 等标志和签名计数器',
+          '从注册数据中提取 AAGUID、credentialId 及其长度，定位字节偏移或 credentialIdLength 声明不一致导致的截断',
+          '在不发送真实认证响应到外部服务的情况下，本地检查测试向量并保存结构化解码结果',
+        ],
+        privacyNote: '解码完全在浏览器本地执行，不向服务器上传 authenticatorData，也不验证凭据或联系认证器。rpIdHash、credentialId、公钥及扩展可能与用户或凭据相关，复制 JSON、Hex 或调试截图前请先脱敏并确认分享对象。',
+        faqs: [
+          { question: '为什么 credentialId 后面的 COSE 公钥没有被解码？', answer: '本工具的边界是固定字段和 attestedCredentialData 头部。credentialId 之后的所有字节都保留为未解析剩余数据，其中可能包含 COSE credentialPublicKey 和/或扩展；要读取公钥算法、曲线、坐标或扩展内容，需要使用专门的 CBOR/COSE 或扩展解析流程。' },
+          { question: 'AT=0 时，偏移 37 之后是什么？', answer: '工具不会把这部分当作 AAGUID 或 credential data，而是全部显示为未解析尾部。它可能包含扩展，也可能为空，不能仅凭 ED 或 AT 标志就把每个字节认定为扩展。' },
+          { question: '解码成功是否代表 WebAuthn 响应可信？', answer: '不代表。成功只说明输入编码和当前支持的字段布局可解析。工具不校验 rpIdHash 是否匹配、签名是否有效、attestation 是否可信、BE/BS 是否一致，也不检查 signCount 是否回退；这些验证必须由依赖方按完整 WebAuthn 流程完成。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'WebAuthn authenticatorData Decoder parses Hex or Base64URL byte strings into fixed authenticator-data fields and, when the AT flag is set, the AAGUID, credentialIdLength, and credentialId header of attestedCredentialData. It shows offsets, decimal lengths, raw Hex, bit-by-bit flags, signCount, and an unparsed tail. It does not decode the COSE credentialPublicKey, attestationObject, or extensions, and does not verify signatures, rpIdHash, BE/BS consistency, or counters.',
+        coreFeatures: [
+          'Accept Hex with whitespace or a 0x prefix and Base64URL with optional trailing = padding, then losslessly convert successfully decoded bytes between encodings',
+          'Display the 32-byte rpIdHash, raw flags and all 8 bit states, big-endian uint32 signCount, total size, and remaining-region offset',
+          'With AT=1, parse AAGUID, big-endian uint16 credentialIdLength, and credentialId, with precise truncation errors for the AAGUID, length field, or credential ID',
+          'Explain reserved flag bits, ED, and AT parsing boundaries so unparsed bytes are not mislabeled as extensions or public keys; copy structured JSON and inspect raw lowercase Hex',
+        ],
+        howToUse: [
+          'Select Hex or Base64URL and paste the complete authenticatorData, or load an AT=1 or no-AT sample',
+          'Review encoding and length errors. For truncated data, use required and available byte counts plus field offsets to locate the problem',
+          'Inspect values, offsets, and lengths in the fields and flags tables, including credentialId and the start of remaining bytes',
+          'Copy JSON for debugging or use the raw lowercase Hex shown below. Switching input encoding preserves bytes only after a successful decode',
+        ],
+        useCases: [
+          'Check authenticatorData length, AT/ED/UP/UV flags, and sign count while debugging WebAuthn registration or authentication responses',
+          'Extract AAGUID, credentialId, and its length from registration data, or locate truncation caused by inconsistent offsets or credentialIdLength declarations',
+          'Inspect test vectors locally and save structured decoding results without sending real authentication responses to an external service',
+        ],
+        privacyNote: 'Decoding runs entirely in the browser; authenticatorData is not uploaded, credentials are not verified, and no authenticator is contacted. rpIdHash, credentialId, public keys, and extensions may be linked to users or credentials. Redact sensitive values and confirm the audience before sharing JSON, Hex, or screenshots.',
+        faqs: [
+          { question: 'Why is the COSE public key after credentialId not decoded?', answer: 'This tool intentionally covers fixed fields and the attestedCredentialData header only. Every byte after credentialId remains unparsed and may contain a COSE credentialPublicKey and/or extensions. A dedicated CBOR/COSE or extension parser is required for key algorithms, curves, coordinates, or extension values.' },
+          { question: 'What follows offset 37 when AT=0?', answer: 'The bytes are not interpreted as AAGUID or credential data; they appear entirely as an unparsed tail. They may contain extensions or be empty, and neither ED nor AT alone proves that every remaining byte is extension data.' },
+          { question: 'Does successful decoding mean the WebAuthn response is trustworthy?', answer: 'No. It means only that the input encoding and supported layout could be parsed. The tool does not verify rpIdHash, signatures, attestation trust, BE/BS consistency, or sign-count rollback. Relying parties must perform the complete WebAuthn verification procedure.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'hosts-file-conflict-checker',
+    name: 'Hosts 语法与地址冲突诊断器',
+    nameEn: 'Hosts Syntax & Address Conflict Checker',
+    description: '粘贴 hosts 文本，严格检查 IPv4、IPv6 与主机名语法，汇总重复 IP/主机名、完全重复映射及同一主机的多个地址，保留来源行号并支持筛选和报告导出。',
+    descriptionEn: 'Paste hosts text to strictly validate IPv4, IPv6, and hostname syntax. Review duplicate IP/hostname assignments, exact duplicate mappings, and multiple addresses per hostname with source line numbers, filters, and report export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/hosts-file-conflict-checker',
+    iconName: 'Wifi',
+    tags: ['Hosts', 'DNS', 'IPv4', 'IPv6', '主机名', '重复映射'],
+    tagsEn: ['Hosts', 'DNS', 'IPv4', 'IPv6', 'Hostname', 'Duplicate Mappings'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: SAMPLE_HOSTS_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: 'Hosts 语法与地址冲突诊断器用于分析粘贴的 hosts 文件内容，逐行检查 IP 和主机名，并按规范主机名聚合地址与来源位置。它可以发现无效地址、非法主机名、缺少主机名、重复 IP/主机名和完全重复映射；同一主机对应多个不同 IP 只作为中性提示，不会被直接判定为错误或冲突。工具不会自动读取、修改系统 hosts 文件，也不进行 DNS 查询或网络连通性验证。',
+        coreFeatures: [
+          '严格校验四段十进制 IPv4（拒绝前导零）和支持 :: 及嵌入式 IPv4 的 IPv6，拒绝方括号、端口和 zone id',
+          '按 ASCII 主机名规则检查标签长度、总长度和首尾字符，支持单个结尾 FQDN 点，比较时忽略大小写与结尾点',
+          '检测重复 IP + 主机名赋值及 IP 与主机名集合完全相同的映射，同时汇总同一主机的多个不同地址',
+          '按主机或异常行展示规范化地址、原始字段和全部来源行号，支持严重级别筛选、搜索及复制 JSON/CSV 结果',
+        ],
+        howToUse: [
+          '将 hosts 文本粘贴到输入框，或载入示例；空行、整行注释及首个 # 之后的行内注释会被忽略',
+          '查看统计卡片中的物理行、有效行、合法映射、规范主机名以及错误、警告和提示数量',
+          '在诊断表中展开主机行查看各来源行，按错误、警告、提示或正常级别筛选，也可搜索主机名、IP、行号和诊断',
+          '复制当前筛选结果的 JSON 或 CSV；导出内容仅含地址、主机名、行号和诊断，不包含原始整行或注释',
+        ],
+        useCases: [
+          '排查本地或测试环境 hosts 配置中的无效 IP、下划线主机名、缺少映射字段和意外重复记录',
+          '在合并多份 hosts 片段前核对同一主机的地址集合及映射出现位置，辅助人工判断是否存在覆盖或歧义',
+          '整理迁移前的主机名与地址对应关系，并导出带行号的诊断结果用于评审或工单',
+        ],
+        privacyNote: '分析完全在当前浏览器本地完成，不会上传 hosts 内容，不执行 DNS 查询或网络请求，也不会读取或改写 /etc/hosts、Windows hosts 等系统文件。输入可能包含内部域名和服务器地址，复制或导出报告前请自行确认分享范围。',
+        faqs: [
+          { question: '为什么同一主机有多个 IP 只显示提示？', answer: '一个主机名对应多个地址可能是有意配置，工具无法据此判断优劣、覆盖关系或你的预期，因此仅列出不同规范化地址和来源位置。只有重复赋值、完全重复映射及语法问题分别显示警告或错误。' },
+          { question: '工具会直接修复或应用 hosts 配置吗？', answer: '不会。它只解析你粘贴的文本并提供诊断，不能访问或修改系统文件，也不会生成已验证可直接替换的完整 hosts 文件。修改系统配置前请自行备份并确认权限和内容。' },
+          { question: '哪些 IPv4 和主机名会被拒绝？', answer: 'IPv4 必须是四个 0–255 的十进制段且不允许前导零；IPv6 不接受端口、方括号或 zone id。主机名仅接受 ASCII 字母、数字和连字符，标签为 1–63 字符、总长不超过 253，首尾必须为字母或数字；下划线、空标签等会报错。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Hosts Syntax & Address Conflict Checker analyzes pasted hosts content line by line, validates IP addresses and hostnames, and groups addresses and source locations by canonical hostname. It finds invalid addresses, invalid hostnames, missing hostnames, duplicate IP/hostname assignments, and exact duplicate mappings. Multiple different IPs for one hostname are neutral information, not an automatic error or conflict verdict. It never reads or modifies the system hosts file and performs no DNS or connectivity checks.',
+        coreFeatures: [
+          'Strictly validate four-part decimal IPv4 without leading zeroes and IPv6 with :: compression and embedded IPv4; brackets, ports, and zone IDs are rejected',
+          'Check ASCII hostname label length, total length, and boundary characters, allowing one trailing FQDN dot and ignoring case and that trailing dot during comparison',
+          'Detect repeated IP + hostname assignments and mappings with the same IP and hostname set, while collecting multiple distinct addresses for each host',
+          'Show normalized addresses, raw fields, and all source line numbers by hostname or malformed line, with severity filters, search, and copyable JSON/CSV results',
+        ],
+        howToUse: [
+          'Paste hosts text or load the example. Blank lines, full-line comments, and inline content after the first # are ignored',
+          'Review counts for physical lines, valid lines, valid mappings, canonical hosts, errors, warnings, and informational findings',
+          'Expand a host row to inspect each source, filter by error, warning, info, or OK severity, and search hostnames, IPs, line numbers, or diagnostics',
+          'Copy the current filtered results as JSON or CSV. Exports contain addresses, hostnames, line numbers, and diagnostics, but not raw full lines or comments',
+        ],
+        useCases: [
+          'Find invalid IPs, underscore hostnames, missing mapping fields, and unexpected duplicates in local or test hosts configuration',
+          'Review address sets and mapping locations before merging hosts fragments, helping humans assess possible overrides or ambiguity',
+          'Inventory hostname-to-address relationships before migration and export line-numbered findings for reviews or tickets',
+        ],
+        privacyNote: 'Analysis runs entirely in the current browser. Hosts content is not uploaded, no DNS queries or network requests are made, and system files such as /etc/hosts or the Windows hosts file are neither read nor modified. Input may reveal internal hostnames and server addresses; confirm the audience before copying or exporting reports.',
+        faqs: [
+          { question: 'Why are multiple IPs for one hostname only informational?', answer: 'Multiple addresses can be intentional, and the tool cannot determine suitability, override behavior, or your intent. It therefore lists distinct normalized addresses and source locations without treating them as an error. Repeated assignments, exact duplicate mappings, and syntax issues have their own warning or error severities.' },
+          { question: 'Can it fix or apply the hosts configuration?', answer: 'No. It only parses pasted text and presents diagnostics. It cannot access or modify system files and does not produce a verified drop-in replacement hosts file. Back up the original and verify permissions and content before changing system configuration.' },
+          { question: 'Which IPv4 addresses and hostnames are rejected?', answer: 'IPv4 must have four decimal octets from 0 through 255 with no leading zeroes; IPv6 ports, brackets, and zone IDs are rejected. Hostnames allow only ASCII letters, digits, and hyphens, with 1–63 characters per label and at most 253 overall; labels must start and end with alphanumeric characters. Underscores and empty labels are errors.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-ref-name-validator',
+    name: 'Git 引用名称批量校验器',
+    nameEn: 'Git Ref Name Validator',
+    description: '批量校验 branch、tag 或完整 Git ref 的命名规则，逐行定位非法字符、连续点、.lock 后缀等问题，并识别重复引用与文件/目录前缀冲突，支持复制 JSON 和 CSV 报告。',
+    descriptionEn: 'Validate batches of branch, tag, or full Git ref names, pinpoint invalid characters, double dots, .lock suffixes, and more, and detect duplicates and file/directory prefix conflicts with copyable JSON and CSV reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-ref-name-validator',
+    iconName: 'Tags',
+    tags: ['Git', '分支', '标签', '引用', '批量校验', '命名规范'],
+    tagsEn: ['Git', 'Branch', 'Tag', 'Ref', 'Batch Validation', 'Naming Rules'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_REF_NAME_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Git 引用名称批量校验器是一个纯本地静态检查工具，用于逐行检查 branch 短名、tag 短名或以 refs/ 开头的完整 ref。它会报告语法错误、重复完整 ref，以及同一引用命名空间内 foo 与 foo/bar 这类文件/目录前缀冲突，但不会调用 Git、读取仓库、连接远端或验证引用是否真实存在。',
+        coreFeatures: [
+          '支持 branch、tag 和 full ref 三种输入模式，并展示按 refs/heads/ 或 refs/tags/ 规范化后的完整引用名',
+          '保留原始行号，逐项给出非法字符、连续点、@{、尾部点或斜杠、连续斜杠、点开头路径段和 .lock 后缀等错误码',
+          '识别重复完整 ref 的警告，并检查同批次名称之间的文件/目录前缀冲突及关联行号',
+          '提供总数、通过、错误、警告和忽略空行统计，支持状态筛选、全文搜索以及复制 JSON、CSV 报告',
+        ],
+        howToUse: [
+          '每行粘贴一个引用名称，或点击“载入示例”；空行会被忽略但仍计入忽略数量，非空行不会自动去除首尾空格',
+          '根据输入类型选择 Branch、Tag 或 Full ref 模式；full 模式要求每行以 refs/ 开头',
+          '查看逐行状态、规范化完整 ref、错误码和具体原因，也可按状态筛选或搜索行号、名称和错误码',
+          '修正名称后重新检查，并按需复制包含摘要、行号和问题详情的 JSON 或 CSV 报告',
+        ],
+        useCases: [
+          '批量审查团队分支、发布标签或完整引用名，避免推送和 CI 创建引用时才发现命名错误',
+          '在迁移、清理或批量生成 Git 引用前，排查重复名称及 foo 与 foo/bar 前缀冲突',
+          '将带行号和稳定错误码的检查结果放入代码评审、故障排查或自动化检查记录',
+        ],
+        privacyNote: '所有解析、规则校验、批次比较和报告生成均在当前浏览器主线程完成，不上传引用清单，不执行 Git 命令，也不连接远端或持久化输入。引用名可能包含项目、客户或人员信息，复制报告前请自行检查。',
+        faqs: [
+          { question: '校验通过是否表示引用已经存在或可以推送？', answer: '不表示。这里只做名称语法和当前批次内部冲突检查，不读取本地或远端仓库，也不验证权限、现有引用、提交对象或服务端附加规则。通过仅表示未发现本工具覆盖的问题。' },
+          { question: '为什么首尾空格会被报错？', answer: '非空行按原文检查，不会自动 trim。空格、制表符等 ASCII 空白或控制字符属于本工具报告的问题；只有整行均为空白的行会作为空行忽略，并保留其他行的原始行号。' },
+          { question: '重复引用和 foo/bar 冲突有什么区别？', answer: '重复引用是多个输入解析为同一个完整 ref，以警告提示；foo 与 foo/bar 则无法在同一引用命名空间中同时作为文件和目录存在，因此双方会收到错误。不同完整引用命名空间不会仅因短名相同而被判为冲突。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Git Ref Name Validator is a local static checker for inspecting branch short names, tag short names, and full refs beginning with refs/ one line at a time. It reports syntax errors, duplicate full refs, and file/directory prefix conflicts such as foo versus foo/bar in the same ref namespace. It does not invoke Git, read repositories, contact remotes, or verify that a ref actually exists.',
+        coreFeatures: [
+          'Support branch, tag, and full ref input modes, showing normalized full names under refs/heads/ or refs/tags/ where applicable',
+          'Preserve source line numbers and report stable codes for forbidden characters, double dots, @{, trailing dots or slashes, consecutive slashes, dot-leading components, .lock suffixes, and more',
+          'Warn about duplicate full refs and detect file/directory prefix conflicts between names in the same batch, with related line numbers',
+          'Summarize total, passed, error, warning, and ignored blank-line counts; filter by status, search results, and copy JSON or CSV reports',
+        ],
+        howToUse: [
+          'Paste one ref name per line or load the sample. Blank lines are ignored and counted separately; leading and trailing spaces on non-blank lines are preserved',
+          'Choose Branch, Tag, or Full ref mode according to the input. Full mode requires every line to start with refs/',
+          'Review each row status, normalized full ref, error codes, and explanations; filter by status or search line numbers, names, and codes',
+          'Fix names and rerun the checks, then copy a JSON or CSV report containing summaries, line numbers, and issue details',
+        ],
+        useCases: [
+          'Review batches of team branches, release tags, or full refs before push or CI ref creation fails',
+          'Find duplicate names and foo versus foo/bar prefix conflicts before migrating, cleaning up, or generating Git refs',
+          'Include line-numbered findings and stable error codes in code review, troubleshooting, or CI inspection notes',
+        ],
+        privacyNote: 'All parsing, validation, batch comparison, and report generation run on the current browser main thread. Ref lists are not uploaded, no Git commands are executed, no remotes are contacted, and input is not persisted. Ref names may reveal projects, customers, or people; review reports before copying them.',
+        faqs: [
+          { question: 'Does a passing result mean the ref exists or can be pushed?', answer: 'No. The tool checks only name syntax and conflicts within the pasted batch. It does not inspect local or remote repositories, permissions, existing refs, commit objects, or additional server-side rules. Passing means only that no issue covered by this tool was found.' },
+          { question: 'Why are leading or trailing spaces reported?', answer: 'Non-blank lines are validated verbatim without trimming. ASCII whitespace or control characters such as spaces and tabs are reported. Only lines containing solely whitespace are ignored as blank lines, while original line numbers of other rows remain unchanged.' },
+          { question: 'What is the difference between a duplicate and a foo/bar conflict?', answer: 'A duplicate means multiple inputs resolve to the same full ref and is reported as a warning. foo and foo/bar cannot coexist in the same ref namespace as both a file and a directory, so both rows receive errors. Different full ref namespaces are not treated as conflicts merely because their short names match.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'json-formatter',
     name: 'JSON 格式化与校验器',
