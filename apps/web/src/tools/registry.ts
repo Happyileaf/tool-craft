@@ -36,6 +36,7 @@ import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-r
 import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merge/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
+import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50763,6 +50764,80 @@ C:\\Projects\\app\\index.ts`,
           { question: 'Why are case and Unicode conflicts separate?', answer: 'They have different causes. Case groups use stable toLowerCase and normalized separators to highlight Windows and default macOS case-insensitivity risks. Unicode groups compare NFC/NFD forms with String.normalize while remaining case-sensitive. macOS can be affected by both, so one path may appear in groups of both kinds. toLowerCase is not complete Unicode case folding, and unusual scripts still need validation on the target system.' },
           { question: 'Are 255 and 260 hard limits on every platform?', answer: 'No. The 255 UTF-16 code-unit threshold identifies potentially long segments, while 260 only warns about legacy Windows full-path compatibility. Actual limits depend on the filesystem, character encoding, path prefixes, application manifests, and long-path settings. The tool does not claim that a path must fail.' },
           { question: 'Can it automatically fix names or inspect real collisions on disk?', answer: 'No. It analyzes only pasted text, does not access the filesystem or file metadata, and never renames files. It cannot determine whether a target volume is case-sensitive or has long-path support enabled. Conflict groups therefore represent potential text-level collisions that should be verified on the intended platforms.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'nginx-location-tester',
+    name: 'Nginx location 匹配优先级推演器',
+    nameEn: 'Nginx Location Match Debugger',
+    description: '输入同一 server 内的 location 配置和请求路径，逐步推演精确、最长前缀、^~ 与有序正则的匹配结果。',
+    descriptionEn: 'Trace exact, longest-prefix, ^~, and ordered regex location selection for a request within one Nginx server block.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/nginx-location-tester',
+    iconName: 'Map',
+    tags: ['Nginx', 'location', '正则', '路由', '优先级'],
+    tagsEn: ['Nginx', 'location', 'Regex', 'Routing', 'Priority'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: DEFAULT_LOCATION_CONFIG,
+    doc: {
+      zh: {
+        whatIsIt: '一个静态 Nginx location 选择过程推演器。粘贴同一 server 内的 location 块并输入请求 URI，即可查看精确匹配、最长前缀、^~ 阻止正则、正则按配置顺序首个命中以及最终回退前缀的完整原因。',
+        coreFeatures: [
+          '支持 = 精确匹配、普通前缀、^~、区分大小写的 ~ 和不区分大小写的 ~*',
+          '展示每个候选的配置行号、前缀长度、正则顺序、是否命中及淘汰原因',
+          '自动去除不参与 location 匹配的 query；空路径补为 /，并明确不解码或规范化 URI',
+          '检查缺少修饰符、括号不配对和无效正则等配置错误，并给出行号',
+        ],
+        howToUse: [
+          '只粘贴一个 server 内的 location 块，不要包含 server {} 外壳或其他指令上下文',
+          '输入包含或不包含 query 的请求路径，例如 /static/app.js?version=2026',
+          '运行匹配并查看最终 location、选中规则与各阶段候选的详细解释',
+          '修改正则、顺序或 ^~ 后重新比较结果，也可点击示例路径快速验证',
+        ],
+        useCases: [
+          '排查静态资源、API 或反向代理请求进入了错误的 location',
+          '验证正则顺序和 ^~ 是否按预期阻止后续正则',
+          '在调整 Nginx 配置前比较多个请求路径的命中结果',
+          '向团队解释“最长前缀不一定最终生效”以及正则先于普通前缀回退的规则',
+        ],
+        privacyNote: '配置和请求路径只在浏览器本地解析，不会启动 Nginx、连接目标服务器或发送请求。页面中的 proxy_pass 等文本仅作为配置展示，不会被执行。',
+        faqs: [
+          { question: '可以直接粘贴完整 nginx.conf 或 server 块吗？', answer: '当前解析器只接受同一 server 上下文中的 location 块及必要注释。请移除 server { } 外壳、http 块和其他非 location 指令，再进行匹配。' },
+          { question: 'query string 会影响匹配吗？', answer: '不会。Nginx location 针对规范化请求 URI 的路径部分匹配，? 后的参数不参与；工具会移除 query 后再推演。' },
+          { question: '会执行 rewrite、try_files 或 proxy_pass 吗？', answer: '不会。本工具只推演 location 选择，不模拟 rewrite、try_files、内部跳转、命名 location、负载均衡或实际代理响应，也不验证指令在完整配置中的上下文。' },
+          { question: '为什么中文、编码路径或 // 的结果与真实 Nginx 不同？', answer: '工具不对 URI 做百分号解码、大小写归一化、点段解析或 // 合并，只按输入文本进行 JavaScript 正则匹配。真实 Nginx 的前置规范化和 PCRE 行为可能不同，部署前仍需用 nginx -t 和实际请求验证。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Statically trace Nginx location selection. Paste location blocks from one server context and enter a request URI to inspect exact matches, longest prefix, ^~ regex suppression, first matching regex in configuration order, and the final prefix fallback.',
+        coreFeatures: [
+          'Supports = exact, ordinary prefix, ^~, case-sensitive ~, and case-insensitive ~* locations',
+          'Shows configuration line numbers, prefix lengths, regex order, match status, and elimination reasons for candidates',
+          'Removes query strings before location matching, defaults an empty path to /, and explicitly avoids decoding or normalizing the URI',
+          'Reports missing modifiers, unbalanced braces, and invalid regular expressions with line numbers',
+        ],
+        howToUse: [
+          'Paste only location blocks from a single server context, without a server {} wrapper or other enclosing directives',
+          'Enter a request path with or without a query, such as /static/app.js?version=2026',
+          'Run the match and review the selected location, decisive rule, and candidate outcomes at each stage',
+          'Change regexes, ordering, or ^~ and compare results; example paths provide quick checks',
+        ],
+        useCases: [
+          'Diagnose why static assets, API routes, or proxied requests enter the wrong location',
+          'Verify regex ordering and whether ^~ suppresses later regex checks',
+          'Compare multiple request paths before changing Nginx configuration',
+          'Explain why the longest prefix may not win and how regexes precede prefix fallback',
+        ],
+        privacyNote: 'Configuration and request paths are parsed locally in the browser. Nginx is not started, target servers are not contacted, and no requests are sent. Text such as proxy_pass is displayed only and never executed.',
+        faqs: [
+          { question: 'Can I paste a complete nginx.conf or server block?', answer: 'The parser accepts location blocks and comments from one server context only. Remove server wrappers, http blocks, and other non-location directives before matching.' },
+          { question: 'Does the query string affect matching?', answer: 'No. Nginx matches location against the path portion of the normalized request URI, excluding arguments. This tool removes the query before tracing the match.' },
+          { question: 'Does it execute rewrite, try_files, or proxy_pass?', answer: 'No. It only traces location selection. It does not simulate rewrites, try_files, internal redirects, named locations, load balancing, or proxy responses, and it does not validate directive context in a full configuration.' },
+          { question: 'Why can encoded, non-ASCII, or // paths differ from real Nginx?', answer: 'The tool does not percent-decode, normalize case, resolve dot segments, or merge //; it applies JavaScript regexes to the supplied text. Nginx pre-normalization and PCRE behavior may differ, so validate deployment with nginx -t and real requests.' },
         ],
       },
     },
