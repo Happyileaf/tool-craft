@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261219022653 | 扁平多语言消息占位符一致性检查器 | Web Tool | Existing Gap | `i18n-placeholder-checker` / [PR #347](https://github.com/Happyileaf/tool-craft/pull/347) | 2026-12-19 | [详情](./idea-details/20261219022653.md) |
+| 20261219022656 | 跨平台文件名可移植性与冲突检查器 | Web Tool | Existing Gap | `filename-portability-checker` / [PR #347](https://github.com/Happyileaf/tool-craft/pull/347) | 2026-12-19 | [详情](./idea-details/20261219022656.md) |
+| 20261219022657 | JSON-RPC 2.0 单条与批量消息校验器 | Web Tool | External Reference | `json-rpc-message-validator` / [PR #347](https://github.com/Happyileaf/tool-craft/pull/347) | 2026-12-19 | [详情](./idea-details/20261219022657.md) |
+| 20261219061527 | 大文本日志可复现随机抽样器 | Web Tool | Exploration | `log-line-sampler` / [PR #347](https://github.com/Happyileaf/tool-craft/pull/347) | 2026-12-19 | [详情](./idea-details/20261219061527.md) |
+| 20261219061528 | ANSI 终端控制序列清理与可见文本提取器 | Web Tool | Existing Gap | `ansi-control-sequence-cleaner` / [PR #347](https://github.com/Happyileaf/tool-craft/pull/347) | 2026-12-19 | [详情](./idea-details/20261219061528.md) |
 | 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | `github-actions-run-timing` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012401.md) |
 | 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | `go-test-json-summary` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012402.md) |
 | 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | `known-hosts-diagnostics` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012403.md) |
