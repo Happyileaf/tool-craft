@@ -546,4 +546,5 @@ export const toolLoaders: Record<
   'nginx-location-tester': () => import('./nginx-location-tester'),
   'npm-scripts-graph': () => import('./npm-scripts-graph'),
   'cobs-codec': () => import('./cobs-codec'),
+  'pyc-header-parser': () => import('./pyc-header-parser'),
 };

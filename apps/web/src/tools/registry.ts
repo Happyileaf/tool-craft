@@ -51262,6 +51262,46 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'pyc-header-parser',
+    name: 'Python pyc 文件头解析器',
+    nameEn: 'Python pyc Header Parser',
+    description: '上传 .pyc 或粘贴十六进制，解析 CPython 16 字节头、PEP 552 失效模式、mtime、源码大小与哈希字段。',
+    descriptionEn: 'Upload a .pyc file or paste hex to inspect the 16-byte CPython header, PEP 552 invalidation mode, mtime, source size, and hash.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/pyc-header-parser',
+    iconName: 'FileSearch',
+    tags: ['Python', 'pyc', 'PEP 552', '字节码', '缓存', '文件头'],
+    tagsEn: ['Python', 'pyc', 'PEP 552', 'bytecode', 'cache', 'header'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '6F 0D 0D 0A 00 00 00 00 00 00 00 00 2A 00 00 00 E3 00 00 00',
+    doc: {
+      zh: {
+        whatIsIt: '只读解析 CPython 字节码缓存的固定 16 字节头部，按小端展示 magic、flags、时间戳失效字段或源文件哈希，并计算代码载荷偏移与长度。',
+        coreFeatures: ['支持本地 .pyc 文件和十六进制输入', '区分 timestamp-based、checked-hash 与 unchecked-hash', '展示 mtime、源码大小或 8 字节源哈希', '诊断截断头部、保留 flags 位和非法标志组合'],
+        howToUse: ['选择本地 .pyc 文件或粘贴完整十六进制内容', '查看 magic 与 flags 对应的失效模式', '核对时间戳、源码大小或源哈希', '从偏移 16 开始定位未经解析的代码载荷'],
+        useCases: ['排查 Python 缓存未命中或源码与字节码不匹配', '确认部署环境使用时间戳还是哈希校验', '在不执行字节码的前提下检查缓存文件头'],
+        privacyNote: '文件仅在当前浏览器中读取，所有解析均在本地完成，不上传 .pyc 内容。',
+        faqs: [
+          { question: '会反序列化或执行代码对象吗？', answer: '不会。工具只读取前 16 字节并统计后续载荷长度，不解析 marshal、不反编译，也不执行任何字节码。' },
+          { question: '为什么没有给出 Python 具体版本？', answer: 'magic 数值与 Python 版本的对应表会随版本增加。本版展示原始 magic 数值及常见 0D0A 行尾检查，不内置可能过期的完整版本映射。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Read the fixed 16-byte CPython bytecode cache header as little-endian fields, including magic, flags, timestamp invalidation data, or source hash, then report the code payload offset and length.',
+        coreFeatures: ['Local .pyc upload and hexadecimal input', 'Timestamp-based, checked-hash, and unchecked-hash modes', 'mtime, source size, and 8-byte source hash fields', 'Diagnostics for truncation, reserved flag bits, and invalid flag combinations'],
+        howToUse: ['Choose a local .pyc file or paste hexadecimal content', 'Review the magic and invalidation mode flags', 'Check mtime, source size, or source hash', 'Locate the unparsed code payload starting at offset 16'],
+        useCases: ['Diagnosing Python cache misses or mismatched source and bytecode', 'Confirming timestamp- versus hash-based validation in deployment', 'Inspecting cache headers without executing bytecode'],
+        privacyNote: 'Files are read only in your browser. All parsing is local and .pyc contents are not uploaded.',
+        faqs: [
+          { question: 'Does it deserialize or execute code objects?', answer: 'No. It reads only the first 16 bytes and counts the remaining payload. It does not parse marshal, decompile code, or execute bytecode.' },
+          { question: 'Why is the exact Python version not shown?', answer: 'The mapping from magic numbers to Python releases grows over time. This version reports the raw magic value and checks the common 0D0A line ending rather than embedding an easily outdated version table.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**
