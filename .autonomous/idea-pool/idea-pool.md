@@ -461,7 +461,7 @@
 | 20261219022656 | 跨平台文件名可移植性与冲突检查器 | Web Tool | Existing Gap | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022656.md) |
 | 20261219022657 | JSON-RPC 2.0 单条与批量消息校验器 | Web Tool | External Reference | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219022657.md) |
 | 20261219061526 | npm scripts 调用链与缺失命令检查器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061526.md) |
-| 20261219061527 | 大文本日志可复现随机抽样器 | Web Tool | Exploration | Claimed | 2026-12-19 | trae-agent | [详情](./idea-details/20261219061527.md) |
+| 20261219061527 | 大文本日志可复现随机抽样器 | Web Tool | Exploration | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/20261219061527.md) |
 | 20261219061528 | ANSI 终端控制序列清理与可见文本提取器 | Web Tool | Existing Gap | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/20261219061528.md) |
 | 20261219061529 | OpenSSH authorized_keys 选项与格式审计器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061529.md) |
 | 20261219061530 | Kubernetes Service 与工作负载选择器匹配检查器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061530.md) |

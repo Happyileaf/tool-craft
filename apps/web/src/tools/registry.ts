@@ -50565,6 +50565,60 @@ docs/API\\ Guide.md @api-team
       },
     },
   },
+  {
+    slug: 'log-line-sampler',
+    name: '大文本日志随机抽样器',
+    nameEn: 'Log Line Sampler',
+    description: '按固定种子从大文本日志中进行可复现的随机无放回或系统等距抽样，保留原始行号与文本，支持复制和下载。',
+    descriptionEn: 'Sample large logs reproducibly with a fixed seed using random sampling without replacement or systematic selection, preserving original line numbers and text for copying or download.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/log-line-sampler',
+    iconName: 'Shuffle',
+    tags: ['日志', '随机抽样', '固定种子', '行号', '等距抽样', '排障'],
+    tagsEn: ['Logs', 'Random Sampling', 'Fixed Seed', 'Line Numbers', 'Systematic Sampling', 'Debugging'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: `2026-12-19T08:00:01Z INFO api request started request_id=req-1001
+2026-12-19T08:00:02Z DEBUG cache hit key=user:42
+
+2026-12-19T08:00:03Z INFO database query completed duration_ms=18
+2026-12-19T08:00:04Z WARN retry attempt=2 upstream=payments
+2026-12-19T08:00:05Z ERROR request failed status=504 request_id=req-1008
+
+2026-12-19T08:00:06Z INFO worker job completed job_id=job-77
+2026-12-19T08:00:07Z DEBUG queue depth=12
+2026-12-19T08:00:08Z INFO health check ok
+2026-12-19T08:00:09Z WARN slow query duration_ms=820
+2026-12-19T08:00:10Z INFO api request completed status=200 request_id=req-1001
+2026-12-19T08:00:11Z ERROR disk usage high mount=/var/log usage_percent=91`,
+    doc: {
+      zh: {
+        whatIsIt: '大文本日志随机抽样器用于从大量逐行日志中快速选取少量可核对样本。它使用固定字符串或整数种子驱动确定性伪随机数生成器，在相同输入、行数、样本数量、种子和模式下得到完全一致的结果，同时保留每条日志的原始文本与从 1 开始的行号。',
+        coreFeatures: ['支持随机无放回抽样与系统等距抽样，抽取数量不会因重复选中而虚增', '种子可编辑且结果可复现，不使用 Math.random 影响抽样结果', '默认排除空白行，也可通过开关把空白行纳入候选，原始行号始终保留', '结果统一按原行号排序，可仅复制原始日志行或添加 [原始行号] 前缀，并支持下载'],
+        howToUse: ['粘贴逐行日志到输入框，或先载入内置示例；空输入会给出提示', '填写大于 0 的整数样本数和固定种子，并选择随机无放回或系统等距模式', '按需开启包含空白行，以及选择仅原文或带原始行号的输出格式', '查看总行数、候选数、已抽取数和重复行号检查，然后复制或下载抽样结果'],
+        useCases: ['从海量应用日志中抽取可复现样本，用于快速巡检和问题分类', '在 Issue 或故障复现记录中引用带原始行号的日志证据', '对大文件进行等距抽样，兼顾日志在文件前后段的分布', '使用相同种子与同事复现同一组日志样本，便于协作核对'],
+        privacyNote: '所有行扫描、随机数生成和抽样均在当前浏览器主线程完成，不上传日志、不发送网络请求，也不持久化输入。日志可能包含令牌、主机名、用户信息或其他敏感内容，复制和下载前请自行检查。',
+        faqs: [
+          { question: '为什么相同种子有时会得到相同结果？', answer: '相同输入和参数一定复现同一结果。不同种子也可能因为候选行或样本数量较少而恰好选中同一组行，这并不表示种子无效；增大候选规模或样本数量通常更容易观察到差异。' },
+          { question: '样本数大于候选行数时会重复抽取吗？', answer: '不会。工具会提示请求数量超过候选总数，并抽取全部候选行，不会为了凑足请求数量而重复。默认候选不包含仅含空白字符的行，因此候选数可能少于输入总行数。' },
+          { question: '下载结果使用什么换行和编码？', answer: '下载为 UTF-8 纯文本，结果行使用 LF 连接；CRLF 输入中的行尾 CR 会被移除，行内其他空白和原始字符保持不变。带行号模式仅在行首添加 [数字] 前缀。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Log Line Sampler selects a small, inspectable subset from large line-oriented logs. A fixed string or integer seed drives a deterministic PRNG, so identical input, line count, sample size, seed, and mode always produce the same result. Every selected entry retains its original text and one-based source line number.',
+        coreFeatures: ['Random sampling without replacement and systematic equidistant selection, with no duplicate selections inflating the sample count', 'Editable seeds and reproducible output; Math.random never affects selection', 'Exclude blank lines by default or include them with a switch while preserving original line numbers', 'Sort samples by source line number and copy or download raw log lines or lines prefixed with [line number]'],
+        howToUse: ['Paste one log entry per line or load the built-in sample; empty input displays guidance', 'Enter a positive integer sample size and fixed seed, then choose random without replacement or systematic mode', 'Optionally include blank lines and choose raw text or original line-number prefixes', 'Review total lines, candidates, selected count, and duplicate line-number check, then copy or download the result'],
+        useCases: ['Draw reproducible samples from large application logs for quick inspection and issue classification', 'Quote log evidence with original line numbers in issues or incident notes', 'Take equidistant samples that cover different parts of a large log file', 'Reproduce the same sample set with teammates using the same seed during collaborative investigation'],
+        privacyNote: 'Line scanning, random generation, and sampling all run on the browser main thread. Logs are not uploaded, transmitted, or persisted. They may contain tokens, hostnames, user data, or other sensitive information; review output before copying or downloading.',
+        faqs: [
+          { question: 'Why can different seeds sometimes produce the same result?', answer: 'The same input and parameters always reproduce the same output. Different seeds can also select the same set by coincidence when there are few candidates or requested samples. This does not mean the seed is ignored; larger candidate sets or sample sizes usually make differences easier to observe.' },
+          { question: 'Does it duplicate rows when the requested count exceeds candidates?', answer: 'No. The tool warns that the requested count exceeds the candidate total and selects every candidate once instead of repeating rows. By default, candidates exclude lines containing only whitespace, so the candidate count can be lower than the total line count.' },
+          { question: 'What line endings and encoding does the download use?', answer: 'The download is UTF-8 plain text with LF between output rows. Trailing CR characters from CRLF input are removed, while other whitespace and content within each line are preserved. Numbered mode only adds a [number] prefix at the start of each selected line.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

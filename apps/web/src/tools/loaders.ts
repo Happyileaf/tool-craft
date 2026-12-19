@@ -536,4 +536,5 @@ export const toolLoaders: Record<
   'http-file-variable-checker': () => import('./http-file-variable-checker'),
   'git-remote-sanitizer': () => import('./git-remote-sanitizer'),
   'ansi-control-sequence-cleaner': () => import('./ansi-control-sequence-cleaner'),
+  'log-line-sampler': () => import('./log-line-sampler'),
 };
