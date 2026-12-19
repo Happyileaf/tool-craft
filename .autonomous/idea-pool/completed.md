@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121622015101 | .gitignore 路径命中与最终忽略状态调试器（规则优先级 / 取反回溯 / 命中链） | Web Tool | Existing Gap | `gitignore-match-debugger` / [PR #349](https://github.com/Happyileaf/tool-craft/pull/349) | 2026-12-19 | [详情](./idea-details/2026121622015101.md) |
+| 2026121710041403 | CSV 文件拆分与合并工具（保留表头 / 引号内换行 / 顺序控制） | Web Tool | Existing Gap | `csv-split-merge` / [PR #349](https://github.com/Happyileaf/tool-craft/pull/349) | 2026-12-19 | [详情](./idea-details/2026121710041403.md) |
+| 2026121602010504 | CSV 数据画像与质量检查表（缺失率 / 唯一值 / 类型推测 / 重复行 / 异常列数） | Web Tool | Exploration | `csv-profile` / [PR #349](https://github.com/Happyileaf/tool-craft/pull/349) | 2026-12-19 | [详情](./idea-details/2026121602010504.md) |
+| 2026121622015102 | Nginx location 匹配优先级推演器（精确 / 前缀 / 正则与命中顺序） | Web Tool | Existing Gap | `nginx-location-tester` / [PR #349](https://github.com/Happyileaf/tool-craft/pull/349) | 2026-12-19 | [详情](./idea-details/2026121622015102.md) |
+| 20261219061526 | npm scripts 调用链与缺失命令检查器 | Web Tool | Existing Gap | `npm-scripts-graph` / [PR #349](https://github.com/Happyileaf/tool-craft/pull/349) | 2026-12-19 | [详情](./idea-details/20261219061526.md) |
 | 2026121802012401 | GitHub Actions 单次 Run 的 Job / Step 耗时分析器 | Web Tool | Existing Gap | `github-actions-run-timing` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012401.md) |
 | 2026121802012402 | Go `go test -json` 事件流摘要与慢测试排行 | Web Tool | External Reference | `go-test-json-summary` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012402.md) |
 | 2026121802012403 | OpenSSH `known_hosts` 语法诊断与重复主机密钥检查器 | Web Tool | Existing Gap | `known-hosts-diagnostics` / [PR #335](https://github.com/Happyileaf/tool-craft/pull/335) | 2026-12-18 | [详情](./idea-details/2026121802012403.md) |
