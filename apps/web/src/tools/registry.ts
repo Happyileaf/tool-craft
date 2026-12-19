@@ -34,6 +34,7 @@ import { SAMPLE_REDIS_INFO } from './redis-info-summary/constants';
 import { SAMPLE_PROBE_INPUT } from './ffprobe-json-summary/sample';
 import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-report-summary/sample';
 import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
+import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merge/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -50761,6 +50762,80 @@ C:\\Projects\\app\\index.ts`,
           { question: 'Why are case and Unicode conflicts separate?', answer: 'They have different causes. Case groups use stable toLowerCase and normalized separators to highlight Windows and default macOS case-insensitivity risks. Unicode groups compare NFC/NFD forms with String.normalize while remaining case-sensitive. macOS can be affected by both, so one path may appear in groups of both kinds. toLowerCase is not complete Unicode case folding, and unusual scripts still need validation on the target system.' },
           { question: 'Are 255 and 260 hard limits on every platform?', answer: 'No. The 255 UTF-16 code-unit threshold identifies potentially long segments, while 260 only warns about legacy Windows full-path compatibility. Actual limits depend on the filesystem, character encoding, path prefixes, application manifests, and long-path settings. The tool does not claim that a path must fail.' },
           { question: 'Can it automatically fix names or inspect real collisions on disk?', answer: 'No. It analyzes only pasted text, does not access the filesystem or file metadata, and never renames files. It cannot determine whether a target volume is case-sensitive or has long-path support enabled. Conflict groups therefore represent potential text-level collisions that should be verified on the intended platforms.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csv-split-merge',
+    name: 'CSV 拆分与合并（保留表头）',
+    nameEn: 'CSV Split & Merge',
+    description: '按数据行数拆分 CSV，或按选择顺序合并多个结构一致的 CSV；正确处理引号、字段内换行、BOM 与表头。',
+    descriptionEn: 'Split CSV by data rows or merge multiple compatible files in order, with correct quoting, embedded newlines, BOM, and headers.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-split-merge',
+    iconName: 'Table2',
+    tags: ['CSV', '拆分', '合并', '表头', 'RFC 4180'],
+    tagsEn: ['CSV', 'Split', 'Merge', 'Headers', 'RFC 4180'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CSV_SPLIT_MERGE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '一个在浏览器本地工作的 CSV 拆分与合并工具。拆分时按每 N 条数据记录生成独立文件并重复原表头；合并时按文件选择顺序拼接数据记录，只保留第一份表头，并严格检查各文件表头和列数。',
+        coreFeatures: [
+          'RFC 4180 风格状态机支持引号内分隔符、转义双引号、字段内 CRLF/LF 和 UTF-8 BOM',
+          '拆分支持自定义每片数据行数、LF/CRLF 输出及可选 BOM，逐片预览和单独下载',
+          '多文件合并可调整顺序，要求表头精确一致且每条记录列数正确，避免静默写错列',
+          '错误包含文件名、物理行或记录位置；零数据文件不生成空分片',
+        ],
+        howToUse: [
+          '在拆分模式粘贴 CSV 或选择本地文件，设置每片包含的数据行数、换行符和 BOM',
+          '检查每个分片的记录数与预览，然后单独下载或复制结果',
+          '切换到合并模式，按所需顺序添加多个 CSV 文件或粘贴内容',
+          '确认表头和列数校验通过后下载合并结果；输出沿用所选换行与 BOM 设置',
+        ],
+        useCases: [
+          '把超出系统导入行数限制的 CSV 拆成带完整表头的小文件',
+          '将多个同结构导出文件按业务顺序合并为一个数据集',
+          '在拆分前检查含逗号、双引号和多行备注的记录是否被正确保留',
+          '定位合并文件之间缺失列、多余列或表头顺序不一致的问题',
+        ],
+        privacyNote: '文件和文本仅在当前浏览器内读取与处理，不会上传到服务器，也不会调用外部 CSV 服务。处理结果由用户主动复制或下载。',
+        faqs: [
+          { question: '拆分后的每个文件会包含表头吗？', answer: '会。每个非空分片都重复原始表头，并只包含属于该分片的数据记录；没有数据记录的输入不会生成空分片。' },
+          { question: '合并时允许列顺序不同吗？', answer: '不允许。为避免把值写入错误字段，当前要求各文件表头文本和顺序完全一致，且每条记录的列数与表头一致。请先在其他工具中统一列顺序。' },
+          { question: '支持字段内部换行和双引号吗？', answer: '支持。解析器按引号状态读取完整记录，字段内逗号和换行不会被误拆，成对双引号会按 CSV 规则还原。' },
+          { question: '会自动识别任意分隔符或编码吗？', answer: '本工具面向逗号分隔的 CSV，按 UTF-8 读取并处理常见 BOM，不自动识别分号、Tab 或其他字符编码。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Split and merge CSV files locally in the browser. Split by a fixed number of data records while repeating the header, or append records from compatible files in the selected order with only the first header. Headers and column counts are validated strictly during merge.',
+        coreFeatures: [
+          'RFC 4180-style parsing supports delimiters in quotes, escaped double quotes, embedded CRLF/LF, and UTF-8 BOM',
+          'Configure rows per chunk, LF/CRLF output, and optional BOM; preview and download each chunk separately',
+          'Reorder multiple merge inputs; exact header matching and record width checks prevent silent column corruption',
+          'Errors identify files, physical lines, or record positions, and empty chunks are not generated for zero data rows',
+        ],
+        howToUse: [
+          'In split mode, paste CSV or choose a local file, then set data rows per chunk, line endings, and BOM',
+          'Review record counts and previews, then download or copy individual chunks',
+          'Switch to merge mode and add files or pasted CSV in the desired order',
+          'After header and width validation passes, download the merged output using the selected line-ending and BOM options',
+        ],
+        useCases: [
+          'Divide large CSV exports into smaller files that satisfy import row limits',
+          'Combine same-schema exports in a defined business order',
+          'Verify records containing commas, quotes, and multiline notes before splitting',
+          'Find missing columns, extra columns, and inconsistent header order across merge inputs',
+        ],
+        privacyNote: 'Files and text are read and processed only in the current browser. Nothing is uploaded or sent to an external CSV service; results are copied or downloaded only when you choose.',
+        faqs: [
+          { question: 'Does every split file include the header?', answer: 'Yes. Every non-empty chunk repeats the original header and contains only its own data records. Input with no data records produces no empty chunk.' },
+          { question: 'Can merged files have different column orders?', answer: 'No. To avoid placing values under the wrong fields, header text and order must match exactly across files, and every record must have the same number of columns as the header.' },
+          { question: 'Are embedded newlines and double quotes supported?', answer: 'Yes. The parser tracks quoted fields so commas and line breaks inside them do not split records, and paired double quotes are decoded according to CSV quoting rules.' },
+          { question: 'Does it detect other delimiters or encodings?', answer: 'This tool targets comma-separated UTF-8 CSV and handles a common BOM. It does not automatically detect semicolons, tabs, or alternate character encodings.' },
         ],
       },
     },

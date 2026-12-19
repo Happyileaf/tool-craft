@@ -541,4 +541,5 @@ export const toolLoaders: Record<
   'filename-portability-checker': () => import('./filename-portability-checker'),
   'i18n-placeholder-checker': () => import('./i18n-placeholder-checker'),
   'gitignore-match-debugger': () => import('./gitignore-match-debugger'),
+  'csv-split-merge': () => import('./csv-split-merge'),
 };
