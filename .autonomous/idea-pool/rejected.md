@@ -5,6 +5,8 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 20261116200513 | CAN 2.0 总线帧字段与位时序 / 波特率计算器（含 CRC-15 与位填充计数） | Web Tool | External Reference | 评估 | 范围可验收性未通过：标准数据帧 DLC=0 的验收项合计 44 位却断言 47 位，且 CRC 场与位填充覆盖范围不清，导致 stuff bit、总位数和耗时断言相互依赖；应修正 ISO 11898-1 固定向量并拆分后重新立项。 | 2026-12-19 | [详情](./idea-details/20261116200513.md) |
+| 20261119020119 | 代理 ARP 与本地代理 ARP（Proxy ARP / Local Proxy ARP）报文构造与应答判定器（RFC 1027，含子网边界判定教学视图） | Web Tool | Existing Gap | 评估 | 查重未通过：现有 `arp-packet-codec` 已覆盖 ARP 解析、校验及请求/回复构造；代答条件判定适合作为该工具 Improvement，不应另立同核心工具。 | 2026-12-19 | [详情](./idea-details/20261119020119.md) |
 | 2026121706012101 | ICU MessageFormat 多语言消息一致性检查器 | Web Tool | Existing Gap | 评估 | 范围可控未通过：完整 ICU 嵌套 plural/select、转义与语法错误恢复，叠加参数/类型/分支及跨语言一致性检查，首轮达 L；可拆为扁平参数与占位符检查后重新评估。 | 2026-12-18 | [详情](./idea-details/2026121706012101.md) |
 | 2026121706012102 | OTLP Trace 瀑布与关键路径分析器 | Web Tool | Existing Gap | 评估 | 范围可控未通过：OTLP 三层作用域展开、多 trace 调用树、瀑布图、关键路径及孤立/倒置 span 异常归属同时覆盖，重交互整体达 L；可缩为单 trace 表格与异常清单后重新评估。 | 2026-12-18 | [详情](./idea-details/2026121706012102.md) |
 | 2026121710041404 | RFC 8785 JSON 规范化（JCS）生成器与摘要输入工具 | Web Tool | External Reference | 评估 | 与现有 `json-formatter` 的递归属性排序和紧凑 JSON 输出实质重叠；完整 RFC 8785 合规和摘要能力应作为现有工具增强，而非新增重复工具。 | 2026-12-18 | [详情](./idea-details/2026121710041404.md) |

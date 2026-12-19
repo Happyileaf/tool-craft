@@ -540,4 +540,9 @@ export const toolLoaders: Record<
   'json-rpc-message-validator': () => import('./json-rpc-message-validator'),
   'filename-portability-checker': () => import('./filename-portability-checker'),
   'i18n-placeholder-checker': () => import('./i18n-placeholder-checker'),
+  'gitignore-match-debugger': () => import('./gitignore-match-debugger'),
+  'csv-split-merge': () => import('./csv-split-merge'),
+  'csv-profile': () => import('./csv-profile'),
+  'nginx-location-tester': () => import('./nginx-location-tester'),
+  'npm-scripts-graph': () => import('./npm-scripts-graph'),
 };
