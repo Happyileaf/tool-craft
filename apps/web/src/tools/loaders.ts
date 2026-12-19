@@ -548,4 +548,5 @@ export const toolLoaders: Record<
   'cobs-codec': () => import('./cobs-codec'),
   'pyc-header-parser': () => import('./pyc-header-parser'),
   'ipv4-longest-prefix-router': () => import('./ipv4-longest-prefix-router'),
+  'gitmodules-status-checker': () => import('./gitmodules-status-checker'),
 };

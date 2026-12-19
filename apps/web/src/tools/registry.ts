@@ -51342,6 +51342,46 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'gitmodules-status-checker',
+    name: 'Git Submodule 配置检查器',
+    nameEn: 'Git Submodule Checker',
+    description: '检查 .gitmodules 的必填字段、重复名称与路径、越界路径，并关联 git submodule status 识别未初始化、提交不一致和冲突。',
+    descriptionEn: 'Validate .gitmodules fields, duplicate names and paths, and unsafe paths; correlate git submodule status to find uninitialized, changed, or conflicted modules.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/gitmodules-status-checker',
+    iconName: 'GitBranch',
+    tags: ['Git', 'submodule', '.gitmodules', '路径安全', '状态检查', '配置校验'],
+    tagsEn: ['Git', 'submodule', '.gitmodules', 'path safety', 'status check', 'configuration'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '[submodule "vendor/ui"]\n\tpath = vendor/ui\n\turl = https://example.com/vendor/ui.git\n\tbranch = main',
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器中解析 .gitmodules 与可选的 git submodule status 原文，按子模块列出 path、url、branch 和状态，并把配置及关联问题定位到输入行。',
+        coreFeatures: ['检查重复名称、重复规范化路径及缺失 path/url', '识别绝对路径和可能逃逸仓库根目录的 .. 路径', '按路径关联 status，区分空格、-、+、U 前缀', '报告缺失状态、无法关联的状态记录和格式错误'],
+        howToUse: ['粘贴完整 .gitmodules 内容', '如需检查实际状态，再粘贴 git submodule status 原始输出', '查看错误与警告及对应行号', '在子模块表中核对字段和状态'],
+        useCases: ['提交前检查子模块配置和路径安全', '排查未初始化、游离提交或合并冲突', '核对 .gitmodules 与实际 status 中的路径差异'],
+        privacyNote: '所有文本只在浏览器本地解析。工具不执行 Git、不访问远端，也不验证 URL 可达性。',
+        faqs: [
+          { question: 'status 输出必须提供吗？', answer: '不是必需的。留空时只检查 .gitmodules 配置；提供后才会关联初始化、提交一致性、冲突以及缺失或孤立的状态记录。' },
+          { question: '会读取仓库中的实际提交吗？', answer: '不会。本工具只分析粘贴的文本，不读取工作区或 Git 对象数据库，因此无法独立判断实际 HEAD、索引或远端提交。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse .gitmodules and optional git submodule status output in your browser, list each path, URL, branch, and state, and attach configuration or association issues to input lines.',
+        coreFeatures: ['Duplicate names, normalized paths, and missing path/url checks', 'Absolute paths and .. segments that escape the repository root', 'Path-based status association for space, -, +, and U prefixes', 'Missing statuses, orphan records, and malformed output diagnostics'],
+        howToUse: ['Paste the complete .gitmodules file', 'Optionally paste raw git submodule status output', 'Review errors and warnings with line numbers', 'Check fields and states in the submodule table'],
+        useCases: ['Validating submodule configuration and path safety before commit', 'Diagnosing uninitialized modules, changed commits, or merge conflicts', 'Finding path mismatches between .gitmodules and status output'],
+        privacyNote: 'All text is parsed locally in the browser. No Git commands are executed, no remotes are contacted, and URL reachability is not tested.',
+        faqs: [
+          { question: 'Is status output required?', answer: 'No. Leave it empty to validate only .gitmodules. Provide it to check initialization, commit consistency, conflicts, missing entries, and unassociated status records.' },
+          { question: 'Does it inspect actual commits in the repository?', answer: 'No. It analyzes only pasted text and does not read the working tree or Git object database. It cannot independently verify the actual HEAD, index, or remote commits.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**
