@@ -51004,7 +51004,7 @@ C:\\Projects\\app\\index.ts`,
     tagsEn: ['CSV', 'Split', 'Merge', 'Headers', 'RFC 4180'],
     isPopular: false,
     isNew: true,
-    processing: ToolProcessingEnum.MAINTHREAD,
+    processing: ToolProcessingEnum.WORKER,
     defaultSampleInput: CSV_SPLIT_MERGE_SAMPLE,
     doc: {
       zh: {

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Alert, Button, Card, Empty, Input, Radio, Space, Switch, Tag, message } from 'antd';
+import { Alert, Button, Card, Empty, Input, Radio, Space, Spin, Switch, Tag, message } from 'antd';
 import {
   ArrowDownOutlined,
   ArrowUpOutlined,
@@ -24,14 +24,29 @@ import {
 import {
   getCsvFileBaseName,
   normalizeRowsPerChunk,
-  splitCsv,
-  mergeCsvFiles,
   type CsvChunk,
   type CsvLineEnding,
+  type MergedCsvResult,
+  type SplitCsvResult,
 } from './utils/csv';
+import type { CsvWorkerResponse } from './csv.worker';
 import styles from './index.module.css';
 
 type ToolMode = 'split' | 'merge';
+
+interface SplitOutcome {
+  result: SplitCsvResult | null;
+  error: string | null;
+  empty: boolean;
+}
+
+interface MergeOutcome {
+  result: MergedCsvResult | null;
+  error: string | null;
+}
+
+const EMPTY_SPLIT_OUTCOME: SplitOutcome = { result: null, error: null, empty: true };
+const EMPTY_MERGE_OUTCOME: MergeOutcome = { result: null, error: null };
 
 interface MergeFileItem {
   id: number;
@@ -186,39 +201,136 @@ const CsvSplitMerge: React.FC<ToolComponentProps> = ({ defaultInput }) => {
     }
   }, [rowsPerChunk]);
 
-  const splitOutcome = React.useMemo(() => {
+  const [splitOutcome, setSplitOutcome] = React.useState<SplitOutcome>(EMPTY_SPLIT_OUTCOME);
+  const [splitting, setSplitting] = React.useState(false);
+  const [mergeOutcome, setMergeOutcome] = React.useState<MergeOutcome>(EMPTY_MERGE_OUTCOME);
+  const [merging, setMerging] = React.useState(false);
+
+  React.useEffect(() => {
     if (splitText.length === 0) {
-      return { result: null, error: null, empty: true };
+      setSplitOutcome(EMPTY_SPLIT_OUTCOME);
+      setSplitting(false);
+      return;
     }
-    try {
-      const result = splitCsv(splitText, rowsPerChunk, {
+    if (rowsPerChunkError) {
+      setSplitOutcome({ result: null, error: rowsPerChunkError, empty: false });
+      setSplitting(false);
+      return;
+    }
+
+    let active = true;
+    let worker: Worker | null = null;
+    setSplitting(true);
+    const timer = window.setTimeout(() => {
+      try {
+        worker = new Worker(new URL('./csv.worker.ts', import.meta.url), { type: 'module' });
+      } catch (error) {
+        if (!active) return;
+        setSplitting(false);
+        setSplitOutcome({
+          result: null,
+          error: error instanceof Error ? error.message : '无法启动本地处理线程',
+          empty: false,
+        });
+        return;
+      }
+      worker.onmessage = (event: MessageEvent<CsvWorkerResponse>) => {
+        if (!active || event.data.operation !== 'split') return;
+        const response = event.data;
+        setSplitting(false);
+        setSplitOutcome(
+          response.ok
+            ? { result: response.result, error: null, empty: false }
+            : { result: null, error: response.error, empty: false },
+        );
+        worker?.terminate();
+        worker = null;
+      };
+      worker.onerror = (event) => {
+        if (!active) return;
+        setSplitting(false);
+        setSplitOutcome({
+          result: null,
+          error: event.message || 'Worker 处理失败，请缩小输入后重试',
+          empty: false,
+        });
+        worker?.terminate();
+        worker = null;
+      };
+      worker.postMessage({
+        operation: 'split',
+        text: splitText,
+        rowsPerChunk,
         source: splitSource,
         lineEnding,
         includeBom,
       });
-      return { result, error: null, empty: false };
-    } catch (error) {
-      return {
-        result: null,
-        error: error instanceof Error ? error.message : 'CSV 拆分失败',
-        empty: false,
-      };
-    }
-  }, [splitText, rowsPerChunk, splitSource, lineEnding, includeBom]);
+    }, 180);
 
-  const mergeOutcome = React.useMemo(() => {
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      worker?.terminate();
+    };
+  }, [splitText, rowsPerChunk, rowsPerChunkError, splitSource, lineEnding, includeBom]);
+
+  React.useEffect(() => {
     if (mergeFiles.length === 0) {
-      return { result: null, error: null };
+      setMergeOutcome(EMPTY_MERGE_OUTCOME);
+      setMerging(false);
+      return;
     }
-    try {
-      const result = mergeCsvFiles(mergeFiles, { lineEnding, includeBom });
-      return { result, error: null };
-    } catch (error) {
-      return {
-        result: null,
-        error: error instanceof Error ? error.message : 'CSV 合并失败',
+
+    let active = true;
+    let worker: Worker | null = null;
+    setMerging(true);
+    const timer = window.setTimeout(() => {
+      try {
+        worker = new Worker(new URL('./csv.worker.ts', import.meta.url), { type: 'module' });
+      } catch (error) {
+        if (!active) return;
+        setMerging(false);
+        setMergeOutcome({
+          result: null,
+          error: error instanceof Error ? error.message : '无法启动本地处理线程',
+        });
+        return;
+      }
+      worker.onmessage = (event: MessageEvent<CsvWorkerResponse>) => {
+        if (!active || event.data.operation !== 'merge') return;
+        const response = event.data;
+        setMerging(false);
+        setMergeOutcome(
+          response.ok
+            ? { result: response.result, error: null }
+            : { result: null, error: response.error },
+        );
+        worker?.terminate();
+        worker = null;
       };
-    }
+      worker.onerror = (event) => {
+        if (!active) return;
+        setMerging(false);
+        setMergeOutcome({
+          result: null,
+          error: event.message || 'Worker 处理失败，请缩小输入后重试',
+        });
+        worker?.terminate();
+        worker = null;
+      };
+      worker.postMessage({
+        operation: 'merge',
+        files: mergeFiles.map(({ name, text }) => ({ name, text })),
+        lineEnding,
+        includeBom,
+      });
+    }, 180);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      worker?.terminate();
+    };
   }, [mergeFiles, lineEnding, includeBom]);
 
   const handleSplitFile = async (file: File | undefined) => {
@@ -554,6 +666,11 @@ const CsvSplitMerge: React.FC<ToolComponentProps> = ({ defaultInput }) => {
           ) : null}
 
           <Card title="拆分结果" className={styles.resultCard}>
+            {splitting ? (
+              <div className={styles.resultSummary}>
+                <Spin size="small" /> 正在本地解析并生成碎片...
+              </div>
+            ) : null}
             {splitOutcome.empty ? (
               <Empty
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
@@ -660,6 +777,11 @@ const CsvSplitMerge: React.FC<ToolComponentProps> = ({ defaultInput }) => {
               ) : null
             }
           >
+            {merging ? (
+              <div className={styles.resultSummary}>
+                <Spin size="small" /> 正在本地校验并合并 CSV...
+              </div>
+            ) : null}
             {mergeFiles.length === 0 ? (
               <Empty
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
