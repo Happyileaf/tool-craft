@@ -428,6 +428,12 @@
 | 20261217141644 | JSON Schema 约束驱动的示例数据生成器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/20261217141644.md) |
 | 2026121720014401 | Python .pyc 字节码文件头解析器（PEP 552 失效模式与哈希校验字段） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121720014401.md) |
 | 2026121720014402 | Android DEX 文件头与索引区只读解析器（校验值、表数量与偏移） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121720014402.md) |
+| 2026121922022401 | .gitattributes 规则匹配与最终属性调试器（命中链 / 覆盖顺序 / set-unset-value） | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/2026121922022401.md) |
+| 2026121922022402 | 时间区间集合计算器（合并 / 交集 / 差集 / 空档） | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/2026121922022402.md) |
+| 2026121922022403 | MySQL 慢查询日志聚合与 SQL 指纹摘要器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/2026121922022403.md) |
+| 2026121922022404 | Makefile 显式目标依赖分析器（依赖闭包 / 循环 / 未定义前置） | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/2026121922022404.md) |
+| 2026121922022405 | .gitmodules 与 git submodule status 一致性检查器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/2026121922022405.md) |
+| 2026121922022406 | JSON 大整数精度风险审计器（保留 number 原始词法 / JSON Pointer 定位） | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/2026121922022406.md) |
 | 2026121722020401 | 静态路由表最长前缀匹配与命中过程模拟器（IPv4 / 下一跳 / 匹配列表） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020401.md) |
 | 2026121722020402 | CoAP 报文头与 Option 离线解析器（RFC 7252） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020402.md) |
 | 2026121722020403 | STUN 消息与常见属性离线解析器（RFC 5389 / RFC 8489） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020403.md) |
