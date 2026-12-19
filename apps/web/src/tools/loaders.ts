@@ -545,4 +545,9 @@ export const toolLoaders: Record<
   'csv-profile': () => import('./csv-profile'),
   'nginx-location-tester': () => import('./nginx-location-tester'),
   'npm-scripts-graph': () => import('./npm-scripts-graph'),
+  'cobs-codec': () => import('./cobs-codec'),
+  'pyc-header-parser': () => import('./pyc-header-parser'),
+  'ipv4-longest-prefix-router': () => import('./ipv4-longest-prefix-router'),
+  'gitmodules-status-checker': () => import('./gitmodules-status-checker'),
+  'json-number-precision-auditor': () => import('./json-number-precision-auditor'),
 };

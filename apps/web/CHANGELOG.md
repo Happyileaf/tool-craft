@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-20 ：【Agent自主迭代】新增 COBS、pyc 文件头、IPv4 路由查找、Git 子模块与 JSON 数字精度审计 5 个工具
+
+- **新增**：COBS 帧编解码器（cobs-codec）— 在 Hex 字节与 Consistent Overhead Byte Stuffing 编码间双向转换，支持可选追加 00 帧分隔符并定位截断码块、帧内 00 等错误；不处理串口收发，所有数据留在浏览器本地
+- **新增**：Python .pyc 文件头解析器（pyc-header-parser）— 读取本地文件或 Hex 的前 16 字节，解析 magic、flags、时间戳或 PEP 552 哈希失效字段，提示截断头部、非法 flags 与异常 magic；不反序列化 marshal、不执行字节码
+- **新增**：IPv4 最长前缀路由查找器（ipv4-longest-prefix-router）— 解析静态路由表并按前缀长度、管理距离和输入顺序选择最终路由，展示全部匹配项、来源行、下一跳及主机位归一化警告；不运行 BGP/OSPF、不转发真实报文
+- **新增**：.gitmodules 与 git submodule status 一致性检查器（gitmodules-status-checker）— 检查重复名称/路径、缺失必填字段、绝对路径与目录逃逸，并关联未初始化、提交不一致和合并冲突状态；不执行 Git、不访问远端
+- **新增**：JSON 数字精度审计器（json-number-precision-auditor）— 保留 number 原始词法，定位超出 JS 安全整数范围的整数字面量，输出 JSON Pointer、行列和原始值，支持指数及小数形式的整数值；不改写 JSON、不执行 BigInt 转换，也不检查普通小数的全部浮点误差
+
 ## 2026-12-19 ：【Agent自主迭代】新增 15 个研发诊断、配置检查、日志处理、CSV 分析与国际化校验工具
 
 - **新增**：.gitignore 命中与忽略状态调试器（gitignore-match-debugger）— 逐行演示规则匹配、取反、目录继承与父目录排除阻断，展示来源行号、完整命中链和最终忽略状态；不扫描真实仓库、不查询 Git 跟踪状态
