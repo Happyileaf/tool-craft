@@ -214,7 +214,6 @@
 | 20261104140121 | JSON → Dart model 类代码生成器（freezed / json_serializable 风格可选） | Web Tool | Existing Gap | Pending | 2026-11-04 | | [详情](./idea-details/20261104140121.md) |
 | 20261104140122 | WebSocket 帧（RFC 6455）线格式编解码与掩码/分片解析器 | Web Tool | Existing Gap | Pending | 2026-11-04 | | [详情](./idea-details/20261104140122.md) |
 | 20261104140123 | 模运算计算器（模逆 / 模幂 / 中国剩余定理 / 同余方程） | Web Tool | Exploration | In Progress | 2026-11-04 | trae-agent | [详情](./idea-details/20261104140123.md) |
-| 20261104140124 | Mach-O / Fat Mach-O 文件头只读解析器（macOS 二进制 load commands 树） | Web Tool | Existing Gap | Pending | 2026-11-04 | | [详情](./idea-details/20261104140124.md) |
 | 20261104140125 | .gitattributes 文件生成器（换行符 / 二进制标记 / merge driver / linguist 规则） | Web Tool | Existing Gap | In Progress | 2026-11-04 | trae-agent | [详情](./idea-details/20261104140125.md) |
 | 20261104200903 | HOTP（RFC 4226）基于计数器的一次性密码生成与校验器 | Web Tool | Existing Gap | In Progress | 2026-11-04 | trae-agent | [详情](./idea-details/20261104200903.md) |
 | 20261104200904 | 位掩码（Bitmask / 位标志）可视化计算器 | Web Tool | Exploration | In Progress | 2026-11-04 | trae-agent | [详情](./idea-details/20261104200904.md) |
@@ -282,7 +281,7 @@
 | 20261113140204 | 固定资产折旧计算器（直线法/工作量法/双倍余额递减/年数总和，逐年明细表） | Web Tool | Existing Gap | In Progress | 2026-11-13 | trae-agent | [详情](./idea-details/20261113140204.md) |
 | 20261112020112 | QOI（Quite OK Image）无损图片编解码器（RGBA 像素 ↔ .qoi 双向转换） | Web Tool | External Reference | Pending | 2026-11-12 | | [详情](./idea-details/20261112020112.md) |
 | 20261112020113 | 摩托罗拉 S-Record（S19/S28/S37）固件镜像格式解析与校验器 | Web Tool | Existing Gap | In Progress | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020113.md) |
-| 20261112020114 | Windows ICO/CUR 图标容器结构只读解析器（ICONDIR/目录条目/图像数据块展示） | Web Tool | Existing Gap | Pending | 2026-11-12 | | [详情](./idea-details/20261112020114.md) |
+| 20261112020114 | Windows ICO/CUR 图标容器结构只读解析器（ICONDIR/目录条目/图像数据块展示） | Web Tool | Existing Gap | Claimed | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020114.md) |
 | 20261112020115 | 指数退避与抖动重试策略计算器（Exponential Backoff + Jitter 时序推演） | Web Tool | External Reference | In Progress | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020115.md) |
 | 20261112020116 | SLA 可用性与允许停机时间换算器（99.9% 等指标 ↔ 日/周/月/年停机预算） | Web Tool | Exploration | Claimed | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020116.md) |
 | 20261112020117 | RAID 磁盘阵列容量与容错规划计算器（RAID 0/1/5/6/10 容量、可用率与故障容忍度） | Web Tool | Exploration | Claimed | 2026-11-12 | trae-agent | [详情](./idea-details/20261112020117.md) |
@@ -297,7 +296,6 @@
 | 20261112140151 | Clojure EDN 与 JSON 双向转换器（extensible data notation 解析生成） | Web Tool | Exploration | In Progress | 2026-11-12 | 20261112180415 (trae-agent) | [详情](./idea-details/20261112140151.md) |
 | 20261112200206 | Modbus RTU/TCP 协议帧解析与构造器（功能码 / 寄存器地址 / CRC-16 校验） | Web Tool | Existing Gap | Claimed | 2026-11-12 | trae-agent | [详情](./idea-details/20261112200206.md) |
 | 20261112200207 | BER-TLV 嵌套标签长度值解析与构造器（EMV / SIM 卡 APDU 数据格式） | Web Tool | Existing Gap | In Progress | 2026-11-12 | 2026-11-13 · feat/tool-development-20261113060152-trae-agent | [详情](./idea-details/20261112200207.md) |
-| 20261112200209 | 二叉堆与优先队列操作可视化器（插入 / 弹出 / 建堆 / 堆排序，sift-up 与 sift-down 全过程） | Web Tool | Existing Gap | Pending | 2026-11-12 | | [详情](./idea-details/20261112200209.md) |
 | 20261112200210 | LDAP 搜索过滤器解析与校验器（RFC 4515 语法树可视化与转义处理） | Web Tool | Existing Gap | In Progress | 2026-11-12 | 2026-11-13 · feat/tool-development-20261113060152-trae-agent | [详情](./idea-details/20261112200210.md) |
 | 20261113080544 | C99 十六进制浮点（hexfloat）字符串与十进制数双向转换器 | Web Tool | Existing Gap | Claimed | 2026-11-13 | trae-agent | [详情](./idea-details/20261113080544.md) |
 | 20261113080545 | RFC 3986 相对引用解析器（Base URL + relative-ref → 目标 URL，含点段归一化） | Web Tool | Existing Gap | Claimed | 2026-11-13 | trae-agent | [详情](./idea-details/20261113080545.md) |
@@ -310,7 +308,6 @@
 | 20261114020132 | 正则表达式元字符转义/反转义工具（字面量安全转义与 RegExp 构造源码输出） | Web Tool | Existing Gap | Claimed | 2026-11-14 | trae-agent | [详情](./idea-details/20261114020132.md) |
 | 20261114020133 | 工时时长累加器（多段上下班打卡时间求和、扣除休息与跨天处理） | Web Tool | Exploration | Claimed | 2026-11-14 | trae-agent | [详情](./idea-details/20261114020133.md) |
 | 20261114081202 | 文本行号添加与剥离器（批量编号、对齐填充与还原） | Web Tool | Existing Gap | In Progress | 2026-11-14 | trae-agent | [详情](./idea-details/20261114081202.md) |
-| 20261114081203 | 有限状态机（FSM）设计与测试序列模拟器 | Web Tool | Exploration | Pending | 2026-11-14 | | [详情](./idea-details/20261114081203.md) |
 | 20261114081204 | GEDCOM 5.5.1 族谱文件解析与结构查看器 | Web Tool | External Reference | Pending | 2026-11-14 | | [详情](./idea-details/20261114081204.md) |
 | 20261114081205 | Base64URL 与 Base64 标准格式互转器（填充与字符替换规范化） | Web Tool | Existing Gap | Claimed | 2026-11-14 | trae-agent | [详情](./idea-details/20261114081205.md) |
 | 20261114200457 | STL 三维模型解析与体积 / 表面积统计器 | Web Tool | Exploration | Pending | 2026-11-14 | | [详情](./idea-details/20261114200457.md) |
@@ -414,7 +411,7 @@
 | 2026121704012402 | TypeScript paths 别名解析与匹配调试器（baseUrl / patterns / 命中过程） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121704012402.md) |
 | 2026121704012403 | Kubernetes 工作负载 requests / limits 汇总器（副本维度 / QoS / 缺失项） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012403.md) |
 | 2026121704012404 | PostgreSQL EXPLAIN JSON 计划分析器（节点耗时 / 行数偏差 / 扫描与连接分布） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012404.md) |
-| 2026121704012405 | Docker history 镜像层分析器（层大小 / 构建指令 / 大层排行） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121704012405.md) |
+| 2026121704012405 | Docker history 镜像层分析器（层大小 / 构建指令 / 大层排行） | Web Tool | Existing Gap | Claimed | 2026-12-17 | trae-agent | [详情](./idea-details/2026121704012405.md) |
 | 2026121706012103 | SPDX 许可证表达式解析与依赖策略检查器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012103.md) |
 | 2026121706012104 | Node.js package exports 条件解析模拟器 | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121706012104.md) |
 | 2026121706012105 | 涂料与乳胶漆用量估算器（洞口扣除 / 遍数 / 包装规格） | Web Tool | Existing Gap | In Progress | 2026-12-17 | trae-agent | [详情](./idea-details/2026121706012105.md) |
@@ -471,8 +468,8 @@
 | 2026122016223305 | strace 系统调用日志聚合器（错误 / errno / 耗时 / 慢调用 / PID 维度） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223305.md) |
 | 2026122016223306 | HTTP Server-Timing 响应头解析器（多指标 / dur / desc / 语法错误定位） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223306.md) |
 | 20261220203406 | CSV 列选择与顺序重排器（保留数据行 / 表头映射 / 新 CSV 导出） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220203406.md) |
-| 20261220203407 | Git 合并冲突标记扫描器（多文件定位 / ours-theirs 块清单 / 未闭合诊断） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220203407.md) |
-| 20261220203408 | git status --porcelain 输出解析器（XY 状态 / 暂存未暂存 / 冲突与重命名统计） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220203408.md) |
-| 20261220203409 | Jest JSON 测试报告摘要器（失败套件与断言 / 耗时排行 / 结果导出） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220203409.md) |
+| 20261220203407 | Git 合并冲突标记扫描器（多文件定位 / ours-theirs 块清单 / 未闭合诊断） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/20261220203407.md) |
+| 20261220203408 | git status --porcelain 输出解析器（XY 状态 / 暂存未暂存 / 冲突与重命名统计） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/20261220203408.md) |
+| 20261220203409 | Jest JSON 测试报告摘要器（失败套件与断言 / 耗时排行 / 结果导出） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/20261220203409.md) |
 | 20261220203410 | GitHub Actions needs 依赖与循环检查器（Job DAG / 缺失依赖 / 拓扑层级） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220203410.md) |
 
