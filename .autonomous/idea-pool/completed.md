@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026122016223301 | Go panic 与 goroutine 崩溃栈摘要器（多协程状态 / 顶部业务帧 / 相似栈分组） | Web Tool | Existing Gap | `go-panic-goroutine-summary` / [PR #365](https://github.com/Happyileaf/tool-craft/pull/365) | 2026-12-20 | [详情](./idea-details/2026122016223301.md) |
+| 2026122016223302 | Python requirements / constraints 约束审计器（重复条目 / pin 冲突 / 无效行） | Web Tool | Existing Gap | `python-requirements-audit` / [PR #365](https://github.com/Happyileaf/tool-craft/pull/365) | 2026-12-20 | [详情](./idea-details/2026122016223302.md) |
+| 2026122016223304 | Maven dependency:tree 冲突摘要器（多版本 / omitted / managed-from / 冲突路径） | Web Tool | Existing Gap | `maven-dependency-tree-summary` / [PR #365](https://github.com/Happyileaf/tool-craft/pull/365) | 2026-12-20 | [详情](./idea-details/2026122016223304.md) |
+| 2026122016223305 | strace 系统调用日志聚合器（错误 / errno / 耗时 / 慢调用 / PID 维度） | Web Tool | Existing Gap | `strace-log-summary` / [PR #365](https://github.com/Happyileaf/tool-craft/pull/365) | 2026-12-20 | [详情](./idea-details/2026122016223305.md) |
+| 2026122016223306 | HTTP Server-Timing 响应头解析器（多指标 / dur / desc / 语法错误定位） | Web Tool | Existing Gap | `server-timing-parser` / [PR #365](https://github.com/Happyileaf/tool-craft/pull/365) | 2026-12-20 | [详情](./idea-details/2026122016223306.md) |
 | 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | `cue-sheet-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121722020405.md) |
 | 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | `uf2-firmware-block-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121800020302.md) |
 | 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | `fat32-bpb-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121802012405.md) |
