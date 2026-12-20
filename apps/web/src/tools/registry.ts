@@ -44,6 +44,7 @@ import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-auth
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
+import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52364,6 +52365,104 @@ C:\\Projects\\app\\index.ts`,
             question: 'Will it choose the correct version or edit pom.xml?',
             answer:
               'No. It only organizes versions, omissions, and managed metadata present in the supplied log. It does not parse complete POMs, query repositories, or verify compatibility. Resolving a conflict still requires Maven dependency mediation, dependencyManagement review, and runtime testing.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'server-timing-parser',
+    name: 'Server-Timing 响应头解析器',
+    nameEn: 'Server-Timing Header Parser',
+    description:
+      '本地解析一个或多个 HTTP Server-Timing 字段，识别 metric、dur、desc、引号转义及扩展参数，定位非法 duration、未闭合引号和语法错误，并提供同名聚合、耗时统计、筛选与 JSON/CSV 导出。',
+    descriptionEn:
+      'Parse one or more HTTP Server-Timing fields locally. Inspect metrics, dur, desc, quoted strings, escapes, and extension parameters with precise syntax diagnostics. Aggregate names, summarize durations, filter issues, and export JSON/CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/server-timing-parser',
+    iconName: 'Gauge',
+    tags: ['Server-Timing', 'HTTP', '性能指标', 'dur', 'desc', '响应头', '语法校验', 'RFC 7230'],
+    tagsEn: ['Server-Timing', 'HTTP', 'Performance Metrics', 'dur', 'desc', 'Response Header', 'Syntax Validation', 'RFC 7230'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: SERVER_TIMING_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Server-Timing 响应头解析器把响应头文本拆成有序的指标与参数，适用于检查后端耗时、缓存状态和网关扩展字段。它支持多个字段行、逗号分隔成员、token、quoted-string 和转义，不会把非法 duration 或未闭合引号静默修正。解析完全在浏览器本地进行，不发送请求，也不获取真实页面的 Resource Timing。',
+        coreFeatures: [
+          '支持裸字段值、带 Server-Timing 名称的行以及多个响应头，保留字段序号、物理行、列与字符偏移',
+          '解析 metric 名称、dur、desc 和未知扩展参数，展示参数原始顺序、原始值及解码后的描述',
+          '校验 dur 数值、空 metric、缺失参数值、重复参数、非法字符和未闭合引号，合法项与错误可同时查看',
+          '按名称聚合出现次数、有效耗时及总计、最大、平均值；单个耗时或缺少 dur 时明确显示为空，而不是伪造零值',
+          '支持按 metric 名称、有效性、级别和字段筛选，并切换指标、问题、同名聚合视图',
+          '完整报告可复制或下载为 JSON、CSV，不受筛选影响；另载错误示例便于验证定位行为',
+        ],
+        howToUse: [
+          '从浏览器开发者工具、curl -i 输出或网关日志中复制 Server-Timing 内容并粘贴。可以只粘贴字段值，也可以保留 Server-Timing: 头名称；每行一个完整字段',
+          '点击“解析字段”，在指标表中检查名称、dur、desc 和扩展参数。存在语法问题时打开问题列表，按行、列和偏移回到原始文本修正',
+          '使用名称搜索、有效性或错误级别筛选缩小范围；同名聚合用于比较同一指标在多个字段中的出现次数和耗时',
+          '重复 dur/desc、未知参数或非法值会按界面规则标记；工具不会替你选择唯一值或猜测缺失描述',
+          '需要留存或继续分析时复制、下载完整 JSON 或 CSV。JSON 保留源位置、参数和精确计算值',
+        ],
+        useCases: [
+          '排查 Server-Timing 响应头中 dur 单位、数值格式、引号转义和逗号分隔错误',
+          '汇总数据库、缓存、渲染和边缘节点在多个响应头或多次采样中的耗时',
+          '验证 CDN、网关或 APM 注入的扩展参数是否按预期出现，并检查 desc 的实际解码结果',
+          '在不发起新请求、不上传响应头的前提下，分析脱敏后的线上性能日志',
+        ],
+        privacyNote:
+          '所有词法解析、校验、聚合与导出均在当前浏览器页面完成，不会发送 HTTP 请求或上传粘贴内容。输入不会写入本地存储；复制和下载只由明确的按钮操作触发。',
+        faqs: [
+          {
+            question: 'dur 的单位是什么？重复 dur 如何处理？',
+            answer:
+              '按 Server-Timing 语义，dur 以毫秒表示。工具接受非负的十进制数值语法，但不会把它换算成秒。重复 dur 会被标记，界面不把多个值静默合并为一个；JSON 仍保留全部参数，便于按具体协议或网关约定进一步处理。',
+          },
+          {
+            question: '为什么粘贴整个 curl 响应后其他头部被标记？',
+            answer:
+              '输入区面向 Server-Timing 字段，而不是完整 HTTP 响应。其他头部行不属于该字段，会产生无法识别的诊断。请只保留 Server-Timing 行或裸字段值；HTTP 折叠续行和完整响应解析不在当前版本范围内。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Server-Timing Header Parser splits response-header text into ordered metrics and parameters for inspecting backend duration, cache state, and gateway extensions. It supports multiple field lines, comma-separated members, tokens, quoted strings, and escapes without silently repairing invalid durations or unterminated quotes. Parsing is local-only: it sends no requests and does not read Resource Timing from real pages.',
+        coreFeatures: [
+          'Accept bare field values, lines prefixed with Server-Timing:, and multiple headers while retaining field index, physical line, column, and character offset',
+          'Parse metric names, dur, desc, and unknown extension parameters with original parameter order, raw values, and decoded descriptions',
+          'Diagnose invalid durations, empty names, missing parameter values, duplicate parameters, illegal characters, and unterminated quotes while retaining valid findings',
+          'Aggregate occurrences and valid durations by name with total, maximum, and average values; a single duration or missing dur is shown as unavailable rather than fabricated zero',
+          'Filter by name, validity, severity, and field, and switch among metrics, issues, and name aggregates',
+          'Copy or download the complete JSON/CSV report independently of filters, and load an error sample to verify diagnostic locations',
+        ],
+        howToUse: [
+          'Copy Server-Timing content from browser developer tools, curl -i output, or gateway logs. Paste either bare values or Server-Timing: prefixed lines, with one complete field per line',
+          'Parse the field and inspect names, dur, desc, and extensions in the metrics table. Open issues for line, column, and offset diagnostics',
+          'Search by name or filter by validity and severity. Name aggregates compare occurrences and durations across multiple fields',
+          'Duplicate dur/desc, unknown parameters, and invalid values are marked according to the interface rules; the tool does not choose a value or invent a missing description',
+          'Copy or download complete JSON or CSV for retention or further analysis. JSON preserves source locations, parameters, and exact calculated values',
+        ],
+        useCases: [
+          'Diagnose duration syntax, numeric formatting, quote escaping, and comma separation in Server-Timing headers',
+          'Summarize database, cache, rendering, and edge timings across headers or repeated samples',
+          'Verify extension parameters injected by CDNs, gateways, or APM agents and inspect decoded desc values',
+          'Analyze sanitized production performance logs without issuing new requests or uploading header content',
+        ],
+        privacyNote:
+          'Lexing, validation, aggregation, and export run in the current browser tab. No HTTP requests are sent and pasted content is not uploaded. Input is not persisted to local storage; copying and downloading occur only after explicit button actions.',
+        faqs: [
+          {
+            question: 'What unit is dur, and how are duplicate dur parameters handled?',
+            answer:
+              'Following Server-Timing semantics, dur is expressed in milliseconds. The tool accepts nonnegative decimal numeric syntax and does not convert it to seconds. Duplicate dur parameters are flagged and are not silently collapsed into one displayed value. JSON retains every parameter for protocol- or gateway-specific interpretation.',
+          },
+          {
+            question: 'Why are other headers flagged when I paste a full curl response?',
+            answer:
+              'The input is intended for Server-Timing fields, not a complete HTTP response. Other header lines do not belong to this field and produce diagnostics. Keep only Server-Timing lines or bare values. Folded HTTP continuation lines and full-response parsing are outside this version.',
           },
         ],
       },

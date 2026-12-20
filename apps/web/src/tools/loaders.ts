@@ -561,4 +561,5 @@ export const toolLoaders: Record<
   'csv-formula-injection-scanner': () => import('./csv-formula-injection-scanner'),
   'dtmf-tone-generator': () => import('./dtmf-tone-generator'),
   'maven-dependency-tree-summary': () => import('./maven-dependency-tree-summary'),
+  'server-timing-parser': () => import('./server-timing-parser'),
 };
