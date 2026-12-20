@@ -48,6 +48,7 @@ import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/con
 import { SAMPLE_INPUT as STRACE_LOG_SAMPLE } from './strace-log-summary/constants';
 import { SAMPLE_INPUT as PYTHON_REQUIREMENTS_AUDIT_SAMPLE } from './python-requirements-audit/constants';
 import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-summary/constants';
+import { SAMPLE_INPUT as GIT_STATUS_PORCELAIN_SAMPLE } from './git-status-porcelain-parser/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52790,6 +52791,122 @@ C:\\Projects\\app\\index.ts`,
             question: 'Why are similar stacks not grouped, or why do groups split after disabling normalization?',
             answer:
               'In addition to the stack signature, the group key includes error kind, complete error message, and goroutine state, so differences in those fields prevent merging. By default, directory differences are ignored, arguments become ..., and source line numbers are normalized. Disabling an option makes differing full paths, arguments, or line numbers produce different signatures. Created-by data is excluded from the signature, while elision markers are included.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-status-porcelain-parser',
+    name: 'Git Status Porcelain 解析器',
+    nameEn: 'Git Status Porcelain Parser',
+    description: '解析 git status --porcelain=v1 输出中的 XY 状态、暂存与工作区变更、重命名/复制、未跟踪、忽略和冲突项，保留原始行号，提供逐行错误、统计、筛选及 JSON/CSV 导出。',
+    descriptionEn: 'Parse XY statuses, staged and worktree changes, renames/copies, untracked, ignored, and conflict entries from git status --porcelain=v1 output. Preserve original line numbers with per-line diagnostics, statistics, filtering, and JSON/CSV export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-status-porcelain-parser',
+    iconName: 'FileText',
+    tags: ['Git', 'git status', 'porcelain v1', 'XY 状态', '冲突', '重命名', '开发者工具'],
+    tagsEn: ['Git', 'git status', 'porcelain v1', 'XY status', 'conflicts', 'rename', 'developer tools'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_STATUS_PORCELAIN_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Git Status Porcelain 解析器用于把 git status --porcelain=v1 的文本输出整理为可筛选、可核对的文件变更表。它读取 X/Y 两列状态，区分暂存区、工作区、未跟踪、忽略、重命名、复制和七种未合并冲突，并保留每个条目在粘贴文本中的原始行号与原始行。工具只进行本地静态文本解析，不执行 Git 或其他命令，不读取仓库、文件系统、分支或远程信息，也不判断差异内容是否正确。仅支持普通换行分隔的 v1 输出，不支持 --branch 分支头、porcelain v2 和 -z/NUL 格式。',
+        coreFeatures: [
+          '识别普通 XY 状态、混合暂存/工作区状态、?? 未跟踪、!! 忽略，以及 DD、AU、UD、UA、DU、AA、UU 七种未合并组合，并给出中文冲突类型',
+          '按「原路径 -> 新路径」解析 R/C 条目，区分原路径与新路径；支持引号内空格、箭头、转义双引号和 Git 八进制 UTF-8 路径解码，多候选箭头会保留原文并告警',
+          '保留原始物理行号和原始行，空行不打断行号；无效 XY、错误分隔符、缺失箭头或路径、未闭合引号、无效转义、分支头和 v2 行均有明确错误，有效行继续解析',
+          '统计有效条目、暂存、未暂存、新增、修改/类型变更、删除、重命名、复制、未跟踪、忽略、冲突及错误/告警数量，可按类别筛选并搜索路径、XY、冲突代码或原始行',
+          '复制或下载完整 JSON 报告，下载当前筛选后的 CSV；JSON 包含全部已处理条目、逐行问题和统计，不受筛选、搜索或分页影响，CSV 正确转义逗号、双引号和换行',
+          '提供示例、清空、包含/排除 !! 忽略项开关及输入字符数、行数上限保护；超限明确报错，不会把截断内容伪装成完整结果',
+        ],
+        howToUse: [
+          '在仓库中自行运行 git status --porcelain=v1；需要 !! 忽略项时使用 git status --porcelain=v1 --ignored，需要直接显示非 ASCII 原文时可加 -c core.quotePath=false。不要使用 --branch、--porcelain=v2 或 -z',
+          '将完整输出粘贴到输入框，也可点击「载入示例」查看各类状态；粘贴内容只在当前页面处理，清空按钮会同时重置筛选和搜索',
+          '先查看顶部错误/告警与统计卡片，再在文件条目表中核对原行号、XY、类型、原路径、新路径和原始行；有疑问时可到「逐行问题」查看具体原因',
+          '使用类型下拉框和搜索框缩小范围。默认不包含 !! 忽略项；打开「显式包含 !! 忽略项」开关后才解析，关闭时忽略行产生告警，不进入有效条目、普通统计或 CSV',
+          '复制/下载完整 JSON 用于归档或后续脚本处理，或下载当前筛选后的 CSV 用于表格查看。统计基于全部已解析条目，表格分页不会改变 CSV 的筛选数据范围',
+        ],
+        useCases: [
+          '在提交或代码评审前快速核对暂存区与工作区分别有哪些新增、修改、删除、重命名和未跟踪文件，避免遗漏或误提交',
+          '处理合并、变基或 cherry-pick 冲突时，集中查看 DD、AU、UD、UA、DU、AA、UU 等未合并状态及对应原始行号',
+          '分析自动化脚本、CI 日志或故障工单中附带的 porcelain 输出，将难以阅读的 XY 代码和转义路径转换为结构化表格',
+          '把状态结果导出为 JSON 供其他本地工具继续处理，或将筛选后的文件清单导出 CSV 用于变更记录和沟通',
+        ],
+        privacyNote:
+          '所有解析、统计、筛选和导出均在当前浏览器本地完成，不上传输入，也不主动写入本地存储。工具不会执行 Git、访问仓库或读取路径指向的文件。porcelain 输出可能包含仓库目录、文件名、分支相关错误文本等敏感信息，JSON 和 CSV 会保留解析路径及原始行；分享、下载到共享位置或发送给他人前请先确认并脱敏。',
+        faqs: [
+          {
+            question: '为什么 ## 分支头或 v2 行会报错？',
+            answer:
+              '本工具刻意只支持不带分支头的 porcelain v1 文件条目。请使用 git status --porcelain=v1，而不是 --branch、--porcelain=v2 或普通人类可读的 git status。无法识别的头部或 v2 行不会被猜测成文件条目，其他有效 v1 行仍会继续解析。',
+          },
+          {
+            question: '重命名/复制路径中的箭头和中文如何处理？',
+            answer:
+              'R/C 条目按「原路径 -> 新路径」拆分，并保留两端顺序。位于双引号内的 -> 不会被当作分隔符；未加引号且出现多个候选箭头时按第一个拆分并产生告警。Git 默认的八进制 UTF-8 转义及常见 C 风格转义会被解码，结束引号后的多余内容、无效转义和未闭合引号会逐行报错。',
+          },
+          {
+            question: '错误行、空行和 !! 忽略项会进入统计或导出吗？',
+            answer:
+              '错误行不会成为有效条目，也不会进入文件统计或 CSV，但其行号、原因和原始内容会保留在问题列表与 JSON 中。空行只计入空行数，不产生错误。!! 忽略项默认排除；关闭开关时这些行只产生告警并被跳过。冲突单独计数，不重复计入普通新增、删除、暂存或未暂存。',
+          },
+          {
+            question: 'JSON、CSV 和当前筛选是什么关系？',
+            answer:
+              '完整 JSON 始终包含全部已处理条目、错误/告警、统计和原始行号，不受类别筛选、搜索或分页影响。CSV 只包含当前类别与搜索条件筛选后的有效条目，不受分页影响，但会随筛选变化。输入超过字符或行数上限时会整体拒绝解析，以免把不完整结果误认为完整仓库状态。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Git Status Porcelain Parser turns pasted git status --porcelain=v1 output into a filterable, verifiable file-change table. It reads the X/Y status columns and distinguishes staged changes, worktree changes, untracked and ignored files, renames, copies, and seven unmerged conflict combinations while retaining the original physical line number and raw line for each entry. Parsing is static and local: it does not execute Git or other commands, read repositories, inspect filesystems, branches, or remotes, or verify diff contents. Only newline-delimited v1 output is supported; --branch headers, porcelain v2, and -z/NUL output are not supported.',
+        coreFeatures: [
+          'Recognize ordinary XY states, mixed staged/worktree states, ?? untracked, !! ignored, and DD, AU, UD, UA, DU, AA, UU unmerged combinations with Chinese conflict descriptions',
+          'Parse R/C entries as original path -> new path while preserving both sides; support spaces, arrows, escaped quotes, and Git octal UTF-8 sequences inside quoted paths, with raw-line warnings for multiple unquoted arrow candidates',
+          'Retain original physical line numbers and raw lines without letting blank lines shift numbering; clearly report invalid XY, bad separators, missing arrows or paths, unterminated quotes, invalid escapes, branch headers, and v2 rows while continuing valid lines',
+          'Count valid entries, staged and unstaged changes, additions, modifications/type changes, deletions, renames, copies, untracked, ignored, conflicts, errors, and warnings; filter by category and search paths, XY, conflict codes, or raw lines',
+          'Copy or download a complete JSON report or download the currently filtered CSV; JSON contains all processed entries, per-line issues, and statistics independent of filters, search, and pagination, while CSV escapes commas, quotes, and newlines correctly',
+          'Provide sample loading, clearing, an include/exclude !! ignored toggle, and character/line limits; oversized input fails explicitly instead of presenting truncated data as a complete result',
+        ],
+        howToUse: [
+          'Run git status --porcelain=v1 in your repository. Add --ignored for !! entries or -c core.quotePath=false to display non-ASCII paths directly. Do not use --branch, --porcelain=v2, or -z',
+          'Paste the complete output into the input, or load the sample to inspect common states. Input is processed only in the current page; clearing also resets filters and search',
+          'Review top-level errors/warnings and statistic cards first, then check original line numbers, XY codes, kinds, original and new paths, and raw lines in the entries table. Open Per-line issues for detailed causes',
+          'Use the category selector and search field to narrow the list. !! ignored entries are excluded by default; enabling the explicit include toggle parses them, while leaving it off makes ignored lines warnings only and excludes them from valid entries, ordinary statistics, and CSV',
+          'Copy or download complete JSON for archiving or downstream scripts, or download the currently filtered CSV for spreadsheet review. Statistics cover all parsed entries, and table pagination does not change the data set used for CSV export',
+        ],
+        useCases: [
+          'Before a commit or review, verify staged and unstaged additions, modifications, deletions, renames, and untracked files to avoid omissions or accidental commits',
+          'During merge, rebase, or cherry-pick conflict resolution, inspect DD, AU, UD, UA, DU, AA, UU, and other unmerged states together with their original line numbers',
+          'Analyze porcelain output embedded in automation logs, CI reports, or incident tickets by converting cryptic XY codes and escaped paths into a structured table',
+          'Export JSON for local scripts or save a filtered file list as CSV for change records and team communication',
+        ],
+        privacyNote:
+          'All parsing, statistics, filtering, and exporting happen locally in the current browser. Input is not uploaded or proactively persisted to local storage. The tool does not execute Git, access repositories, or read files named by the input. Porcelain output may reveal repository directories, filenames, or branch-related text; JSON and CSV retain parsed paths and raw lines, so inspect and redact sensitive content before sharing exports, downloading them to shared locations, or sending them to others.',
+        faqs: [
+          {
+            question: 'Why are ## branch headers or v2 lines reported as errors?',
+            answer:
+              'The tool intentionally supports only file entries from porcelain v1 without branch headers. Use git status --porcelain=v1 rather than --branch, --porcelain=v2, or human-readable git status. Unrecognized headers and v2 rows are not guessed into file entries, while other valid v1 lines continue to be parsed.',
+          },
+          {
+            question: 'How are arrows and non-ASCII characters in rename/copy paths handled?',
+            answer:
+              'R/C entries are split as original path -> new path without swapping the sides. Arrows inside double quotes are not treated as separators; multiple arrows in unquoted content use the first candidate and produce a warning. Git octal UTF-8 escapes and common C-style escapes are decoded. Extra content after a closing quote, invalid escapes, and unterminated quotes are reported per line.',
+          },
+          {
+            question: 'Do error rows, blank lines, and !! ignored entries enter statistics or exports?',
+            answer:
+              'Error rows do not become valid entries and are excluded from file statistics and CSV, but their line numbers, reasons, and raw content remain in issues and JSON. Blank lines only increase the blank-line count and do not produce errors. !! ignored entries are excluded by default; when inclusion is off they become warnings and are skipped. Conflicts are counted separately and not duplicated as ordinary additions, deletions, staged, or unstaged changes.',
+          },
+          {
+            question: 'How do JSON and CSV relate to the current filters?',
+            answer:
+              'Complete JSON always contains all processed entries, errors/warnings, statistics, and original line numbers, independent of category filters, search, and pagination. CSV contains only valid entries remaining after the current category and search filters and is unaffected by pagination but changes with those filters. Input above the character or line limit is rejected as a whole to avoid treating a partial parse as complete repository status.',
           },
         ],
       },

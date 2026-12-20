@@ -565,4 +565,5 @@ export const toolLoaders: Record<
   'strace-log-summary': () => import('./strace-log-summary'),
   'python-requirements-audit': () => import('./python-requirements-audit'),
   'go-panic-goroutine-summary': () => import('./go-panic-goroutine-summary'),
+  'git-status-porcelain-parser': () => import('./git-status-porcelain-parser'),
 };
