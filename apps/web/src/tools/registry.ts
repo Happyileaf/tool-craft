@@ -51781,6 +51781,78 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'cue-sheet-parser',
+    name: 'CUE Sheet 音轨索引解析与校验器',
+    nameEn: 'CUE Sheet Parser & Validator',
+    description: '解析 CUE Sheet 的 FILE、TRACK、INDEX、TITLE、PERFORMER 与 REM，按文件和音轨查看索引时间，并定位缺少层级、重复编号及非法 75fps 时间码。',
+    descriptionEn: 'Parse FILE, TRACK, INDEX, TITLE, PERFORMER, and REM directives, inspect the file-track-index hierarchy, and locate missing parents, duplicate indexes, and invalid 75 fps timecodes.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/cue-sheet-parser',
+    iconName: 'Music',
+    tags: ['CUE', '音轨索引', '75fps', 'FILE TRACK INDEX', '音频元数据', '时间码校验'],
+    tagsEn: ['CUE', 'track index', '75fps', 'FILE TRACK INDEX', 'audio metadata', 'timecode validation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'REM 示例 CUE Sheet；不会读取或切分音频文件\nTITLE "现场精选"\nPERFORMER "示例艺人"\n\nFILE "live-a.wav" WAVE\n  TRACK 01 AUDIO\n    TITLE "开场曲"\n    PERFORMER "示例艺人"\n    INDEX 00 00:00:00\n    INDEX 01 00:02:00\n  TRACK 02 AUDIO\n    TITLE "第二首"\n    INDEX 01 03:15:30\n\nFILE "live-b.wav" WAVE\n  TRACK 03 AUDIO\n    TITLE "安可曲"\n    PERFORMER "特邀嘉宾"\n    INDEX 00 00:00:00\n    INDEX 01 00:01:10',
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器中逐行解析 CUE 文本，以 FILE → TRACK → INDEX 层级展示文件名、音轨号与类型、标题、表演者及索引时间。解析器支持引号、转义引号、整行和行尾 REM 注释，并将可恢复的结构与格式问题关联到物理行号。它只分析文本，不读取或切分音频。',
+        coreFeatures: [
+          '支持多 FILE、多 TRACK，以及 AUDIO、MODE1/2352 等常见或自定义轨道类型文本',
+          '识别双引号、单引号、含空格的未加引号文件名和 REM 注释',
+          '校验缺失 FILE/TRACK 父级、音轨至少一个 INDEX、编号范围与重复 INDEX',
+          '按 MM:SS:FF 校验时间，秒小于 60、帧小于 75，并检查同轨编号与时间顺序',
+          '错误与警告分区展示，支持复制可读摘要或结构化 JSON',
+        ],
+        howToUse: [
+          '粘贴完整 CUE 文本，或点击“载入样例”立即体验',
+          '在统计区查看 FILE、TRACK、INDEX、错误和警告数量',
+          '展开文件与音轨，核对标题、表演者、类型、时间及原始行号',
+          '根据错误和警告列表修正文本，再复制解析摘要或 JSON 留存',
+        ],
+        useCases: [
+          '检查整轨音频附带的 CUE 是否存在重复 INDEX、非法帧号或截断的层级',
+          '在刻录、播放器导入或音频归档前快速核对音轨标题、表演者与起始时间',
+          '从现有 CUE 提取结构化音轨清单，供整理脚本或媒体资料库参考',
+          '比较多文件 CUE 中各 FILE 下的轨道归属，定位孤立 TRACK 或 INDEX',
+        ],
+        privacyNote: '所有解析与校验均在当前浏览器本地完成，不上传 CUE 文本，也不读取其引用的音频文件。复制操作仅在你点击按钮后写入剪贴板，工具不持久化保存输入。',
+        faqs: [
+          { question: 'INDEX 00 和 INDEX 01 都必须存在吗？', answer: 'INDEX 00 是可选的，缺少它不会报错；每条 TRACK 至少需要一个 INDEX，通常应包含 INDEX 01。若 00 出现在 01 后，或编号倒退，会给出顺序警告；重复编号则是错误。同轨时间倒退也作为警告，相同时间允许，且不会跨 TRACK 比较时间。' },
+          { question: '会验证音频文件或直接切分音轨吗？', answer: '不会。本工具不检查 FILE 指向的音频是否存在，也不读取时长、编码或实际帧数据，不执行切分、转码、刻录。FILE 类型和 TRACK 中的 AUDIO、MODE 等文本只做解析展示，未知类型不会仅因不在常见列表中而被拒绝。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse CUE text line by line in your browser and display file names, track numbers and types, titles, performers, and index times in a FILE → TRACK → INDEX hierarchy. Quoted values, escaped quotes, full-line and trailing REM comments are supported. Recoverable structural and formatting issues are tied to physical line numbers. The tool analyzes text only and never reads or splits audio.',
+        coreFeatures: [
+          'Multiple FILE and TRACK blocks with AUDIO, MODE1/2352, and other type strings',
+          'Double or single quotes, unquoted file names containing spaces, and REM comments',
+          'Missing FILE/TRACK parents, at least one INDEX per track, number ranges, and duplicate indexes',
+          'MM:SS:FF validation with seconds below 60 and frames below 75, plus same-track ordering checks',
+          'Separate errors and warnings, with copyable plain-text summaries and structured JSON',
+        ],
+        howToUse: [
+          'Paste a complete CUE sheet or click Load sample to try it immediately',
+          'Review FILE, TRACK, INDEX, error, and warning counts',
+          'Expand files and tracks to inspect metadata, times, and source line numbers',
+          'Fix text using the issue list, then copy the summary or JSON for your records',
+        ],
+        useCases: [
+          'Check a whole-album CUE for duplicate indexes, invalid frame numbers, or truncated hierarchy',
+          'Review track titles, performers, and start times before playback, burning, or archiving',
+          'Extract a structured track list for collection scripts or a media library',
+          'Inspect track ownership across multiple FILE blocks and find orphan TRACK or INDEX lines',
+        ],
+        privacyNote: 'All parsing and validation happen locally in your browser. CUE text is not uploaded and referenced audio files are not read. Copying writes to the clipboard only after you click a button, and input is not persisted by this tool.',
+        faqs: [
+          { question: 'Are both INDEX 00 and INDEX 01 required?', answer: 'INDEX 00 is optional and its absence is not an error. Every TRACK needs at least one INDEX, normally INDEX 01. If 00 appears after 01 or index numbers move backward, an ordering warning is shown; duplicate numbers are errors. Decreasing times within one track also produce warnings, equal times are allowed, and times are not compared across tracks.' },
+          { question: 'Does it verify audio files or split tracks?', answer: 'No. It does not check whether referenced audio exists or inspect duration, codec, or actual frames. It performs no splitting, transcoding, or burning. FILE types and track type strings such as AUDIO and MODE are parsed and displayed; unknown types are not rejected merely for being uncommon.' },
+        ],
+      },
+    },
+  },
 ];
 
 /**

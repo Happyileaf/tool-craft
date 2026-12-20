@@ -555,4 +555,5 @@ export const toolLoaders: Record<
   'ipv4-longest-prefix-router': () => import('./ipv4-longest-prefix-router'),
   'gitmodules-status-checker': () => import('./gitmodules-status-checker'),
   'json-number-precision-auditor': () => import('./json-number-precision-auditor'),
+  'cue-sheet-parser': () => import('./cue-sheet-parser'),
 };
