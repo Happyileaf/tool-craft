@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-20 ：【Agent自主迭代】新增环境变量契约、时间区间、WebAuthn、Git 引用、hosts 等 10 个工具
+## 2026-12-20 ：【Agent自主迭代】新增环境变量契约、时间区间、WebAuthn、Git 引用、hosts、CUE、UF2、FAT32、CSV 安全与 DTMF 等 15 个工具
 
+- **新增**：CUE Sheet 音轨索引解析与校验器（cue-sheet-parser）— 按 FILE/TRACK/INDEX 层级展示标题、表演者、轨道类型和索引时间，检查非法编号、重复索引、75fps 时间码、缺失层级及时间倒退警告，支持摘要与 JSON 导出；不切分音频或读取实际媒体文件
+- **新增**：UF2 固件块解析与校验器（uf2-firmware-block-parser）— 逐块读取 magic、地址、载荷长度、块序号、family 与 flags，汇总地址范围和缺失/重复/乱序块，定位非 512 倍数、越界及头部异常；不执行、烧录或转换固件
+- **新增**：FAT32 引导扇区与 BPB 只读解析器（fat32-bpb-parser）— 读取 FAT32 基础与扩展参数字段，计算布局、簇数和容量，校验签名、簇大小、FAT 尺寸、根簇及边界，并可检查可选 FSInfo；不遍历 FAT/目录，不支持 FAT12/16/exFAT
+- **新增**：CSV 公式注入风险单元格扫描器（csv-formula-injection-scanner）— 识别前导空白或控制字符后的 `= + - @`，定位物理行、逻辑记录、列名及原始内容，支持忽略列、前缀/风险筛选和 JSON 导出；仅标记需人工确认的潜在风险，不执行或自动清洗单元格
+- **新增**：DTMF 双音多频拨号音生成器（dtmf-tone-generator）— 支持 16 个标准按键、自定义音长/间隔/采样率/音量、浏览器试听与停止，并导出单声道 16-bit PCM WAV；仅在本地合成音频，不拨号或发送电话信号
 - **新增**：环境变量契约差异检查器（env-contract-diff）— 比较模板与当前配置的键集合、空值、重复和无效行，报告仅含变量名、状态、侧别与行号，编辑值始终遮蔽且不进入复制或导出；不读取进程环境、不验证密钥有效性
 - **新增**：时间区间集合计算器（time-interval-set-calculator）— 对两组带时区的 ISO 半开区间执行合并、交集、双向差集、对称差与指定范围空档计算，输出 UTC ISO 时间、时长及 JSON/CSV；不引入时区数据库、重复日程或工作日历
 - **新增**：WebAuthn authenticatorData 解码器（webauthn-authdata-decoder）— 从 Hex 或 Base64URL 解析 rpIdHash、flags、signCount，AT 存在时继续解析 AAGUID、credentialId 及其长度，并定位截断、长度越界和剩余字节；不验签、不解析完整 COSE、attestationObject 或 extensions
