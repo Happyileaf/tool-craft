@@ -52047,6 +52047,131 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'csv-formula-injection-scanner',
+    name: 'CSV 公式注入风险扫描器',
+    nameEn: 'CSV Formula Injection Scanner',
+    description:
+      '本地逐单元格扫描 CSV 中 =、+、-、@ 及前导空白或控制字符绕过，定位行列与原始内容，支持忽略列、筛选、汇总和 JSON 报告。',
+    descriptionEn:
+      'Scan CSV cells locally for =, +, -, @ and leading whitespace/control-character bypasses, with exact locations, column exclusions, filters, summaries, and JSON reports.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-formula-injection-scanner',
+    iconName: 'ShieldCheck',
+    tags: [
+      'CSV公式注入',
+      'CSV Injection',
+      '公式注入',
+      '表格安全',
+      'DDE',
+      '前缀检测',
+      '绕过检测',
+      '数据安全',
+      '风险定位',
+      'JSON导出',
+    ],
+    tagsEn: [
+      'CSV formula injection',
+      'CSV injection',
+      'formula injection',
+      'spreadsheet security',
+      'DDE',
+      'prefix detection',
+      'bypass detection',
+      'data security',
+      'risk location',
+      'JSON export',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'id,name,phone,note\n1001,Alice,+8613800000000,normal text\n1002,Bob,13800000000,=1+1\n1003,Carol,13900000000," \t@SUM(A1)"\n1004,David,-42,"订单已发货"\n1005,Eve,13700000000,"+CMD|calc"\n1006,Frank,13600000000,"hello, world"\n',
+    doc: {
+      zh: {
+        whatIsIt:
+          'CSV 公式注入风险扫描器用于在导出、导入或共享表格数据前进行只读检查。它正确处理标准 CSV 的引号、引号转义、字段内换行、BOM 和 CRLF，逐单元格检查规范化开头的 =、+、-、@，并覆盖前导空格、制表符、回车、换行、其他 Unicode 空白及 ASCII 控制字符。每条命中均标记为“潜在风险/需人工确认”，不会直接判定为恶意公式，也不会执行、清洗或改写任何值。',
+        coreFeatures: [
+          '粘贴 UTF-8 CSV 或上传本地 .csv 文件，内置包含直接前缀、手机号、负数和前置制表符的危险样例；空输入、空文件和读取失败均有明确提示',
+          '可切换首行是否为表头；表头单元格同样参与扫描，同时提供物理起始行、含表头的逻辑记录、数据行（表头为 0）、列序号和列名',
+          '明确检测规则：跳过开头的 Unicode 空白（含 U+FEFF）与 ASCII 控制字符 U+0000–U+001F、U+007F 后检查 =、+、-、@，显示跳过字符数和规范化原因，保留未修改的原始内容',
+          '标准状态机解析支持引号内逗号、双引号转义、字段内 CRLF/LF/CR、文件开头 BOM；未闭合引号、字段内异常引号和闭合引号后的多余字符提供可定位语法错误',
+          '列数不一致不会阻断其他单元格扫描，而是按记录给出行号和实际/预期列数警告；按列序号忽略指定列，避免重名表头造成误排除',
+          '提供风险数、涉及记录和列、已扫描单元格、数据行、总记录、最大列数及四种前缀计数；支持原始内容/列名搜索、前缀筛选、仅看风险以及按当前筛选结果进行行和列汇总',
+          '明细分页展示原始值、控制字符可视化、命中前缀、位置和人工复核提示；当前可见结果可复制或导出为 JSON，报告包含原始值、规则、统计、警告和定位信息',
+        ],
+        howToUse: [
+          '将 CSV 粘贴到输入框，或点击“上传 .csv”选择本地文件；文件按 UTF-8 读取。可点击“载入默认样例”快速体验，或“清空”重新输入',
+          '根据文件结构设置“首行作为表头”。若无表头请关闭开关，列名会显示为“列 1”等；数据行编号在有表头时从 1 开始，表头位置以 0 标识',
+          '查看格式错误或列数警告。存在未闭合引号等阻断性错误时，先按提示的行列位置修复 CSV；列数不一致仅警告，仍会扫描已有单元格',
+          '在风险概览中查看前缀统计，通过搜索、前缀下拉框、忽略列多选和“仅看风险”缩小范围。默认仅显示风险项，关闭“仅看风险”可检查全部未被忽略的单元格',
+          '在单元格明细中核对原始内容、物理行、逻辑记录、数据行、列和命中原因，再到“按行汇总”或“按列汇总”定位集中风险。负数、手机号、日期等需结合字段语义判断',
+          '确认当前筛选范围后，点击“复制 JSON”或“导出 JSON”保存结果。报告只包含当前可见单元格及整体统计/警告，不会自动修改源 CSV',
+        ],
+        useCases: [
+          '在将用户提交的备注、姓名、地址或订单字段导出为 CSV 并用 Excel、LibreOffice 等表格软件打开前，排查可能被解释为公式或 DDE 的内容',
+          '安全团队对数据导出管道、CRM 名单、问卷结果、日志报表进行审计，定位哪些物理行、业务数据行和列存在公式前缀或空白绕过',
+          '开发与测试人员验证 CSV 解析器和导出流程是否保留引号、CRLF、BOM 与多行字段，并检查恶意样本的行列定位是否准确',
+          '数据处理人员在不自动删除负号、电话国家码或日期的前提下进行人工复核，避免简单黑名单清洗破坏正常业务数据',
+        ],
+        privacyNote:
+          '所有解析、规范化检测、筛选和汇总均在浏览器当前页面的主线程内存中完成，不上传 CSV，不写入服务端，也不修改原文件。只有主动复制或下载时才会生成剪贴板内容或本地 JSON 文件；页面刷新或关闭后输入状态是否保留取决于宿主站点自身行为。',
+        faqs: [
+          {
+            question: '命中 -42、+8613800000000 或 2026-12-20 就是恶意公式吗？',
+            answer:
+              '不是。该工具只做前缀规则筛查，所有命中都统一标为“潜在风险/需人工确认”，不会断言已确认恶意。负数可能以 - 开头，带国家码的手机号可能以 + 开头，某些日期或文本也可能包含相关形式；它们是否危险取决于完整内容、字段用途以及表格软件的解释方式。请查看原始值和命中原因，结合业务语义人工判断，不要仅根据命中自动删除或改写数据。',
+          },
+          {
+            question: '前导 Tab、CR、LF 和空格如何处理？为什么导出 JSON 而不是另一个 CSV？',
+            answer:
+              '工具会先跳过单元格开头的 Unicode White_Space 以及 ASCII 控制字符 U+0000–U+001F、U+007F，再检查紧随其后的 =、+、-、@，因此前导空格、Tab（0x09）、CR（0x0D）、LF（0x0A）等绕过会被标记，并显示跳过数量。原始值保持不变，界面只用符号辅助显示控制字符。导出采用 JSON，是因为把含 = 等前缀的原值再次写入 CSV 可能形成新的公式注入载体；JSON 字符串不会被表格软件按 CSV 公式执行，同时能准确保留换行和控制字符。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The CSV Formula Injection Risk Scanner performs a read-only check before exporting, importing, or sharing spreadsheet data. It handles standard CSV quoting, doubled quotes, embedded newlines, BOM, and CRLF, then checks the normalized beginning of every cell for =, +, -, or @. Leading spaces, tabs, carriage returns, line feeds, other Unicode whitespace, and ASCII control characters are covered. Every match is labeled as a potential risk requiring manual review; the tool never declares a value malicious by itself and never executes, sanitizes, or rewrites it.',
+        coreFeatures: [
+          'Paste UTF-8 CSV or upload a local .csv file, with a built-in sample covering direct prefixes, phone numbers, negative numbers, and a leading tab; empty input, empty files, and read failures have explicit messages',
+          'Toggle whether the first row is a header. Header cells are scanned too, while results show the physical starting line, logical record including the header, data row (0 for the header), one-based column ordinal, and column name',
+          'Explicit rule: strip leading Unicode whitespace (including U+FEFF) and ASCII control characters U+0000–U+001F and U+007F, then test for =, +, -, or @; show how many characters were skipped and why, while retaining the untouched raw value',
+          'A state-machine parser supports quoted commas, escaped double quotes, embedded CRLF/LF/CR, a leading BOM, and CRLF physical-line accounting; unclosed quotes, unexpected quotes, and extra characters after a closing quote produce locatable syntax errors',
+          'Column-count mismatches become per-record warnings with line numbers and actual/expected widths instead of blocking other cells; ignore columns by ordinal so duplicate header names cannot exclude the wrong field',
+          'Show risks, affected records and columns, scanned cells, data rows, total records, maximum width, and counts for all four prefixes; search raw content or column names, filter by prefix, restrict to risks, and aggregate the current filtered set by record and column',
+          'Paginated cell details include raw values, control-character visualization, matched prefix, location, and review guidance; copy or download the visible report as JSON with raw values, rule metadata, warnings, statistics, and locations',
+        ],
+        howToUse: [
+          'Paste CSV into the input area or click “Upload .csv” to choose a local file; files are read as UTF-8. Click “Load sample” to explore or “Clear” to start over',
+          'Set “First row as header” according to the file. Turn it off for headerless data to use names such as “Column 1”; with a header, data rows start at 1 and the header is identified as row 0',
+          'Review syntax errors and width warnings. For blocking errors such as an unclosed quote, use the reported line and column to repair the CSV; width mismatches are warnings and existing cells are still scanned',
+          'Review prefix counts, then narrow results with search, the prefix selector, column exclusions, and “Risks only”. Risks only is enabled by default; turn it off to inspect every non-ignored cell',
+          'Check raw content, physical line, logical record, data row, column, and normalization reason in the cell table, then use the row and column summaries to identify concentration. Negative numbers, phone numbers, and dates require business-context review',
+          'After confirming the visible scope, click “Copy JSON” or “Export JSON”. The report contains the current visible cells plus overall statistics and warnings; the source CSV is never modified',
+        ],
+        useCases: [
+          'Inspect user-submitted notes, names, addresses, and order fields before exporting CSV for Excel, LibreOffice, or another spreadsheet application that may interpret formulas or DDE expressions',
+          'Audit data-export pipelines, CRM contact lists, survey responses, and operational reports for prefix-based payloads or whitespace bypasses with exact physical, business-row, and column locations',
+          'Help developers and testers verify that CSV parsers and export flows preserve quotes, CRLF, BOM, and multiline fields while accurately locating suspicious samples',
+          'Review suspicious values without automatically removing minus signs, international phone prefixes, or date characters, avoiding destructive denylist cleaning of legitimate business data',
+        ],
+        privacyNote:
+          'All parsing, normalization checks, filtering, and aggregation run in the current browser tab on the main thread. CSV is not uploaded, sent to a server, or written back to the source file. Clipboard content and local JSON files are created only after an explicit copy or download action. Whether input survives a page refresh or close depends on the host site’s own persistence behavior.',
+        faqs: [
+          {
+            question: 'Are -42, +8613800000000, or 2026-12-20 malicious formulas?',
+            answer:
+              'No. This tool performs prefix-based screening only, and every match is consistently marked as a potential risk requiring manual review rather than confirmed malware. A negative number can begin with -, an international phone number can begin with +, and dates or ordinary text can contain related forms. Whether a value is dangerous depends on its full content, business meaning, and spreadsheet-application behavior. Inspect the raw value and reason in context; do not delete or rewrite data solely because it matched.',
+          },
+          {
+            question: 'How are leading tabs, CR, LF, and spaces handled, and why export JSON instead of CSV?',
+            answer:
+              'The scanner skips leading Unicode whitespace (including U+FEFF) and ASCII control characters U+0000–U+001F and U+007F, then checks whether the next character is =, +, -, or @. Leading spaces, Tab (0x09), CR (0x0D), LF (0x0A), and similar bypasses are therefore reported with the number of skipped characters. Raw values remain unchanged; the interface only visualizes control characters. JSON is used for export because writing original prefixed values back into another CSV could recreate a formula-injection carrier. JSON strings are not executed as spreadsheet formulas through CSV parsing and preserve newlines and control characters accurately.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

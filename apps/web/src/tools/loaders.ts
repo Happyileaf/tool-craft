@@ -558,4 +558,5 @@ export const toolLoaders: Record<
   'cue-sheet-parser': () => import('./cue-sheet-parser'),
   'uf2-firmware-block-parser': () => import('./uf2-firmware-block-parser'),
   'fat32-bpb-parser': () => import('./fat32-bpb-parser'),
+  'csv-formula-injection-scanner': () => import('./csv-formula-injection-scanner'),
 };
