@@ -562,4 +562,5 @@ export const toolLoaders: Record<
   'dtmf-tone-generator': () => import('./dtmf-tone-generator'),
   'maven-dependency-tree-summary': () => import('./maven-dependency-tree-summary'),
   'server-timing-parser': () => import('./server-timing-parser'),
+  'strace-log-summary': () => import('./strace-log-summary'),
 };

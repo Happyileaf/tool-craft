@@ -45,6 +45,7 @@ import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-cal
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
+import { SAMPLE_INPUT as STRACE_LOG_SAMPLE } from './strace-log-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52463,6 +52464,104 @@ C:\\Projects\\app\\index.ts`,
             question: 'Why are other headers flagged when I paste a full curl response?',
             answer:
               'The input is intended for Server-Timing fields, not a complete HTTP response. Other header lines do not belong to this field and produce diagnostics. Keep only Server-Timing lines or bare values. Folded HTTP continuation lines and full-response parsing are outside this version.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'strace-log-summary',
+    name: 'strace 系统调用日志聚合器',
+    nameEn: 'strace Syscall Log Summary',
+    description:
+      '解析常见 strace 文本日志，按系统调用、PID 和 errno 聚合调用数、错误数、耗时与慢调用，支持错误筛选、搜索、稳定排序、未完成调用告警及完整 JSON/CSV 导出。',
+    descriptionEn:
+      'Parse common strace text logs and aggregate calls, errors, durations, and slow calls by syscall, PID, and errno. Filter errors, search and sort stably, detect unfinished calls, and export complete JSON/CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/strace-log-summary',
+    iconName: 'ScrollText',
+    tags: ['strace', '系统调用', 'errno', '性能分析', '慢调用', 'PID', 'Linux', '日志聚合'],
+    tagsEn: ['strace', 'Syscall', 'errno', 'Performance', 'Slow Calls', 'PID', 'Linux', 'Log Aggregation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: STRACE_LOG_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'strace 系统调用日志聚合器把逐行系统调用记录整理为按 syscall、PID 和 errno 统计的诊断视图。它识别常见 PID、时间戳、返回值、errno、显式耗时、unfinished/resumed 和进程退出行，并保留来源行号。工具只分析粘贴的文本，不执行 strace、不跟踪进程，也不把缺失耗时补算为零。',
+        coreFeatures: [
+          '按 syscall、PID、errno 聚合调用次数、错误次数、错误率、总耗时和最大耗时，并统计慢调用',
+          '支持只看错误、最小耗时阈值、syscall/PID/errno 筛选、全文搜索及多列稳定排序',
+          '调用明细保留原始行号、返回值、错误码、耗时和配对状态，可分页检查而不丢失完整结果',
+          'unfinished 与 resumed 按同 PID、同 syscall 和 FIFO 配对；无法唯一恢复或格式异常时产生明确诊断',
+          '支持时间戳前缀、[pid N] 前缀、ANSI 文本和 +++ exited +++ 等常见 strace 行',
+          '完整聚合、调用和诊断数据可复制或下载为 JSON/CSV，不受筛选、排序、分页或预览截断影响',
+        ],
+        howToUse: [
+          '使用 strace -f -tt -T -o trace.log 等常见选项采集文本日志，然后上传或粘贴到输入区。-T 用于显示每次调用耗时，-f 用于跟踪线程/子进程',
+          '解析后先查看 syscall 聚合与错误统计，再按错误、errno、PID 或最小耗时筛选。点击可排序表头定位高频或高耗时调用',
+          '在调用明细中核对原始行号、返回值和配对状态；检查诊断列表中的未完成、重复恢复、截断和无法识别行',
+          '耗时只统计日志中显式 <...> 的值，单位按 strace 的秒转换为界面毫秒；没有耗时时显示为空，不参与总耗时或慢调用阈值',
+          '导出完整 JSON 或 CSV 供归档和二次分析。输入上限为 10,000,000 字符、100,000 行，超限不会生成看似完整的部分统计',
+        ],
+        useCases: [
+          '快速定位大量 ENOENT、EACCES、ETIMEDOUT 等失败系统调用及其集中出现的进程',
+          '比较 read、write、futex、openat 等调用的次数、错误率和显式耗时，缩小 I/O 或等待问题范围',
+          '按 PID 检查多进程/多线程程序中的异常调用，并通过来源行回到原始 strace 上下文',
+          '在不向外部服务上传日志的前提下，对脱敏后的故障采样做结构化汇总',
+        ],
+        privacyNote:
+          '日志解析、聚合和导出均在浏览器本地完成，不执行系统命令、不连接外部服务。工具只保留分析所需字段，导出不包含完整系统调用参数、原始整行、内存地址或路径；输入不会写入本地存储。',
+        faqs: [
+          {
+            question: '为什么有些调用没有耗时？',
+            answer:
+              '只有 strace 使用 -T 等选项输出显式 <...> 耗时时，工具才进行统计。普通返回行、进程退出行以及无法配对的 unfinished 起始行没有完整耗时，不会被按 0 处理，也不会根据相邻时间戳自行推断。',
+          },
+          {
+            question: '所有 unfinished/resumed 都能准确配对吗？',
+            answer:
+              '带唯一调用标识的内容可以直接关联；没有唯一标识时，工具按同 PID、同 syscall 和先入先出顺序配对。若多个线程或进程的输出交错且缺少 PID，可能无法唯一还原，此时会给出诊断，而不是伪造确定的返回值或耗时。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'strace Syscall Log Summary turns line-oriented syscall records into diagnostics aggregated by syscall, PID, and errno. It recognizes common PID and timestamp prefixes, return values, errno, explicit durations, unfinished/resumed pairs, and process exit lines while preserving source line numbers. It only analyzes pasted text: it does not run strace, trace processes, or substitute zero for missing durations.',
+        coreFeatures: [
+          'Aggregate calls, errors, error rates, total duration, and maximum duration by syscall, PID, and errno, including slow-call counts',
+          'Filter errors, minimum duration, syscall, PID, and errno; use full-text search and stable sorting across multiple columns',
+          'Paginated call details retain source line, return value, errno, duration, and pairing state without discarding the full result',
+          'Pair unfinished and resumed records by PID, syscall, and FIFO; report ambiguous recovery, duplicate resumes, truncation, and malformed lines',
+          'Support timestamp prefixes, [pid N] prefixes, ANSI text, and common +++ exited +++ strace lines',
+          'Copy or download complete aggregates, calls, and diagnostics as JSON/CSV independent of filters, sorting, pagination, or preview limits',
+        ],
+        howToUse: [
+          'Capture a text log with common options such as strace -f -tt -T -o trace.log, then upload or paste it. -T emits per-call durations and -f follows threads or child processes',
+          'Start with syscall aggregates and error counts, then filter by error, errno, PID, or minimum duration. Click sortable headers to find frequent or slow calls',
+          'Check source line, return value, and pairing state in call details, and review diagnostics for unfinished, duplicate, truncated, or unrecognized records',
+          'Only explicit <...> durations are counted. The parser converts strace seconds to displayed milliseconds; missing durations stay unavailable and do not enter totals or threshold checks',
+          'Export complete JSON or CSV for retention and further analysis. Input is limited to 10,000,000 characters and 100,000 lines; oversized input is rejected rather than summarized partially',
+        ],
+        useCases: [
+          'Locate repeated ENOENT, EACCES, ETIMEDOUT, and other failing syscalls and the processes where they cluster',
+          'Compare counts, error rates, and explicit durations for read, write, futex, openat, and other calls to narrow I/O or waiting issues',
+          'Inspect abnormal calls by PID in multi-process or multi-threaded programs and return to the original log through source line numbers',
+          'Summarize sanitized incident samples without uploading logs to an external service',
+        ],
+        privacyNote:
+          'Parsing, aggregation, and export happen locally in the browser. No system command runs and no external service is contacted. Only fields needed for analysis are retained; exports omit complete syscall arguments, raw lines, memory addresses, and paths. Input is not persisted to local storage.',
+        faqs: [
+          {
+            question: 'Why do some calls have no duration?',
+            answer:
+              'Durations are counted only when strace emits an explicit <...> value, typically with -T. Ordinary return lines, process exit lines, and unmatched unfinished starts do not have complete durations. They are not treated as zero and are not inferred from neighboring timestamps.',
+          },
+          {
+            question: 'Can every unfinished/resumed pair be matched accurately?',
+            answer:
+              'Records with a unique call identifier can be associated directly. Without one, the tool uses PID, syscall, and FIFO order. If interleaved output lacks PID or another unique key, recovery may be ambiguous. The tool reports this instead of fabricating a return value or duration.',
           },
         ],
       },
