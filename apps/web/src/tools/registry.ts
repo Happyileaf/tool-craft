@@ -46,6 +46,7 @@ import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/cons
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
 import { SAMPLE_INPUT as STRACE_LOG_SAMPLE } from './strace-log-summary/constants';
+import { SAMPLE_INPUT as PYTHON_REQUIREMENTS_AUDIT_SAMPLE } from './python-requirements-audit/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52562,6 +52563,114 @@ C:\\Projects\\app\\index.ts`,
             question: 'Can every unfinished/resumed pair be matched accurately?',
             answer:
               'Records with a unique call identifier can be associated directly. Without one, the tool uses PID, syscall, and FIFO order. If interleaved output lacks PID or another unique key, recovery may be ambiguous. The tool reports this instead of fabricating a return value or duration.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'python-requirements-audit',
+    name: 'Python Requirements 约束审计器',
+    nameEn: 'Python Requirements Audit',
+    description:
+      '本地审计 requirements.txt 与可选 constraints.txt：规范化包名，定位重复条目、不同精确 pin、可确定的版本区间矛盾及双文件冲突，并标记无效行、marker、URL/VCS、include 和 hash 等边界。支持筛选、搜索与完整 JSON/CSV 导出。',
+    descriptionEn:
+      'Audit requirements.txt and optional constraints.txt locally. Normalize package names, locate duplicates, conflicting exact pins, definite range contradictions, and cross-file conflicts, and flag invalid lines, markers, URL/VCS references, includes, and hashes. Filter, search, and export complete JSON/CSV reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/python-requirements-audit',
+    iconName: 'FileCode',
+    tags: ['Python', 'requirements', 'constraints', '依赖审计', '版本冲突', 'PEP 440', 'PEP 508', '排错'],
+    tagsEn: ['Python', 'requirements', 'constraints', 'Dependency Audit', 'Version Conflict', 'PEP 440', 'PEP 508', 'Troubleshooting'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: PYTHON_REQUIREMENTS_AUDIT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Python Requirements 约束审计器用于在安装依赖或生成锁文件前，检查粘贴的 requirements 与可选 constraints 文本。它按 PEP 503 思路将包名中的连续 -、_、. 规范化为小写 -，保留逻辑条目的来源侧与起止物理行号，并汇总 extras、版本约束和问题位置。工具只覆盖常见 PEP 440 版本形式、操作符与受限的需求语法，不是完整的 PEP 440 / PEP 508 解析器；它不查询 PyPI、不解析依赖树，也不执行 pip、下载或安装包。',
+        coreFeatures: [
+          '识别空行、# 注释、受支持的反斜杠续行、extras、常见版本操作符及逗号组合，并报告非法包名、无效 extras、缺失版本操作数、无效约束和未完成续行',
+          '分别汇总 requirements 与 constraints 中同一规范化包名的多次出现及全部来源行；相同精确 pin 的重复只报告重复，不同精确 pin 另报告冲突',
+          '对可可靠比较的稳定版本执行保守的区间矛盾判定，并检查双文件精确 pin 直接冲突及合并后可确定的无解约束；无法确定的情况给出警告而非误报',
+          '原样保留环境 marker 但不判断其真假，marker 条目不参与重复版本冲突与区间求解；URL/VCS、本地路径、editable、include 和安装选项会登记或提示边界',
+          '提供物理行与逻辑条目统计、问题类型和来源侧筛选、全文搜索、仅看有问题的包、包名/条目数/约束数排序，以及可展开的包条目和全部逻辑行视图',
+          '复制或下载完整 JSON 审计报告与完整问题 CSV；JSON 包含统计、包分组、全部逻辑条目、逻辑行原文、reference、hash 和问题，导出不受当前筛选、搜索、排序或分页影响',
+        ],
+        howToUse: [
+          '将 requirements.txt 内容粘贴到 requirements 输入框；如需同时审计约束文件，再粘贴 constraints.txt。constraints 留空时只审计 requirements 内部，也可载入示例或清空两侧',
+          '先查看审计统计和无效条目，再在问题表中按冲突、重复、无效、未支持/无法判定或信息类别筛选，并按 requirements/constraints 来源缩小范围',
+          '展开包汇总查看规范化名称、原始名称、extras、约束和来源行；结合问题中的 req:行号或 con:行号回到原文件核对。全部逻辑条目区域也保留选项、URL 和无效行',
+          '需要进一步处理时复制或下载 JSON/CSV。JSON 适合保留完整结构化结果，CSV 适合查看全部问题；两者均导出完整集合，而不是当前页面筛选后的几行',
+          '对 marker、预发布/本地版本、===、URL/VCS、include 和 hash 等警告，应结合实际 pip 解析环境或其他工具复核；本工具不会递归读取被包含文件或验证 hash',
+        ],
+        useCases: [
+          '在 CI 或本地安装前发现同一依赖的大小写、下划线、点号变体重复，以及互相打架的 == pin 或明显不可能同时满足的版本区间',
+          '核对 requirements 与 constraints 是否对同一包给出不同精确版本，或两侧约束合并后是否存在可确定的冲突',
+          '审查手工维护的需求清单中的拼写错误、缺失版本、非法 extras、悬空续行和被忽略的 include/选项，定位到具体物理行',
+          '在不把依赖清单发送给外部服务的前提下整理结构化审计结果，供代码评审、故障排查或后续脚本处理',
+        ],
+        privacyNote:
+          '解析、冲突判定和导出均在浏览器本地完成，不执行 pip，不访问 PyPI、代码仓库或其他外部服务，也不递归读取 -r/-c 指向的文件；输入不会由本工具写入本地存储。完整 JSON 会保留逻辑行原文、URL/reference 与 hash，CSV 包含问题说明和约束，分享或归档前仍应检查是否含有私有地址、凭据或其他敏感信息。',
+        faqs: [
+          {
+            question: '重复包名一定会被判定为版本冲突吗？',
+            answer:
+              '不会。工具会分别报告同一来源中的重复包名及全部位置；如果多条目使用相同精确 pin，只作为重复提示。只有存在不同的精确 pin、可确定无解的区间组合，或 requirements 与 constraints 的相应约束直接矛盾时，才报告冲突。带环境 marker 的条目不参与这些版本判定。',
+          },
+          {
+            question: '为什么有些需求只显示“无法判定”或“未支持”？',
+            answer:
+              '本工具不是完整 PEP 440 / PEP 508 实现。环境 marker 只保留表达式而不求值，===、预发布/开发版本、本地版本及复杂组合可能无法可靠求解；URL/VCS、editable 和本地路径不获取元数据。include 仅登记，不递归展开，hash 也只登记而不校验。这些条目不会被静默丢弃，但需要结合实际安装环境复核。',
+          },
+          {
+            question: '导出的报告是否只包含当前筛选结果？',
+            answer:
+              '不是。复制或下载的 JSON 始终包含完整报告，CSV 始终包含全部问题，不受问题类型、来源侧、搜索、排序、“仅看有问题项”或分页影响。需要当前视图中的少量记录时，应先自行复制表格内容；同时注意完整 JSON 可能包含输入中的 URL、reference、hash 和逻辑行原文。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Python Requirements Audit inspects pasted requirements and optional constraints before dependency installation or lock-file generation. It normalizes runs of -, _, and . in package names to lowercase - following PEP 503-style normalization, retains source sides and start/end physical line numbers, and summarizes extras, version specifiers, and issue locations. It covers common PEP 440 versions, operators, and a limited requirement grammar, not full PEP 440 / PEP 508. It does not query PyPI, resolve dependency trees, run pip, or download/install packages.',
+        coreFeatures: [
+          'Recognize blank lines, # comments, supported backslash continuations, extras, common version operators, and comma-separated specifiers; report invalid names or extras, missing operands, invalid constraints, and dangling continuations',
+          'Group repeated occurrences of each normalized name separately within requirements and constraints, with all source locations; repeated identical pins remain duplicates while distinct exact pins also produce conflicts',
+          'Perform conservative range solving for reliably comparable stable versions, detect direct cross-file exact-pin mismatches, and identify definitely unsatisfiable merged constraints; uncertain cases produce warnings rather than false conflicts',
+          'Preserve environment markers without evaluating them and exclude marked entries from duplicate version-conflict and range solving; register or flag URL/VCS references, local paths, editable installs, includes, and installation options',
+          'Provide physical/logical entry statistics, issue-category and source-side filters, full-text search, an issues-only package view, sorting by name/entry count/specifier count, expandable package rows, and an all-logical-entries view',
+          'Copy or download a complete JSON audit and complete issue CSV. JSON includes statistics, package groups, all logical entries, logical-line text, references, hashes, and issues; exports are independent of current filters, search, sorting, and pagination',
+        ],
+        howToUse: [
+          'Paste requirements.txt into the requirements field and, when needed, constraints.txt into the optional constraints field. With constraints empty, only requirements internals are audited. You can also load the sample or clear both fields',
+          'Review statistics and invalid entries first, then filter the issue table by conflict, duplicate, invalid, unsupported/uncertain, or information category and narrow results by requirements or constraints side',
+          'Expand package groups to inspect normalized and original names, extras, constraints, and source lines. Use req:line or con:line locations to return to the original files. The all-entries section also retains options, URLs, and invalid lines',
+          'Copy or download JSON for the full structured report or CSV for all issues. Both export the complete data set rather than the currently filtered or paginated table rows',
+          'Review warnings for markers, prerelease/local versions, ===, URL/VCS references, includes, and hashes in the actual pip resolver or another appropriate tool. Included files are not read recursively and hashes are not verified',
+        ],
+        useCases: [
+          'Find case, underscore, dot, and hyphen variants of the same dependency, conflicting exact pins, or obviously unsatisfiable version ranges before installation or in CI',
+          'Check whether requirements and constraints pin different versions of the same package or produce a definite conflict when their constraints are combined',
+          'Review hand-maintained manifests for typos, missing versions, invalid extras, dangling continuations, and overlooked includes or options with physical-line locations',
+          'Produce structured audit results for code review, troubleshooting, or later scripting without sending the manifest to an external service',
+        ],
+        privacyNote:
+          'Parsing, conflict analysis, and export run locally in the browser. The tool does not run pip, contact PyPI, repositories, or other external services, or recursively read files named by -r/-c; it does not proactively persist input to local storage. Complete JSON retains logical-line text, URL/reference values, and hashes, while CSV contains issue messages and constraints. Review exports for private addresses, credentials, or other sensitive information before sharing or archiving them.',
+        faqs: [
+          {
+            question: 'Does a repeated package name always mean a version conflict?',
+            answer:
+              'No. The tool separately reports duplicate names on each side with all locations. Repeated identical exact pins are only duplicates. Conflicts are reserved for distinct exact pins, definitely unsatisfiable range combinations, or direct contradictions between requirements and constraints. Entries with environment markers do not participate in these version decisions.',
+          },
+          {
+            question: 'Why are some requirements marked uncertain or unsupported?',
+            answer:
+              'This is not a complete PEP 440 / PEP 508 implementation. Markers are preserved but not evaluated, and ===, prerelease/development versions, local versions, or complex combinations may not be safely solvable. URL/VCS, editable, and local-path entries have no metadata fetched. Includes are registered without recursive expansion, and hashes are recorded without verification. These entries are not silently discarded, but require review in the actual installation environment.',
+          },
+          {
+            question: 'Do exports contain only the filtered results?',
+            answer:
+              'No. Copying or downloading JSON always includes the complete report, and CSV always includes all issues, independent of category, side, search, sorting, issues-only filtering, or pagination. Copy table content yourself if you need only the visible rows. Also note that full JSON may contain URLs, references, hashes, and logical-line text from the input.',
           },
         ],
       },
