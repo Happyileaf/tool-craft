@@ -5,6 +5,7 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 2026122000023401 | Parquet Footer 元数据只读查看器（Schema / Row Group / Column Chunk） | Web Tool | Existing Gap | 评估 | 范围与依赖未通过：FileMetaData、Schema 及 Row Group/Column Chunk 的完整读取依赖 Thrift Compact 协议和多种元数据结构；仓库无现成 Parquet/Thrift 解析能力。首轮同时保证容错、截断诊断和字段完整性达 L，新增解析器或重型依赖均不符合本轮 S–M 与轻量约束；可拆为固定最小测试集的 Thrift Compact 原始字段查看器后重新评估。 | 2026-12-20 | [详情](./idea-details/2026122000023401.md) |
 | 20261116200513 | CAN 2.0 总线帧字段与位时序 / 波特率计算器（含 CRC-15 与位填充计数） | Web Tool | External Reference | 评估 | 范围可验收性未通过：标准数据帧 DLC=0 的验收项合计 44 位却断言 47 位，且 CRC 场与位填充覆盖范围不清，导致 stuff bit、总位数和耗时断言相互依赖；应修正 ISO 11898-1 固定向量并拆分后重新立项。 | 2026-12-19 | [详情](./idea-details/20261116200513.md) |
 | 20261119020119 | 代理 ARP 与本地代理 ARP（Proxy ARP / Local Proxy ARP）报文构造与应答判定器（RFC 1027，含子网边界判定教学视图） | Web Tool | Existing Gap | 评估 | 查重未通过：现有 `arp-packet-codec` 已覆盖 ARP 解析、校验及请求/回复构造；代答条件判定适合作为该工具 Improvement，不应另立同核心工具。 | 2026-12-19 | [详情](./idea-details/20261119020119.md) |
 | 2026121706012101 | ICU MessageFormat 多语言消息一致性检查器 | Web Tool | Existing Gap | 评估 | 范围可控未通过：完整 ICU 嵌套 plural/select、转义与语法错误恢复，叠加参数/类型/分支及跨语言一致性检查，首轮达 L；可拆为扁平参数与占位符检查后重新评估。 | 2026-12-18 | [详情](./idea-details/2026121706012101.md) |
