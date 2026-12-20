@@ -52172,6 +52172,104 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'dtmf-tone-generator',
+    name: 'DTMF 双音多频拨号音生成器',
+    nameEn: 'DTMF Tone Generator',
+    description:
+      '在浏览器本地把 0–9、A–D、*、# 序列合成为标准行、列双音，可调发声时长、键间静音、采样率和音量，支持顺序试听、当前键高亮及 16-bit 单声道 PCM WAV 下载，并显示样本数、总时长与文件大小。仅用于音频合成、测试和教学，不会自动拨号或发送电话信号。',
+    descriptionEn:
+      'Synthesize standard row/column dual tones for 0–9, A–D, *, and # locally in your browser. Adjust tone duration, inter-key silence, sample rate, and volume; preview sequentially with active-key highlighting and download 16-bit mono PCM WAV with sample count, duration, and file size. Audio synthesis, testing, and education only—no automatic dialing or telephone signaling.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/dtmf-tone-generator',
+    iconName: 'Music',
+    tags: ['DTMF', '拨号音', '双音多频', 'WAV', '音频合成', 'PCM', '电话按键', '本地生成'],
+    tagsEn: ['DTMF', 'Dial Tones', 'Dual-Tone Multi-Frequency', 'WAV', 'Audio Synthesis', 'PCM', 'Telephone Keypad', 'Local Generation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '123A 456B 789C *0#D',
+    doc: {
+      zh: {
+        whatIsIt:
+          'DTMF 双音多频拨号音生成器把按键序列转换为可试听、可下载的双正弦音频。每个按键由 697/770/852/941 Hz 行频率与 1209/1336/1477/1633 Hz 列频率中的一对组成，覆盖完整 16 键电话键盘。生成过程完全在浏览器本地完成，输出经典 44 字节 WAV 头加 16-bit 单声道 PCM 数据。它只是音频信号合成工具，不连接电话网络、不控制拨号设备，也不会自动发送号码或执行呼叫。',
+        coreFeatures: [
+          '支持 0–9、大写 A–D、*、# 全部 16 个 DTMF 按键，并显示每键对应的行、列频率；空格、换行、Tab、英文逗号和半角连字符仅作分隔，不会产生额外声音',
+          '严格校验非法字符并报告行、列及原输入索引；空序列和纯分隔符会提示输入，超过 500 个发声按键会阻止生成，避免创建过大的音频缓冲区',
+          '每键发声时长可在 40–1000 ms 调整，键间静音可在 0–1000 ms 调整；支持 8000、16000、44100、48000 Hz 采样率与 0–100% 音量，默认值适合快速试听和较小 WAV 文件',
+          '使用 Web Audio 按音频时钟顺序播放，实时显示当前按键、对应频率或键间静音状态；可随时停止，修改输入或参数、重新播放及离开页面时都会清理定时调度并关闭音频上下文',
+          '点击生成后才执行完整 PCM 合成，避免输入时反复阻塞；提供解析后按键序列、总时长、PCM 样本数、data 字节数和含文件头的 WAV 大小，便于核对导出结果',
+          '每个按键均从零相位开始合成，相同按键和参数得到一致的样本；双音各取一半振幅并受音量控制，PCM 转换带范围截断，正常 100% 音量下也不会因双音叠加而削波',
+        ],
+        howToUse: [
+          '在按键序列框输入或粘贴 0–9、A–D、*、#，可使用空格、换行、英文逗号或半角连字符分组；也可直接使用覆盖全部 16 键的默认样例，或点击“载入样例”“清空”',
+          '查看校验结果。若出现非法字符，按提示的行、列位置修改；小写 a–d、中文标点及其他字符不会被静默跳过。按键达到 500 个上限时需缩短序列',
+          '设置每键发声时长、键间静音、采样率和音量。数值输入失焦后会归一化到允许范围；最后一个按键之后不会额外追加键间静音',
+          '点击“顺序试听”收听整段序列，界面会高亮当前发声按键或标示键间静音；播放中按钮变为“停止播放”，再次点击即可停止。浏览器阻止自动播放时，请在用户点击后重试或检查音频权限',
+          '确认统计信息后点击“生成并下载 WAV”。文件名为 dtmf-按键数-keys-采样率hz.wav，下载后可使用普通音频播放器或 WAV/RIFF 解析工具检查；若输入或设置无效，播放和下载按钮会保持禁用',
+        ],
+        useCases: [
+          '通信、音频或嵌入式开发中为 DTMF 解码器、Goertzel 算法、FFT 分析和电话按键识别流程准备已知输入信号',
+          '在教学或演示中对照 4×4 键盘理解行、列频率组合，观察不同按键、发声时长、键间间隔、采样率和音量对波形及文件大小的影响',
+          '为音频测试素材、提示音原型和离线分析生成不含真实通话内容的标准双音 WAV，再自行导入其他本地工具处理',
+          '验证 WAV 头部字段、PCM 16-bit 单声道数据长度、样本取整规则和序列总时长，辅助排查音频导入或解析问题',
+        ],
+        privacyNote:
+          '序列校验、正弦波合成、WAV 编码和试听均在当前浏览器页面内完成，不会把输入、音频或文件上传到服务器，也不会调用电话或网络拨号能力。工具不使用本地存储保存序列；是否保留页面状态取决于宿主站点自身行为。只有主动点击下载时才会在本地生成 WAV 文件。',
+        faqs: [
+          {
+            question: '哪些字符可以输入？为什么小写 a 或中文逗号会报错？',
+            answer:
+              '发声字符仅限 0–9、大写 A–D、*、#。空格、换行、Tab 等 Unicode 空白、英文逗号 , 和半角连字符 - 是明确允许的分隔符，会被移除且不发声；其他字符（包括小写 a–d、中文逗号和全角连字符）会报告行、列与索引并阻止生成，而不是被静默忽略。这样可以避免粘贴内容中的字符被遗漏后仍误以为序列完整。',
+          },
+          {
+            question: '导出的 WAV 是什么格式？为什么显示时长与设置值有微小差异？',
+            answer:
+              '导出文件是 RIFF/WAVE、单声道、16-bit 有符号小端 PCM，带标准 44 字节 fmt/data 头；采样率可选 8000、16000、44100 或 48000 Hz。每键音和每段静音的样本数分别四舍五入到整数，因此实际样本时长可能与按毫秒计算的名义值相差不足一个采样周期。总样本数只包含各键发声段和相邻键之间的静音，最后一键之后不追加静音，文件大小为 44 字节加样本数 × 2。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The DTMF Tone Generator converts a keypad sequence into dual-sine audio that can be previewed and downloaded. Each key combines one row frequency from 697/770/852/941 Hz with one column frequency from 1209/1336/1477/1633 Hz, covering the complete 16-key telephone keypad. Everything runs locally in your browser and produces a classic 44-byte WAV header followed by 16-bit mono PCM. This is an audio synthesis utility only: it does not connect to a telephone network, control dialing hardware, send numbers automatically, or place calls.',
+        coreFeatures: [
+          'Supports all 16 DTMF keys—0–9, uppercase A–D, *, and #—and shows the row/column pair for each key. Spaces, line breaks, tabs, ASCII commas, and ASCII hyphens are separators only and add no sound',
+          'Strict validation reports the line, column, and original-input index of invalid characters. Empty or separator-only input asks for a key, and sequences over 500 sounding keys are blocked to prevent oversized audio buffers',
+          'Adjust tone duration from 40–1000 ms and inter-key silence from 0–1000 ms, choose 8000/16000/44100/48000 Hz, and set volume from 0–100%. Defaults support quick previews and compact WAV files',
+          'Web Audio schedules the sequence on the audio clock and displays the active key, its frequencies, or inter-key silence. Stop at any time; changing input or settings, starting another preview, or leaving the page clears timers and closes the audio context',
+          'Full PCM synthesis starts only when generation is requested, avoiding repeated blocking during editing. Review parsed keys, total duration, PCM sample count, data bytes, and total WAV size including the header',
+          'Every key starts at zero phase, so identical keys and settings produce identical samples. The two sine components each use half amplitude under the volume control, and PCM conversion clamps to the legal range; even 100% volume does not clip from summing the two tones',
+        ],
+        howToUse: [
+          'Enter or paste 0–9, A–D, *, and # into the sequence field. Spaces, line breaks, ASCII commas, and ASCII hyphens may group keys. Start with the default sample covering all 16 keys, or click “Load sample” / “Clear”',
+          'Review validation messages. For an invalid character, use the reported line and column to correct it; lowercase a–d, Chinese punctuation, and other characters are not silently skipped. Shorten sequences that exceed 500 keys',
+          'Set tone duration, inter-key silence, sample rate, and volume. Numeric fields are normalized to their allowed ranges on blur. No additional gap is appended after the final key',
+          'Click “Play sequence” to hear the full input. The current sounding key is highlighted, or the interface indicates inter-key silence. The button becomes “Stop”; click it again to stop immediately. If the browser blocks audio autoplay, retry from the click gesture or check audio permissions',
+          'Check the statistics and click “Generate and download WAV”. The file is named dtmf-keycount-keys-sampleratehz.wav and can be opened in an ordinary audio player or inspected with a WAV/RIFF parser. Playback and download remain disabled while the sequence or settings are invalid',
+        ],
+        useCases: [
+          'Prepare known input signals for DTMF decoders, Goertzel algorithms, FFT analysis, and telephone-key recognition in communications, audio, or embedded development',
+          'Teach or demonstrate the 4×4 keypad and its row/column frequency pairs while exploring how duration, gaps, sample rate, and volume affect waveforms and file size',
+          'Create test audio, notification-tone prototypes, and offline analysis material without real call content, then import the WAV into other local tools',
+          'Verify WAV header fields, 16-bit mono PCM data length, sample-rounding behavior, and total sequence duration when debugging audio import or parsing',
+        ],
+        privacyNote:
+          'Sequence validation, sine synthesis, WAV encoding, and playback run in the current browser tab. Input, audio, and files are not uploaded to a server, and the tool exposes no telephone or network dialing capability. Sequences are not persisted in local storage; whether the host site preserves page state is outside this tool. A local WAV file is created only after an explicit download action.',
+        faqs: [
+          {
+            question: 'Which characters are allowed, and why are lowercase a or a Chinese comma rejected?',
+            answer:
+              'Sounding characters are limited to 0–9, uppercase A–D, *, and #. Spaces, line breaks, Unicode whitespace such as tabs, ASCII commas, and ASCII hyphens are explicitly allowed separators: they are removed and produce no sound. Other characters—including lowercase a–d, Chinese commas, and full-width hyphens—report their line, column, and index and block generation rather than being silently ignored. This prevents a pasted sequence from losing characters while appearing complete.',
+          },
+          {
+            question: 'What WAV format is exported, and why might the displayed duration differ slightly from the settings?',
+            answer:
+              'The export is RIFF/WAVE, mono, signed 16-bit little-endian PCM with a standard 44-byte fmt/data header, at 8000, 16000, 44100, or 48000 Hz. Tone and silence sample counts are rounded independently to whole samples, so the actual sample duration can differ from the nominal millisecond-based value by less than one sample period. Total samples include sounding segments and gaps only between adjacent keys, with no trailing gap after the final key. File size is 44 bytes plus sample count × 2.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
