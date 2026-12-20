@@ -467,7 +467,7 @@
 | 2026122016223301 | Go panic 与 goroutine 崩溃栈摘要器（多协程状态 / 顶部业务帧 / 相似栈分组） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223301.md) |
 | 2026122016223302 | Python requirements / constraints 约束审计器（重复条目 / pin 冲突 / 无效行） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223302.md) |
 | 2026122016223303 | compile_commands.json 编译参数诊断器（源文件覆盖 / include / 宏 / 标准一致性） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/2026122016223303.md) |
-| 2026122016223304 | Maven dependency:tree 冲突摘要器（多版本 / omitted / managed-from / 冲突路径） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223304.md) |
+| 2026122016223304 | Maven dependency:tree 冲突摘要器（多版本 / omitted / managed-from / 冲突路径） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223304.md) |
 | 2026122016223305 | strace 系统调用日志聚合器（错误 / errno / 耗时 / 慢调用 / PID 维度） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223305.md) |
 | 2026122016223306 | HTTP Server-Timing 响应头解析器（多指标 / dur / desc / 语法错误定位） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223306.md) |
 

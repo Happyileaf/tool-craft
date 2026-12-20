@@ -43,6 +43,7 @@ import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
+import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52265,6 +52266,104 @@ C:\\Projects\\app\\index.ts`,
             question: 'What WAV format is exported, and why might the displayed duration differ slightly from the settings?',
             answer:
               'The export is RIFF/WAVE, mono, signed 16-bit little-endian PCM with a standard 44-byte fmt/data header, at 8000, 16000, 44100, or 48000 Hz. Tone and silence sample counts are rounded independently to whole samples, so the actual sample duration can differ from the nominal millisecond-based value by less than one sample period. Total samples include sounding segments and gaps only between adjacent keys, with no trailing gap after the final key. File size is 44 bytes plus sample count × 2.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'maven-dependency-tree-summary',
+    name: 'Maven 依赖树冲突摘要器',
+    nameEn: 'Maven Dependency Tree Summary',
+    description:
+      '解析 mvn dependency:tree 文本，按 groupId:artifactId 汇总多版本、omitted for conflict/duplicate、version managed from 和冲突路径，保留模块、深度、原始行号及完整依赖路径，支持筛选与 JSON/CSV 导出。',
+    descriptionEn:
+      'Parse mvn dependency:tree output to group multiple versions, omitted conflicts or duplicates, managed versions, and conflict paths by groupId:artifactId. Retain modules, depths, source line numbers, and full paths, with filters and JSON/CSV export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/maven-dependency-tree-summary',
+    iconName: 'FileCode',
+    tags: ['Maven', 'Java', '依赖树', '依赖冲突', 'omitted', 'managed-from', 'dependency:tree', '本地解析'],
+    tagsEn: ['Maven', 'Java', 'Dependency Tree', 'Dependency Conflict', 'omitted', 'managed-from', 'dependency:tree', 'Local Parsing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: MAVEN_DEPENDENCY_TREE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Maven 依赖树冲突摘要器把 dependency:tree 的终端输出整理为可检索的依赖节点和 GA 维度统计。它识别常见的 +-、\\- 与竖线缩进、[INFO] 前缀、scope、classifier、optional、版本托管及省略说明，并保留每条路径的原始行号。工具只做静态文本分析，不执行 Maven、不下载 POM，也不判断哪个版本应当生效。',
+        coreFeatures: [
+          '支持单模块和多模块输出，保留父子关系、模块边界、深度、原始文本与完整依赖路径',
+          '按 groupId:artifactId 聚合出现过的版本、实际展示节点、冲突省略、重复省略和 managed-from 信息',
+          '提供搜索及模块、深度、scope、状态、多版本筛选，可查看节点详情和冲突路径',
+          '无法识别的坐标、孤儿节点、异常缩进和疑似截断会产生带行号的警告，不猜测缺失的父节点',
+          '统计卡片和表格同时呈现节点、GA、多版本、省略与托管数量；原始视图便于回溯',
+          '完整结果可复制或下载为 JSON、CSV，导出不受当前筛选和列表截断影响，CSV 做公式注入防护',
+        ],
+        howToUse: [
+          '先运行 mvn dependency:tree -Dverbose，并将完整控制台输出粘贴到输入区，或上传日志文本文件。多模块构建可一次粘贴全部模块',
+          '点击“解析依赖树”查看统计、GA 摘要和依赖节点。可先搜索构件，再按模块、深度、scope 或状态缩小范围',
+          '选择一个 GA 查看所有版本、省略原因、managed-from 与冲突路径；选择节点可核对原始行和父依赖链',
+          '根据警告检查输入是否被截断，或是否包含无法识别的非依赖输出。省略版本只代表日志中的说明，不应被当作实际生效版本',
+          '需要进一步处理时复制或下载完整 JSON/CSV。导出始终包含全部解析结果，而不是当前筛选后的少量行',
+        ],
+        useCases: [
+          '排查 NoSuchMethodError、ClassNotFoundException 等问题前，梳理同一构件在依赖树中的多个版本',
+          '定位 omitted for conflict with、omitted for duplicate 以及 version managed from 出现的位置和引入路径',
+          '在代码评审或故障复盘中留存依赖树结构化摘要，比较不同分支的直接与传递依赖',
+          '分析多模块项目中依赖来自哪个模块、哪条父链，以及 scope、optional 和 classifier 的差异',
+        ],
+        privacyNote:
+          '全部解析、筛选和导出均在当前浏览器标签页完成，不会执行 Maven、访问仓库或上传依赖日志。输入不写入本地存储；只有主动点击复制或下载时才会生成对应内容。',
+        faqs: [
+          {
+            question: '为什么必须使用 -Dverbose？',
+            answer:
+              '普通 dependency:tree 可能直接省略部分冲突节点，因而看不到 omitted for conflict with 等完整信息。-Dverbose 能输出更多被省略的版本和原因，工具才能汇总冲突路径。即使没有 verbose，工具仍可解析实际展示的树，但会明确区分日志中可见与不可见的信息。',
+          },
+          {
+            question: '工具会替我选择正确版本或修改 pom.xml 吗？',
+            answer:
+              '不会。它只整理输入日志里的版本、省略和托管信息，不解析完整 POM、不查询仓库，也不验证依赖兼容性。修复冲突时仍需结合 Maven 的依赖调解规则、dependencyManagement 和实际运行测试。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Maven Dependency Tree Summary turns dependency:tree console output into searchable nodes and groupId:artifactId summaries. It recognizes common +-, \\-, and pipe indentation, [INFO] prefixes, scopes, classifiers, optional markers, managed versions, and omission reasons while preserving source line numbers. This is static text analysis only: it does not run Maven, download POMs, or decide which version should win.',
+        coreFeatures: [
+          'Supports single- and multi-module output with parent links, module boundaries, depths, raw lines, and full dependency paths',
+          'Groups observed versions, displayed nodes, conflict omissions, duplicate omissions, and managed-from details by groupId:artifactId',
+          'Search and filter by module, depth, scope, state, or multiple versions; inspect node details and conflict paths',
+          'Warnings with line numbers cover invalid coordinates, orphan nodes, broken indentation, and suspected truncation without inventing parents',
+          'Summary cards and tables show nodes, GAs, multiple versions, omissions, and managed metadata alongside a raw-line view',
+          'Copy or download complete JSON and CSV independent of active filters or visible row limits; CSV includes formula-injection protection',
+        ],
+        howToUse: [
+          'Run mvn dependency:tree -Dverbose and paste the complete console output, or upload a log text file. Output from multiple modules can be pasted together',
+          'Parse the tree to inspect statistics, GA summaries, and dependency nodes. Search artifacts or narrow results by module, depth, scope, and state',
+          'Select a GA to review versions, omission reasons, managed-from values, and conflict paths, or select a node to inspect its raw line and parent chain',
+          'Review warnings for truncated input or unrecognized non-dependency output. An omitted version is only log metadata and must not be treated as the effective version',
+          'Copy or download JSON/CSV for further analysis. Exports always contain the complete parsed result rather than the current filtered page',
+        ],
+        useCases: [
+          'Survey multiple versions of an artifact before investigating NoSuchMethodError, ClassNotFoundException, or similar runtime failures',
+          'Locate omitted for conflict with, omitted for duplicate, and version managed from messages with their introducing paths',
+          'Retain a structured dependency summary for code review or incident analysis and compare direct and transitive dependencies between branches',
+          'Identify the module and parent chain behind a dependency, including scope, optional, and classifier differences',
+        ],
+        privacyNote:
+          'Parsing, filtering, and export run entirely in the current browser tab. Maven is not executed, repositories are not contacted, and dependency logs are not uploaded. Input is not persisted to local storage; copying or downloading happens only on explicit action.',
+        faqs: [
+          {
+            question: 'Why is -Dverbose recommended?',
+            answer:
+              'A normal dependency:tree can hide some conflicting nodes entirely, leaving less information about omitted versions and reasons. -Dverbose exposes more omitted nodes and conflict details. The tool still parses the visible tree without verbose mode, but distinguishes what the log does and does not show.',
+          },
+          {
+            question: 'Will it choose the correct version or edit pom.xml?',
+            answer:
+              'No. It only organizes versions, omissions, and managed metadata present in the supplied log. It does not parse complete POMs, query repositories, or verify compatibility. Resolving a conflict still requires Maven dependency mediation, dependencyManagement review, and runtime testing.',
           },
         ],
       },
