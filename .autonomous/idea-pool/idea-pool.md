@@ -464,7 +464,7 @@
 | 20261220082514 | WAV 电平与削波检查器（分声道峰值 / RMS / 异常时间区间） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082514.md) |
 | 20261220082515 | BlurHash 图片占位编码生成器（模糊预览 / 参数调节 / 代码导出） | Web Tool | External Reference | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082515.md) |
 | 20261220082516 | 订阅续费与年度成本汇总器（月付年付归一 / 续费清单 / 分类统计） | Web Tool | Exploration | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082516.md) |
-| 2026122016223301 | Go panic 与 goroutine 崩溃栈摘要器（多协程状态 / 顶部业务帧 / 相似栈分组） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223301.md) |
+| 2026122016223301 | Go panic 与 goroutine 崩溃栈摘要器（多协程状态 / 顶部业务帧 / 相似栈分组） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223301.md) |
 | 2026122016223302 | Python requirements / constraints 约束审计器（重复条目 / pin 冲突 / 无效行） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223302.md) |
 | 2026122016223303 | compile_commands.json 编译参数诊断器（源文件覆盖 / include / 宏 / 标准一致性） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/2026122016223303.md) |
 | 2026122016223304 | Maven dependency:tree 冲突摘要器（多版本 / omitted / managed-from / 冲突路径） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122016223304.md) |

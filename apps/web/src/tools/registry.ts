@@ -47,6 +47,7 @@ import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
 import { SAMPLE_INPUT as STRACE_LOG_SAMPLE } from './strace-log-summary/constants';
 import { SAMPLE_INPUT as PYTHON_REQUIREMENTS_AUDIT_SAMPLE } from './python-requirements-audit/constants';
+import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52671,6 +52672,124 @@ C:\\Projects\\app\\index.ts`,
             question: 'Do exports contain only the filtered results?',
             answer:
               'No. Copying or downloading JSON always includes the complete report, and CSV always includes all issues, independent of category, side, search, sorting, issues-only filtering, or pagination. Copy table content yourself if you need only the visible rows. Also note that full JSON may contain URLs, references, hashes, and logical-line text from the input.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'go-panic-goroutine-summary',
+    name: 'Go Panic 与 Goroutine 崩溃栈摘要器',
+    nameEn: 'Go Panic & Goroutine Stack Summary',
+    description:
+      '在浏览器本地解析 Go panic、fatal error 和多 goroutine dump，提取错误头、崩溃协程、函数帧、源码位置、created by 与省略帧标记，汇总状态并筛选搜索，按可配置归一化规则聚合相似栈。导出完整结构化 JSON 或当前筛选结果的逐帧 CSV。',
+    descriptionEn:
+      'Parse Go panics, fatal errors, and multi-goroutine dumps locally in the browser. Extract error headers, crashing goroutines, function frames, source locations, created-by relationships, and elision markers; summarize and filter states, search stacks, and group similar stacks with configurable normalization. Export complete structured JSON or frame-level CSV for the current filters.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/go-panic-goroutine-summary',
+    iconName: 'FileCode',
+    tags: ['Go', 'Golang', 'panic', 'goroutine', 'fatal error', '崩溃栈', '线程状态', '排错'],
+    tagsEn: ['Go', 'Golang', 'panic', 'goroutine', 'fatal error', 'Stack Trace', 'Thread State', 'Troubleshooting'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GO_PANIC_GOROUTINE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Go Panic 与 Goroutine 崩溃栈摘要器用于整理粘贴的 Go 运行时崩溃文本或 goroutine dump。它识别 panic、fatal error、错误详情、崩溃或当前协程、函数与文件行号、状态及等待时长，并保留 created by、originating from、省略帧和截断线索。工具只对文本做静态解析，不执行 Go 程序、不编译或运行测试，也不读取源码、core dump 或寄存器；首个非 runtime / 标准库帧只是业务代码候选，不代表已经确认根因。',
+        coreFeatures: [
+          '识别 panic:、fatal error:、常见信号与退出信息、goroutine N [status]: 和 runtime stack 段，提取错误类型、首行、详情、崩溃协程及原始物理行号',
+          '逐帧解析完整函数名、包路径、参数、文件路径、源码行号、列号与字节偏移，区分 runtime、标准库和首个非 runtime / 标准库业务候选帧',
+          '汇总 running、chan receive、select、IO wait、semacquire、sleep 等原始状态及协程、报告、栈帧、created by、省略和截断数量，支持按状态、仅崩溃协程和关键词筛选搜索',
+          '保留 created by 的函数、创建者 ID 与源码位置，以及 originating from、...additional frames elided... 等省略标记和可能不完整栈的原因；无法识别或疑似混杂普通日志的行会进入告警或诊断',
+          '按错误类型、完整错误消息、goroutine 状态和栈签名分组，可分别选择是否仅保留文件名、归一化函数参数及源码行号；展示组内数量、顶部函数、业务候选帧、代表签名和协程 ID',
+          '复制或下载完整 JSON 解析报告，或导出当前筛选后的全部 goroutine 逐帧 CSV；JSON 包含报告、协程、帧、状态统计、告警和未识别行，不受筛选、搜索、分页或栈分组影响',
+        ],
+        howToUse: [
+          '将完整 Go 崩溃日志粘贴到输入框，或选择本地 .log/.txt 等文本文件；也可载入示例、清空内容。输入有字符数、行数、协程数和帧数上限，触发限制时会显示截断告警',
+          '先查看错误头、崩溃协程、状态统计和解析告警，再展开 goroutine 明细核对每一帧、created by、省略标记及来源输入行；未识别行诊断可用于检查缺失或混杂的日志片段',
+          '使用状态卡片、状态下拉框、“仅崩溃协程”和搜索框缩小范围。搜索会覆盖协程 ID、原始头部、状态、错误信息、函数、包和文件路径；表格分页不会改变 CSV 的当前筛选数据集合',
+          '在相似栈区域调整路径、参数和行号归一化选项，比较重复出现的调用栈。分组仍保留错误类型、完整错误消息和 goroutine 状态差异，创建来源不参与栈签名',
+          '需要保留全部结构化解析结果时导出 JSON；需要当前筛选协程的表格数据时导出 CSV。CSV 按筛选后的 goroutine 逐帧展开，无帧协程也保留一行，且不受分页或行展开状态影响',
+        ],
+        useCases: [
+          '服务 panic 或 fatal error 后，从混杂的运行时输出中快速找到错误头、崩溃协程、顶部调用链和具体源码行，再回到对应版本的源码复核',
+          '分析 goroutine dump 中大量 chan receive、IO wait、semacquire 或其他状态，结合搜索、状态筛选和创建来源排查阻塞、等待或协程聚集现象',
+          '将多个相似崩溃栈按稳定签名归并，统计高频调用路径，并通过保留或关闭路径、参数、行号归一化来区分不同版本或不同位置的栈',
+          '把解析后的结构化 JSON 交给后续脚本或评审流程，或将当前筛选结果导入表格，用于事故记录、缺陷分析和跨团队排错沟通',
+        ],
+        privacyNote:
+          '解析、筛选、分组和导出均在当前浏览器本地完成，不会执行 Go、读取输入中引用的源码文件或上传日志，也不会主动把输入写入本地存储。日志、函数参数、文件路径、错误详情及未识别行可能包含主机名、内部地址、令牌或用户数据；完整 JSON 和 CSV 会保留这些解析内容，分享、下载或归档前应先检查并脱敏。',
+        faqs: [
+          {
+            question: '这个工具会运行 Go 程序或根据文件路径读取源码吗？',
+            answer:
+              '不会。它只解析你粘贴或选择的日志文本，不执行 Go 命令、不编译代码，也不会访问日志中的文件路径。函数所属包和首个非 runtime / 标准库帧由文本规则识别，不能替代源码上下文、变量值、core dump 或实际调试，因此不能保证确定崩溃根因。',
+          },
+          {
+            question: '完整 JSON 和当前筛选 CSV 有什么区别？',
+            answer:
+              'JSON 始终包含完整结构化解析结果，包括报告、全部已处理 goroutine 与栈帧、状态统计、告警和未识别行，不受当前筛选、搜索、分页或分组选项影响。CSV 只包含当前状态、搜索和崩溃协程筛选后的 goroutine，并逐帧展开；它不受表格分页或展开状态影响，但范围会随筛选变化，也不等同于完整 JSON。',
+          },
+          {
+            question: '省略帧、created by 和混杂在日志里的普通文本会怎样处理？',
+            answer:
+              '工具会保留 created by 的函数、创建者 ID 和位置，记录 originating from 及 additional frames elided 等省略标记，并对缺少位置、截断栈、重复协程 ID 或边界不确定等情况给出告警。疑似普通业务日志及其他未识别内容会被跳过并计入告警或未识别行诊断，不会伪造为 Go 栈帧；严重缺失时可能无法形成有效摘要。',
+          },
+          {
+            question: '为什么相似栈没有合并，或关闭归一化后分成了多组？',
+            answer:
+              '分组键除栈签名外还包括错误类型、完整错误消息和 goroutine 状态，因此这些信息不同的栈不会合并。默认忽略目录差异、将函数参数归一为 ... 并忽略源码行号；关闭相应选项后，完整路径、参数或行号不同都会产生不同签名。created by 不参与签名，省略帧标记会参与签名。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Go Panic & Goroutine Stack Summary organizes pasted Go runtime crash text and goroutine dumps. It recognizes panics, fatal errors, error details, crashing/current goroutines, functions with file and line locations, states and wait durations, while retaining created-by relationships, originating-from information, elided-frame markers, and truncation clues. It performs static text parsing only: it does not execute Go programs, compile or run tests, read source code, or inspect core dumps and registers. The first non-runtime/non-standard-library frame is only a business-code candidate, not a confirmed root cause.',
+        coreFeatures: [
+          'Recognize panic: and fatal error: headers, common signal and process-exit lines, goroutine N [status]: headers, and runtime stack sections; extract error kind, first line, details, crash goroutine, and original physical line numbers',
+          'Parse each frame into its full function, package path, arguments, source file, line, column, and byte offset; identify runtime and standard-library frames and the first non-runtime/non-standard-library business candidate',
+          'Summarize raw states such as running, chan receive, select, IO wait, semacquire, and sleep, plus counts for reports, frames, created-by records, elisions, and truncation; filter by state or crashing-only and search across stack details',
+          'Retain created-by function, creator ID, and source location, along with originating-from and ...additional frames elided... markers and reasons a stack may be incomplete; unrecognized lines and likely mixed ordinary log lines appear in warnings or diagnostics',
+          'Group stacks by error kind, complete error message, goroutine state, and stack signature, with separate options to use base filenames only, normalize function arguments, and normalize source line numbers; inspect counts, top and candidate functions, representative signatures, and goroutine IDs',
+          'Copy or download a complete structured JSON report or frame-level CSV for the current filtered goroutines. JSON includes reports, goroutines, frames, state statistics, warnings, and unrecognized lines, independent of filters, search, pagination, or stack grouping',
+        ],
+        howToUse: [
+          'Paste the complete Go crash log or choose a local text file such as .log, .txt, .out, .err, or .dump. You can also load the sample or clear the input. Character, line, goroutine, and frame limits apply, and truncation produces warnings',
+          'Review error headers, the crashing goroutine, state counts, and parse warnings first. Expand goroutine rows to inspect every frame, created-by data, elision markers, and source input lines; use unrecognized-line diagnostics to spot missing or mixed log segments',
+          'Use the state cards or dropdown, crashing-only checkbox, and search field to narrow results. Search covers goroutine IDs, raw headers, states, error messages, functions, packages, and file paths. Table pagination does not change the filtered data set exported to CSV',
+          'Adjust path, argument, and line-number normalization in the similar-stack section to compare repeated call paths. Groups still distinguish error kind, complete error message, and goroutine state; created-by data does not participate in stack signatures',
+          'Export JSON when you need the complete structured parse, or CSV for the goroutines selected by current filters. CSV emits one row per frame for each filtered goroutine, retains a row for goroutines without frames, and is unaffected by pagination or expanded rows',
+        ],
+        useCases: [
+          'After a service panic or fatal error, quickly locate the error header, crashing goroutine, leading call chain, and source lines in mixed runtime output, then review the matching source revision',
+          'Analyze chan receive, IO wait, semacquire, and other states in a goroutine dump, using search, state filters, and created-by locations to investigate blocking, waiting, or goroutine accumulation',
+          'Aggregate repeated crash stacks with stable signatures and inspect high-frequency paths; toggle path, argument, and line-number normalization to distinguish versions or source locations',
+          'Pass structured JSON to scripts or review workflows, or import the current filtered CSV into a spreadsheet for incident records, defect analysis, and cross-team troubleshooting',
+        ],
+        privacyNote:
+          'Parsing, filtering, grouping, and exporting run locally in the current browser. The tool does not execute Go, read source files named in the input, upload logs, or proactively persist input to local storage. Logs, function arguments, file paths, error details, and unrecognized lines may contain hostnames, internal addresses, tokens, or user data; complete JSON and CSV retain parsed content, so inspect and redact exports before sharing, downloading to shared locations, or archiving them.',
+        faqs: [
+          {
+            question: 'Does this tool run Go programs or read source files from stack paths?',
+            answer:
+              'No. It only parses log text that you paste or select. It does not run Go commands, compile code, or access file paths shown in the stack. Package detection and the first business-candidate frame are text heuristics, not source-aware analysis. Without source context, variable values, core dumps, or actual debugging, it cannot guarantee the root cause.',
+          },
+          {
+            question: 'What is the difference between complete JSON and filtered CSV?',
+            answer:
+              'JSON always contains the complete structured parse, including reports, all processed goroutines and frames, state statistics, warnings, and unrecognized lines, independent of current filters, search, pagination, or normalization. CSV contains only goroutines remaining after state, search, and crashing-only filters and expands them by frame. It is unaffected by pagination or row expansion, but its scope changes with the filters and it is not equivalent to the complete JSON report.',
+          },
+          {
+            question: 'How are elided frames, created-by records, and ordinary log text handled?',
+            answer:
+              'The tool retains created-by function, creator ID, and location; records originating-from and additional-frames-elided markers; and warns about missing locations, truncated stacks, duplicate goroutine IDs, and uncertain boundaries. Likely ordinary business log lines and other unrecognized content are skipped and counted in warnings or unrecognized-line diagnostics rather than fabricated as Go frames. Severely missing content may not produce a usable summary.',
+          },
+          {
+            question: 'Why are similar stacks not grouped, or why do groups split after disabling normalization?',
+            answer:
+              'In addition to the stack signature, the group key includes error kind, complete error message, and goroutine state, so differences in those fields prevent merging. By default, directory differences are ignored, arguments become ..., and source line numbers are normalized. Disabling an option makes differing full paths, arguments, or line numbers produce different signatures. Created-by data is excluded from the signature, while elision markers are included.',
           },
         ],
       },

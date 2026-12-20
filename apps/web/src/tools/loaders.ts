@@ -564,4 +564,5 @@ export const toolLoaders: Record<
   'server-timing-parser': () => import('./server-timing-parser'),
   'strace-log-summary': () => import('./strace-log-summary'),
   'python-requirements-audit': () => import('./python-requirements-audit'),
+  'go-panic-goroutine-summary': () => import('./go-panic-goroutine-summary'),
 };
