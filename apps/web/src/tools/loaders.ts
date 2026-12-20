@@ -560,4 +560,9 @@ export const toolLoaders: Record<
   'fat32-bpb-parser': () => import('./fat32-bpb-parser'),
   'csv-formula-injection-scanner': () => import('./csv-formula-injection-scanner'),
   'dtmf-tone-generator': () => import('./dtmf-tone-generator'),
+  'maven-dependency-tree-summary': () => import('./maven-dependency-tree-summary'),
+  'server-timing-parser': () => import('./server-timing-parser'),
+  'strace-log-summary': () => import('./strace-log-summary'),
+  'python-requirements-audit': () => import('./python-requirements-audit'),
+  'go-panic-goroutine-summary': () => import('./go-panic-goroutine-summary'),
 };

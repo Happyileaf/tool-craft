@@ -43,6 +43,11 @@ import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
+import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
+import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
+import { SAMPLE_INPUT as STRACE_LOG_SAMPLE } from './strace-log-summary/constants';
+import { SAMPLE_INPUT as PYTHON_REQUIREMENTS_AUDIT_SAMPLE } from './python-requirements-audit/constants';
+import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52265,6 +52270,526 @@ C:\\Projects\\app\\index.ts`,
             question: 'What WAV format is exported, and why might the displayed duration differ slightly from the settings?',
             answer:
               'The export is RIFF/WAVE, mono, signed 16-bit little-endian PCM with a standard 44-byte fmt/data header, at 8000, 16000, 44100, or 48000 Hz. Tone and silence sample counts are rounded independently to whole samples, so the actual sample duration can differ from the nominal millisecond-based value by less than one sample period. Total samples include sounding segments and gaps only between adjacent keys, with no trailing gap after the final key. File size is 44 bytes plus sample count × 2.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'maven-dependency-tree-summary',
+    name: 'Maven 依赖树冲突摘要器',
+    nameEn: 'Maven Dependency Tree Summary',
+    description:
+      '解析 mvn dependency:tree 文本，按 groupId:artifactId 汇总多版本、omitted for conflict/duplicate、version managed from 和冲突路径，保留模块、深度、原始行号及完整依赖路径，支持筛选与 JSON/CSV 导出。',
+    descriptionEn:
+      'Parse mvn dependency:tree output to group multiple versions, omitted conflicts or duplicates, managed versions, and conflict paths by groupId:artifactId. Retain modules, depths, source line numbers, and full paths, with filters and JSON/CSV export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/maven-dependency-tree-summary',
+    iconName: 'FileCode',
+    tags: ['Maven', 'Java', '依赖树', '依赖冲突', 'omitted', 'managed-from', 'dependency:tree', '本地解析'],
+    tagsEn: ['Maven', 'Java', 'Dependency Tree', 'Dependency Conflict', 'omitted', 'managed-from', 'dependency:tree', 'Local Parsing'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: MAVEN_DEPENDENCY_TREE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Maven 依赖树冲突摘要器把 dependency:tree 的终端输出整理为可检索的依赖节点和 GA 维度统计。它识别常见的 +-、\\- 与竖线缩进、[INFO] 前缀、scope、classifier、optional、版本托管及省略说明，并保留每条路径的原始行号。工具只做静态文本分析，不执行 Maven、不下载 POM，也不判断哪个版本应当生效。',
+        coreFeatures: [
+          '支持单模块和多模块输出，保留父子关系、模块边界、深度、原始文本与完整依赖路径',
+          '按 groupId:artifactId 聚合出现过的版本、实际展示节点、冲突省略、重复省略和 managed-from 信息',
+          '提供搜索及模块、深度、scope、状态、多版本筛选，可查看节点详情和冲突路径',
+          '无法识别的坐标、孤儿节点、异常缩进和疑似截断会产生带行号的警告，不猜测缺失的父节点',
+          '统计卡片和表格同时呈现节点、GA、多版本、省略与托管数量；原始视图便于回溯',
+          '完整结果可复制或下载为 JSON、CSV，导出不受当前筛选和列表截断影响，CSV 做公式注入防护',
+        ],
+        howToUse: [
+          '先运行 mvn dependency:tree -Dverbose，并将完整控制台输出粘贴到输入区，或上传日志文本文件。多模块构建可一次粘贴全部模块',
+          '点击“解析依赖树”查看统计、GA 摘要和依赖节点。可先搜索构件，再按模块、深度、scope 或状态缩小范围',
+          '选择一个 GA 查看所有版本、省略原因、managed-from 与冲突路径；选择节点可核对原始行和父依赖链',
+          '根据警告检查输入是否被截断，或是否包含无法识别的非依赖输出。省略版本只代表日志中的说明，不应被当作实际生效版本',
+          '需要进一步处理时复制或下载完整 JSON/CSV。导出始终包含全部解析结果，而不是当前筛选后的少量行',
+        ],
+        useCases: [
+          '排查 NoSuchMethodError、ClassNotFoundException 等问题前，梳理同一构件在依赖树中的多个版本',
+          '定位 omitted for conflict with、omitted for duplicate 以及 version managed from 出现的位置和引入路径',
+          '在代码评审或故障复盘中留存依赖树结构化摘要，比较不同分支的直接与传递依赖',
+          '分析多模块项目中依赖来自哪个模块、哪条父链，以及 scope、optional 和 classifier 的差异',
+        ],
+        privacyNote:
+          '全部解析、筛选和导出均在当前浏览器标签页完成，不会执行 Maven、访问仓库或上传依赖日志。输入不写入本地存储；只有主动点击复制或下载时才会生成对应内容。',
+        faqs: [
+          {
+            question: '为什么必须使用 -Dverbose？',
+            answer:
+              '普通 dependency:tree 可能直接省略部分冲突节点，因而看不到 omitted for conflict with 等完整信息。-Dverbose 能输出更多被省略的版本和原因，工具才能汇总冲突路径。即使没有 verbose，工具仍可解析实际展示的树，但会明确区分日志中可见与不可见的信息。',
+          },
+          {
+            question: '工具会替我选择正确版本或修改 pom.xml 吗？',
+            answer:
+              '不会。它只整理输入日志里的版本、省略和托管信息，不解析完整 POM、不查询仓库，也不验证依赖兼容性。修复冲突时仍需结合 Maven 的依赖调解规则、dependencyManagement 和实际运行测试。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Maven Dependency Tree Summary turns dependency:tree console output into searchable nodes and groupId:artifactId summaries. It recognizes common +-, \\-, and pipe indentation, [INFO] prefixes, scopes, classifiers, optional markers, managed versions, and omission reasons while preserving source line numbers. This is static text analysis only: it does not run Maven, download POMs, or decide which version should win.',
+        coreFeatures: [
+          'Supports single- and multi-module output with parent links, module boundaries, depths, raw lines, and full dependency paths',
+          'Groups observed versions, displayed nodes, conflict omissions, duplicate omissions, and managed-from details by groupId:artifactId',
+          'Search and filter by module, depth, scope, state, or multiple versions; inspect node details and conflict paths',
+          'Warnings with line numbers cover invalid coordinates, orphan nodes, broken indentation, and suspected truncation without inventing parents',
+          'Summary cards and tables show nodes, GAs, multiple versions, omissions, and managed metadata alongside a raw-line view',
+          'Copy or download complete JSON and CSV independent of active filters or visible row limits; CSV includes formula-injection protection',
+        ],
+        howToUse: [
+          'Run mvn dependency:tree -Dverbose and paste the complete console output, or upload a log text file. Output from multiple modules can be pasted together',
+          'Parse the tree to inspect statistics, GA summaries, and dependency nodes. Search artifacts or narrow results by module, depth, scope, and state',
+          'Select a GA to review versions, omission reasons, managed-from values, and conflict paths, or select a node to inspect its raw line and parent chain',
+          'Review warnings for truncated input or unrecognized non-dependency output. An omitted version is only log metadata and must not be treated as the effective version',
+          'Copy or download JSON/CSV for further analysis. Exports always contain the complete parsed result rather than the current filtered page',
+        ],
+        useCases: [
+          'Survey multiple versions of an artifact before investigating NoSuchMethodError, ClassNotFoundException, or similar runtime failures',
+          'Locate omitted for conflict with, omitted for duplicate, and version managed from messages with their introducing paths',
+          'Retain a structured dependency summary for code review or incident analysis and compare direct and transitive dependencies between branches',
+          'Identify the module and parent chain behind a dependency, including scope, optional, and classifier differences',
+        ],
+        privacyNote:
+          'Parsing, filtering, and export run entirely in the current browser tab. Maven is not executed, repositories are not contacted, and dependency logs are not uploaded. Input is not persisted to local storage; copying or downloading happens only on explicit action.',
+        faqs: [
+          {
+            question: 'Why is -Dverbose recommended?',
+            answer:
+              'A normal dependency:tree can hide some conflicting nodes entirely, leaving less information about omitted versions and reasons. -Dverbose exposes more omitted nodes and conflict details. The tool still parses the visible tree without verbose mode, but distinguishes what the log does and does not show.',
+          },
+          {
+            question: 'Will it choose the correct version or edit pom.xml?',
+            answer:
+              'No. It only organizes versions, omissions, and managed metadata present in the supplied log. It does not parse complete POMs, query repositories, or verify compatibility. Resolving a conflict still requires Maven dependency mediation, dependencyManagement review, and runtime testing.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'server-timing-parser',
+    name: 'Server-Timing 响应头解析器',
+    nameEn: 'Server-Timing Header Parser',
+    description:
+      '本地解析一个或多个 HTTP Server-Timing 字段，识别 metric、dur、desc、引号转义及扩展参数，定位非法 duration、未闭合引号和语法错误，并提供同名聚合、耗时统计、筛选与 JSON/CSV 导出。',
+    descriptionEn:
+      'Parse one or more HTTP Server-Timing fields locally. Inspect metrics, dur, desc, quoted strings, escapes, and extension parameters with precise syntax diagnostics. Aggregate names, summarize durations, filter issues, and export JSON/CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/server-timing-parser',
+    iconName: 'Gauge',
+    tags: ['Server-Timing', 'HTTP', '性能指标', 'dur', 'desc', '响应头', '语法校验', 'RFC 7230'],
+    tagsEn: ['Server-Timing', 'HTTP', 'Performance Metrics', 'dur', 'desc', 'Response Header', 'Syntax Validation', 'RFC 7230'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: SERVER_TIMING_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Server-Timing 响应头解析器把响应头文本拆成有序的指标与参数，适用于检查后端耗时、缓存状态和网关扩展字段。它支持多个字段行、逗号分隔成员、token、quoted-string 和转义，不会把非法 duration 或未闭合引号静默修正。解析完全在浏览器本地进行，不发送请求，也不获取真实页面的 Resource Timing。',
+        coreFeatures: [
+          '支持裸字段值、带 Server-Timing 名称的行以及多个响应头，保留字段序号、物理行、列与字符偏移',
+          '解析 metric 名称、dur、desc 和未知扩展参数，展示参数原始顺序、原始值及解码后的描述',
+          '校验 dur 数值、空 metric、缺失参数值、重复参数、非法字符和未闭合引号，合法项与错误可同时查看',
+          '按名称聚合出现次数、有效耗时及总计、最大、平均值；单个耗时或缺少 dur 时明确显示为空，而不是伪造零值',
+          '支持按 metric 名称、有效性、级别和字段筛选，并切换指标、问题、同名聚合视图',
+          '完整报告可复制或下载为 JSON、CSV，不受筛选影响；另载错误示例便于验证定位行为',
+        ],
+        howToUse: [
+          '从浏览器开发者工具、curl -i 输出或网关日志中复制 Server-Timing 内容并粘贴。可以只粘贴字段值，也可以保留 Server-Timing: 头名称；每行一个完整字段',
+          '点击“解析字段”，在指标表中检查名称、dur、desc 和扩展参数。存在语法问题时打开问题列表，按行、列和偏移回到原始文本修正',
+          '使用名称搜索、有效性或错误级别筛选缩小范围；同名聚合用于比较同一指标在多个字段中的出现次数和耗时',
+          '重复 dur/desc、未知参数或非法值会按界面规则标记；工具不会替你选择唯一值或猜测缺失描述',
+          '需要留存或继续分析时复制、下载完整 JSON 或 CSV。JSON 保留源位置、参数和精确计算值',
+        ],
+        useCases: [
+          '排查 Server-Timing 响应头中 dur 单位、数值格式、引号转义和逗号分隔错误',
+          '汇总数据库、缓存、渲染和边缘节点在多个响应头或多次采样中的耗时',
+          '验证 CDN、网关或 APM 注入的扩展参数是否按预期出现，并检查 desc 的实际解码结果',
+          '在不发起新请求、不上传响应头的前提下，分析脱敏后的线上性能日志',
+        ],
+        privacyNote:
+          '所有词法解析、校验、聚合与导出均在当前浏览器页面完成，不会发送 HTTP 请求或上传粘贴内容。输入不会写入本地存储；复制和下载只由明确的按钮操作触发。',
+        faqs: [
+          {
+            question: 'dur 的单位是什么？重复 dur 如何处理？',
+            answer:
+              '按 Server-Timing 语义，dur 以毫秒表示。工具接受非负的十进制数值语法，但不会把它换算成秒。重复 dur 会被标记，界面不把多个值静默合并为一个；JSON 仍保留全部参数，便于按具体协议或网关约定进一步处理。',
+          },
+          {
+            question: '为什么粘贴整个 curl 响应后其他头部被标记？',
+            answer:
+              '输入区面向 Server-Timing 字段，而不是完整 HTTP 响应。其他头部行不属于该字段，会产生无法识别的诊断。请只保留 Server-Timing 行或裸字段值；HTTP 折叠续行和完整响应解析不在当前版本范围内。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Server-Timing Header Parser splits response-header text into ordered metrics and parameters for inspecting backend duration, cache state, and gateway extensions. It supports multiple field lines, comma-separated members, tokens, quoted strings, and escapes without silently repairing invalid durations or unterminated quotes. Parsing is local-only: it sends no requests and does not read Resource Timing from real pages.',
+        coreFeatures: [
+          'Accept bare field values, lines prefixed with Server-Timing:, and multiple headers while retaining field index, physical line, column, and character offset',
+          'Parse metric names, dur, desc, and unknown extension parameters with original parameter order, raw values, and decoded descriptions',
+          'Diagnose invalid durations, empty names, missing parameter values, duplicate parameters, illegal characters, and unterminated quotes while retaining valid findings',
+          'Aggregate occurrences and valid durations by name with total, maximum, and average values; a single duration or missing dur is shown as unavailable rather than fabricated zero',
+          'Filter by name, validity, severity, and field, and switch among metrics, issues, and name aggregates',
+          'Copy or download the complete JSON/CSV report independently of filters, and load an error sample to verify diagnostic locations',
+        ],
+        howToUse: [
+          'Copy Server-Timing content from browser developer tools, curl -i output, or gateway logs. Paste either bare values or Server-Timing: prefixed lines, with one complete field per line',
+          'Parse the field and inspect names, dur, desc, and extensions in the metrics table. Open issues for line, column, and offset diagnostics',
+          'Search by name or filter by validity and severity. Name aggregates compare occurrences and durations across multiple fields',
+          'Duplicate dur/desc, unknown parameters, and invalid values are marked according to the interface rules; the tool does not choose a value or invent a missing description',
+          'Copy or download complete JSON or CSV for retention or further analysis. JSON preserves source locations, parameters, and exact calculated values',
+        ],
+        useCases: [
+          'Diagnose duration syntax, numeric formatting, quote escaping, and comma separation in Server-Timing headers',
+          'Summarize database, cache, rendering, and edge timings across headers or repeated samples',
+          'Verify extension parameters injected by CDNs, gateways, or APM agents and inspect decoded desc values',
+          'Analyze sanitized production performance logs without issuing new requests or uploading header content',
+        ],
+        privacyNote:
+          'Lexing, validation, aggregation, and export run in the current browser tab. No HTTP requests are sent and pasted content is not uploaded. Input is not persisted to local storage; copying and downloading occur only after explicit button actions.',
+        faqs: [
+          {
+            question: 'What unit is dur, and how are duplicate dur parameters handled?',
+            answer:
+              'Following Server-Timing semantics, dur is expressed in milliseconds. The tool accepts nonnegative decimal numeric syntax and does not convert it to seconds. Duplicate dur parameters are flagged and are not silently collapsed into one displayed value. JSON retains every parameter for protocol- or gateway-specific interpretation.',
+          },
+          {
+            question: 'Why are other headers flagged when I paste a full curl response?',
+            answer:
+              'The input is intended for Server-Timing fields, not a complete HTTP response. Other header lines do not belong to this field and produce diagnostics. Keep only Server-Timing lines or bare values. Folded HTTP continuation lines and full-response parsing are outside this version.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'strace-log-summary',
+    name: 'strace 系统调用日志聚合器',
+    nameEn: 'strace Syscall Log Summary',
+    description:
+      '解析常见 strace 文本日志，按系统调用、PID 和 errno 聚合调用数、错误数、耗时与慢调用，支持错误筛选、搜索、稳定排序、未完成调用告警及完整 JSON/CSV 导出。',
+    descriptionEn:
+      'Parse common strace text logs and aggregate calls, errors, durations, and slow calls by syscall, PID, and errno. Filter errors, search and sort stably, detect unfinished calls, and export complete JSON/CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/strace-log-summary',
+    iconName: 'ScrollText',
+    tags: ['strace', '系统调用', 'errno', '性能分析', '慢调用', 'PID', 'Linux', '日志聚合'],
+    tagsEn: ['strace', 'Syscall', 'errno', 'Performance', 'Slow Calls', 'PID', 'Linux', 'Log Aggregation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: STRACE_LOG_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'strace 系统调用日志聚合器把逐行系统调用记录整理为按 syscall、PID 和 errno 统计的诊断视图。它识别常见 PID、时间戳、返回值、errno、显式耗时、unfinished/resumed 和进程退出行，并保留来源行号。工具只分析粘贴的文本，不执行 strace、不跟踪进程，也不把缺失耗时补算为零。',
+        coreFeatures: [
+          '按 syscall、PID、errno 聚合调用次数、错误次数、错误率、总耗时和最大耗时，并统计慢调用',
+          '支持只看错误、最小耗时阈值、syscall/PID/errno 筛选、全文搜索及多列稳定排序',
+          '调用明细保留原始行号、返回值、错误码、耗时和配对状态，可分页检查而不丢失完整结果',
+          'unfinished 与 resumed 按同 PID、同 syscall 和 FIFO 配对；无法唯一恢复或格式异常时产生明确诊断',
+          '支持时间戳前缀、[pid N] 前缀、ANSI 文本和 +++ exited +++ 等常见 strace 行',
+          '完整聚合、调用和诊断数据可复制或下载为 JSON/CSV，不受筛选、排序、分页或预览截断影响',
+        ],
+        howToUse: [
+          '使用 strace -f -tt -T -o trace.log 等常见选项采集文本日志，然后上传或粘贴到输入区。-T 用于显示每次调用耗时，-f 用于跟踪线程/子进程',
+          '解析后先查看 syscall 聚合与错误统计，再按错误、errno、PID 或最小耗时筛选。点击可排序表头定位高频或高耗时调用',
+          '在调用明细中核对原始行号、返回值和配对状态；检查诊断列表中的未完成、重复恢复、截断和无法识别行',
+          '耗时只统计日志中显式 <...> 的值，单位按 strace 的秒转换为界面毫秒；没有耗时时显示为空，不参与总耗时或慢调用阈值',
+          '导出完整 JSON 或 CSV 供归档和二次分析。输入上限为 10,000,000 字符、100,000 行，超限不会生成看似完整的部分统计',
+        ],
+        useCases: [
+          '快速定位大量 ENOENT、EACCES、ETIMEDOUT 等失败系统调用及其集中出现的进程',
+          '比较 read、write、futex、openat 等调用的次数、错误率和显式耗时，缩小 I/O 或等待问题范围',
+          '按 PID 检查多进程/多线程程序中的异常调用，并通过来源行回到原始 strace 上下文',
+          '在不向外部服务上传日志的前提下，对脱敏后的故障采样做结构化汇总',
+        ],
+        privacyNote:
+          '日志解析、聚合和导出均在浏览器本地完成，不执行系统命令、不连接外部服务。工具只保留分析所需字段，导出不包含完整系统调用参数、原始整行、内存地址或路径；输入不会写入本地存储。',
+        faqs: [
+          {
+            question: '为什么有些调用没有耗时？',
+            answer:
+              '只有 strace 使用 -T 等选项输出显式 <...> 耗时时，工具才进行统计。普通返回行、进程退出行以及无法配对的 unfinished 起始行没有完整耗时，不会被按 0 处理，也不会根据相邻时间戳自行推断。',
+          },
+          {
+            question: '所有 unfinished/resumed 都能准确配对吗？',
+            answer:
+              '带唯一调用标识的内容可以直接关联；没有唯一标识时，工具按同 PID、同 syscall 和先入先出顺序配对。若多个线程或进程的输出交错且缺少 PID，可能无法唯一还原，此时会给出诊断，而不是伪造确定的返回值或耗时。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'strace Syscall Log Summary turns line-oriented syscall records into diagnostics aggregated by syscall, PID, and errno. It recognizes common PID and timestamp prefixes, return values, errno, explicit durations, unfinished/resumed pairs, and process exit lines while preserving source line numbers. It only analyzes pasted text: it does not run strace, trace processes, or substitute zero for missing durations.',
+        coreFeatures: [
+          'Aggregate calls, errors, error rates, total duration, and maximum duration by syscall, PID, and errno, including slow-call counts',
+          'Filter errors, minimum duration, syscall, PID, and errno; use full-text search and stable sorting across multiple columns',
+          'Paginated call details retain source line, return value, errno, duration, and pairing state without discarding the full result',
+          'Pair unfinished and resumed records by PID, syscall, and FIFO; report ambiguous recovery, duplicate resumes, truncation, and malformed lines',
+          'Support timestamp prefixes, [pid N] prefixes, ANSI text, and common +++ exited +++ strace lines',
+          'Copy or download complete aggregates, calls, and diagnostics as JSON/CSV independent of filters, sorting, pagination, or preview limits',
+        ],
+        howToUse: [
+          'Capture a text log with common options such as strace -f -tt -T -o trace.log, then upload or paste it. -T emits per-call durations and -f follows threads or child processes',
+          'Start with syscall aggregates and error counts, then filter by error, errno, PID, or minimum duration. Click sortable headers to find frequent or slow calls',
+          'Check source line, return value, and pairing state in call details, and review diagnostics for unfinished, duplicate, truncated, or unrecognized records',
+          'Only explicit <...> durations are counted. The parser converts strace seconds to displayed milliseconds; missing durations stay unavailable and do not enter totals or threshold checks',
+          'Export complete JSON or CSV for retention and further analysis. Input is limited to 10,000,000 characters and 100,000 lines; oversized input is rejected rather than summarized partially',
+        ],
+        useCases: [
+          'Locate repeated ENOENT, EACCES, ETIMEDOUT, and other failing syscalls and the processes where they cluster',
+          'Compare counts, error rates, and explicit durations for read, write, futex, openat, and other calls to narrow I/O or waiting issues',
+          'Inspect abnormal calls by PID in multi-process or multi-threaded programs and return to the original log through source line numbers',
+          'Summarize sanitized incident samples without uploading logs to an external service',
+        ],
+        privacyNote:
+          'Parsing, aggregation, and export happen locally in the browser. No system command runs and no external service is contacted. Only fields needed for analysis are retained; exports omit complete syscall arguments, raw lines, memory addresses, and paths. Input is not persisted to local storage.',
+        faqs: [
+          {
+            question: 'Why do some calls have no duration?',
+            answer:
+              'Durations are counted only when strace emits an explicit <...> value, typically with -T. Ordinary return lines, process exit lines, and unmatched unfinished starts do not have complete durations. They are not treated as zero and are not inferred from neighboring timestamps.',
+          },
+          {
+            question: 'Can every unfinished/resumed pair be matched accurately?',
+            answer:
+              'Records with a unique call identifier can be associated directly. Without one, the tool uses PID, syscall, and FIFO order. If interleaved output lacks PID or another unique key, recovery may be ambiguous. The tool reports this instead of fabricating a return value or duration.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'python-requirements-audit',
+    name: 'Python Requirements 约束审计器',
+    nameEn: 'Python Requirements Audit',
+    description:
+      '本地审计 requirements.txt 与可选 constraints.txt：规范化包名，定位重复条目、不同精确 pin、可确定的版本区间矛盾及双文件冲突，并标记无效行、marker、URL/VCS、include 和 hash 等边界。支持筛选、搜索与完整 JSON/CSV 导出。',
+    descriptionEn:
+      'Audit requirements.txt and optional constraints.txt locally. Normalize package names, locate duplicates, conflicting exact pins, definite range contradictions, and cross-file conflicts, and flag invalid lines, markers, URL/VCS references, includes, and hashes. Filter, search, and export complete JSON/CSV reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/python-requirements-audit',
+    iconName: 'FileCode',
+    tags: ['Python', 'requirements', 'constraints', '依赖审计', '版本冲突', 'PEP 440', 'PEP 508', '排错'],
+    tagsEn: ['Python', 'requirements', 'constraints', 'Dependency Audit', 'Version Conflict', 'PEP 440', 'PEP 508', 'Troubleshooting'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: PYTHON_REQUIREMENTS_AUDIT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Python Requirements 约束审计器用于在安装依赖或生成锁文件前，检查粘贴的 requirements 与可选 constraints 文本。它按 PEP 503 思路将包名中的连续 -、_、. 规范化为小写 -，保留逻辑条目的来源侧与起止物理行号，并汇总 extras、版本约束和问题位置。工具只覆盖常见 PEP 440 版本形式、操作符与受限的需求语法，不是完整的 PEP 440 / PEP 508 解析器；它不查询 PyPI、不解析依赖树，也不执行 pip、下载或安装包。',
+        coreFeatures: [
+          '识别空行、# 注释、受支持的反斜杠续行、extras、常见版本操作符及逗号组合，并报告非法包名、无效 extras、缺失版本操作数、无效约束和未完成续行',
+          '分别汇总 requirements 与 constraints 中同一规范化包名的多次出现及全部来源行；相同精确 pin 的重复只报告重复，不同精确 pin 另报告冲突',
+          '对可可靠比较的稳定版本执行保守的区间矛盾判定，并检查双文件精确 pin 直接冲突及合并后可确定的无解约束；无法确定的情况给出警告而非误报',
+          '原样保留环境 marker 但不判断其真假，marker 条目不参与重复版本冲突与区间求解；URL/VCS、本地路径、editable、include 和安装选项会登记或提示边界',
+          '提供物理行与逻辑条目统计、问题类型和来源侧筛选、全文搜索、仅看有问题的包、包名/条目数/约束数排序，以及可展开的包条目和全部逻辑行视图',
+          '复制或下载完整 JSON 审计报告与完整问题 CSV；JSON 包含统计、包分组、全部逻辑条目、逻辑行原文、reference、hash 和问题，导出不受当前筛选、搜索、排序或分页影响',
+        ],
+        howToUse: [
+          '将 requirements.txt 内容粘贴到 requirements 输入框；如需同时审计约束文件，再粘贴 constraints.txt。constraints 留空时只审计 requirements 内部，也可载入示例或清空两侧',
+          '先查看审计统计和无效条目，再在问题表中按冲突、重复、无效、未支持/无法判定或信息类别筛选，并按 requirements/constraints 来源缩小范围',
+          '展开包汇总查看规范化名称、原始名称、extras、约束和来源行；结合问题中的 req:行号或 con:行号回到原文件核对。全部逻辑条目区域也保留选项、URL 和无效行',
+          '需要进一步处理时复制或下载 JSON/CSV。JSON 适合保留完整结构化结果，CSV 适合查看全部问题；两者均导出完整集合，而不是当前页面筛选后的几行',
+          '对 marker、预发布/本地版本、===、URL/VCS、include 和 hash 等警告，应结合实际 pip 解析环境或其他工具复核；本工具不会递归读取被包含文件或验证 hash',
+        ],
+        useCases: [
+          '在 CI 或本地安装前发现同一依赖的大小写、下划线、点号变体重复，以及互相打架的 == pin 或明显不可能同时满足的版本区间',
+          '核对 requirements 与 constraints 是否对同一包给出不同精确版本，或两侧约束合并后是否存在可确定的冲突',
+          '审查手工维护的需求清单中的拼写错误、缺失版本、非法 extras、悬空续行和被忽略的 include/选项，定位到具体物理行',
+          '在不把依赖清单发送给外部服务的前提下整理结构化审计结果，供代码评审、故障排查或后续脚本处理',
+        ],
+        privacyNote:
+          '解析、冲突判定和导出均在浏览器本地完成，不执行 pip，不访问 PyPI、代码仓库或其他外部服务，也不递归读取 -r/-c 指向的文件；输入不会由本工具写入本地存储。完整 JSON 会保留逻辑行原文、URL/reference 与 hash，CSV 包含问题说明和约束，分享或归档前仍应检查是否含有私有地址、凭据或其他敏感信息。',
+        faqs: [
+          {
+            question: '重复包名一定会被判定为版本冲突吗？',
+            answer:
+              '不会。工具会分别报告同一来源中的重复包名及全部位置；如果多条目使用相同精确 pin，只作为重复提示。只有存在不同的精确 pin、可确定无解的区间组合，或 requirements 与 constraints 的相应约束直接矛盾时，才报告冲突。带环境 marker 的条目不参与这些版本判定。',
+          },
+          {
+            question: '为什么有些需求只显示“无法判定”或“未支持”？',
+            answer:
+              '本工具不是完整 PEP 440 / PEP 508 实现。环境 marker 只保留表达式而不求值，===、预发布/开发版本、本地版本及复杂组合可能无法可靠求解；URL/VCS、editable 和本地路径不获取元数据。include 仅登记，不递归展开，hash 也只登记而不校验。这些条目不会被静默丢弃，但需要结合实际安装环境复核。',
+          },
+          {
+            question: '导出的报告是否只包含当前筛选结果？',
+            answer:
+              '不是。复制或下载的 JSON 始终包含完整报告，CSV 始终包含全部问题，不受问题类型、来源侧、搜索、排序、“仅看有问题项”或分页影响。需要当前视图中的少量记录时，应先自行复制表格内容；同时注意完整 JSON 可能包含输入中的 URL、reference、hash 和逻辑行原文。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Python Requirements Audit inspects pasted requirements and optional constraints before dependency installation or lock-file generation. It normalizes runs of -, _, and . in package names to lowercase - following PEP 503-style normalization, retains source sides and start/end physical line numbers, and summarizes extras, version specifiers, and issue locations. It covers common PEP 440 versions, operators, and a limited requirement grammar, not full PEP 440 / PEP 508. It does not query PyPI, resolve dependency trees, run pip, or download/install packages.',
+        coreFeatures: [
+          'Recognize blank lines, # comments, supported backslash continuations, extras, common version operators, and comma-separated specifiers; report invalid names or extras, missing operands, invalid constraints, and dangling continuations',
+          'Group repeated occurrences of each normalized name separately within requirements and constraints, with all source locations; repeated identical pins remain duplicates while distinct exact pins also produce conflicts',
+          'Perform conservative range solving for reliably comparable stable versions, detect direct cross-file exact-pin mismatches, and identify definitely unsatisfiable merged constraints; uncertain cases produce warnings rather than false conflicts',
+          'Preserve environment markers without evaluating them and exclude marked entries from duplicate version-conflict and range solving; register or flag URL/VCS references, local paths, editable installs, includes, and installation options',
+          'Provide physical/logical entry statistics, issue-category and source-side filters, full-text search, an issues-only package view, sorting by name/entry count/specifier count, expandable package rows, and an all-logical-entries view',
+          'Copy or download a complete JSON audit and complete issue CSV. JSON includes statistics, package groups, all logical entries, logical-line text, references, hashes, and issues; exports are independent of current filters, search, sorting, and pagination',
+        ],
+        howToUse: [
+          'Paste requirements.txt into the requirements field and, when needed, constraints.txt into the optional constraints field. With constraints empty, only requirements internals are audited. You can also load the sample or clear both fields',
+          'Review statistics and invalid entries first, then filter the issue table by conflict, duplicate, invalid, unsupported/uncertain, or information category and narrow results by requirements or constraints side',
+          'Expand package groups to inspect normalized and original names, extras, constraints, and source lines. Use req:line or con:line locations to return to the original files. The all-entries section also retains options, URLs, and invalid lines',
+          'Copy or download JSON for the full structured report or CSV for all issues. Both export the complete data set rather than the currently filtered or paginated table rows',
+          'Review warnings for markers, prerelease/local versions, ===, URL/VCS references, includes, and hashes in the actual pip resolver or another appropriate tool. Included files are not read recursively and hashes are not verified',
+        ],
+        useCases: [
+          'Find case, underscore, dot, and hyphen variants of the same dependency, conflicting exact pins, or obviously unsatisfiable version ranges before installation or in CI',
+          'Check whether requirements and constraints pin different versions of the same package or produce a definite conflict when their constraints are combined',
+          'Review hand-maintained manifests for typos, missing versions, invalid extras, dangling continuations, and overlooked includes or options with physical-line locations',
+          'Produce structured audit results for code review, troubleshooting, or later scripting without sending the manifest to an external service',
+        ],
+        privacyNote:
+          'Parsing, conflict analysis, and export run locally in the browser. The tool does not run pip, contact PyPI, repositories, or other external services, or recursively read files named by -r/-c; it does not proactively persist input to local storage. Complete JSON retains logical-line text, URL/reference values, and hashes, while CSV contains issue messages and constraints. Review exports for private addresses, credentials, or other sensitive information before sharing or archiving them.',
+        faqs: [
+          {
+            question: 'Does a repeated package name always mean a version conflict?',
+            answer:
+              'No. The tool separately reports duplicate names on each side with all locations. Repeated identical exact pins are only duplicates. Conflicts are reserved for distinct exact pins, definitely unsatisfiable range combinations, or direct contradictions between requirements and constraints. Entries with environment markers do not participate in these version decisions.',
+          },
+          {
+            question: 'Why are some requirements marked uncertain or unsupported?',
+            answer:
+              'This is not a complete PEP 440 / PEP 508 implementation. Markers are preserved but not evaluated, and ===, prerelease/development versions, local versions, or complex combinations may not be safely solvable. URL/VCS, editable, and local-path entries have no metadata fetched. Includes are registered without recursive expansion, and hashes are recorded without verification. These entries are not silently discarded, but require review in the actual installation environment.',
+          },
+          {
+            question: 'Do exports contain only the filtered results?',
+            answer:
+              'No. Copying or downloading JSON always includes the complete report, and CSV always includes all issues, independent of category, side, search, sorting, issues-only filtering, or pagination. Copy table content yourself if you need only the visible rows. Also note that full JSON may contain URLs, references, hashes, and logical-line text from the input.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'go-panic-goroutine-summary',
+    name: 'Go Panic 与 Goroutine 崩溃栈摘要器',
+    nameEn: 'Go Panic & Goroutine Stack Summary',
+    description:
+      '在浏览器本地解析 Go panic、fatal error 和多 goroutine dump，提取错误头、崩溃协程、函数帧、源码位置、created by 与省略帧标记，汇总状态并筛选搜索，按可配置归一化规则聚合相似栈。导出完整结构化 JSON 或当前筛选结果的逐帧 CSV。',
+    descriptionEn:
+      'Parse Go panics, fatal errors, and multi-goroutine dumps locally in the browser. Extract error headers, crashing goroutines, function frames, source locations, created-by relationships, and elision markers; summarize and filter states, search stacks, and group similar stacks with configurable normalization. Export complete structured JSON or frame-level CSV for the current filters.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/go-panic-goroutine-summary',
+    iconName: 'FileCode',
+    tags: ['Go', 'Golang', 'panic', 'goroutine', 'fatal error', '崩溃栈', '线程状态', '排错'],
+    tagsEn: ['Go', 'Golang', 'panic', 'goroutine', 'fatal error', 'Stack Trace', 'Thread State', 'Troubleshooting'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GO_PANIC_GOROUTINE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Go Panic 与 Goroutine 崩溃栈摘要器用于整理粘贴的 Go 运行时崩溃文本或 goroutine dump。它识别 panic、fatal error、错误详情、崩溃或当前协程、函数与文件行号、状态及等待时长，并保留 created by、originating from、省略帧和截断线索。工具只对文本做静态解析，不执行 Go 程序、不编译或运行测试，也不读取源码、core dump 或寄存器；首个非 runtime / 标准库帧只是业务代码候选，不代表已经确认根因。',
+        coreFeatures: [
+          '识别 panic:、fatal error:、常见信号与退出信息、goroutine N [status]: 和 runtime stack 段，提取错误类型、首行、详情、崩溃协程及原始物理行号',
+          '逐帧解析完整函数名、包路径、参数、文件路径、源码行号、列号与字节偏移，区分 runtime、标准库和首个非 runtime / 标准库业务候选帧',
+          '汇总 running、chan receive、select、IO wait、semacquire、sleep 等原始状态及协程、报告、栈帧、created by、省略和截断数量，支持按状态、仅崩溃协程和关键词筛选搜索',
+          '保留 created by 的函数、创建者 ID 与源码位置，以及 originating from、...additional frames elided... 等省略标记和可能不完整栈的原因；无法识别或疑似混杂普通日志的行会进入告警或诊断',
+          '按错误类型、完整错误消息、goroutine 状态和栈签名分组，可分别选择是否仅保留文件名、归一化函数参数及源码行号；展示组内数量、顶部函数、业务候选帧、代表签名和协程 ID',
+          '复制或下载完整 JSON 解析报告，或导出当前筛选后的全部 goroutine 逐帧 CSV；JSON 包含报告、协程、帧、状态统计、告警和未识别行，不受筛选、搜索、分页或栈分组影响',
+        ],
+        howToUse: [
+          '将完整 Go 崩溃日志粘贴到输入框，或选择本地 .log/.txt 等文本文件；也可载入示例、清空内容。输入有字符数、行数、协程数和帧数上限，触发限制时会显示截断告警',
+          '先查看错误头、崩溃协程、状态统计和解析告警，再展开 goroutine 明细核对每一帧、created by、省略标记及来源输入行；未识别行诊断可用于检查缺失或混杂的日志片段',
+          '使用状态卡片、状态下拉框、“仅崩溃协程”和搜索框缩小范围。搜索会覆盖协程 ID、原始头部、状态、错误信息、函数、包和文件路径；表格分页不会改变 CSV 的当前筛选数据集合',
+          '在相似栈区域调整路径、参数和行号归一化选项，比较重复出现的调用栈。分组仍保留错误类型、完整错误消息和 goroutine 状态差异，创建来源不参与栈签名',
+          '需要保留全部结构化解析结果时导出 JSON；需要当前筛选协程的表格数据时导出 CSV。CSV 按筛选后的 goroutine 逐帧展开，无帧协程也保留一行，且不受分页或行展开状态影响',
+        ],
+        useCases: [
+          '服务 panic 或 fatal error 后，从混杂的运行时输出中快速找到错误头、崩溃协程、顶部调用链和具体源码行，再回到对应版本的源码复核',
+          '分析 goroutine dump 中大量 chan receive、IO wait、semacquire 或其他状态，结合搜索、状态筛选和创建来源排查阻塞、等待或协程聚集现象',
+          '将多个相似崩溃栈按稳定签名归并，统计高频调用路径，并通过保留或关闭路径、参数、行号归一化来区分不同版本或不同位置的栈',
+          '把解析后的结构化 JSON 交给后续脚本或评审流程，或将当前筛选结果导入表格，用于事故记录、缺陷分析和跨团队排错沟通',
+        ],
+        privacyNote:
+          '解析、筛选、分组和导出均在当前浏览器本地完成，不会执行 Go、读取输入中引用的源码文件或上传日志，也不会主动把输入写入本地存储。日志、函数参数、文件路径、错误详情及未识别行可能包含主机名、内部地址、令牌或用户数据；完整 JSON 和 CSV 会保留这些解析内容，分享、下载或归档前应先检查并脱敏。',
+        faqs: [
+          {
+            question: '这个工具会运行 Go 程序或根据文件路径读取源码吗？',
+            answer:
+              '不会。它只解析你粘贴或选择的日志文本，不执行 Go 命令、不编译代码，也不会访问日志中的文件路径。函数所属包和首个非 runtime / 标准库帧由文本规则识别，不能替代源码上下文、变量值、core dump 或实际调试，因此不能保证确定崩溃根因。',
+          },
+          {
+            question: '完整 JSON 和当前筛选 CSV 有什么区别？',
+            answer:
+              'JSON 始终包含完整结构化解析结果，包括报告、全部已处理 goroutine 与栈帧、状态统计、告警和未识别行，不受当前筛选、搜索、分页或分组选项影响。CSV 只包含当前状态、搜索和崩溃协程筛选后的 goroutine，并逐帧展开；它不受表格分页或展开状态影响，但范围会随筛选变化，也不等同于完整 JSON。',
+          },
+          {
+            question: '省略帧、created by 和混杂在日志里的普通文本会怎样处理？',
+            answer:
+              '工具会保留 created by 的函数、创建者 ID 和位置，记录 originating from 及 additional frames elided 等省略标记，并对缺少位置、截断栈、重复协程 ID 或边界不确定等情况给出告警。疑似普通业务日志及其他未识别内容会被跳过并计入告警或未识别行诊断，不会伪造为 Go 栈帧；严重缺失时可能无法形成有效摘要。',
+          },
+          {
+            question: '为什么相似栈没有合并，或关闭归一化后分成了多组？',
+            answer:
+              '分组键除栈签名外还包括错误类型、完整错误消息和 goroutine 状态，因此这些信息不同的栈不会合并。默认忽略目录差异、将函数参数归一为 ... 并忽略源码行号；关闭相应选项后，完整路径、参数或行号不同都会产生不同签名。created by 不参与签名，省略帧标记会参与签名。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Go Panic & Goroutine Stack Summary organizes pasted Go runtime crash text and goroutine dumps. It recognizes panics, fatal errors, error details, crashing/current goroutines, functions with file and line locations, states and wait durations, while retaining created-by relationships, originating-from information, elided-frame markers, and truncation clues. It performs static text parsing only: it does not execute Go programs, compile or run tests, read source code, or inspect core dumps and registers. The first non-runtime/non-standard-library frame is only a business-code candidate, not a confirmed root cause.',
+        coreFeatures: [
+          'Recognize panic: and fatal error: headers, common signal and process-exit lines, goroutine N [status]: headers, and runtime stack sections; extract error kind, first line, details, crash goroutine, and original physical line numbers',
+          'Parse each frame into its full function, package path, arguments, source file, line, column, and byte offset; identify runtime and standard-library frames and the first non-runtime/non-standard-library business candidate',
+          'Summarize raw states such as running, chan receive, select, IO wait, semacquire, and sleep, plus counts for reports, frames, created-by records, elisions, and truncation; filter by state or crashing-only and search across stack details',
+          'Retain created-by function, creator ID, and source location, along with originating-from and ...additional frames elided... markers and reasons a stack may be incomplete; unrecognized lines and likely mixed ordinary log lines appear in warnings or diagnostics',
+          'Group stacks by error kind, complete error message, goroutine state, and stack signature, with separate options to use base filenames only, normalize function arguments, and normalize source line numbers; inspect counts, top and candidate functions, representative signatures, and goroutine IDs',
+          'Copy or download a complete structured JSON report or frame-level CSV for the current filtered goroutines. JSON includes reports, goroutines, frames, state statistics, warnings, and unrecognized lines, independent of filters, search, pagination, or stack grouping',
+        ],
+        howToUse: [
+          'Paste the complete Go crash log or choose a local text file such as .log, .txt, .out, .err, or .dump. You can also load the sample or clear the input. Character, line, goroutine, and frame limits apply, and truncation produces warnings',
+          'Review error headers, the crashing goroutine, state counts, and parse warnings first. Expand goroutine rows to inspect every frame, created-by data, elision markers, and source input lines; use unrecognized-line diagnostics to spot missing or mixed log segments',
+          'Use the state cards or dropdown, crashing-only checkbox, and search field to narrow results. Search covers goroutine IDs, raw headers, states, error messages, functions, packages, and file paths. Table pagination does not change the filtered data set exported to CSV',
+          'Adjust path, argument, and line-number normalization in the similar-stack section to compare repeated call paths. Groups still distinguish error kind, complete error message, and goroutine state; created-by data does not participate in stack signatures',
+          'Export JSON when you need the complete structured parse, or CSV for the goroutines selected by current filters. CSV emits one row per frame for each filtered goroutine, retains a row for goroutines without frames, and is unaffected by pagination or expanded rows',
+        ],
+        useCases: [
+          'After a service panic or fatal error, quickly locate the error header, crashing goroutine, leading call chain, and source lines in mixed runtime output, then review the matching source revision',
+          'Analyze chan receive, IO wait, semacquire, and other states in a goroutine dump, using search, state filters, and created-by locations to investigate blocking, waiting, or goroutine accumulation',
+          'Aggregate repeated crash stacks with stable signatures and inspect high-frequency paths; toggle path, argument, and line-number normalization to distinguish versions or source locations',
+          'Pass structured JSON to scripts or review workflows, or import the current filtered CSV into a spreadsheet for incident records, defect analysis, and cross-team troubleshooting',
+        ],
+        privacyNote:
+          'Parsing, filtering, grouping, and exporting run locally in the current browser. The tool does not execute Go, read source files named in the input, upload logs, or proactively persist input to local storage. Logs, function arguments, file paths, error details, and unrecognized lines may contain hostnames, internal addresses, tokens, or user data; complete JSON and CSV retain parsed content, so inspect and redact exports before sharing, downloading to shared locations, or archiving them.',
+        faqs: [
+          {
+            question: 'Does this tool run Go programs or read source files from stack paths?',
+            answer:
+              'No. It only parses log text that you paste or select. It does not run Go commands, compile code, or access file paths shown in the stack. Package detection and the first business-candidate frame are text heuristics, not source-aware analysis. Without source context, variable values, core dumps, or actual debugging, it cannot guarantee the root cause.',
+          },
+          {
+            question: 'What is the difference between complete JSON and filtered CSV?',
+            answer:
+              'JSON always contains the complete structured parse, including reports, all processed goroutines and frames, state statistics, warnings, and unrecognized lines, independent of current filters, search, pagination, or normalization. CSV contains only goroutines remaining after state, search, and crashing-only filters and expands them by frame. It is unaffected by pagination or row expansion, but its scope changes with the filters and it is not equivalent to the complete JSON report.',
+          },
+          {
+            question: 'How are elided frames, created-by records, and ordinary log text handled?',
+            answer:
+              'The tool retains created-by function, creator ID, and location; records originating-from and additional-frames-elided markers; and warns about missing locations, truncated stacks, duplicate goroutine IDs, and uncertain boundaries. Likely ordinary business log lines and other unrecognized content are skipped and counted in warnings or unrecognized-line diagnostics rather than fabricated as Go frames. Severely missing content may not produce a usable summary.',
+          },
+          {
+            question: 'Why are similar stacks not grouped, or why do groups split after disabling normalization?',
+            answer:
+              'In addition to the stack signature, the group key includes error kind, complete error message, and goroutine state, so differences in those fields prevent merging. By default, directory differences are ignored, arguments become ..., and source line numbers are normalized. Disabling an option makes differing full paths, arguments, or line numbers produce different signatures. Created-by data is excluded from the signature, while elision markers are included.',
           },
         ],
       },

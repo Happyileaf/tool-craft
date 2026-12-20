@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-20 ：【Agent自主迭代】新增环境变量契约、时间区间、WebAuthn、Git 引用、hosts、CUE、UF2、FAT32、CSV 安全与 DTMF 等 15 个工具
+## 2026-12-20 ：【Agent自主迭代】新增环境变量契约、时间区间、WebAuthn、Git 引用、hosts、CUE、UF2、FAT32、CSV 安全、DTMF，以及 Go/Python/Maven/strace/Server-Timing 等 20 个工具
 
+- **新增**：Go panic 与 goroutine 崩溃栈摘要器（go-panic-goroutine-summary）— 解析 panic/fatal error、多 goroutine、created by 与省略栈帧，统计状态和崩溃协程，提取顶部业务帧并按稳定签名分组相似栈；支持混杂日志诊断、筛选、完整 JSON 与当前筛选 CSV 导出，不执行 Go 或读取源码
+- **新增**：Python requirements / constraints 约束审计器（python-requirements-audit）— 解析续行、extras、marker、hash、选项及 URL/VCS/本地依赖，检查重复包、跨文件 pin 与版本约束冲突并定位行号；支持筛选、统计和完整 JSON/CSV 导出，不递归 include、不判断 marker 真假、不联网下载或校验 hash
+- **新增**：Maven 依赖树冲突摘要器（maven-dependency-tree-summary）— 解析多模块 dependency:tree、scope、classifier、optional、omitted 与 managed-from，按 GA 聚合多版本并保留完整依赖路径、来源行号和警告；支持筛选及完整 JSON/CSV 导出，不执行 Maven、不下载 POM
+- **新增**：strace 系统调用日志聚合器（strace-log-summary）— 按 syscall、PID、errno 和返回值统计调用、错误与显式耗时，支持 unfinished/resumed 配对、慢调用及错误筛选、稳定排序、分页和完整 JSON/CSV 导出；不执行 strace，缺失耗时不按 0 或时间差补算，导出不含调用参数和原始整行
+- **新增**：HTTP Server-Timing 响应头解析器（server-timing-parser）— 解析多字段、metric、dur、desc、quoted-string 转义及扩展参数，定位行列和偏移诊断，提供同名聚合、筛选及完整 JSON/CSV 导出；不发送请求，不处理 HTTP 折叠续行或完整响应
 - **新增**：CUE Sheet 音轨索引解析与校验器（cue-sheet-parser）— 按 FILE/TRACK/INDEX 层级展示标题、表演者、轨道类型和索引时间，检查非法编号、重复索引、75fps 时间码、缺失层级及时间倒退警告，支持摘要与 JSON 导出；不切分音频或读取实际媒体文件
 - **新增**：UF2 固件块解析与校验器（uf2-firmware-block-parser）— 逐块读取 magic、地址、载荷长度、块序号、family 与 flags，汇总地址范围和缺失/重复/乱序块，定位非 512 倍数、越界及头部异常；不执行、烧录或转换固件
 - **新增**：FAT32 引导扇区与 BPB 只读解析器（fat32-bpb-parser）— 读取 FAT32 基础与扩展参数字段，计算布局、簇数和容量，校验签名、簇大小、FAT 尺寸、根簇及边界，并可检查可选 FSInfo；不遍历 FAT/目录，不支持 FAT12/16/exFAT
