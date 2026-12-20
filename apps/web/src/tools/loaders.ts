@@ -566,4 +566,5 @@ export const toolLoaders: Record<
   'python-requirements-audit': () => import('./python-requirements-audit'),
   'go-panic-goroutine-summary': () => import('./go-panic-goroutine-summary'),
   'git-status-porcelain-parser': () => import('./git-status-porcelain-parser'),
+  'csv-column-projector': () => import('./csv-column-projector'),
 };

@@ -36,6 +36,7 @@ import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-r
 import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merge/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
+import { DEFAULT_SAMPLE_INPUT as CSV_COLUMN_PROJECTOR_SAMPLE } from './csv-column-projector/constants';
 import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
 import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
@@ -52907,6 +52908,102 @@ C:\\Projects\\app\\index.ts`,
             question: 'How do JSON and CSV relate to the current filters?',
             answer:
               'Complete JSON always contains all processed entries, errors/warnings, statistics, and original line numbers, independent of category filters, search, and pagination. CSV contains only valid entries remaining after the current category and search filters and is unaffected by pagination but changes with those filters. Input above the character or line limit is rejected as a whole to avoid treating a partial parse as complete repository status.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csv-column-projector',
+    name: 'CSV 列选择与顺序重排器',
+    nameEn: 'CSV Column Selector & Reorderer',
+    description: '按表头名称或原始序号勾选、搜索、去重并拖动排序列，保留数据行与字段文本，导出合法的新 CSV；支持引号内逗号、双引号、CRLF、字段内换行和 BOM。',
+    descriptionEn: 'Select, search, deduplicate, and drag columns by header name or original position. Preserve rows and field text while exporting valid CSV with quoted commas, double quotes, CRLF, embedded newlines, and BOM support.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-column-projector',
+    iconName: 'Table2',
+    tags: ['CSV', '列提取', '列重排', '表头映射', 'RFC 4180', '本地处理'],
+    tagsEn: ['CSV', 'Column Selection', 'Column Reordering', 'Header Mapping', 'RFC 4180', 'Local Processing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: CSV_COLUMN_PROJECTOR_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'CSV 列选择与顺序重排器用于从带表头的 CSV 中保留指定字段，并按新顺序生成文件。它按原始列索引逐行映射，不按数据类型猜列，也不修改字段文本，不拆分或筛选数据行，不做记录比较、分组聚合、跨表 JOIN 或复杂数据清洗。空表头、重复表头和列数异常会明确报告；默认严格模式不会把错列数据当作成功结果导出。',
+        coreFeatures: [
+          '展示全部原始列及从 1 开始的序号，可按表头或序号搜索、按完整名称或序号添加、勾选、全选和清空；重复添加同一列自动去重并保留首次位置。',
+          '通过拖动或上移/下移按钮调整输出顺序；搜索和分页只影响原始列候选列表，不会丢失未出现在搜索结果中的已选列，预览与完整导出共用同一映射。',
+          '支持 UTF-8 BOM、CRLF/LF、引号内逗号、转义双引号和字段内换行；输出按 RFC 4180 转义，默认 CRLF 并保留源文件 BOM，可再次解析为相同字段值。',
+          '显示原始/输出列数、输入/保留/跳过行数及带物理行号的异常信息；预览前 8 行和最多 30 列，复制与下载始终包含全部输出数据，大文本解析与投影在 Worker 中执行。',
+        ],
+        howToUse: [
+          '粘贴或上传单个 UTF-8 CSV，也可载入示例或清空；首行必须是表头。输入超过上限、引号未闭合或表头无效时，按错误中的行号修正后再继续。',
+          '在原始列列表中搜索表头名称或原始序号并勾选，也可在添加框输入完整表头名称或从 1 开始的序号；直接输入数字且存在同名表头时优先按该名称匹配。',
+          '在输出顺序列表中拖动条目，或使用上移、下移和移除按钮。全选恢复全部原始列，清空选择后至少重新选择一列才能生成结果。',
+          '核对列数、行数和预览后，复制完整 CSV 或下载“原文件名-projected.csv”。关闭严格列数校验可跳过列数异常行，异常会逐行给出原因和行号，但不会补齐缺失列或截断正常行中的字段。',
+        ],
+        useCases: [
+          '删除邮箱、电话、备注等不需要随交付文件分享的敏感列，只保留必要字段。',
+          '把业务系统导出的字段调整为下游导入模板要求的顺序，避免手工复制错列。',
+          '从包含逗号、引号或多行备注的 CSV 中抽取指定列，并生成可被标准表格软件重新读取的文件。',
+        ],
+        privacyNote: '文件读取、CSV 解析、列映射、预览和导出均在当前浏览器及本地 Worker 中完成，不上传 CSV 内容，也不主动写入本地存储。复制和下载结果仍包含所选原始字段，分享前请确认其中不含敏感数据，并注意浏览器下载目录和剪贴板可能被本机其他程序访问。',
+        faqs: [
+          {
+            question: '为什么空表头或重复表头会阻止处理？',
+            answer: '空表头无法可靠地按名称识别；重复表头会使同名列的选择产生歧义，也无法确认要保留哪一个原始列。请先为每一列设置唯一且非空的表头。界面同时显示原始序号，但不会用自动改名掩盖重复定义。',
+          },
+          {
+            question: '严格模式和非严格模式有什么区别？',
+            answer: '严格模式遇到任何数据行列数与表头不一致都会停止，不生成看似成功的错列结果。关闭严格校验后，只有列数与表头完全一致的行会进入输出，异常行被跳过并显示物理行号、期望列数和实际列数；工具不会猜测缺失值或静默截断异常行。',
+          },
+          {
+            question: '搜索或翻页后，之前选的列会丢失吗？',
+            answer: '不会。搜索和分页仅筛选左侧候选列，右侧输出顺序始终保留全部已选列及其顺序。预览为避免卡顿只显示前若干行和列，但复制、下载使用完整映射与全部数据。',
+          },
+          {
+            question: '为什么大文件提示超过上限或处理中？',
+            answer: '为避免内存占用和界面卡死，沿用现有 CSV 画像工具的 5,000,000 字符、100,000 数据行以及表头和数据合计 1,000,000 单元格上限，超限输入会被整体拒绝而不是静默截断。解析、校验和投影在后台 Worker 中执行，处理期间复制和下载会等待最新结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'CSV Column Selector & Reorderer keeps chosen fields from a headed CSV and writes them in a new order. It maps every row by original column index rather than guessing from data types, and never edits field text, filters or splits rows, compares records, aggregates groups, joins tables, or performs complex cleaning. Empty headers, duplicate headers, and inconsistent row widths are reported clearly; strict mode never exports misaligned data as a successful result.',
+        coreFeatures: [
+          'Show every original column with its 1-based position; search by header or position, add by full name or number, toggle, select all, and clear. Adding a column twice deduplicates it and keeps its first position.',
+          'Drag rows or use up/down controls to change output order. Search and pagination affect only the candidate list, never selected columns hidden from search. Preview and full export share the same mapping.',
+          'Support UTF-8 BOM, CRLF/LF, quoted commas, escaped double quotes, and embedded newlines. Output follows RFC 4180 escaping, defaults to CRLF, and preserves the source BOM so it can be parsed back to the same field values.',
+          'Show original/output column counts, input/retained/skipped row counts, and physical-line diagnostics. Preview includes the first 8 rows and up to 30 columns, while copy and download always include all output data. Parsing and projection run in a Worker.',
+        ],
+        howToUse: [
+          'Paste or upload one UTF-8 CSV, load the example, or clear the editor. The first row must contain headers. If input exceeds a limit, a quote is unclosed, or a header is invalid, correct it using the reported line number.',
+          'Search the original-column list by header or position and check columns, or enter a full header name or 1-based position in the add box. Numeric text matches a same-named header first when one exists.',
+          'Drag entries in the output-order list or use up, down, and remove buttons. Select all restores every original column; after clearing the selection, choose at least one column before generating output.',
+          'Check counts and the preview, then copy the complete CSV or download “original-name-projected.csv”. Disable strict width validation to skip inconsistent rows: each is reported with its line and reason, without padding missing cells or silently truncating an anomalous row.',
+        ],
+        useCases: [
+          'Remove sensitive columns such as email, phone, or notes before sharing a delivery file.',
+          'Reorder fields exported by a business system to match a downstream import template without manual cell copying.',
+          'Extract selected columns from CSV containing commas, quotes, or multiline notes and produce a file that spreadsheet software can read again.',
+        ],
+        privacyNote: 'File reading, CSV parsing, mapping, preview, and export run in the current browser and a local Worker. CSV content is not uploaded or proactively persisted to local storage. Copied and downloaded results still contain the selected original fields, so verify they are safe to share. The clipboard and browser download directory may be accessible to other local programs.',
+        faqs: [
+          {
+            question: 'Why do empty or duplicate headers stop processing?',
+            answer: 'Empty headers cannot be reliably selected by name, and duplicate headers make same-name selection ambiguous because the intended original column is unclear. Give every column a unique, non-empty header. Original positions remain visible, but the tool does not silently rename duplicates.',
+          },
+          {
+            question: 'What is the difference between strict and non-strict validation?',
+            answer: 'In strict mode, any data row whose width differs from the headers stops processing instead of producing apparently successful misaligned output. When strict validation is off, only rows with exactly the header width are emitted. Inconsistent rows are skipped with physical line numbers and expected/actual widths; missing values are not guessed and anomalous rows are not silently truncated.',
+          },
+          {
+            question: 'Will searching or changing pages lose selected columns?',
+            answer: 'No. Search and pagination only filter the left candidate list. The right output-order list retains every selected column and its order. Preview is limited to the first rows and columns for responsiveness, but copy and download use the complete mapping and all data.',
+          },
+          {
+            question: 'Why is a large file rejected or still processing?',
+            answer: 'To avoid excessive memory use and a frozen interface, the existing CSV profile limits are reused: 5,000,000 characters, 100,000 data rows, and 1,000,000 cells across headers and data. Oversized input is rejected as a whole rather than silently truncated. Parsing, validation, and projection run in a background Worker; copy and download wait for the latest result while processing.',
           },
         ],
       },
