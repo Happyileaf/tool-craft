@@ -465,4 +465,9 @@
 | 2026122002011703 | WebAuthn authenticatorData 只读解码器 | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122002011703.md) |
 | 2026122004010601 | Git 引用名称批量校验器（branch / tag / ref 规则与路径冲突） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122004010601.md) |
 | 2026122004010602 | hosts 文件语法与主机地址冲突诊断器 | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122004010602.md) |
+| 20261220082512 | CSV 分组汇总器（多字段分组 / 求和计数均值 / CSV 导出） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082512.md) |
+| 20261220082513 | 视频联系表生成器（均匀抽帧 / 时间码 / PNG 网格导出） | Web Tool | Exploration | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082513.md) |
+| 20261220082514 | WAV 电平与削波检查器（分声道峰值 / RMS / 异常时间区间） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082514.md) |
+| 20261220082515 | BlurHash 图片占位编码生成器（模糊预览 / 参数调节 / 代码导出） | Web Tool | External Reference | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082515.md) |
+| 20261220082516 | 订阅续费与年度成本汇总器（月付年付归一 / 续费清单 / 分类统计） | Web Tool | Exploration | Pending | 2026-12-20 | - | [详情](./idea-details/20261220082516.md) |
 
