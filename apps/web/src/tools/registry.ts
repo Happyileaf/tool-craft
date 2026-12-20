@@ -51853,6 +51853,102 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'uf2-firmware-block-parser',
+    name: 'UF2 固件块解析与校验器',
+    nameEn: 'UF2 Firmware Block Parser & Validator',
+    description:
+      '在浏览器本地逐块解析 512 字节 UF2 固件，检查 magic、payloadSize、blockNo/numBlocks、重复与缺号、地址溢出和 familyID 一致性，展示 flags、地址范围及偏移化错误，并导出结构化 JSON；不上传、不执行、不烧录固件。',
+    descriptionEn:
+      'Parse 512-byte UF2 firmware blocks locally in your browser. Validate magic values, payloadSize, blockNo/numBlocks, duplicates and gaps, address overflow, and familyID consistency; inspect flags, address ranges, and offset-aware issues, then export structured JSON. Firmware is never uploaded, executed, or flashed.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/uf2-firmware-block-parser',
+    iconName: 'HardDrive',
+    tags: ['UF2', '固件', '嵌入式', 'bootloader', 'familyID', '二进制解析', '块校验'],
+    tagsEn: ['UF2', 'firmware', 'embedded', 'bootloader', 'familyID', 'binary parser', 'block validation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地、只读的 UF2 二进制结构查看器与校验器。按固定 512 字节切分文件，以小端序读取每个块的 magicStart0、magicStart1、flags、targetAddr、payloadSize、blockNo、numBlocks、familyID/fileSize 和 magicEnd，汇总文件大小、完整块数、声明块数、family ID、地址范围与 payload 字节数，并提供逐块字段、payload 前 16 字节预览及可定位到物理块和绝对文件偏移的问题列表。它不会执行、模拟或烧录固件，也不验证真实程序内容。',
+        coreFeatures: [
+          '支持点击选择、拖放本地 .uf2/.bin 文件，也可载入代码实时构造的多块演示数据，无需下载示例二进制',
+          '逐块展示全部 UF2 头字段、块偏移、地址结束值、常见 flags 及 payload 前 16 字节，并可展开详情',
+          '检查非 512 整数倍、截断或多余尾部字节、三个 magic、payloadSize 大于 476、blockNo 越界及 numBlocks 不一致',
+          '检测 blockNo 重复、物理顺序倒退或跳号、声明范围内缺块，以及 targetAddr + payloadSize 的 32 位地址溢出',
+          '比较带 familyIDPresent 块的 familyID，区分未设置该标志的块；识别 notMainFlash、fileContainer、MD5 与扩展标签标志',
+          '错误和警告均带块号或字节偏移，支持复制、下载不含完整原始载荷的结构化 JSON 报告',
+        ],
+        howToUse: [
+          '点击「选择 UF2 文件」或将固件拖入上传区；没有文件时可点击「载入构造的演示固件」体验',
+          '先查看摘要中的实际块数、首块声明块数、文件大小、familyID、地址范围和错误/警告数量',
+          '在「错误与警告」表按物理块、blockNo 和文件偏移定位问题；缺块没有真实物理偏移，会单独标明',
+          '展开逐块明细核对原始字段与 flags，最后复制或下载完整解析结果 JSON',
+        ],
+        useCases: [
+          '排查 UF2 转换或拼接后无法被 bootloader 识别、只写入部分块或提示 CRC/结构错误的问题',
+          '核对多块固件的 blockNo、numBlocks、目标地址、payload 长度与 familyID 是否匹配目标设备',
+          '定位文件截断、额外尾部数据、重复块、缺块、块顺序异常及 32 位地址回绕',
+          '在不执行固件的前提下提取块级清单和结构化诊断，供嵌入式调试、测试或问题单记录',
+        ],
+        privacyNote:
+          '文件仅通过浏览器 ArrayBuffer 在当前设备内存中解析，不上传服务器、不写入持久存储，也不修改原文件。只有点击复制或下载时才会生成对应输出。',
+        faqs: [
+          {
+            question: 'payloadSize 为 0、MD5 或扩展标签会怎样处理？',
+            answer:
+              'payloadSize 允许 0，只有大于块内可用容量 476 字节才报错。MD5 与 extensionTagsPresent 仅作为 flags 和存在性展示，本工具不解析其附加数据，也不验证 MD5 校验值或扩展标签内容；这些区域即使存在，也不代表已通过完整性或真实性验证。',
+          },
+          {
+            question: '为什么块数正确仍可能提示顺序或缺号？地址范围如何统计？',
+            answer:
+              '块数只比较数量，顺序与集合检查还会比较 blockNo：重复、倒退、跳号和声明范围内缺块分别提示。地址范围仅纳入 payloadSize 不超过 476 且未发生 32 位溢出的块，以最小 targetAddr 和最大 targetAddr+payloadSize 表示；结束地址按半开区间显示，恰好到 0x100000000 不算溢出。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local, read-only UF2 binary inspector and validator running entirely in your browser. It splits a file into fixed 512-byte blocks and little-endian parses magicStart0, magicStart1, flags, targetAddr, payloadSize, blockNo, numBlocks, familyID/fileSize, and magicEnd. It summarizes file size, complete and declared block counts, family ID, address range, and payload bytes, with per-block fields, a 16-byte payload preview, and issues tied to physical blocks and absolute file offsets. It never executes, emulates, or flashes firmware and does not validate the actual program content.',
+        coreFeatures: [
+          'Choose or drag and drop local .uf2/.bin files, or load a multi-block sample generated in code without downloading a binary fixture',
+          'Show every UF2 header field, block offset, address end, common flags, and first 16 payload bytes, with expandable details',
+          'Check non-multiple-of-512 sizes, truncation or trailing bytes, all three magic values, payloadSize above 476, blockNo bounds, and inconsistent numBlocks',
+          'Detect duplicate block numbers, backward or non-contiguous physical order, missing numbers in the declared range, and 32-bit targetAddr + payloadSize overflow',
+          'Compare familyID across blocks with familyIDPresent while distinguishing unflagged blocks; identify notMainFlash, fileContainer, MD5, and extension-tag flags',
+          'Tie errors and warnings to block numbers or byte offsets, and copy or download a structured JSON report without the full original payload',
+        ],
+        howToUse: [
+          'Click "Choose UF2 file" or drop firmware onto the upload area; alternatively click "Load generated demo firmware"',
+          'Review actual versus declared block count, file size, familyID, address range, and error/warning totals in the summary',
+          'Use the issue table to locate problems by physical block, blockNo, and file offset; missing numbers are identified separately because they have no physical offset',
+          'Expand block rows to inspect raw fields and flags, then copy or download the complete JSON report',
+        ],
+        useCases: [
+          'Diagnose UF2 conversion or concatenation problems that prevent bootloader recognition, partial writes, or structural failures',
+          'Verify block numbers, declared totals, target addresses, payload lengths, and familyID for the intended device',
+          'Locate truncation, extra trailing bytes, duplicate or missing blocks, ordering anomalies, and 32-bit address wraparound',
+          'Extract a block-level inventory and structured diagnostics for embedded debugging, tests, or issue reports without executing firmware',
+        ],
+        privacyNote:
+          'Files are parsed as ArrayBuffers in browser memory on your device only. They are never uploaded, persisted, or modified. Output is copied or downloaded only when you explicitly click the corresponding button.',
+        faqs: [
+          {
+            question: 'How are zero payloadSize, MD5, and extension tags handled?',
+            answer:
+              'payloadSize may be 0; only values above the 476 bytes available in a block are errors. MD5 and extensionTagsPresent are shown as flags and presence indicators only. The tool does not parse their attached data, verify MD5 digests, or validate extension-tag contents, and their presence does not establish integrity or authenticity.',
+          },
+          {
+            question: 'Why can ordering or missing-number issues appear when block counts match, and how is the address range calculated?',
+            answer:
+              'Count checks compare quantities, while sequence checks also compare blockNo values: duplicates, backward movement, jumps, and gaps within the declared range are reported separately. Only blocks with payloadSize at most 476 and no 32-bit overflow contribute to the address range, using the minimum targetAddr and maximum targetAddr+payloadSize. The end is displayed as an exclusive bound, and exactly 0x100000000 is not an overflow.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**

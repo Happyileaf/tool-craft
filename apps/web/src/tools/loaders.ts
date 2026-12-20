@@ -556,4 +556,5 @@ export const toolLoaders: Record<
   'gitmodules-status-checker': () => import('./gitmodules-status-checker'),
   'json-number-precision-auditor': () => import('./json-number-precision-auditor'),
   'cue-sheet-parser': () => import('./cue-sheet-parser'),
+  'uf2-firmware-block-parser': () => import('./uf2-firmware-block-parser'),
 };
