@@ -1,0 +1,185 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hint {
+  margin: 0 0 10px;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12.5px;
+}
+
+.editor {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12.5px;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  padding: 11px 13px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+}
+
+.analysisGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1fr);
+  gap: 24px;
+}
+
+.panelTitle {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.distributionRow {
+  display: grid;
+  grid-template-columns: 88px minmax(70px, 1fr) 110px;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+  font-size: 12.5px;
+}
+
+.distributionBar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+
+.distributionFill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 4px;
+  background: #1677ff;
+}
+
+.distributionMeta {
+  text-align: right;
+  color: rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.topList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topItem {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+  font-size: 12.5px;
+}
+
+.topCommand {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topSize {
+  font-variant-numeric: tabular-nums;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.search {
+  width: 260px;
+}
+
+.sortSelect {
+  width: 132px;
+}
+
+.createdBy {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.cellSub {
+  display: block;
+  margin-top: 3px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.sizeValue {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.shareTrack {
+  width: 86px;
+  height: 4px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #f0f0f0;
+}
+
+.shareFill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #1677ff;
+}
+
+.diagnosticList {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .analysisGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .search {
+    width: 100%;
+  }
+}

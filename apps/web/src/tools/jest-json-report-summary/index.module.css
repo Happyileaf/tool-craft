@@ -1,0 +1,358 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.intro {
+  margin: 0 !important;
+}
+
+.intro code,
+.mono,
+.outputPre,
+.diagnostic code {
+  font-family: var(
+    --font-geist-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace
+  );
+}
+
+.mono {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.privacy,
+.parseMeta,
+.footerHint {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.inputActions,
+.filterBar,
+.exportBar,
+.successLine,
+.detailActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inputActions {
+  margin-bottom: 10px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.parsing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.editor {
+  font-family: var(
+    --font-geist-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace
+  ) !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  tab-size: 2;
+}
+
+.successLine {
+  margin-bottom: 12px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.statCard,
+.metaGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary);
+}
+
+.statCard > span,
+.metaGrid > div > span {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.statCard strong {
+  font-size: 24px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.statCard small,
+.metaGrid small {
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.statCard[data-tone="passed"] strong {
+  color: var(--ant-color-success);
+}
+
+.statCard[data-tone="failed"] strong {
+  color: var(--ant-color-error);
+}
+
+.statCard[data-tone="pending"] strong {
+  color: var(--ant-color-warning);
+}
+
+.statCard[data-tone="todo"] strong {
+  color: var(--ant-color-info);
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.metaGrid strong {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.parseMeta {
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.filterBar {
+  align-items: stretch;
+}
+
+.suiteSelect {
+  flex: 2 1 260px;
+  min-width: 190px;
+  max-width: 460px;
+}
+
+.statusSelect {
+  flex: 0 1 180px;
+  min-width: 150px;
+}
+
+.searchInput {
+  flex: 2 1 280px;
+  min-width: 220px;
+  max-width: 520px;
+}
+
+.topSelect {
+  flex: 0 0 150px;
+}
+
+.exportBar {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slowList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slowList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ant-color-split);
+}
+
+.slowList li:last-child {
+  border-bottom: 0;
+}
+
+.rank {
+  flex: 0 0 24px;
+  color: var(--ant-color-text-tertiary);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.slowMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.slowName,
+.slowSecondary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slowName {
+  font-size: 12px;
+}
+
+.slowSecondary {
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+}
+
+.slowTime {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.failureNameCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.failureNameCell small {
+  overflow: hidden;
+  color: var(--ant-color-text-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assertionDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.detailActions {
+  justify-content: space-between;
+}
+
+.outputPre {
+  max-height: 460px;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 6px;
+  background: var(--ant-color-fill-quaternary);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.failureDetails summary {
+  margin-bottom: 8px;
+  color: var(--ant-color-text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.diagnosticList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.diagnostic {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 0.8fr) minmax(240px, 2fr);
+  align-items: start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.diagnostic code {
+  color: var(--ant-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.footerHint {
+  display: block;
+  margin-top: 10px;
+}
+
+@media (max-width: 1200px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+  }
+
+  .metaGrid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .statsGrid,
+  .metaGrid,
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .suiteSelect,
+  .statusSelect,
+  .searchInput,
+  .topSelect {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .diagnostic {
+    grid-template-columns: auto 1fr;
+  }
+
+  .diagnostic > span:last-child {
+    grid-column: 1 / -1;
+  }
+}
