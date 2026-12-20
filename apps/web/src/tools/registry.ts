@@ -51949,6 +51949,104 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'fat32-bpb-parser',
+    name: 'FAT32 引导扇区与 BPB 解析器',
+    nameEn: 'FAT32 Boot Sector & BPB Parser',
+    description:
+      '本地只读解析 FAT32 引导扇区和 BIOS Parameter Block，展示全部关键字段偏移、总扇区、FAT 大小、数据区、簇数与容量，校验 55AA、BPB 和簇数阈值，并读取可选 FSInfo；支持生成、下载最小演示扇区及导出 JSON。',
+    descriptionEn:
+      'Read-only local parsing of FAT32 boot sectors and BIOS Parameter Blocks. Inspect key field offsets, total sectors, FAT size, data region, cluster count, and capacity; validate 55AA, BPB rules, and the cluster threshold, read optional FSInfo, generate or download a minimal demo sector, and export JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/fat32-bpb-parser',
+    iconName: 'HardDrive',
+    tags: ['FAT32', 'BPB', '引导扇区', '文件系统', 'FSInfo', '磁盘镜像', '二进制解析'],
+    tagsEn: ['FAT32', 'BPB', 'boot sector', 'file system', 'FSInfo', 'disk image', 'binary parser'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款在浏览器主线程本地运行、只读的 FAT32 引导扇区与 BIOS 参数块查看器。按小端序解析前 512 字节中的跳转指令、OEM 名称、扇区与簇参数、保留区、FAT 数量、介质、隐藏扇区、总扇区数，以及 FAT32 扩展字段 fatSize32、extFlags、fsVersion、rootCluster、fsInfoSector、backupBootSector、卷 ID 和 fsType。工具按字段计算总扇区、FAT 大小、数据区起始扇区、数据扇区数、总数据簇数、二进制容量和 FSInfo/备份引导扇区字节偏移，并在镜像实际包含 FSInfo 时校验三个签名及展示 freeCount、nextFree。它不遍历 FAT 表、根目录或文件内容，也不支持 FAT12、FAT16、exFAT 的完整解析；FAT 类型由簇数启发式公式判断，而不是只看 fsType 字符串。',
+        coreFeatures: [
+          '选择或拖放磁盘镜像、分区镜像及单独引导扇区；仅读取前 512 字节和所需 FSInfo 扇区，不上传文件，也不要求提供完整文件系统',
+          '以字段表展示十进制/十六进制偏移、长度、原始值和含义；截断时保留所有已完整读取的字段，未知或非标准文本与数值不会导致页面崩溃',
+          '校验跳转指令、55AA 签名、bytesPerSector、sectorsPerCluster、reservedSectorCount、numFATs、media、rootEntryCount、fatSize16/fatSize32、fsVersion、rootCluster、总扇区是否足够，以及 FSInfo/备份引导扇区是否位于有效保留区',
+          'totalSectors16 非 0 时优先，否则使用 totalSectors32；FAT32 布局使用 fatSize32，计算数据区、簇数及 bytes/KiB/MiB/GiB 容量',
+          '按常见阈值判定：少于 4085 簇为 FAT12，4085 至 65524 为 FAT16，至少 65525 才达到通常的 FAT32 簇数条件；低于 65525 会明确作为不受支持的错误报告',
+          '可选读取 FSInfo 的 RrSig、StrucSig、TrailSig、freeCount 和 nextFree，区分有效、签名错误、截断、未提供与位置非法；所有诊断包含字段、偏移、实际值和期望条件',
+          '用代码生成可直接载入或下载的 512 字节最小合法演示引导扇区，不提交二进制样例；解析结果可复制或下载为结构化 JSON',
+        ],
+        howToUse: [
+          '点击上传区或拖入 .img、.bin 等文件；只有 BPB 时可直接载入内置演示，或下载 512 字节演示扇区后再上传',
+          '先查看错误/警告数量、声明容量、数据区起点和总簇数；若上传的是含分区表的整盘镜像，请先提取目标分区的引导扇区',
+          '在诊断表按字段和绝对字节偏移定位问题，再到 BPB 字段表核对原始值；派生值没有单一物理字段时会明确标注',
+          '展开 FSInfo 卡片和 JSON 结果查看可选信息，最后复制或下载报告。未提供 FSInfo 数据只是信息状态，不等于 BPB 错误',
+        ],
+        useCases: [
+          '检查 U 盘、存储卡或虚拟磁盘的 FAT32 分区是否被错误格式化、截断或写入了不匹配的 BPB 参数',
+          '在不挂载、不修改镜像的前提下核对每簇大小、FAT 表布局、根目录起始簇、保留区和备份引导扇区位置',
+          '定位 fatSize16 未清零、rootEntryCount 非 0、FAT32 版本或根簇异常、总扇区过小及 FSInfo 签名损坏等问题',
+          '为嵌入式、数据恢复、镜像构建和测试工作提取可审计的字段偏移、容量推算及结构化 JSON 诊断',
+        ],
+        privacyNote:
+          '文件只通过浏览器本地 File/Blob 读取所需字节，不会上传到服务器，不写入持久存储，也不会被修改。复制 JSON 或下载报告、演示文件仅在主动点击按钮时发生。',
+        faqs: [
+          {
+            question: '为什么 fsType 显示 FAT32 仍提示不是 FAT32？65525 簇阈值是强制标准吗？',
+            answer:
+              'fsType 只是格式化程序写入的展示字符串，不能证明布局。工具使用数据扇区数除以每簇扇区数得到总簇数，并采用常见启发式边界：低于 4085 为 FAT12，4085–65524 为 FAT16，至少 65525 为 FAT32。65525 是微软常用的 FAT32 判定阈值，并非所有操作系统对所有介质的绝对强制边界；本工具按需求将低于该值明确报告为“未达到通常 FAT32 条件且不受支持”的错误，而不是仅凭字符串放行。',
+          },
+          {
+            question: '为什么只有 512 字节也能解析？FSInfo、备份扇区和隐藏扇区偏移如何计算？',
+            answer:
+              'BPB 本身位于引导扇区前 90 字节左右，因此单独 512 字节即可解析和计算声明布局；工具不会因为缺少 FAT、根目录或后续数据区而报镜像不完整。FSInfo 与备份引导扇区偏移分别为 fsInfoSector、backupBootSector 乘以 bytesPerSector，相对于所提供文件或分区起点，不叠加 hiddenSectors。若文件未覆盖 FSInfo 偏移，会显示“未提供 FSInfo 数据”；若覆盖了起点但整个扇区不完整，则报告 FSInfo 截断。备份引导扇区只计算和展示位置，不自动读取或验证其内容；backupBootSector=0 按未提供/不使用处理。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A read-only FAT32 boot sector and BIOS Parameter Block inspector that runs locally on the browser main thread. It little-endian parses the first 512 bytes: jump instruction, OEM name, sector and cluster geometry, reserved area, FAT count, media, hidden sectors, and total sector values, plus FAT32 extensions including fatSize32, extFlags, fsVersion, rootCluster, fsInfoSector, backupBootSector, volume ID, and fsType. It derives total sectors, FAT size, data-region start, data sectors, total data clusters, binary capacity, and FSInfo/backup-boot byte offsets. When the image contains the FSInfo sector, it validates its three signatures and displays freeCount and nextFree. It does not walk FAT tables, root directories, or file contents, and does not fully support FAT12, FAT16, or exFAT. FAT type is inferred from cluster-count thresholds rather than the fsType string alone.',
+        coreFeatures: [
+          'Choose or drop disk images, partition images, or standalone boot sectors; only the first 512 bytes and the required FSInfo sector are read, with no upload or complete filesystem requirement',
+          'Show decimal/hex offsets, lengths, raw values, and descriptions in a field table; preserve every fully readable field after truncation, while unusual text or numeric values remain displayable without crashing',
+          'Validate the jump instruction, 55AA signature, bytesPerSector, sectorsPerCluster, reservedSectorCount, numFATs, media, rootEntryCount, fatSize16/fatSize32, fsVersion, rootCluster, total-sector sufficiency, and FSInfo/backup-boot placement within the reserved area',
+          'Prefer totalSectors16 when nonzero and otherwise use totalSectors32; use fatSize32 for FAT32 layout calculations and derive data sectors, cluster count, and bytes/KiB/MiB/GiB capacity',
+          'Apply the common cluster thresholds: below 4085 clusters is FAT12, 4085 through 65524 is FAT16, and at least 65525 reaches the usual FAT32 condition; below 65525 is reported explicitly as an unsupported error',
+          'Optionally read FSInfo RrSig, StrucSig, TrailSig, freeCount, and nextFree, distinguishing valid, bad-signature, truncated, not-provided, and invalid-location states; every issue includes field, offset, actual value, and expected condition',
+          'Generate a minimal valid 512-byte demo boot sector in code for immediate loading or download, without committing a binary fixture; copy or download the structured result as JSON',
+        ],
+        howToUse: [
+          'Click the upload area or drop an .img, .bin, or other file; with only a BPB, load the built-in demo directly or download and re-upload the 512-byte demo sector',
+          'Review error/warning totals, declared capacity, data-region start, and cluster count; for a whole-disk image with a partition table, extract the target partition boot sector first',
+          'Locate issues by field and absolute byte offset in the diagnostic table, then inspect raw values in the BPB table; derived values without a single physical field are labeled accordingly',
+          'Expand the FSInfo card and JSON result for optional details, then copy or download the report. Missing FSInfo data is an informational state, not a BPB error',
+        ],
+        useCases: [
+          'Check whether a USB drive, memory card, or virtual disk has incorrect, truncated, or mismatched FAT32 BPB parameters after formatting or imaging',
+          'Verify cluster size, FAT layout, root-directory start cluster, reserved area, and backup-boot location without mounting or modifying the image',
+          'Diagnose nonzero fatSize16, nonzero rootEntryCount, unsupported fsVersion or root cluster, insufficient total sectors, and damaged FSInfo signatures',
+          'Produce auditable field offsets, capacity calculations, and structured JSON diagnostics for embedded development, data recovery, image building, and tests',
+        ],
+        privacyNote:
+          'Files are read locally through browser File/Blob APIs. They are never uploaded, persisted, or modified. JSON copying or downloading and demo downloads happen only after an explicit click.',
+        faqs: [
+          {
+            question: 'Why does it say not FAT32 when fsType displays FAT32, and is 65525 clusters a mandatory standard?',
+            answer:
+              'fsType is only a display string written by the formatter and cannot prove the layout. The tool divides data sectors by sectorsPerCluster to obtain the cluster count and applies the common heuristic: below 4085 is FAT12, 4085–65524 is FAT16, and at least 65525 is FAT32. The 65525 threshold is a widely used Microsoft FAT32 criterion, not an absolute requirement for every operating system and medium. As specified for this tool, falling below it is reported as an explicit error meaning the usual FAT32 condition is not met and the variant is unsupported; the string alone never bypasses this check.',
+          },
+          {
+            question: 'Why can a 512-byte file be parsed, and how are FSInfo, backup-boot, and hidden-sector offsets handled?',
+            answer:
+              'The BPB occupies the first part of the boot sector, so a standalone 512-byte sector is enough to parse it and calculate the declared layout. Missing FATs, root directories, and later data are not treated as an incomplete-image error. FSInfo and backup-boot byte offsets are fsInfoSector and backupBootSector multiplied by bytesPerSector, relative to the supplied file or partition start; hiddenSectors is not added. If the file does not reach the FSInfo offset, the result says FSInfo data was not provided; if it reaches the offset but lacks the full sector, FSInfo truncation is reported. The backup sector is only located, not automatically read or validated, and backupBootSector=0 means unavailable/unused.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
