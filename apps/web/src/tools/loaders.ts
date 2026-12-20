@@ -555,4 +555,9 @@ export const toolLoaders: Record<
   'ipv4-longest-prefix-router': () => import('./ipv4-longest-prefix-router'),
   'gitmodules-status-checker': () => import('./gitmodules-status-checker'),
   'json-number-precision-auditor': () => import('./json-number-precision-auditor'),
+  'cue-sheet-parser': () => import('./cue-sheet-parser'),
+  'uf2-firmware-block-parser': () => import('./uf2-firmware-block-parser'),
+  'fat32-bpb-parser': () => import('./fat32-bpb-parser'),
+  'csv-formula-injection-scanner': () => import('./csv-formula-injection-scanner'),
+  'dtmf-tone-generator': () => import('./dtmf-tone-generator'),
 };

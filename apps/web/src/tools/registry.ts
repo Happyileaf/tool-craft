@@ -51781,6 +51781,495 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'cue-sheet-parser',
+    name: 'CUE Sheet 音轨索引解析与校验器',
+    nameEn: 'CUE Sheet Parser & Validator',
+    description: '解析 CUE Sheet 的 FILE、TRACK、INDEX、TITLE、PERFORMER 与 REM，按文件和音轨查看索引时间，并定位缺少层级、重复编号及非法 75fps 时间码。',
+    descriptionEn: 'Parse FILE, TRACK, INDEX, TITLE, PERFORMER, and REM directives, inspect the file-track-index hierarchy, and locate missing parents, duplicate indexes, and invalid 75 fps timecodes.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/cue-sheet-parser',
+    iconName: 'Music',
+    tags: ['CUE', '音轨索引', '75fps', 'FILE TRACK INDEX', '音频元数据', '时间码校验'],
+    tagsEn: ['CUE', 'track index', '75fps', 'FILE TRACK INDEX', 'audio metadata', 'timecode validation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: 'REM 示例 CUE Sheet；不会读取或切分音频文件\nTITLE "现场精选"\nPERFORMER "示例艺人"\n\nFILE "live-a.wav" WAVE\n  TRACK 01 AUDIO\n    TITLE "开场曲"\n    PERFORMER "示例艺人"\n    INDEX 00 00:00:00\n    INDEX 01 00:02:00\n  TRACK 02 AUDIO\n    TITLE "第二首"\n    INDEX 01 03:15:30\n\nFILE "live-b.wav" WAVE\n  TRACK 03 AUDIO\n    TITLE "安可曲"\n    PERFORMER "特邀嘉宾"\n    INDEX 00 00:00:00\n    INDEX 01 00:01:10',
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器中逐行解析 CUE 文本，以 FILE → TRACK → INDEX 层级展示文件名、音轨号与类型、标题、表演者及索引时间。解析器支持引号、转义引号、整行和行尾 REM 注释，并将可恢复的结构与格式问题关联到物理行号。它只分析文本，不读取或切分音频。',
+        coreFeatures: [
+          '支持多 FILE、多 TRACK，以及 AUDIO、MODE1/2352 等常见或自定义轨道类型文本',
+          '识别双引号、单引号、含空格的未加引号文件名和 REM 注释',
+          '校验缺失 FILE/TRACK 父级、音轨至少一个 INDEX、编号范围与重复 INDEX',
+          '按 MM:SS:FF 校验时间，秒小于 60、帧小于 75，并检查同轨编号与时间顺序',
+          '错误与警告分区展示，支持复制可读摘要或结构化 JSON',
+        ],
+        howToUse: [
+          '粘贴完整 CUE 文本，或点击“载入样例”立即体验',
+          '在统计区查看 FILE、TRACK、INDEX、错误和警告数量',
+          '展开文件与音轨，核对标题、表演者、类型、时间及原始行号',
+          '根据错误和警告列表修正文本，再复制解析摘要或 JSON 留存',
+        ],
+        useCases: [
+          '检查整轨音频附带的 CUE 是否存在重复 INDEX、非法帧号或截断的层级',
+          '在刻录、播放器导入或音频归档前快速核对音轨标题、表演者与起始时间',
+          '从现有 CUE 提取结构化音轨清单，供整理脚本或媒体资料库参考',
+          '比较多文件 CUE 中各 FILE 下的轨道归属，定位孤立 TRACK 或 INDEX',
+        ],
+        privacyNote: '所有解析与校验均在当前浏览器本地完成，不上传 CUE 文本，也不读取其引用的音频文件。复制操作仅在你点击按钮后写入剪贴板，工具不持久化保存输入。',
+        faqs: [
+          { question: 'INDEX 00 和 INDEX 01 都必须存在吗？', answer: 'INDEX 00 是可选的，缺少它不会报错；每条 TRACK 至少需要一个 INDEX，通常应包含 INDEX 01。若 00 出现在 01 后，或编号倒退，会给出顺序警告；重复编号则是错误。同轨时间倒退也作为警告，相同时间允许，且不会跨 TRACK 比较时间。' },
+          { question: '会验证音频文件或直接切分音轨吗？', answer: '不会。本工具不检查 FILE 指向的音频是否存在，也不读取时长、编码或实际帧数据，不执行切分、转码、刻录。FILE 类型和 TRACK 中的 AUDIO、MODE 等文本只做解析展示，未知类型不会仅因不在常见列表中而被拒绝。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Parse CUE text line by line in your browser and display file names, track numbers and types, titles, performers, and index times in a FILE → TRACK → INDEX hierarchy. Quoted values, escaped quotes, full-line and trailing REM comments are supported. Recoverable structural and formatting issues are tied to physical line numbers. The tool analyzes text only and never reads or splits audio.',
+        coreFeatures: [
+          'Multiple FILE and TRACK blocks with AUDIO, MODE1/2352, and other type strings',
+          'Double or single quotes, unquoted file names containing spaces, and REM comments',
+          'Missing FILE/TRACK parents, at least one INDEX per track, number ranges, and duplicate indexes',
+          'MM:SS:FF validation with seconds below 60 and frames below 75, plus same-track ordering checks',
+          'Separate errors and warnings, with copyable plain-text summaries and structured JSON',
+        ],
+        howToUse: [
+          'Paste a complete CUE sheet or click Load sample to try it immediately',
+          'Review FILE, TRACK, INDEX, error, and warning counts',
+          'Expand files and tracks to inspect metadata, times, and source line numbers',
+          'Fix text using the issue list, then copy the summary or JSON for your records',
+        ],
+        useCases: [
+          'Check a whole-album CUE for duplicate indexes, invalid frame numbers, or truncated hierarchy',
+          'Review track titles, performers, and start times before playback, burning, or archiving',
+          'Extract a structured track list for collection scripts or a media library',
+          'Inspect track ownership across multiple FILE blocks and find orphan TRACK or INDEX lines',
+        ],
+        privacyNote: 'All parsing and validation happen locally in your browser. CUE text is not uploaded and referenced audio files are not read. Copying writes to the clipboard only after you click a button, and input is not persisted by this tool.',
+        faqs: [
+          { question: 'Are both INDEX 00 and INDEX 01 required?', answer: 'INDEX 00 is optional and its absence is not an error. Every TRACK needs at least one INDEX, normally INDEX 01. If 00 appears after 01 or index numbers move backward, an ordering warning is shown; duplicate numbers are errors. Decreasing times within one track also produce warnings, equal times are allowed, and times are not compared across tracks.' },
+          { question: 'Does it verify audio files or split tracks?', answer: 'No. It does not check whether referenced audio exists or inspect duration, codec, or actual frames. It performs no splitting, transcoding, or burning. FILE types and track type strings such as AUDIO and MODE are parsed and displayed; unknown types are not rejected merely for being uncommon.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'uf2-firmware-block-parser',
+    name: 'UF2 固件块解析与校验器',
+    nameEn: 'UF2 Firmware Block Parser & Validator',
+    description:
+      '在浏览器本地逐块解析 512 字节 UF2 固件，检查 magic、payloadSize、blockNo/numBlocks、重复与缺号、地址溢出和 familyID 一致性，展示 flags、地址范围及偏移化错误，并导出结构化 JSON；不上传、不执行、不烧录固件。',
+    descriptionEn:
+      'Parse 512-byte UF2 firmware blocks locally in your browser. Validate magic values, payloadSize, blockNo/numBlocks, duplicates and gaps, address overflow, and familyID consistency; inspect flags, address ranges, and offset-aware issues, then export structured JSON. Firmware is never uploaded, executed, or flashed.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/uf2-firmware-block-parser',
+    iconName: 'HardDrive',
+    tags: ['UF2', '固件', '嵌入式', 'bootloader', 'familyID', '二进制解析', '块校验'],
+    tagsEn: ['UF2', 'firmware', 'embedded', 'bootloader', 'familyID', 'binary parser', 'block validation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款纯浏览器本地、只读的 UF2 二进制结构查看器与校验器。按固定 512 字节切分文件，以小端序读取每个块的 magicStart0、magicStart1、flags、targetAddr、payloadSize、blockNo、numBlocks、familyID/fileSize 和 magicEnd，汇总文件大小、完整块数、声明块数、family ID、地址范围与 payload 字节数，并提供逐块字段、payload 前 16 字节预览及可定位到物理块和绝对文件偏移的问题列表。它不会执行、模拟或烧录固件，也不验证真实程序内容。',
+        coreFeatures: [
+          '支持点击选择、拖放本地 .uf2/.bin 文件，也可载入代码实时构造的多块演示数据，无需下载示例二进制',
+          '逐块展示全部 UF2 头字段、块偏移、地址结束值、常见 flags 及 payload 前 16 字节，并可展开详情',
+          '检查非 512 整数倍、截断或多余尾部字节、三个 magic、payloadSize 大于 476、blockNo 越界及 numBlocks 不一致',
+          '检测 blockNo 重复、物理顺序倒退或跳号、声明范围内缺块，以及 targetAddr + payloadSize 的 32 位地址溢出',
+          '比较带 familyIDPresent 块的 familyID，区分未设置该标志的块；识别 notMainFlash、fileContainer、MD5 与扩展标签标志',
+          '错误和警告均带块号或字节偏移，支持复制、下载不含完整原始载荷的结构化 JSON 报告',
+        ],
+        howToUse: [
+          '点击「选择 UF2 文件」或将固件拖入上传区；没有文件时可点击「载入构造的演示固件」体验',
+          '先查看摘要中的实际块数、首块声明块数、文件大小、familyID、地址范围和错误/警告数量',
+          '在「错误与警告」表按物理块、blockNo 和文件偏移定位问题；缺块没有真实物理偏移，会单独标明',
+          '展开逐块明细核对原始字段与 flags，最后复制或下载完整解析结果 JSON',
+        ],
+        useCases: [
+          '排查 UF2 转换或拼接后无法被 bootloader 识别、只写入部分块或提示 CRC/结构错误的问题',
+          '核对多块固件的 blockNo、numBlocks、目标地址、payload 长度与 familyID 是否匹配目标设备',
+          '定位文件截断、额外尾部数据、重复块、缺块、块顺序异常及 32 位地址回绕',
+          '在不执行固件的前提下提取块级清单和结构化诊断，供嵌入式调试、测试或问题单记录',
+        ],
+        privacyNote:
+          '文件仅通过浏览器 ArrayBuffer 在当前设备内存中解析，不上传服务器、不写入持久存储，也不修改原文件。只有点击复制或下载时才会生成对应输出。',
+        faqs: [
+          {
+            question: 'payloadSize 为 0、MD5 或扩展标签会怎样处理？',
+            answer:
+              'payloadSize 允许 0，只有大于块内可用容量 476 字节才报错。MD5 与 extensionTagsPresent 仅作为 flags 和存在性展示，本工具不解析其附加数据，也不验证 MD5 校验值或扩展标签内容；这些区域即使存在，也不代表已通过完整性或真实性验证。',
+          },
+          {
+            question: '为什么块数正确仍可能提示顺序或缺号？地址范围如何统计？',
+            answer:
+              '块数只比较数量，顺序与集合检查还会比较 blockNo：重复、倒退、跳号和声明范围内缺块分别提示。地址范围仅纳入 payloadSize 不超过 476 且未发生 32 位溢出的块，以最小 targetAddr 和最大 targetAddr+payloadSize 表示；结束地址按半开区间显示，恰好到 0x100000000 不算溢出。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A local, read-only UF2 binary inspector and validator running entirely in your browser. It splits a file into fixed 512-byte blocks and little-endian parses magicStart0, magicStart1, flags, targetAddr, payloadSize, blockNo, numBlocks, familyID/fileSize, and magicEnd. It summarizes file size, complete and declared block counts, family ID, address range, and payload bytes, with per-block fields, a 16-byte payload preview, and issues tied to physical blocks and absolute file offsets. It never executes, emulates, or flashes firmware and does not validate the actual program content.',
+        coreFeatures: [
+          'Choose or drag and drop local .uf2/.bin files, or load a multi-block sample generated in code without downloading a binary fixture',
+          'Show every UF2 header field, block offset, address end, common flags, and first 16 payload bytes, with expandable details',
+          'Check non-multiple-of-512 sizes, truncation or trailing bytes, all three magic values, payloadSize above 476, blockNo bounds, and inconsistent numBlocks',
+          'Detect duplicate block numbers, backward or non-contiguous physical order, missing numbers in the declared range, and 32-bit targetAddr + payloadSize overflow',
+          'Compare familyID across blocks with familyIDPresent while distinguishing unflagged blocks; identify notMainFlash, fileContainer, MD5, and extension-tag flags',
+          'Tie errors and warnings to block numbers or byte offsets, and copy or download a structured JSON report without the full original payload',
+        ],
+        howToUse: [
+          'Click "Choose UF2 file" or drop firmware onto the upload area; alternatively click "Load generated demo firmware"',
+          'Review actual versus declared block count, file size, familyID, address range, and error/warning totals in the summary',
+          'Use the issue table to locate problems by physical block, blockNo, and file offset; missing numbers are identified separately because they have no physical offset',
+          'Expand block rows to inspect raw fields and flags, then copy or download the complete JSON report',
+        ],
+        useCases: [
+          'Diagnose UF2 conversion or concatenation problems that prevent bootloader recognition, partial writes, or structural failures',
+          'Verify block numbers, declared totals, target addresses, payload lengths, and familyID for the intended device',
+          'Locate truncation, extra trailing bytes, duplicate or missing blocks, ordering anomalies, and 32-bit address wraparound',
+          'Extract a block-level inventory and structured diagnostics for embedded debugging, tests, or issue reports without executing firmware',
+        ],
+        privacyNote:
+          'Files are parsed as ArrayBuffers in browser memory on your device only. They are never uploaded, persisted, or modified. Output is copied or downloaded only when you explicitly click the corresponding button.',
+        faqs: [
+          {
+            question: 'How are zero payloadSize, MD5, and extension tags handled?',
+            answer:
+              'payloadSize may be 0; only values above the 476 bytes available in a block are errors. MD5 and extensionTagsPresent are shown as flags and presence indicators only. The tool does not parse their attached data, verify MD5 digests, or validate extension-tag contents, and their presence does not establish integrity or authenticity.',
+          },
+          {
+            question: 'Why can ordering or missing-number issues appear when block counts match, and how is the address range calculated?',
+            answer:
+              'Count checks compare quantities, while sequence checks also compare blockNo values: duplicates, backward movement, jumps, and gaps within the declared range are reported separately. Only blocks with payloadSize at most 476 and no 32-bit overflow contribute to the address range, using the minimum targetAddr and maximum targetAddr+payloadSize. The end is displayed as an exclusive bound, and exactly 0x100000000 is not an overflow.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'fat32-bpb-parser',
+    name: 'FAT32 引导扇区与 BPB 解析器',
+    nameEn: 'FAT32 Boot Sector & BPB Parser',
+    description:
+      '本地只读解析 FAT32 引导扇区和 BIOS Parameter Block，展示全部关键字段偏移、总扇区、FAT 大小、数据区、簇数与容量，校验 55AA、BPB 和簇数阈值，并读取可选 FSInfo；支持生成、下载最小演示扇区及导出 JSON。',
+    descriptionEn:
+      'Read-only local parsing of FAT32 boot sectors and BIOS Parameter Blocks. Inspect key field offsets, total sectors, FAT size, data region, cluster count, and capacity; validate 55AA, BPB rules, and the cluster threshold, read optional FSInfo, generate or download a minimal demo sector, and export JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/fat32-bpb-parser',
+    iconName: 'HardDrive',
+    tags: ['FAT32', 'BPB', '引导扇区', '文件系统', 'FSInfo', '磁盘镜像', '二进制解析'],
+    tagsEn: ['FAT32', 'BPB', 'boot sector', 'file system', 'FSInfo', 'disk image', 'binary parser'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '',
+    doc: {
+      zh: {
+        whatIsIt:
+          '一款在浏览器主线程本地运行、只读的 FAT32 引导扇区与 BIOS 参数块查看器。按小端序解析前 512 字节中的跳转指令、OEM 名称、扇区与簇参数、保留区、FAT 数量、介质、隐藏扇区、总扇区数，以及 FAT32 扩展字段 fatSize32、extFlags、fsVersion、rootCluster、fsInfoSector、backupBootSector、卷 ID 和 fsType。工具按字段计算总扇区、FAT 大小、数据区起始扇区、数据扇区数、总数据簇数、二进制容量和 FSInfo/备份引导扇区字节偏移，并在镜像实际包含 FSInfo 时校验三个签名及展示 freeCount、nextFree。它不遍历 FAT 表、根目录或文件内容，也不支持 FAT12、FAT16、exFAT 的完整解析；FAT 类型由簇数启发式公式判断，而不是只看 fsType 字符串。',
+        coreFeatures: [
+          '选择或拖放磁盘镜像、分区镜像及单独引导扇区；仅读取前 512 字节和所需 FSInfo 扇区，不上传文件，也不要求提供完整文件系统',
+          '以字段表展示十进制/十六进制偏移、长度、原始值和含义；截断时保留所有已完整读取的字段，未知或非标准文本与数值不会导致页面崩溃',
+          '校验跳转指令、55AA 签名、bytesPerSector、sectorsPerCluster、reservedSectorCount、numFATs、media、rootEntryCount、fatSize16/fatSize32、fsVersion、rootCluster、总扇区是否足够，以及 FSInfo/备份引导扇区是否位于有效保留区',
+          'totalSectors16 非 0 时优先，否则使用 totalSectors32；FAT32 布局使用 fatSize32，计算数据区、簇数及 bytes/KiB/MiB/GiB 容量',
+          '按常见阈值判定：少于 4085 簇为 FAT12，4085 至 65524 为 FAT16，至少 65525 才达到通常的 FAT32 簇数条件；低于 65525 会明确作为不受支持的错误报告',
+          '可选读取 FSInfo 的 RrSig、StrucSig、TrailSig、freeCount 和 nextFree，区分有效、签名错误、截断、未提供与位置非法；所有诊断包含字段、偏移、实际值和期望条件',
+          '用代码生成可直接载入或下载的 512 字节最小合法演示引导扇区，不提交二进制样例；解析结果可复制或下载为结构化 JSON',
+        ],
+        howToUse: [
+          '点击上传区或拖入 .img、.bin 等文件；只有 BPB 时可直接载入内置演示，或下载 512 字节演示扇区后再上传',
+          '先查看错误/警告数量、声明容量、数据区起点和总簇数；若上传的是含分区表的整盘镜像，请先提取目标分区的引导扇区',
+          '在诊断表按字段和绝对字节偏移定位问题，再到 BPB 字段表核对原始值；派生值没有单一物理字段时会明确标注',
+          '展开 FSInfo 卡片和 JSON 结果查看可选信息，最后复制或下载报告。未提供 FSInfo 数据只是信息状态，不等于 BPB 错误',
+        ],
+        useCases: [
+          '检查 U 盘、存储卡或虚拟磁盘的 FAT32 分区是否被错误格式化、截断或写入了不匹配的 BPB 参数',
+          '在不挂载、不修改镜像的前提下核对每簇大小、FAT 表布局、根目录起始簇、保留区和备份引导扇区位置',
+          '定位 fatSize16 未清零、rootEntryCount 非 0、FAT32 版本或根簇异常、总扇区过小及 FSInfo 签名损坏等问题',
+          '为嵌入式、数据恢复、镜像构建和测试工作提取可审计的字段偏移、容量推算及结构化 JSON 诊断',
+        ],
+        privacyNote:
+          '文件只通过浏览器本地 File/Blob 读取所需字节，不会上传到服务器，不写入持久存储，也不会被修改。复制 JSON 或下载报告、演示文件仅在主动点击按钮时发生。',
+        faqs: [
+          {
+            question: '为什么 fsType 显示 FAT32 仍提示不是 FAT32？65525 簇阈值是强制标准吗？',
+            answer:
+              'fsType 只是格式化程序写入的展示字符串，不能证明布局。工具使用数据扇区数除以每簇扇区数得到总簇数，并采用常见启发式边界：低于 4085 为 FAT12，4085–65524 为 FAT16，至少 65525 为 FAT32。65525 是微软常用的 FAT32 判定阈值，并非所有操作系统对所有介质的绝对强制边界；本工具按需求将低于该值明确报告为“未达到通常 FAT32 条件且不受支持”的错误，而不是仅凭字符串放行。',
+          },
+          {
+            question: '为什么只有 512 字节也能解析？FSInfo、备份扇区和隐藏扇区偏移如何计算？',
+            answer:
+              'BPB 本身位于引导扇区前 90 字节左右，因此单独 512 字节即可解析和计算声明布局；工具不会因为缺少 FAT、根目录或后续数据区而报镜像不完整。FSInfo 与备份引导扇区偏移分别为 fsInfoSector、backupBootSector 乘以 bytesPerSector，相对于所提供文件或分区起点，不叠加 hiddenSectors。若文件未覆盖 FSInfo 偏移，会显示“未提供 FSInfo 数据”；若覆盖了起点但整个扇区不完整，则报告 FSInfo 截断。备份引导扇区只计算和展示位置，不自动读取或验证其内容；backupBootSector=0 按未提供/不使用处理。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'A read-only FAT32 boot sector and BIOS Parameter Block inspector that runs locally on the browser main thread. It little-endian parses the first 512 bytes: jump instruction, OEM name, sector and cluster geometry, reserved area, FAT count, media, hidden sectors, and total sector values, plus FAT32 extensions including fatSize32, extFlags, fsVersion, rootCluster, fsInfoSector, backupBootSector, volume ID, and fsType. It derives total sectors, FAT size, data-region start, data sectors, total data clusters, binary capacity, and FSInfo/backup-boot byte offsets. When the image contains the FSInfo sector, it validates its three signatures and displays freeCount and nextFree. It does not walk FAT tables, root directories, or file contents, and does not fully support FAT12, FAT16, or exFAT. FAT type is inferred from cluster-count thresholds rather than the fsType string alone.',
+        coreFeatures: [
+          'Choose or drop disk images, partition images, or standalone boot sectors; only the first 512 bytes and the required FSInfo sector are read, with no upload or complete filesystem requirement',
+          'Show decimal/hex offsets, lengths, raw values, and descriptions in a field table; preserve every fully readable field after truncation, while unusual text or numeric values remain displayable without crashing',
+          'Validate the jump instruction, 55AA signature, bytesPerSector, sectorsPerCluster, reservedSectorCount, numFATs, media, rootEntryCount, fatSize16/fatSize32, fsVersion, rootCluster, total-sector sufficiency, and FSInfo/backup-boot placement within the reserved area',
+          'Prefer totalSectors16 when nonzero and otherwise use totalSectors32; use fatSize32 for FAT32 layout calculations and derive data sectors, cluster count, and bytes/KiB/MiB/GiB capacity',
+          'Apply the common cluster thresholds: below 4085 clusters is FAT12, 4085 through 65524 is FAT16, and at least 65525 reaches the usual FAT32 condition; below 65525 is reported explicitly as an unsupported error',
+          'Optionally read FSInfo RrSig, StrucSig, TrailSig, freeCount, and nextFree, distinguishing valid, bad-signature, truncated, not-provided, and invalid-location states; every issue includes field, offset, actual value, and expected condition',
+          'Generate a minimal valid 512-byte demo boot sector in code for immediate loading or download, without committing a binary fixture; copy or download the structured result as JSON',
+        ],
+        howToUse: [
+          'Click the upload area or drop an .img, .bin, or other file; with only a BPB, load the built-in demo directly or download and re-upload the 512-byte demo sector',
+          'Review error/warning totals, declared capacity, data-region start, and cluster count; for a whole-disk image with a partition table, extract the target partition boot sector first',
+          'Locate issues by field and absolute byte offset in the diagnostic table, then inspect raw values in the BPB table; derived values without a single physical field are labeled accordingly',
+          'Expand the FSInfo card and JSON result for optional details, then copy or download the report. Missing FSInfo data is an informational state, not a BPB error',
+        ],
+        useCases: [
+          'Check whether a USB drive, memory card, or virtual disk has incorrect, truncated, or mismatched FAT32 BPB parameters after formatting or imaging',
+          'Verify cluster size, FAT layout, root-directory start cluster, reserved area, and backup-boot location without mounting or modifying the image',
+          'Diagnose nonzero fatSize16, nonzero rootEntryCount, unsupported fsVersion or root cluster, insufficient total sectors, and damaged FSInfo signatures',
+          'Produce auditable field offsets, capacity calculations, and structured JSON diagnostics for embedded development, data recovery, image building, and tests',
+        ],
+        privacyNote:
+          'Files are read locally through browser File/Blob APIs. They are never uploaded, persisted, or modified. JSON copying or downloading and demo downloads happen only after an explicit click.',
+        faqs: [
+          {
+            question: 'Why does it say not FAT32 when fsType displays FAT32, and is 65525 clusters a mandatory standard?',
+            answer:
+              'fsType is only a display string written by the formatter and cannot prove the layout. The tool divides data sectors by sectorsPerCluster to obtain the cluster count and applies the common heuristic: below 4085 is FAT12, 4085–65524 is FAT16, and at least 65525 is FAT32. The 65525 threshold is a widely used Microsoft FAT32 criterion, not an absolute requirement for every operating system and medium. As specified for this tool, falling below it is reported as an explicit error meaning the usual FAT32 condition is not met and the variant is unsupported; the string alone never bypasses this check.',
+          },
+          {
+            question: 'Why can a 512-byte file be parsed, and how are FSInfo, backup-boot, and hidden-sector offsets handled?',
+            answer:
+              'The BPB occupies the first part of the boot sector, so a standalone 512-byte sector is enough to parse it and calculate the declared layout. Missing FATs, root directories, and later data are not treated as an incomplete-image error. FSInfo and backup-boot byte offsets are fsInfoSector and backupBootSector multiplied by bytesPerSector, relative to the supplied file or partition start; hiddenSectors is not added. If the file does not reach the FSInfo offset, the result says FSInfo data was not provided; if it reaches the offset but lacks the full sector, FSInfo truncation is reported. The backup sector is only located, not automatically read or validated, and backupBootSector=0 means unavailable/unused.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csv-formula-injection-scanner',
+    name: 'CSV 公式注入风险扫描器',
+    nameEn: 'CSV Formula Injection Scanner',
+    description:
+      '本地逐单元格扫描 CSV 中 =、+、-、@ 及前导空白或控制字符绕过，定位行列与原始内容，支持忽略列、筛选、汇总和 JSON 报告。',
+    descriptionEn:
+      'Scan CSV cells locally for =, +, -, @ and leading whitespace/control-character bypasses, with exact locations, column exclusions, filters, summaries, and JSON reports.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-formula-injection-scanner',
+    iconName: 'ShieldCheck',
+    tags: [
+      'CSV公式注入',
+      'CSV Injection',
+      '公式注入',
+      '表格安全',
+      'DDE',
+      '前缀检测',
+      '绕过检测',
+      '数据安全',
+      '风险定位',
+      'JSON导出',
+    ],
+    tagsEn: [
+      'CSV formula injection',
+      'CSV injection',
+      'formula injection',
+      'spreadsheet security',
+      'DDE',
+      'prefix detection',
+      'bypass detection',
+      'data security',
+      'risk location',
+      'JSON export',
+    ],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      'id,name,phone,note\n1001,Alice,+8613800000000,normal text\n1002,Bob,13800000000,=1+1\n1003,Carol,13900000000," \t@SUM(A1)"\n1004,David,-42,"订单已发货"\n1005,Eve,13700000000,"+CMD|calc"\n1006,Frank,13600000000,"hello, world"\n',
+    doc: {
+      zh: {
+        whatIsIt:
+          'CSV 公式注入风险扫描器用于在导出、导入或共享表格数据前进行只读检查。它正确处理标准 CSV 的引号、引号转义、字段内换行、BOM 和 CRLF，逐单元格检查规范化开头的 =、+、-、@，并覆盖前导空格、制表符、回车、换行、其他 Unicode 空白及 ASCII 控制字符。每条命中均标记为“潜在风险/需人工确认”，不会直接判定为恶意公式，也不会执行、清洗或改写任何值。',
+        coreFeatures: [
+          '粘贴 UTF-8 CSV 或上传本地 .csv 文件，内置包含直接前缀、手机号、负数和前置制表符的危险样例；空输入、空文件和读取失败均有明确提示',
+          '可切换首行是否为表头；表头单元格同样参与扫描，同时提供物理起始行、含表头的逻辑记录、数据行（表头为 0）、列序号和列名',
+          '明确检测规则：跳过开头的 Unicode 空白（含 U+FEFF）与 ASCII 控制字符 U+0000–U+001F、U+007F 后检查 =、+、-、@，显示跳过字符数和规范化原因，保留未修改的原始内容',
+          '标准状态机解析支持引号内逗号、双引号转义、字段内 CRLF/LF/CR、文件开头 BOM；未闭合引号、字段内异常引号和闭合引号后的多余字符提供可定位语法错误',
+          '列数不一致不会阻断其他单元格扫描，而是按记录给出行号和实际/预期列数警告；按列序号忽略指定列，避免重名表头造成误排除',
+          '提供风险数、涉及记录和列、已扫描单元格、数据行、总记录、最大列数及四种前缀计数；支持原始内容/列名搜索、前缀筛选、仅看风险以及按当前筛选结果进行行和列汇总',
+          '明细分页展示原始值、控制字符可视化、命中前缀、位置和人工复核提示；当前可见结果可复制或导出为 JSON，报告包含原始值、规则、统计、警告和定位信息',
+        ],
+        howToUse: [
+          '将 CSV 粘贴到输入框，或点击“上传 .csv”选择本地文件；文件按 UTF-8 读取。可点击“载入默认样例”快速体验，或“清空”重新输入',
+          '根据文件结构设置“首行作为表头”。若无表头请关闭开关，列名会显示为“列 1”等；数据行编号在有表头时从 1 开始，表头位置以 0 标识',
+          '查看格式错误或列数警告。存在未闭合引号等阻断性错误时，先按提示的行列位置修复 CSV；列数不一致仅警告，仍会扫描已有单元格',
+          '在风险概览中查看前缀统计，通过搜索、前缀下拉框、忽略列多选和“仅看风险”缩小范围。默认仅显示风险项，关闭“仅看风险”可检查全部未被忽略的单元格',
+          '在单元格明细中核对原始内容、物理行、逻辑记录、数据行、列和命中原因，再到“按行汇总”或“按列汇总”定位集中风险。负数、手机号、日期等需结合字段语义判断',
+          '确认当前筛选范围后，点击“复制 JSON”或“导出 JSON”保存结果。报告只包含当前可见单元格及整体统计/警告，不会自动修改源 CSV',
+        ],
+        useCases: [
+          '在将用户提交的备注、姓名、地址或订单字段导出为 CSV 并用 Excel、LibreOffice 等表格软件打开前，排查可能被解释为公式或 DDE 的内容',
+          '安全团队对数据导出管道、CRM 名单、问卷结果、日志报表进行审计，定位哪些物理行、业务数据行和列存在公式前缀或空白绕过',
+          '开发与测试人员验证 CSV 解析器和导出流程是否保留引号、CRLF、BOM 与多行字段，并检查恶意样本的行列定位是否准确',
+          '数据处理人员在不自动删除负号、电话国家码或日期的前提下进行人工复核，避免简单黑名单清洗破坏正常业务数据',
+        ],
+        privacyNote:
+          '所有解析、规范化检测、筛选和汇总均在浏览器当前页面的主线程内存中完成，不上传 CSV，不写入服务端，也不修改原文件。只有主动复制或下载时才会生成剪贴板内容或本地 JSON 文件；页面刷新或关闭后输入状态是否保留取决于宿主站点自身行为。',
+        faqs: [
+          {
+            question: '命中 -42、+8613800000000 或 2026-12-20 就是恶意公式吗？',
+            answer:
+              '不是。该工具只做前缀规则筛查，所有命中都统一标为“潜在风险/需人工确认”，不会断言已确认恶意。负数可能以 - 开头，带国家码的手机号可能以 + 开头，某些日期或文本也可能包含相关形式；它们是否危险取决于完整内容、字段用途以及表格软件的解释方式。请查看原始值和命中原因，结合业务语义人工判断，不要仅根据命中自动删除或改写数据。',
+          },
+          {
+            question: '前导 Tab、CR、LF 和空格如何处理？为什么导出 JSON 而不是另一个 CSV？',
+            answer:
+              '工具会先跳过单元格开头的 Unicode White_Space 以及 ASCII 控制字符 U+0000–U+001F、U+007F，再检查紧随其后的 =、+、-、@，因此前导空格、Tab（0x09）、CR（0x0D）、LF（0x0A）等绕过会被标记，并显示跳过数量。原始值保持不变，界面只用符号辅助显示控制字符。导出采用 JSON，是因为把含 = 等前缀的原值再次写入 CSV 可能形成新的公式注入载体；JSON 字符串不会被表格软件按 CSV 公式执行，同时能准确保留换行和控制字符。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The CSV Formula Injection Risk Scanner performs a read-only check before exporting, importing, or sharing spreadsheet data. It handles standard CSV quoting, doubled quotes, embedded newlines, BOM, and CRLF, then checks the normalized beginning of every cell for =, +, -, or @. Leading spaces, tabs, carriage returns, line feeds, other Unicode whitespace, and ASCII control characters are covered. Every match is labeled as a potential risk requiring manual review; the tool never declares a value malicious by itself and never executes, sanitizes, or rewrites it.',
+        coreFeatures: [
+          'Paste UTF-8 CSV or upload a local .csv file, with a built-in sample covering direct prefixes, phone numbers, negative numbers, and a leading tab; empty input, empty files, and read failures have explicit messages',
+          'Toggle whether the first row is a header. Header cells are scanned too, while results show the physical starting line, logical record including the header, data row (0 for the header), one-based column ordinal, and column name',
+          'Explicit rule: strip leading Unicode whitespace (including U+FEFF) and ASCII control characters U+0000–U+001F and U+007F, then test for =, +, -, or @; show how many characters were skipped and why, while retaining the untouched raw value',
+          'A state-machine parser supports quoted commas, escaped double quotes, embedded CRLF/LF/CR, a leading BOM, and CRLF physical-line accounting; unclosed quotes, unexpected quotes, and extra characters after a closing quote produce locatable syntax errors',
+          'Column-count mismatches become per-record warnings with line numbers and actual/expected widths instead of blocking other cells; ignore columns by ordinal so duplicate header names cannot exclude the wrong field',
+          'Show risks, affected records and columns, scanned cells, data rows, total records, maximum width, and counts for all four prefixes; search raw content or column names, filter by prefix, restrict to risks, and aggregate the current filtered set by record and column',
+          'Paginated cell details include raw values, control-character visualization, matched prefix, location, and review guidance; copy or download the visible report as JSON with raw values, rule metadata, warnings, statistics, and locations',
+        ],
+        howToUse: [
+          'Paste CSV into the input area or click “Upload .csv” to choose a local file; files are read as UTF-8. Click “Load sample” to explore or “Clear” to start over',
+          'Set “First row as header” according to the file. Turn it off for headerless data to use names such as “Column 1”; with a header, data rows start at 1 and the header is identified as row 0',
+          'Review syntax errors and width warnings. For blocking errors such as an unclosed quote, use the reported line and column to repair the CSV; width mismatches are warnings and existing cells are still scanned',
+          'Review prefix counts, then narrow results with search, the prefix selector, column exclusions, and “Risks only”. Risks only is enabled by default; turn it off to inspect every non-ignored cell',
+          'Check raw content, physical line, logical record, data row, column, and normalization reason in the cell table, then use the row and column summaries to identify concentration. Negative numbers, phone numbers, and dates require business-context review',
+          'After confirming the visible scope, click “Copy JSON” or “Export JSON”. The report contains the current visible cells plus overall statistics and warnings; the source CSV is never modified',
+        ],
+        useCases: [
+          'Inspect user-submitted notes, names, addresses, and order fields before exporting CSV for Excel, LibreOffice, or another spreadsheet application that may interpret formulas or DDE expressions',
+          'Audit data-export pipelines, CRM contact lists, survey responses, and operational reports for prefix-based payloads or whitespace bypasses with exact physical, business-row, and column locations',
+          'Help developers and testers verify that CSV parsers and export flows preserve quotes, CRLF, BOM, and multiline fields while accurately locating suspicious samples',
+          'Review suspicious values without automatically removing minus signs, international phone prefixes, or date characters, avoiding destructive denylist cleaning of legitimate business data',
+        ],
+        privacyNote:
+          'All parsing, normalization checks, filtering, and aggregation run in the current browser tab on the main thread. CSV is not uploaded, sent to a server, or written back to the source file. Clipboard content and local JSON files are created only after an explicit copy or download action. Whether input survives a page refresh or close depends on the host site’s own persistence behavior.',
+        faqs: [
+          {
+            question: 'Are -42, +8613800000000, or 2026-12-20 malicious formulas?',
+            answer:
+              'No. This tool performs prefix-based screening only, and every match is consistently marked as a potential risk requiring manual review rather than confirmed malware. A negative number can begin with -, an international phone number can begin with +, and dates or ordinary text can contain related forms. Whether a value is dangerous depends on its full content, business meaning, and spreadsheet-application behavior. Inspect the raw value and reason in context; do not delete or rewrite data solely because it matched.',
+          },
+          {
+            question: 'How are leading tabs, CR, LF, and spaces handled, and why export JSON instead of CSV?',
+            answer:
+              'The scanner skips leading Unicode whitespace (including U+FEFF) and ASCII control characters U+0000–U+001F and U+007F, then checks whether the next character is =, +, -, or @. Leading spaces, Tab (0x09), CR (0x0D), LF (0x0A), and similar bypasses are therefore reported with the number of skipped characters. Raw values remain unchanged; the interface only visualizes control characters. JSON is used for export because writing original prefixed values back into another CSV could recreate a formula-injection carrier. JSON strings are not executed as spreadsheet formulas through CSV parsing and preserve newlines and control characters accurately.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'dtmf-tone-generator',
+    name: 'DTMF 双音多频拨号音生成器',
+    nameEn: 'DTMF Tone Generator',
+    description:
+      '在浏览器本地把 0–9、A–D、*、# 序列合成为标准行、列双音，可调发声时长、键间静音、采样率和音量，支持顺序试听、当前键高亮及 16-bit 单声道 PCM WAV 下载，并显示样本数、总时长与文件大小。仅用于音频合成、测试和教学，不会自动拨号或发送电话信号。',
+    descriptionEn:
+      'Synthesize standard row/column dual tones for 0–9, A–D, *, and # locally in your browser. Adjust tone duration, inter-key silence, sample rate, and volume; preview sequentially with active-key highlighting and download 16-bit mono PCM WAV with sample count, duration, and file size. Audio synthesis, testing, and education only—no automatic dialing or telephone signaling.',
+    category: ToolCategoryEnum.IMAGE_MEDIA,
+    path: '/tools/dtmf-tone-generator',
+    iconName: 'Music',
+    tags: ['DTMF', '拨号音', '双音多频', 'WAV', '音频合成', 'PCM', '电话按键', '本地生成'],
+    tagsEn: ['DTMF', 'Dial Tones', 'Dual-Tone Multi-Frequency', 'WAV', 'Audio Synthesis', 'PCM', 'Telephone Keypad', 'Local Generation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: '123A 456B 789C *0#D',
+    doc: {
+      zh: {
+        whatIsIt:
+          'DTMF 双音多频拨号音生成器把按键序列转换为可试听、可下载的双正弦音频。每个按键由 697/770/852/941 Hz 行频率与 1209/1336/1477/1633 Hz 列频率中的一对组成，覆盖完整 16 键电话键盘。生成过程完全在浏览器本地完成，输出经典 44 字节 WAV 头加 16-bit 单声道 PCM 数据。它只是音频信号合成工具，不连接电话网络、不控制拨号设备，也不会自动发送号码或执行呼叫。',
+        coreFeatures: [
+          '支持 0–9、大写 A–D、*、# 全部 16 个 DTMF 按键，并显示每键对应的行、列频率；空格、换行、Tab、英文逗号和半角连字符仅作分隔，不会产生额外声音',
+          '严格校验非法字符并报告行、列及原输入索引；空序列和纯分隔符会提示输入，超过 500 个发声按键会阻止生成，避免创建过大的音频缓冲区',
+          '每键发声时长可在 40–1000 ms 调整，键间静音可在 0–1000 ms 调整；支持 8000、16000、44100、48000 Hz 采样率与 0–100% 音量，默认值适合快速试听和较小 WAV 文件',
+          '使用 Web Audio 按音频时钟顺序播放，实时显示当前按键、对应频率或键间静音状态；可随时停止，修改输入或参数、重新播放及离开页面时都会清理定时调度并关闭音频上下文',
+          '点击生成后才执行完整 PCM 合成，避免输入时反复阻塞；提供解析后按键序列、总时长、PCM 样本数、data 字节数和含文件头的 WAV 大小，便于核对导出结果',
+          '每个按键均从零相位开始合成，相同按键和参数得到一致的样本；双音各取一半振幅并受音量控制，PCM 转换带范围截断，正常 100% 音量下也不会因双音叠加而削波',
+        ],
+        howToUse: [
+          '在按键序列框输入或粘贴 0–9、A–D、*、#，可使用空格、换行、英文逗号或半角连字符分组；也可直接使用覆盖全部 16 键的默认样例，或点击“载入样例”“清空”',
+          '查看校验结果。若出现非法字符，按提示的行、列位置修改；小写 a–d、中文标点及其他字符不会被静默跳过。按键达到 500 个上限时需缩短序列',
+          '设置每键发声时长、键间静音、采样率和音量。数值输入失焦后会归一化到允许范围；最后一个按键之后不会额外追加键间静音',
+          '点击“顺序试听”收听整段序列，界面会高亮当前发声按键或标示键间静音；播放中按钮变为“停止播放”，再次点击即可停止。浏览器阻止自动播放时，请在用户点击后重试或检查音频权限',
+          '确认统计信息后点击“生成并下载 WAV”。文件名为 dtmf-按键数-keys-采样率hz.wav，下载后可使用普通音频播放器或 WAV/RIFF 解析工具检查；若输入或设置无效，播放和下载按钮会保持禁用',
+        ],
+        useCases: [
+          '通信、音频或嵌入式开发中为 DTMF 解码器、Goertzel 算法、FFT 分析和电话按键识别流程准备已知输入信号',
+          '在教学或演示中对照 4×4 键盘理解行、列频率组合，观察不同按键、发声时长、键间间隔、采样率和音量对波形及文件大小的影响',
+          '为音频测试素材、提示音原型和离线分析生成不含真实通话内容的标准双音 WAV，再自行导入其他本地工具处理',
+          '验证 WAV 头部字段、PCM 16-bit 单声道数据长度、样本取整规则和序列总时长，辅助排查音频导入或解析问题',
+        ],
+        privacyNote:
+          '序列校验、正弦波合成、WAV 编码和试听均在当前浏览器页面内完成，不会把输入、音频或文件上传到服务器，也不会调用电话或网络拨号能力。工具不使用本地存储保存序列；是否保留页面状态取决于宿主站点自身行为。只有主动点击下载时才会在本地生成 WAV 文件。',
+        faqs: [
+          {
+            question: '哪些字符可以输入？为什么小写 a 或中文逗号会报错？',
+            answer:
+              '发声字符仅限 0–9、大写 A–D、*、#。空格、换行、Tab 等 Unicode 空白、英文逗号 , 和半角连字符 - 是明确允许的分隔符，会被移除且不发声；其他字符（包括小写 a–d、中文逗号和全角连字符）会报告行、列与索引并阻止生成，而不是被静默忽略。这样可以避免粘贴内容中的字符被遗漏后仍误以为序列完整。',
+          },
+          {
+            question: '导出的 WAV 是什么格式？为什么显示时长与设置值有微小差异？',
+            answer:
+              '导出文件是 RIFF/WAVE、单声道、16-bit 有符号小端 PCM，带标准 44 字节 fmt/data 头；采样率可选 8000、16000、44100 或 48000 Hz。每键音和每段静音的样本数分别四舍五入到整数，因此实际样本时长可能与按毫秒计算的名义值相差不足一个采样周期。总样本数只包含各键发声段和相邻键之间的静音，最后一键之后不追加静音，文件大小为 44 字节加样本数 × 2。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The DTMF Tone Generator converts a keypad sequence into dual-sine audio that can be previewed and downloaded. Each key combines one row frequency from 697/770/852/941 Hz with one column frequency from 1209/1336/1477/1633 Hz, covering the complete 16-key telephone keypad. Everything runs locally in your browser and produces a classic 44-byte WAV header followed by 16-bit mono PCM. This is an audio synthesis utility only: it does not connect to a telephone network, control dialing hardware, send numbers automatically, or place calls.',
+        coreFeatures: [
+          'Supports all 16 DTMF keys—0–9, uppercase A–D, *, and #—and shows the row/column pair for each key. Spaces, line breaks, tabs, ASCII commas, and ASCII hyphens are separators only and add no sound',
+          'Strict validation reports the line, column, and original-input index of invalid characters. Empty or separator-only input asks for a key, and sequences over 500 sounding keys are blocked to prevent oversized audio buffers',
+          'Adjust tone duration from 40–1000 ms and inter-key silence from 0–1000 ms, choose 8000/16000/44100/48000 Hz, and set volume from 0–100%. Defaults support quick previews and compact WAV files',
+          'Web Audio schedules the sequence on the audio clock and displays the active key, its frequencies, or inter-key silence. Stop at any time; changing input or settings, starting another preview, or leaving the page clears timers and closes the audio context',
+          'Full PCM synthesis starts only when generation is requested, avoiding repeated blocking during editing. Review parsed keys, total duration, PCM sample count, data bytes, and total WAV size including the header',
+          'Every key starts at zero phase, so identical keys and settings produce identical samples. The two sine components each use half amplitude under the volume control, and PCM conversion clamps to the legal range; even 100% volume does not clip from summing the two tones',
+        ],
+        howToUse: [
+          'Enter or paste 0–9, A–D, *, and # into the sequence field. Spaces, line breaks, ASCII commas, and ASCII hyphens may group keys. Start with the default sample covering all 16 keys, or click “Load sample” / “Clear”',
+          'Review validation messages. For an invalid character, use the reported line and column to correct it; lowercase a–d, Chinese punctuation, and other characters are not silently skipped. Shorten sequences that exceed 500 keys',
+          'Set tone duration, inter-key silence, sample rate, and volume. Numeric fields are normalized to their allowed ranges on blur. No additional gap is appended after the final key',
+          'Click “Play sequence” to hear the full input. The current sounding key is highlighted, or the interface indicates inter-key silence. The button becomes “Stop”; click it again to stop immediately. If the browser blocks audio autoplay, retry from the click gesture or check audio permissions',
+          'Check the statistics and click “Generate and download WAV”. The file is named dtmf-keycount-keys-sampleratehz.wav and can be opened in an ordinary audio player or inspected with a WAV/RIFF parser. Playback and download remain disabled while the sequence or settings are invalid',
+        ],
+        useCases: [
+          'Prepare known input signals for DTMF decoders, Goertzel algorithms, FFT analysis, and telephone-key recognition in communications, audio, or embedded development',
+          'Teach or demonstrate the 4×4 keypad and its row/column frequency pairs while exploring how duration, gaps, sample rate, and volume affect waveforms and file size',
+          'Create test audio, notification-tone prototypes, and offline analysis material without real call content, then import the WAV into other local tools',
+          'Verify WAV header fields, 16-bit mono PCM data length, sample-rounding behavior, and total sequence duration when debugging audio import or parsing',
+        ],
+        privacyNote:
+          'Sequence validation, sine synthesis, WAV encoding, and playback run in the current browser tab. Input, audio, and files are not uploaded to a server, and the tool exposes no telephone or network dialing capability. Sequences are not persisted in local storage; whether the host site preserves page state is outside this tool. A local WAV file is created only after an explicit download action.',
+        faqs: [
+          {
+            question: 'Which characters are allowed, and why are lowercase a or a Chinese comma rejected?',
+            answer:
+              'Sounding characters are limited to 0–9, uppercase A–D, *, and #. Spaces, line breaks, Unicode whitespace such as tabs, ASCII commas, and ASCII hyphens are explicitly allowed separators: they are removed and produce no sound. Other characters—including lowercase a–d, Chinese commas, and full-width hyphens—report their line, column, and index and block generation rather than being silently ignored. This prevents a pasted sequence from losing characters while appearing complete.',
+          },
+          {
+            question: 'What WAV format is exported, and why might the displayed duration differ slightly from the settings?',
+            answer:
+              'The export is RIFF/WAVE, mono, signed 16-bit little-endian PCM with a standard 44-byte fmt/data header, at 8000, 16000, 44100, or 48000 Hz. Tone and silence sample counts are rounded independently to whole samples, so the actual sample duration can differ from the nominal millisecond-based value by less than one sample period. Total samples include sounding segments and gaps only between adjacent keys, with no trailing gap after the final key. File size is 44 bytes plus sample count × 2.',
+          },
+        ],
+      },
+    },
+  },
 ];
 
 /**
