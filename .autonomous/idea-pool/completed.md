@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | `cue-sheet-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121722020405.md) |
+| 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | `uf2-firmware-block-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121800020302.md) |
+| 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | `fat32-bpb-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121802012405.md) |
+| 2026121808195302 | CSV 公式注入风险单元格扫描器（行号 / 列名 / 命中前缀） | Web Tool | Existing Gap | `csv-formula-injection-scanner` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121808195302.md) |
+| 2026121808195305 | DTMF 双音多频拨号音生成器（WAV 导出） | Web Tool | Exploration | `dtmf-tone-generator` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121808195305.md) |
 | 2026121922022406 | JSON 大整数精度风险审计器（保留 number 原始词法 / JSON Pointer 定位） | Web Tool | Existing Gap | `json-number-precision-auditor` / [PR #354](https://github.com/Happyileaf/tool-craft/pull/354) | 2026-12-20 | [详情](./idea-details/2026121922022406.md) |
 | 2026121922022405 | .gitmodules 与 git submodule status 一致性检查器 | Web Tool | Existing Gap | `gitmodules-status-checker` / [PR #354](https://github.com/Happyileaf/tool-craft/pull/354) | 2026-12-20 | [详情](./idea-details/2026121922022405.md) |
 | 2026121722020401 | 静态路由表最长前缀匹配与命中过程模拟器（IPv4 / 下一跳 / 匹配列表） | Web Tool | Existing Gap | `ipv4-longest-prefix-router` / [PR #354](https://github.com/Happyileaf/tool-craft/pull/354) | 2026-12-20 | [详情](./idea-details/2026121722020401.md) |

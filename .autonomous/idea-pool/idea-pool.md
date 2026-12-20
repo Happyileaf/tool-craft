@@ -434,14 +434,9 @@
 | 2026121722020402 | CoAP 报文头与 Option 离线解析器（RFC 7252） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020402.md) |
 | 2026121722020403 | STUN 消息与常见属性离线解析器（RFC 5389 / RFC 8489） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020403.md) |
 | 2026121722020404 | SOCKS5 握手与请求报文离线解析器（RFC 1928） | Web Tool | Existing Gap | Pending | 2026-12-17 | - | [详情](./idea-details/2026121722020404.md) |
-| 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026121722020405.md) |
-| 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026121800020302.md) |
-| 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026121802012405.md) |
 | 2026121808195301 | TypeScript 编译诊断摘要器（tsc 错误码 / 文件分布 / 严重级别） | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195301.md) |
-| 2026121808195302 | CSV 公式注入风险单元格扫描器（行号 / 列名 / 命中前缀） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026121808195302.md) |
 | 2026121808195303 | esbuild metafile 产物体积与依赖模块排行分析器 | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195303.md) |
 | 2026121808195304 | Redis INFO 指标摘要器（内存 / 客户端 / 持久化 / 键空间） | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195304.md) |
-| 2026121808195305 | DTMF 双音多频拨号音生成器（WAV 导出） | Web Tool | Exploration | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026121808195305.md) |
 | 2026121808195306 | ffprobe JSON 媒体流信息摘要器（封装 / 视频 / 音频 / 字幕） | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195306.md) |
 | 2026121808195307 | Lighthouse JSON 报告核心指标与失败审计摘要器 | Web Tool | Existing Gap | In Progress | 2026-12-18 | trae-agent | [详情](./idea-details/2026121808195307.md) |
 | 2026121810011101 | JVM jstack 线程状态与锁阻塞摘要器 | Web Tool | Existing Gap | In Progress | 2026-12-19 | trae-agent | [详情](./idea-details/2026121810011101.md) |
