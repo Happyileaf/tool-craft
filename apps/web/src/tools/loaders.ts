@@ -567,4 +567,5 @@ export const toolLoaders: Record<
   'go-panic-goroutine-summary': () => import('./go-panic-goroutine-summary'),
   'git-status-porcelain-parser': () => import('./git-status-porcelain-parser'),
   'csv-column-projector': () => import('./csv-column-projector'),
+  'conflict-marker-scanner': () => import('./conflict-marker-scanner'),
 };

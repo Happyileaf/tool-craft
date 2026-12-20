@@ -50,6 +50,7 @@ import { SAMPLE_INPUT as STRACE_LOG_SAMPLE } from './strace-log-summary/constant
 import { SAMPLE_INPUT as PYTHON_REQUIREMENTS_AUDIT_SAMPLE } from './python-requirements-audit/constants';
 import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-summary/constants';
 import { SAMPLE_INPUT as GIT_STATUS_PORCELAIN_SAMPLE } from './git-status-porcelain-parser/constants';
+import { SAMPLE_CONFLICT_TEXT as CONFLICT_MARKER_SCANNER_SAMPLE } from './conflict-marker-scanner/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -53004,6 +53005,102 @@ C:\\Projects\\app\\index.ts`,
           {
             question: 'Why is a large file rejected or still processing?',
             answer: 'To avoid excessive memory use and a frozen interface, the existing CSV profile limits are reused: 5,000,000 characters, 100,000 data rows, and 1,000,000 cells across headers and data. Oversized input is rejected as a whole rather than silently truncated. Parsing, validation, and projection run in a background Worker; copy and download wait for the latest result while processing.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'conflict-marker-scanner',
+    name: 'Git 合并冲突标记扫描器',
+    nameEn: 'Git Merge Conflict Marker Scanner',
+    description: '粘贴或批量选择文本文件，逐行检查 Git 冲突的 <<<<<<<、=======、>>>>>>> 标记，保留物理行号、ours/theirs 区段与上下文，发现未闭合、缺失分隔、多余结束、嵌套及乱序标记，支持统计、筛选和 JSON/CSV 报告。',
+    descriptionEn: 'Paste text or select multiple files to scan Git conflict markers line by line. Preserve physical line numbers, ours/theirs ranges, and context while detecting unclosed blocks, missing separators, stray ends, nesting, and ordering errors. Includes statistics, filtering, and JSON/CSV reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/conflict-marker-scanner',
+    iconName: 'FileText',
+    tags: ['Git', '合并冲突', '冲突标记', '代码审查', '多行文件', '本地处理'],
+    tagsEn: ['Git', 'merge conflict', 'conflict markers', 'code review', 'multiple files', 'local processing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CONFLICT_MARKER_SCANNER_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Git 合并冲突标记扫描器用于检查粘贴文本或本地文本文件中遗留的冲突标记。它按物理行识别行首的 <<<<<<<、=======、>>>>>>>，记录开始、分隔和结束行、ours/theirs 内容范围及块前后上下文，并继续扫描后续内容。工具只做只读静态检查，不执行 Git、不读取仓库、不比较分支，也不提供三路合并或自动解决建议；即使文件已经没有冲突，也不能据此判断 Git 索引或工作区状态。',
+        coreFeatures: [
+          '支持单文件粘贴和一次最多 20 个本地文件；逐文件显示状态、物理行数、冲突块数和诊断，统计完整块、异常块、错误及疑似标记，并可只看异常或按文件名、标签、诊断搜索。',
+          '识别带可选标签的标准开始/结束标记，兼容 LF、CRLF、CR、UTF-8 BOM 和 UTF-16 LE BOM；展开冲突块可查看 ours/theirs 预览、省略行数以及块前后最多三行上下文。',
+          '检测缺少 ======= 或 >>>>>>>、额外分隔线、孤立结束标记、嵌套开始和错乱顺序；行内或缩进的相似字符、不完整长标记以及块外 ======= 会作为疑似项提示，不据此臆造冲突块。',
+          '复制或下载完整 JSON 报告，也可下载带 UTF-8 BOM 的 CSV 清单；导出始终包含全部已扫描文件、冲突块和诊断，不受当前搜索或筛选影响。内容仅在当前浏览器本地处理。',
+        ],
+        howToUse: [
+          '粘贴单个文件文本并填写可选文件名，或切换到多文件选择并添加文本文件；也可以载入固定示例后清空。修改粘贴内容后会自动重新扫描，空文本与无冲突文本分别显示。',
+          '先查看顶部统计和文件列表，再按需要开启“仅看异常文件”或搜索文件名、ours/theirs 标签和错误信息。二进制、解码失败、读取失败及超限文件会单独标记，不会中断其他文件。',
+          '展开文件和冲突块，核对开始/分隔/结束行、ours 与 theirs 的行数、标签、预览和上下文，以及每条诊断所在行。缺少分隔符时不会猜测如何划分两侧内容。',
+          '需要留存或交给其他工具处理时，复制完整 JSON、下载 JSON，或下载逐行列出块与问题的 CSV。报告包含代码片段预览和文件名，分享前请检查其中是否含敏感信息。',
+        ],
+        useCases: [
+          '提交或代码评审前，检查源代码、配置、文档和锁文件中是否残留手工编辑过的冲突标记。',
+          '一次扫描多个可能未解决的文本文件，按物理行号定位未闭合、缺分隔符、嵌套或顺序异常的合并现场。',
+          '将扫描得到的 JSON 或 CSV 清单交给 CI 脚本、审查流程或同事，再由开发者在编辑器中逐项解决。',
+        ],
+        privacyNote: '粘贴内容和所选文件只在当前浏览器中读取、解码和扫描，不会上传到服务器，也不会主动写入 localStorage。复制、下载及浏览器下载目录可能被本机其他程序或使用者访问；JSON 含文件名、标签、诊断和代码片段预览，CSV 含文件名与诊断，外发前应脱敏或确认可共享。',
+        faqs: [
+          {
+            question: '标准标记如何识别，为什么行内的 <<<<<<< 没有形成冲突块？',
+            answer: '开始和结束标记必须位于行首，后跟恰好七个 < 或 >，可带空格分隔的可选标签；======= 必须是行首七个 =。行内字符串、缩进标记和格式不完整的相似字符只列为疑似项。块外独立 ======= 也可能是 Markdown 分隔线，因此单独提示而不创建冲突块。',
+          },
+          {
+            question: '缺少分隔符或结束标记时，ours/theirs 如何计算？',
+            answer: '缺少 ======= 时无法可靠区分两侧，theirs 留空，已有行归入未分隔的 ours 预览并报告错误。缺少 >>>>>>> 时，当前块延伸到输入末尾；扫描器会明确标记未闭合，不会虚构结束行。嵌套开始和额外分隔线按异常诊断处理，外层块仍保留并继续寻找结束标记。',
+          },
+          {
+            question: '支持 diff3 的 ||||||| 基线或自动解决冲突吗？',
+            answer: '不支持三路合并，也不解析或重建 ||||||| 基线区段；本行首基线标记会作为疑似内容提示。本工具只检查冲突标记的结构，不选择 ours 或 theirs、不执行 Git 命令，也不能证明文件已在 Git 中标记为已解决。',
+          },
+          {
+            question: '输入和文件大小有什么限制，大文本会截断吗？',
+            answer: '粘贴文本及每个解码后的文件最多 1,000,000 字符；本地文件单文件最多 2 MiB、合计最多 8 MiB、一次最多 20 个。超限内容会被拒绝或标记为未扫描，不会静默截断。常规文本在主线程防抖扫描，文件逐个读取并在批次间让出事件循环；疑似二进制或 UTF-8 解码失败的文件会单独报错。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'Git Merge Conflict Marker Scanner checks pasted text or local text files for leftover conflict markers. It recognizes column-zero <<<<<<<, =======, and >>>>>>> line by line, records start, separator, and end lines, ours/theirs ranges, and surrounding context, then continues scanning later content. This is a read-only static check: it does not run Git, inspect repositories, compare branches, perform three-way merges, or suggest resolutions. A clean scan alone cannot prove the Git index or worktree is resolved.',
+        coreFeatures: [
+          'Paste one file or select up to 20 local files at once. Each file shows status, physical line count, conflict blocks, and diagnostics. Aggregate complete and abnormal blocks, errors, and suspicious markers; show only affected files or search by name, labels, and messages.',
+          'Recognize standard start/end markers with optional labels and support LF, CRLF, CR, UTF-8 BOM, and UTF-16 LE BOM. Expand a block to inspect ours/theirs previews, omitted-line counts, and up to three context lines before and after it.',
+          'Detect missing ======= or >>>>>>>, duplicate separators, stray end markers, nested starts, and ordering errors. Inline or indented lookalikes, incomplete long markers, and out-of-block ======= lines are surfaced as suspicious without inventing conflict blocks.',
+          'Copy or download a complete JSON report and download a UTF-8 BOM CSV inventory. Exports always include every scanned file, block, and diagnostic, independent of search or filtering. Content is processed locally in the current browser.',
+        ],
+        howToUse: [
+          'Paste one file and optionally enter its name, or switch to multi-file selection and choose text files. You can also load the fixed example or clear everything. Pasted input is rescanned automatically after a short debounce; empty and conflict-free files have distinct states.',
+          'Review the summary and file list, enable “only issues”, or search filenames, ours/theirs labels, and diagnostics as needed. Binary files, decoding or read failures, and oversized files are reported separately without stopping other files.',
+          'Expand a file and then a conflict block to inspect start/separator/end lines, ours/theirs counts, labels, previews, context, and line-specific diagnostics. When the separator is missing, the tool never guesses how to split the two sides.',
+          'Copy full JSON, download JSON, or download the row-oriented CSV for retention or automation. Reports contain filename metadata, labels, diagnostics, and code preview snippets; review them for secrets before sharing.',
+        ],
+        useCases: [
+          'Check source code, configuration, documentation, and lockfiles for manually edited leftover conflict markers before committing or reviewing code.',
+          'Scan several potentially unresolved text files at once and locate unclosed, separator-less, nested, or out-of-order conflict structures by physical line number.',
+          'Hand the JSON or CSV inventory to CI checks, a review workflow, or colleagues, then resolve each item in an editor with full repository context.',
+        ],
+        privacyNote: 'Pasted content and selected files are read, decoded, and scanned only in the current browser. Nothing is uploaded to a server or intentionally persisted to localStorage. Clipboard contents and browser downloads may be accessible to other local users or programs. JSON includes filenames, labels, diagnostics, and code preview snippets; CSV includes filenames and diagnostics. Sanitize reports or confirm they are safe to share before distribution.',
+        faqs: [
+          {
+            question: 'How are standard markers recognized, and why does an inline <<<<<<< not open a block?',
+            answer: 'Start and end markers must begin at column zero with exactly seven < or > characters, optionally followed by whitespace and a label; ======= must be seven = characters at column zero. Inline strings, indented markers, and incomplete lookalikes are listed only as suspicious. A standalone out-of-block ======= can also be a Markdown heading underline, so it produces a suspicious finding rather than a conflict block.',
+          },
+          {
+            question: 'How are ours/theirs ranges handled when a separator or end marker is missing?',
+            answer: 'Without =======, the two sides cannot be split reliably: theirs remains empty, available lines stay in an undivided ours preview, and an error is reported. Without >>>>>>>, the block extends to end of input and is explicitly marked unclosed instead of receiving a fabricated end line. Nested starts and duplicate separators are diagnosed while the outer block remains active and continues toward its end marker.',
+          },
+          {
+            question: 'Does it support diff3 ||||||| base sections or resolve conflicts automatically?',
+            answer: 'No three-way merge is performed, and ||||||| base sections are not parsed or reconstructed; a column-zero base marker is treated as suspicious content. The scanner checks marker structure only. It does not choose ours or theirs, run Git commands, or prove that a file has been marked resolved in Git.',
+          },
+          {
+            question: 'What are the input limits, and are large texts truncated?',
+            answer: 'Pasted text and each decoded file are limited to 1,000,000 characters. Local files are limited to 2 MiB each, 8 MiB in total, and 20 files per selection. Oversized input is rejected or marked unscanned rather than silently truncated. Regular text is scanned on the main thread after debounce; files are read sequentially and the event loop is yielded between files. Suspected binary files and UTF-8 decoding failures are reported separately.',
           },
         ],
       },
