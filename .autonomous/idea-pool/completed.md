@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026121602010501 | 重复文件查找器（多文件哈希分组与可释放空间统计） | Web Tool | Exploration | `duplicate-file-finder` / [PR #371](https://github.com/Happyileaf/tool-craft/pull/371) | 2026-12-21 | [详情](./idea-details/2026121602010501.md) |
+| 2026121702010802 | Prometheus / OpenMetrics 指标基数分析器（序列数 / 标签取值 / 高基数标签） | Web Tool | Existing Gap | `prometheus-cardinality-analyzer` / [PR #371](https://github.com/Happyileaf/tool-craft/pull/371) | 2026-12-21 | [详情](./idea-details/2026121702010802.md) |
+| 2026121704012405 | Docker history 镜像层分析器（层大小 / 构建指令 / 大层排行） | Web Tool | Existing Gap | `docker-image-history-analyzer` / [PR #371](https://github.com/Happyileaf/tool-craft/pull/371) | 2026-12-21 | [详情](./idea-details/2026121704012405.md) |
+| 2026121710041401 | HTTP/1.1 chunked 传输编码帧解析与构造器（chunk-size / extensions / trailers） | Web Tool | Existing Gap | `http-chunked-codec` / [PR #371](https://github.com/Happyileaf/tool-craft/pull/371) | 2026-12-21 | [详情](./idea-details/2026121710041401.md) |
+| 20261221121042 | .netrc 账户配置解析与安全诊断器 | Web Tool | Existing Gap | `netrc-config-diagnostics` / [PR #371](https://github.com/Happyileaf/tool-craft/pull/371) | 2026-12-21 | [详情](./idea-details/20261221121042.md) |
 | 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | `cue-sheet-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121722020405.md) |
 | 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | `uf2-firmware-block-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121800020302.md) |
 | 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | `fat32-bpb-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121802012405.md) |
