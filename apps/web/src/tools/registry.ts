@@ -53,6 +53,7 @@ import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-
 import { SAMPLE_INPUT as GIT_STATUS_PORCELAIN_SAMPLE } from './git-status-porcelain-parser/constants';
 import { SAMPLE_CONFLICT_TEXT as CONFLICT_MARKER_SCANNER_SAMPLE } from './conflict-marker-scanner/constants';
 import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-summary/constants';
+import { DEFAULT_SAMPLE_INPUT as PROMETHEUS_CARDINALITY_SAMPLE } from './prometheus-cardinality-analyzer/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -123,6 +124,78 @@ export const tools: ToolMeta[] = [
           { question: 'Why are only some files hashed?', answer: 'A file with a unique size cannot belong to a duplicate group, so only same-size candidates need SHA-256. This reduces reading without changing duplicate detection results.' },
           { question: 'Will files marked for retention cause other copies to be deleted?', answer: 'No. The first row is only a consistent reference for the retained flag in the UI and CSV. Every real file remains unchanged, and you must decide manually whether and which copies to remove.' },
           { question: 'Why is reclaimable space 0 B for empty files?', answer: 'Empty files have identical content but zero logical length, so the estimate of redundant copies multiplied by file size is zero. Directory entries and filesystem metadata may still consume some space.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'prometheus-cardinality-analyzer',
+    name: 'Prometheus 指标基数分析器',
+    nameEn: 'Prometheus Cardinality Analyzer',
+    description: '解析单次 Prometheus / OpenMetrics 文本快照，按指标与完整标签集统计时间序列，分析每个标签的不同取值、最大基数、重复样本和无效行，支持筛选及 JSON / CSV 导出。',
+    descriptionEn: 'Parse a single Prometheus/OpenMetrics text snapshot to count series by metric and full label set, inspect distinct label values and maximum cardinality, and find duplicate samples and invalid lines. Includes filtering and JSON/CSV export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/prometheus-cardinality-analyzer',
+    iconName: 'Gauge',
+    tags: ['Prometheus', 'OpenMetrics', '指标基数', '时间序列', '标签分析', '可观测性'],
+    tagsEn: ['Prometheus', 'OpenMetrics', 'Cardinality', 'Time Series', 'Label Analysis', 'Observability'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: PROMETHEUS_CARDINALITY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Prometheus 指标基数分析器用于分析一次抓取得到的文本 exposition。它按指标名和排序后的完整标签集去重并统计序列数，再分别计算每个标签名的不同取值数量，帮助定位 user_id、request_id、path 等标签造成的维度膨胀。它只分析粘贴或上传的快照，不连接 Prometheus、不执行 PromQL，也不推断跨时间增长或整个集群的基数。',
+        coreFeatures: [
+          '解析常见指标名、标签转义、样本值与可选时间戳，忽略注释，并报告无效样本行；同指标重复完整标签集只计一个序列',
+          '展示每个指标的序列数、标签名数量、最大标签基数及全部标签的不同取值，支持指标名搜索和多种排序',
+          '汇总有效样本、重复样本、警告、错误、扫描行数与截断状态；诊断明细最多保留 50 条，但错误和警告总数完整统计',
+          '复制包含汇总、指标、标签值和诊断的完整 JSON，或导出当前筛选指标的逐标签 CSV；无标签指标也保留导出行',
+        ],
+        howToUse: [
+          '粘贴或上传 Prometheus 文本格式的单次抓取结果，也可载入示例；输入上限为 5,000,000 字符和 100,000 行',
+          '点击“分析快照”，查看总体统计和截断提示；输入修改后需重新分析，导出按钮会在结果过期时禁用',
+          '搜索指标名并按序列数、最大标签基数或名称排序，展开指标查看各标签的不同取值清单',
+          '展开警告与错误核对行号和截断后的原始行，再复制完整 JSON 或下载当前筛选结果的 CSV',
+        ],
+        useCases: [
+          '在编写或调整埋点前，检查单次暴露样本中哪些指标和标签具有较多不同取值',
+          '排查 path、status、method、user_id 等标签的维度分布，比较不同指标的序列规模',
+          '发现同一抓取文本中的重复标签集、非法样本值、缺失样本值或时间戳等格式问题',
+          '将脱敏后的基数统计或逐标签清单导出，用于性能讨论、工单和配置评审',
+        ],
+        privacyNote: '解析、聚合和导出均在当前浏览器本地完成，不上传 exposition 文本，也不写入本地存储。原始样本行可能包含账号、路径、实例地址或其他敏感标签值，分享诊断、JSON 或 CSV 前请自行检查并脱敏。结果仅覆盖实际扫描的单次快照；达到字符或行数上限时只统计已扫描部分。',
+        faqs: [
+          { question: '序列数是按样本行数直接计算吗？', answer: '不是。工具先按指标名和完整标签集识别序列，同一指标下标签名及标签值均相同的重复样本只计一条序列，并产生重复样本警告；不同指标或不同标签组合分别计数。' },
+          { question: '为什么没有提示“高基数”或推荐阈值？', answer: '基数是否过高取决于抓取规模、存储、查询模式和业务场景，工具不设置通用阈值，只提供序列数、不同标签值数量及排序，由你结合实际系统判断。le、quantile 等特殊标签也按普通标签统计。' },
+          { question: '支持哪些 Prometheus / OpenMetrics 语法？', answer: '当前面向常见文本 exposition：支持注释、合法指标名与标签名、标签值中的引号及反斜杠转义、常规数值、NaN、+Inf、-Inf 和可选时间戳。不解析 HELP/TYPE 元数据、 exemplar、原生直方图或 OpenMetrics 特有结构，也不执行 PromQL。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Prometheus Cardinality Analyzer inspects a single scrape in text exposition format. It deduplicates series by metric name and the complete sorted label set, then counts distinct values for each label name to help identify dimension growth caused by labels such as user_id, request_id, or path. It only analyzes pasted or uploaded snapshots; it does not connect to Prometheus, run PromQL, or infer growth over time or cluster-wide cardinality.',
+        coreFeatures: [
+          'Parse common metric names, label escapes, sample values, and optional timestamps while ignoring comments and reporting invalid sample lines. Repeated full label sets count as one series per metric',
+          'Show series count, label-name count, maximum label cardinality, and distinct values for every label; search metric names and sort by multiple modes',
+          'Summarize valid samples, duplicates, warnings, errors, scanned lines, and truncation. Only 50 diagnostic details are retained, while warning and error totals remain complete',
+          'Copy complete JSON containing summaries, metrics, label values, and diagnostics, or export one row per label for the filtered metrics, retaining a row for unlabelled metrics',
+        ],
+        howToUse: [
+          'Paste or upload a single Prometheus text scrape, or load the example. Input is limited to 5,000,000 characters and 100,000 lines',
+          'Click Analyze Snapshot and review totals and truncation notices. Re-run analysis after editing; export is disabled while results are stale',
+          'Search metric names and sort by series count, maximum label cardinality, or name. Expand a metric to inspect distinct values for each label',
+          'Expand warnings and errors to review line numbers and truncated raw lines, then copy full JSON or download CSV for the current filter',
+        ],
+        useCases: [
+          'Inspect which metrics and labels have many distinct values in one exposed sample before changing instrumentation',
+          'Compare dimension counts across metrics and examine labels such as path, status, method, and user_id',
+          'Find repeated label sets, missing sample values, invalid values or timestamps, and other common formatting problems in a scrape',
+          'Export redacted cardinality summaries or per-label rows for performance discussions, tickets, and configuration reviews',
+        ],
+        privacyNote: 'Parsing, aggregation, and export run locally in your browser. Exposition text is not uploaded or persisted. Raw sample lines can contain accounts, paths, instance addresses, and other sensitive label values, so inspect and redact diagnostics, JSON, and CSV before sharing. Results cover only the scanned portion of this single snapshot when character or line limits are reached.',
+        faqs: [
+          { question: 'Is the series count just the number of sample lines?', answer: 'No. The tool identifies a series by metric name and complete label set. Repeated samples with the same metric, label names, and values count once and produce a duplicate warning; different metrics or label combinations count separately.' },
+          { question: 'Why is there no high-cardinality threshold?', answer: 'Whether cardinality is excessive depends on scrape size, storage, query patterns, and the workload. The tool deliberately provides counts, distinct values, and sorting rather than a universal threshold. Special labels such as le and quantile are treated as ordinary labels.' },
+          { question: 'Which Prometheus/OpenMetrics syntax is supported?', answer: 'It targets common text exposition: comments, valid metric and label names, quoted and escaped label values, regular numbers, NaN, +Inf, -Inf, and optional timestamps. HELP/TYPE metadata, exemplars, native histograms, and OpenMetrics-specific structures are not parsed, and PromQL is not executed.' },
         ],
       },
     },
