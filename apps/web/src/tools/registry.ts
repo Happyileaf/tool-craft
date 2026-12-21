@@ -57,11 +57,84 @@ import { DEFAULT_SAMPLE_INPUT as PROMETHEUS_CARDINALITY_SAMPLE } from './prometh
 import { DEFAULT_SAMPLE_INPUT as DOCKER_HISTORY_SAMPLE } from './docker-image-history-analyzer/constants';
 import { DEFAULT_SAMPLE_INPUT as HTTP_CHUNKED_SAMPLE } from './http-chunked-codec/constants';
 import { NETRC_DEFAULT_SAMPLE_INPUT } from './netrc-config-diagnostics/constants';
+import { SAMPLE_INPUT as NODE_EXPORTS_RESOLVER_SAMPLE } from './node-exports-resolver/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'node-exports-resolver',
+    name: 'Node.js exports 条件解析模拟器',
+    nameEn: 'Node.js Exports Condition Resolver',
+    description: '输入 package.json 的 exports 值或完整 package.json，选择 import/require 与自定义条件，模拟 "."、"./feature" 和 * pattern 匹配，逐步展示条件顺序、捕获值、数组回退、null 阻断及最终 target。',
+    descriptionEn: 'Paste an exports value or complete package.json, choose import/require and custom conditions, and simulate ".", "./feature", and * pattern resolution. Inspect condition order, captures, array fallbacks, null blocking, and the final target step by step.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/node-exports-resolver',
+    iconName: 'Link2',
+    tags: ['Node.js', 'exports', '条件导出', '子路径 pattern', 'import/require', '调试'],
+    tagsEn: ['Node.js', 'exports', 'Conditional Exports', 'Subpath Patterns', 'import/require', 'Debugging'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: NODE_EXPORTS_RESOLVER_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Node.js exports 条件解析模拟器用于在浏览器中静态推演包导出的选择过程。它支持直接粘贴 exports 字段值，也能从包含常见包清单字段的完整 package.json 中提取 exports；针对包根、精确子路径和带单个 * 的子路径 pattern，按对象键顺序检查 import、require、default 与自定义条件，并展示 pattern 捕获、target 替换、数组 fallback 和 null 阻断。它不是模块加载器，不读取 node_modules，也不检查目标文件是否存在。',
+        coreFeatures: [
+          '模拟根入口简写、子路径映射、条件对象、字符串、null 与数组 fallback，保留每次条件判断的 JSON 路径和命中状态',
+          '支持 "."、"./feature" 精确键及 "./features/*.js" 等单 * pattern，展示捕获内容和 target 中全部 * 的替换结果；精确键优先',
+          '自动启用 node、node-addons 与当前 import/require 条件，自定义条件仅控制是否匹配，不会重排 exports 对象的原始键顺序',
+          '明确报告 JSON 语法错误、非法 subpath、未知子路径、混合键配置、无效 target、条件未命中与所有 fallback 失败，并可复制 target 或完整路径 JSON',
+        ],
+        howToUse: [
+          '粘贴 exports 字段值或完整 package.json，也可载入条件与 pattern 示例、完整清单示例；输入会立即重新解析',
+          '输入 "." 或 "./" 开头的子路径，选择 import 或 require，并按需添加 development、browser 等自定义条件后回车',
+          '在匹配结果中查看最终 target、命中的导出键、pattern 捕获，以及每个条件、数组项和 target 的逐步路径',
+          '需要排查时复制最终 target 或完整 JSON 报告；点击清空可移除输入，点击重置全部可恢复默认示例和请求设置',
+        ],
+        useCases: [
+          '解释为什么同一个子路径在 ESM import 与 CommonJS require 下选择了不同文件',
+          '排查 default 位置、未启用条件或嵌套条件对象导致的 NO_MATCHING_CONDITION 和未知子路径',
+          '验证 "./features/*.js" 的 * 捕获是否符合预期，以及精确导出是否覆盖了通配规则',
+          '在代码评审或发布前核对数组 fallback、null 私有路径阻断和无效字符串 target 的选择顺序',
+        ],
+        privacyNote: 'JSON 解析、条件匹配和报告生成全部在当前浏览器主线程完成，不上传 package.json、包名或子路径，不发送网络请求，也不写入持久化存储。复制结果时内容会写入系统剪贴板；若清单包含内部包名或其他敏感元数据，分享完整路径报告前请自行检查。工具不会执行 exports 中的路径或访问本地文件。',
+        faqs: [
+          { question: '为什么得到 target，却不代表文件一定能加载？', answer: '本工具只模拟 exports 字段的静态选择与字符串格式，不检查文件是否存在、扩展名是否受当前模块系统支持、是否存在语法错误，也不验证 package.json 的其他字段。得到 "./dist/index.mjs" 仅表示按给定条件选中了这个目标，实际加载仍由 Node.js 或打包器决定。' },
+          { question: 'default 会优先于 import 或 require 吗？', answer: '不会。条件对象严格按 JSON 中的键顺序遍历，default 也只有遍历到它时才生效。例如 default 写在 import 前面时会先命中 default；自定义条件只是加入“已启用集合”，不会被插到对象键顺序的最前面。' },
+          { question: '支持 imports 字段、多个 * 或完整打包器行为吗？', answer: '不支持。当前只处理 exports，不处理 package.json 的 imports、自引用、路径规范化、旧版目录映射和完整打包器扩展；子路径键只支持单个 *，target 中的 * 会全部替换为同一捕获值。types、module、browser 等条件需要手动添加，TypeScript、Bundler 和不同打包工具可能另有解析规则。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Node.js Exports Condition Resolver statically simulates how package export targets are selected in the browser. Paste an exports field value directly or extract exports from a complete package.json containing common manifest fields. For the package root, exact subpaths, and subpath patterns with one *, it walks object keys in order for import, require, default, and custom conditions while showing pattern captures, target substitution, array fallbacks, and null blocking. It is not a module loader: it does not read node_modules or check whether target files exist.',
+        coreFeatures: [
+          'Simulate root shorthand, subpath maps, condition objects, strings, null, and array fallbacks with JSON paths and match status for each decision',
+          'Support "." and "./feature" exact keys plus single-* patterns such as "./features/*.js"; show captures and replacement of every * in the target, with exact keys taking priority',
+          'Automatically enable node, node-addons, and the active import/require condition. Custom conditions only enable matches and never reorder the original exports keys',
+          'Clearly report malformed JSON, invalid subpaths, unknown subpaths, mixed-key configs, invalid targets, unmatched conditions, and exhausted fallbacks. Copy the target or full path JSON',
+        ],
+        howToUse: [
+          'Paste an exports value or complete package.json, or load the condition/pattern or full-manifest example. Resolution updates as you edit',
+          'Enter "." or a subpath beginning with "./", choose import or require, and add custom conditions such as development or browser by pressing Enter',
+          'Review the final target, matched export key, pattern capture, and the step-by-step path for every condition, array item, and target',
+          'Copy the final target or full JSON report for troubleshooting. Clear removes the input, while Reset restores the sample and request settings',
+        ],
+        useCases: [
+          'Explain why the same subpath selects different files under ESM import and CommonJS require',
+          'Diagnose NO_MATCHING_CONDITION and unknown-subpath issues caused by default placement, inactive conditions, or nested condition objects',
+          'Verify the * capture for "./features/*.js" and whether an exact export overrides a wildcard rule',
+          'Review array fallback order, null blocking for private paths, and invalid string targets before publishing a package',
+        ],
+        privacyNote: 'JSON parsing, condition matching, and report generation run entirely on the current browser main thread. Package manifests, package names, and subpaths are not uploaded, no network requests are made, and nothing is persisted. Copying writes the selected result to the system clipboard. Review full path reports before sharing if they contain internal package names or sensitive metadata. The tool never executes target paths or accesses local files.',
+        faqs: [
+          { question: 'Does a final target mean the file will actually load?', answer: 'No. The tool only simulates static exports selection and string-target format. It does not check file existence, extension support in the current module system, syntax errors, or other package.json fields. A result such as "./dist/index.mjs" means only that this target was selected under the supplied conditions. Actual loading is determined by Node.js or your bundler.' },
+          { question: 'Does default take priority over import or require?', answer: 'No. Condition objects are traversed strictly in JSON key order, and default is considered only when its position is reached. If default appears before import, default wins. Custom conditions merely join the enabled set; they are not moved to the front of the object key order.' },
+          { question: 'Does it support imports, multiple stars, or full bundler behavior?', answer: 'No. It handles exports only, not package.json imports, self-references, path normalization, legacy folder mappings, or complete bundler extensions. Subpath keys support exactly one *, and every * in a target is replaced with the same capture. Add types, module, or browser explicitly when needed; TypeScript, Bundler mode, and individual bundlers may use additional rules.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'duplicate-file-finder',
     name: '重复文件查找器',

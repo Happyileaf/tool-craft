@@ -575,4 +575,5 @@ export const toolLoaders: Record<
   'conflict-marker-scanner': () => import('./conflict-marker-scanner'),
   'jest-json-summary': () => import('./jest-json-summary'),
   'csv-group-aggregate': () => import('./csv-group-aggregate'),
+  'node-exports-resolver': () => import('./node-exports-resolver'),
 };
