@@ -16,6 +16,7 @@ export const toolLoaders: Record<
   string,
   () => Promise<{ default: ComponentType<ToolComponentProps> }>
 > = {
+  'openapi-breaking-change-checker': () => import('./openapi-breaking-change-checker'),
   'env-contract-diff': () => import('./env-contract-diff'),
   'time-interval-set-calculator': () => import('./time-interval-set-calculator'),
   'webauthn-authdata-decoder': () => import('./webauthn-authdata-decoder'),

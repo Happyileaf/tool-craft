@@ -44,6 +44,7 @@ import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validato
 import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
+import { OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE } from './openapi-breaking-change-checker/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
@@ -58,6 +59,76 @@ import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-su
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'openapi-breaking-change-checker',
+    name: 'OpenAPI 破坏性变更检查器',
+    nameEn: 'OpenAPI Breaking Change Checker',
+    description: '对比新旧 OpenAPI 3.x JSON，仅检查 path + method 操作删除，以及保留操作新增必填参数或 optional → required；按 query/header/path/cookie 与 name 区分参数，支持同文件局部 $ref 和 Markdown/JSON 报告。',
+    descriptionEn: 'Compare old and new OpenAPI 3.x JSON for removed path + method operations and new required or optional-to-required parameters on retained operations. Distinguish parameters by query/header/path/cookie and name, resolve local $refs, and export Markdown/JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/openapi-breaking-change-checker',
+    iconName: 'Shuffle',
+    tags: ['OpenAPI', 'Swagger', '破坏性变更', 'API 兼容', '参数校验', 'JSON'],
+    tagsEn: ['OpenAPI', 'Swagger', 'Breaking Changes', 'API Compatibility', 'Parameters', 'JSON'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'OpenAPI 破坏性变更检查器用于比较新旧两份 OpenAPI 3.x JSON，并报告两类明确限定的变化：path + method 对应的操作被删除；保留操作中出现新增必填参数，或已有可选参数变为必填。参数以 query/header/path/cookie 位置和 name 共同识别，路径级参数会与操作级参数合并。支持路径项、操作和参数对象的同文件局部 $ref（#/...）。本工具不是完整的 OpenAPI 校验器或兼容性证明工具：未覆盖其他兼容规则，不等于完全兼容。',
+        coreFeatures: [
+          '按 path 与 HTTP method 精确匹配操作，区分删除端点、新增端点和新增方法；删除操作不再重复报告其内部参数变化',
+          '检查保留操作的新增必填参数及 optional → required 变化，以 in + name 识别 query、header、path、cookie 参数，并处理路径级参数覆盖',
+          '解析同文件 #/... 局部引用及 JSON Pointer 转义；外部引用、无效指针、循环引用、重复参数、非法 JSON 和缺失 paths 会在对应侧明确报错',
+          '提供变更统计、类型筛选、端点与参数搜索、新旧定义快照，以及不受筛选影响的完整 JSON 和 Markdown 复制/下载',
+        ],
+        howToUse: [
+          '在旧版和新版编辑框分别粘贴 OpenAPI 3.x JSON，也可点击“载入示例”；defaultInput 若由外部传入，会作为旧版初始内容',
+          '检查两侧的解析错误。存在无效 JSON、非法版本、缺失 paths、重复参数或无法解析的局部引用时，不会生成可能误导为“无变更”的比较结论',
+          '查看统计和明细表，按变更类型筛选，或搜索 path、method、参数名、参数位置及来源；展开一行可查看新旧定义与引用来源',
+          '复制或下载完整 JSON、Markdown 报告。导出包含范围声明、汇总、参数身份、required 状态和定义快照，且不受当前筛选条件影响',
+        ],
+        useCases: [
+          'API 版本发布前快速确认是否删除了仍被调用的 GET、POST 等具体操作，而不是只比较路径字符串',
+          '评审接口参数契约，发现新增的 query/header/path/cookie 必填项，或旧版可选参数在新版变为必填',
+          '在代码评审、变更单或发布说明中归档带端点、参数位置、名称和新旧定义的 JSON/Markdown 证据',
+        ],
+        privacyNote: 'JSON 解析、局部引用解析、比较、筛选和导出均在当前浏览器本地完成，不发起网络请求，也不使用 localStorage 保存输入。报告和导出会包含参数及操作定义快照，可能暴露内部接口、参数名或示例值；分享前请检查并自行脱敏。请勿在不可信设备或浏览器扩展环境中处理敏感规范。',
+        faqs: [
+          { question: '同名参数为什么要同时看 in 和 name？', answer: 'OpenAPI 允许同一个 name 出现在不同位置，例如 query token 与 header token 是两个独立参数。工具使用 query/header/path/cookie 位置加 name 作为身份，因此只有同一身份的 optional → required 才计为已有参数变必填；新位置上的必填同名参数计为新增必填。' },
+          { question: '旧版没有写 required: false，会被当成可选吗？', answer: '会。除 path 参数按规范必须为 required: true 外，required 省略时按 false 处理。因此旧版省略 required、新版显式设置 required: true 会报告为“可选参数变为必填”；旧版或新版 required 不是布尔值则会报错。' },
+          { question: '显示未发现变更是否代表 API 完全兼容？', answer: '不代表。工具只检查端点删除、保留操作新增必填参数和 optional → required，不检查请求体、响应结构、类型、枚举、认证、服务器、分页或其他兼容规则。即使结果为零，也仍需结合完整契约测试和其他兼容性检查。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'OpenAPI Breaking Change Checker compares old and new OpenAPI 3.x JSON documents for two explicitly scoped changes: removal of an operation identified by path + method, and, on retained operations, a newly required parameter or an optional parameter becoming required. Parameters are identified by query/header/path/cookie location plus name, and path-level parameters are merged with operation-level parameters. Same-file local $refs (#/...) for path items, operations, and parameter objects are supported. This is not a full OpenAPI validator or a proof of compatibility: other compatibility rules are not covered, and no findings do not mean full compatibility.',
+        coreFeatures: [
+          'Match operations by exact path and HTTP method to distinguish removed endpoints, added paths, and added methods without reporting parameter changes inside a removed operation',
+          'Detect new required parameters and optional-to-required changes on retained operations, using in + name for query, header, path, and cookie parameters with path-level override semantics',
+          'Resolve same-file #/... refs and JSON Pointer escaping; report malformed JSON, unsupported versions, missing paths, duplicate parameters, external refs, missing targets, and circular refs on the affected side',
+          'Show totals, type filters, endpoint/parameter search, and old/new definition snapshots; copy or download complete JSON and Markdown reports independent of current filters',
+        ],
+        howToUse: [
+          'Paste old and new OpenAPI 3.x JSON into their editors, or load the example. An externally supplied defaultInput initializes the old side',
+          'Review parsing errors on each side. Invalid JSON, unsupported versions, missing paths, duplicate parameters, or unresolved local refs prevent a comparison that could misleadingly imply no changes',
+          'Inspect statistics and the findings table; filter by type or search path, method, parameter name, location, and source. Expand a row to view old/new definitions and reference sources',
+          'Copy or download the complete JSON or Markdown report. Exports include the scope limitation, totals, parameter identities, required states, and definition snapshots, and are not narrowed by filters',
+        ],
+        useCases: [
+          'Before an API release, confirm that concrete GET, POST, or other operations were removed rather than merely comparing path strings',
+          'Review parameter contracts to find new required query/header/path/cookie entries or previously optional parameters that became required',
+          'Archive JSON or Markdown evidence with endpoints, parameter locations and names, and old/new definitions for code review, change tickets, or release notes',
+        ],
+        privacyNote: 'JSON parsing, local reference resolution, comparison, filtering, and export all run locally in your browser. No network requests are made and inputs are not stored in localStorage. Reports and exports contain operation and parameter definition snapshots, which may reveal internal endpoints, parameter names, or example values; review and redact them before sharing. Avoid processing sensitive specifications on untrusted devices or with untrusted browser extensions.',
+        faqs: [
+          { question: 'Why do both in and name matter for parameters?', answer: 'OpenAPI allows the same name in different locations; query token and header token are distinct parameters. The checker uses query/header/path/cookie location plus name as identity. Only an optional-to-required transition for the same identity is classified as became-required, while a required name in a new location is classified as newly required.' },
+          { question: 'Is an omitted required field treated as optional in the old document?', answer: 'Yes. Except for path parameters, which must be required: true by the specification, omitted required is treated as false. Thus an omitted old required followed by required: true is reported as optional-to-required, while a non-boolean required value causes an error.' },
+          { question: 'Do zero findings prove that the API is fully compatible?', answer: 'No. The checker covers only removed operations, new required parameters on retained operations, and optional-to-required changes. It does not inspect request bodies, responses, types, enums, authentication, servers, pagination, or other compatibility rules. Zero findings still require contract tests and additional compatibility checks.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'env-contract-diff',
     name: '环境变量契约差异检查器',

@@ -450,7 +450,7 @@
 | 20261219061529 | OpenSSH authorized_keys 选项与格式审计器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061529.md) |
 | 20261219061530 | Kubernetes Service 与工作负载选择器匹配检查器 | Web Tool | Existing Gap | Pending | 2026-12-19 | - | [详情](./idea-details/20261219061530.md) |
 | 2026122002011701 | JavaScript 错误堆栈 Source Map 批量还原器 | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/2026122002011701.md) |
-| 2026122002011702 | OpenAPI 有限破坏性变更检查器（端点删除 / 参数必填） | Web Tool | Existing Gap | Claimed | 2026-12-20 | trae-agent | [详情](./idea-details/2026122002011702.md) |
+| 2026122002011702 | OpenAPI 有限破坏性变更检查器（端点删除 / 参数必填） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122002011702.md) |
 | 2026122002011703 | WebAuthn authenticatorData 只读解码器 | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122002011703.md) |
 | 2026122004010601 | Git 引用名称批量校验器（branch / tag / ref 规则与路径冲突） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122004010601.md) |
 | 2026122004010602 | hosts 文件语法与主机地址冲突诊断器 | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/2026122004010602.md) |
