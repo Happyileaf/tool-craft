@@ -591,7 +591,7 @@ export function parseNumstatLog(input: string): NumstatParseResult {
         renameEntries: 0,
         commitIds: new Set<string>(),
       }
-      hotspots.set(record.path, hotspot)
+      hotspots.set(record.displayPath, hotspot)
     }
 
     if (!current.synthetic) {
