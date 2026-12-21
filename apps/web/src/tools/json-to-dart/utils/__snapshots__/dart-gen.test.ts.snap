@@ -1,0 +1,640 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generateDartModels / 三种序列化风格完整结果 > freezed：@freezed、abstract class/mixin、@Default 与 @JsonKey 1`] = `
+{
+  "code": "import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
+
+part 'root.freezed.dart';
+part 'root.g.dart';
+
+@freezed
+abstract class Root with _$Root {
+  const factory Root({
+    @JsonKey(name: "user_id")
+    required int userId,
+    @JsonKey(name: "display-name")
+    required String displayName,
+    @JsonKey(name: "class")
+    required String classField,
+    @JsonKey(name: "fromJson")
+    required String fromJsonField,
+    @JsonKey(name: "weird key!")
+    required String weirdKey,
+    @JsonKey(name: "\\$schema")
+    required String schema,
+    @JsonKey(name: "123abc")
+    required int n123abc,
+  }) = _Root;
+
+  factory Root.fromJson(Map<String, dynamic> json) => _$RootFromJson(json);
+}
+",
+  "fileName": "root.dart",
+  "rootClassName": "Root",
+  "warnings": [
+    "JSON 键 user_id 已映射为 camelCase 字段 userId（Root）。",
+    "JSON 键 display-name 已映射为 camelCase 字段 displayName（Root）。",
+    "字段 class 与 Dart 关键字、保留成员或其他字段冲突，已命名为 classField（Root）。",
+    "字段 fromJson 与 Dart 关键字、保留成员或其他字段冲突，已命名为 fromJsonField（Root）。",
+    "JSON 键 weird key! 已映射为 camelCase 字段 weirdKey（Root）。",
+    "JSON 键 $schema 已映射为 camelCase 字段 schema（Root）。",
+    "JSON 键 123abc 已映射为 camelCase 字段 n123abc（Root）。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 三种序列化风格完整结果 > freezed：嵌套对象数组与缺失字段 1`] = `
+{
+  "code": "import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
+
+part 'root.freezed.dart';
+part 'root.g.dart';
+
+@freezed
+abstract class Root with _$Root {
+  const factory Root({
+    required List<Order> orders,
+  }) = _Root;
+
+  factory Root.fromJson(Map<String, dynamic> json) => _$RootFromJson(json);
+}
+
+@freezed
+abstract class Order with _$Order {
+  const factory Order({
+    @JsonKey(name: "order_id")
+    required String orderId,
+    required double total,
+    required List<Item> items,
+    Object? note,
+  }) = _Order;
+
+  factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
+}
+
+@freezed
+abstract class Item with _$Item {
+  const factory Item({
+    required String sku,
+    int? quantity,
+  }) = _Item;
+
+  factory Item.fromJson(Map<String, dynamic> json) => _$ItemFromJson(json);
+}
+",
+  "fileName": "root.dart",
+  "rootClassName": "Root",
+  "warnings": [
+    "JSON 键 order_id 已映射为 camelCase 字段 orderId（Order）。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 三种序列化风格完整结果 > json_serializable：注解、part、factory 与默认值 1`] = `
+{
+  "code": "import 'package:json_annotation/json_annotation.dart';
+
+part 'root.g.dart';
+
+@JsonSerializable()
+class Root {
+  final List<Order> orders;
+
+  const Root({
+    required this.orders,
+  });
+
+  factory Root.fromJson(Map<String, dynamic> json) => _$RootFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RootToJson(this);
+}
+
+@JsonSerializable()
+class Order {
+  @JsonKey(name: "order_id")
+  final String orderId;
+  final double total;
+  final List<Item> items;
+  final Object? note;
+
+  const Order({
+    required this.orderId,
+    required this.total,
+    required this.items,
+    this.note,
+  });
+
+  factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderToJson(this);
+}
+
+@JsonSerializable()
+class Item {
+  final String sku;
+  final int quantity;
+
+  const Item({
+    required this.sku,
+    this.quantity = 0,
+  });
+
+  factory Item.fromJson(Map<String, dynamic> json) => _$ItemFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ItemToJson(this);
+}
+",
+  "fileName": "root.dart",
+  "rootClassName": "Root",
+  "warnings": [
+    "JSON 键 order_id 已映射为 camelCase 字段 orderId（Order）。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 普通 Dart 完整结果 > snake_case、特殊 key、保留字和重复字段名 1`] = `
+{
+  "code": "class Root {
+  final int userId;
+  final int userId2;
+  final int userId3;
+  final String displayName;
+  final String classField;
+  final String fromJsonField;
+  final String weirdKey;
+  final String schema;
+  final int n123abc;
+
+  const Root({
+    required this.userId,
+    required this.userId2,
+    required this.userId3,
+    required this.displayName,
+    required this.classField,
+    required this.fromJsonField,
+    required this.weirdKey,
+    required this.schema,
+    required this.n123abc,
+  });
+
+  factory Root.fromJson(Map<String, dynamic> json) {
+    return Root(
+      userId: json["user-id"] as int,
+      userId2: json["user_id"] as int,
+      userId3: json["userId"] as int,
+      displayName: json["display-name"] as String,
+      classField: json["class"] as String,
+      fromJsonField: json["fromJson"] as String,
+      weirdKey: json["weird key!"] as String,
+      schema: json["\\$schema"] as String,
+      n123abc: json["123abc"] as int,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "user-id": userId,
+      "user_id": userId2,
+      "userId": userId3,
+      "display-name": displayName,
+      "class": classField,
+      "fromJson": fromJsonField,
+      "weird key!": weirdKey,
+      "\\$schema": schema,
+      "123abc": n123abc,
+    };
+  }
+}
+",
+  "fileName": "root.dart",
+  "rootClassName": "Root",
+  "warnings": [
+    "JSON 键 user-id 已映射为 camelCase 字段 userId（Root）。",
+    "字段 user_id 与 Dart 关键字、保留成员或其他字段冲突，已命名为 userId2（Root）。",
+    "字段 userId 与 Dart 关键字、保留成员或其他字段冲突，已命名为 userId3（Root）。",
+    "JSON 键 display-name 已映射为 camelCase 字段 displayName（Root）。",
+    "字段 class 与 Dart 关键字、保留成员或其他字段冲突，已命名为 classField（Root）。",
+    "字段 fromJson 与 Dart 关键字、保留成员或其他字段冲突，已命名为 fromJsonField（Root）。",
+    "JSON 键 weird key! 已映射为 camelCase 字段 weirdKey（Root）。",
+    "JSON 键 $schema 已映射为 camelCase 字段 schema（Root）。",
+    "JSON 键 123abc 已映射为 camelCase 字段 n123abc（Root）。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 普通 Dart 完整结果 > 关闭可空字段后为标量和集合提供默认值，嵌套对象保持可空 1`] = `
+{
+  "code": "class Root {
+  final String requiredText;
+  final Object? nullableText;
+  final int count;
+  final List<Item> items;
+  final Profile? profile;
+
+  const Root({
+    required this.requiredText,
+    this.nullableText,
+    required this.count,
+    required this.items,
+    this.profile,
+  });
+
+  factory Root.fromJson(Map<String, dynamic> json) {
+    return Root(
+      requiredText: json["required_text"] as String,
+      nullableText: json["nullable_text"],
+      count: json["count"] as int,
+      items: (json["items"] as List<dynamic>).map((e) => Item.fromJson(e as Map<String, dynamic>)).toList(),
+      profile: json["profile"] == null ? null : Profile.fromJson(json["profile"] as Map<String, dynamic>),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "required_text": requiredText,
+      "nullable_text": nullableText,
+      "count": count,
+      "items": items.map((e) => e.toJson()).toList(),
+      "profile": profile?.toJson(),
+    };
+  }
+}
+
+class Item {
+  final int id;
+  final String note;
+
+  const Item({
+    required this.id,
+    this.note = '',
+  });
+
+  factory Item.fromJson(Map<String, dynamic> json) {
+    return Item(
+      id: json["id"] as int,
+      note: json["note"] as String? ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "note": note,
+    };
+  }
+}
+
+class Profile {
+  final String email;
+
+  const Profile({
+    required this.email,
+  });
+
+  factory Profile.fromJson(Map<String, dynamic> json) {
+    return Profile(
+      email: json["email"] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "email": email,
+    };
+  }
+}
+",
+  "fileName": "root.dart",
+  "rootClassName": "Root",
+  "warnings": [
+    "JSON 键 required_text 已映射为 camelCase 字段 requiredText（Root）。",
+    "JSON 键 nullable_text 已映射为 camelCase 字段 nullableText（Root）。",
+    "已关闭可空字段：Root.profile 是嵌套 object，仍保留可空类型，缺少或为 null 时请先判空。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 普通 Dart 完整结果 > 嵌套对象、对象数组合并、原始类型、空数组、null 与混合数组 1`] = `
+{
+  "code": "class Root {
+  final int id;
+  final double score;
+  final num big;
+  final bool active;
+  final Profile profile;
+  final List<Order> orders;
+  final List<String?> tags;
+  final List<dynamic> empty;
+  final Object? nothing;
+  final List<dynamic> mixed;
+
+  const Root({
+    required this.id,
+    required this.score,
+    required this.big,
+    required this.active,
+    required this.profile,
+    required this.orders,
+    required this.tags,
+    required this.empty,
+    this.nothing,
+    required this.mixed,
+  });
+
+  factory Root.fromJson(Map<String, dynamic> json) {
+    return Root(
+      id: json["id"] as int,
+      score: (json["score"] as num).toDouble(),
+      big: json["big"] as num,
+      active: json["active"] as bool,
+      profile: Profile.fromJson(json["profile"] as Map<String, dynamic>),
+      orders: (json["orders"] as List<dynamic>).map((e) => Order.fromJson(e as Map<String, dynamic>)).toList(),
+      tags: (json["tags"] as List<dynamic>).map((e) => e as String?).toList(),
+      empty: (json["empty"] as List<dynamic>).map((e) => e).toList(),
+      nothing: json["nothing"],
+      mixed: (json["mixed"] as List<dynamic>).map((e) => e).toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "score": score,
+      "big": big,
+      "active": active,
+      "profile": profile.toJson(),
+      "orders": orders.map((e) => e.toJson()).toList(),
+      "tags": tags,
+      "empty": empty,
+      "nothing": nothing,
+      "mixed": mixed,
+    };
+  }
+}
+
+class Profile {
+  final String email;
+  final Address address;
+
+  const Profile({
+    required this.email,
+    required this.address,
+  });
+
+  factory Profile.fromJson(Map<String, dynamic> json) {
+    return Profile(
+      email: json["email"] as String,
+      address: Address.fromJson(json["address"] as Map<String, dynamic>),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "email": email,
+      "address": address.toJson(),
+    };
+  }
+}
+
+class Address {
+  final String city;
+
+  const Address({
+    required this.city,
+  });
+
+  factory Address.fromJson(Map<String, dynamic> json) {
+    return Address(
+      city: json["city"] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "city": city,
+    };
+  }
+}
+
+class Order {
+  final String orderId;
+  final double total;
+  final List<Item> items;
+  final Object? note;
+
+  const Order({
+    required this.orderId,
+    required this.total,
+    required this.items,
+    this.note,
+  });
+
+  factory Order.fromJson(Map<String, dynamic> json) {
+    return Order(
+      orderId: json["order_id"] as String,
+      total: (json["total"] as num).toDouble(),
+      items: (json["items"] as List<dynamic>).map((e) => Item.fromJson(e as Map<String, dynamic>)).toList(),
+      note: json["note"],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "order_id": orderId,
+      "total": total,
+      "items": items.map((e) => e.toJson()).toList(),
+      "note": note,
+    };
+  }
+}
+
+class Item {
+  final String sku;
+  final int? quantity;
+
+  const Item({
+    required this.sku,
+    this.quantity,
+  });
+
+  factory Item.fromJson(Map<String, dynamic> json) {
+    return Item(
+      sku: json["sku"] as String,
+      quantity: json["quantity"] as int?,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "sku": sku,
+      "quantity": quantity,
+    };
+  }
+}
+",
+  "fileName": "root.dart",
+  "rootClassName": "Root",
+  "warnings": [
+    "$.big 的整数超出 JavaScript 安全范围，已保守映射为 num；请核对原始精度。",
+    "$.empty 是空数组，元素类型降级为 dynamic（List<dynamic>）。",
+    "$.mixed[] 出现无法统一的类型（int / string），已降级为 dynamic。",
+    "JSON 键 order_id 已映射为 camelCase 字段 orderId（Order）。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 普通 Dart 完整结果 > 根类名为空时回退 Root，非合法名称转为 PascalCase 1`] = `
+{
+  "code": "class Root {
+  final String userName;
+
+  const Root({
+    required this.userName,
+  });
+
+  factory Root.fromJson(Map<String, dynamic> json) {
+    return Root(
+      userName: json["user_name"] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "user_name": userName,
+    };
+  }
+}
+",
+  "fileName": "root.dart",
+  "rootClassName": "Root",
+  "warnings": [
+    "JSON 键 user_name 已映射为 camelCase 字段 userName（Root）。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 普通 Dart 完整结果 > 根类名为空时回退 Root，非合法名称转为 PascalCase 2`] = `
+{
+  "code": "class N404UserResponse {
+  final String userName;
+
+  const N404UserResponse({
+    required this.userName,
+  });
+
+  factory N404UserResponse.fromJson(Map<String, dynamic> json) {
+    return N404UserResponse(
+      userName: json["user_name"] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "user_name": userName,
+    };
+  }
+}
+",
+  "fileName": "n404_user_response.dart",
+  "rootClassName": "N404UserResponse",
+  "warnings": [
+    "JSON 键 user_name 已映射为 camelCase 字段 userName（N404UserResponse）。",
+  ],
+}
+`;
+
+exports[`generateDartModels / 普通 Dart 完整结果 > 重复嵌套类名与安全根类名 1`] = `
+{
+  "code": "class MyResponse {
+  final Node node;
+  final List<Item> items;
+
+  const MyResponse({
+    required this.node,
+    required this.items,
+  });
+
+  factory MyResponse.fromJson(Map<String, dynamic> json) {
+    return MyResponse(
+      node: Node.fromJson(json["node"] as Map<String, dynamic>),
+      items: (json["items"] as List<dynamic>).map((e) => Item.fromJson(e as Map<String, dynamic>)).toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "node": node.toJson(),
+      "items": items.map((e) => e.toJson()).toList(),
+    };
+  }
+}
+
+class Node {
+  final int value;
+
+  const Node({
+    required this.value,
+  });
+
+  factory Node.fromJson(Map<String, dynamic> json) {
+    return Node(
+      value: json["value"] as int,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "value": value,
+    };
+  }
+}
+
+class Item {
+  final Node2 node;
+
+  const Item({
+    required this.node,
+  });
+
+  factory Item.fromJson(Map<String, dynamic> json) {
+    return Item(
+      node: Node2.fromJson(json["node"] as Map<String, dynamic>),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "node": node.toJson(),
+    };
+  }
+}
+
+class Node2 {
+  final int value;
+
+  const Node2({
+    required this.value,
+  });
+
+  factory Node2.fromJson(Map<String, dynamic> json) {
+    return Node2(
+      value: json["value"] as int,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "value": value,
+    };
+  }
+}
+",
+  "fileName": "my_response.dart",
+  "rootClassName": "MyResponse",
+  "warnings": [
+    "类名 Node 重复，已使用 Node2（$.items[0].node）。",
+  ],
+}
+`;

@@ -12,6 +12,7 @@ import { DEFAULT_PCAP_HEX } from './pcap-parser/constants';
 import { DEFAULT_RTU_HEX } from './modbus-frame-codec/constants';
 import { SAMPLE_ARP_REQUEST } from './arp-packet-codec/constants';
 import { DEFAULT_SAMPLE as JSON_TO_CPP_SAMPLE } from './json-to-cpp/constants';
+import { DEFAULT_SAMPLE as JSON_TO_DART_SAMPLE } from './json-to-dart/constants';
 import { DEFAULT_INPUT as BASE64URL_CONVERTER_SAMPLE } from './base64url-base64-converter/constants';
 import { DEFAULT_PRESET_ID as PAPER_DPI_PRESET, DEFAULT_DPI as PAPER_DPI_DEFAULT } from './paper-size-dpi-calculator/constants';
 import { DEFAULT_FLAT_PRICE as ELECTRICITY_FLAT_PRICE } from './electricity-bill-calculator/constants';
@@ -39975,6 +39976,112 @@ sqrt(area) + 2 * r`,
             question: 'Does the generated code require C++17?',
             answer:
               'Yes. std::optional and std::any are C++17 features, so compile with -std=c++17 or newer. The includes are emitted automatically based on the types actually used.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'json-to-dart',
+    name: 'JSON → Dart Model 生成器',
+    nameEn: 'JSON to Dart Model Generator',
+    description:
+      '粘贴 JSON object，递归生成 null-safe Dart class：支持普通 Dart、json_serializable 与 freezed 三种风格，自动合并对象数组字段、推断 List<T>，处理空数组、null、特殊 key、保留字与重名冲突，可配置根类名和可空字段，并支持格式化、复制及下载 .dart 文件。',
+    descriptionEn:
+      'Paste a JSON object to generate null-safe Dart classes in plain Dart, json_serializable, or freezed style. Recursively merge object-array fields, infer List<T>, and handle empty arrays, nulls, special keys, reserved words, and name collisions. Configure the root class and nullable fields, then format, copy, or download the .dart file.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/json-to-dart',
+    iconName: 'FileCode',
+    tags: ['JSON', 'Dart', 'Flutter', 'Model', 'freezed', 'json_serializable', '代码生成'],
+    tagsEn: ['JSON', 'Dart', 'Flutter', 'Model', 'freezed', 'json_serializable', 'Code Generation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JSON_TO_DART_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'JSON → Dart Model 生成器是一款完全在浏览器本地运行的代码转换工具。粘贴合法的顶层 JSON object 后，它会递归识别嵌套对象、数组、原始类型与缺失字段，生成带空安全类型的 Dart 数据模型。你可以选择手写 fromJson / toJson 的普通 final class，也可以生成 json_serializable 的 @JsonSerializable 结构，或 freezed 的 @freezed、abstract class / mixin 与 factory 结构。工具还会处理 camelCase 字段、原始 JSON key 映射、Dart 保留字、非法标识符和重复类名，减少接口样板代码与手工改名工作。',
+        coreFeatures: [
+          '三种输出风格：普通 Dart（final 字段、const 构造函数、fromJson / toJson）、json_serializable（@JsonSerializable、part、factory）与 freezed（@freezed、mixin、factory、@Default）',
+          '递归生成嵌套 class 与 List<T>，合并同一对象数组中的 key 并集；部分样本缺失或为 null 的字段可空，缺失字段不会被误判为必填',
+          '空数组与无法统一的混合类型安全降级为 List<dynamic> / dynamic，纯 null 值生成 Object?；整数使用 int、浮点使用 double，安全范围外整数与混合数值保守使用 num',
+          '字段统一转 camelCase；snake_case、连字符、数字开头、特殊字符、Dart 关键字及保留成员会安全改名，并在 JSON 序列化风格中保留 @JsonKey(name: ...)，普通风格直接使用原始 key',
+          '根类名可配置并自动转为安全的 PascalCase；重名嵌套类、重复字段名自动编号，同一输入的生成结果确定一致',
+          '支持格式化 JSON、清空、载入示例、复制完整代码和下载 .dart；输入字符数、节点数与嵌套深度均有限制，异常直接显示 JSON.parse 原始错误信息',
+        ],
+        howToUse: [
+          '在左侧粘贴顶层为 object 的 JSON；可先点击「格式化输入」检查结构，或载入示例体验对象数组合并',
+          '在顶部填写根类名，并选择普通 Dart、json_serializable 或 freezed 输出风格',
+          '按需开关「可空字段」：开启时缺失 / null 字段保留可空；关闭后标量与集合尽量使用合理默认值，嵌套 object 仍保留可空并给出提示',
+          '检查类型与命名提示，再点击「复制代码」或「下载 .dart」；使用代码生成风格时按输出中的 part 提示运行项目已有的 build_runner',
+        ],
+        useCases: [
+          '根据 REST API、GraphQL 响应或本地 JSON 样例快速创建 Flutter / Dart 数据模型',
+          '把后端 snake_case、带连字符或特殊字符的 JSON key 转换为符合 Dart 习惯的 camelCase 字段',
+          '为 json_serializable 或 freezed 项目批量起草注解、构造函数与 part 文件声明',
+          '在编写网络层、本地缓存或测试 fixtures 前，快速核对嵌套结构与可空字段',
+        ],
+        privacyNote:
+          '所有 JSON 解析、类型推断、命名转换与代码生成都在当前浏览器主线程本地完成，不上传输入、不调用外部 API、不安装依赖，也不持久化保存业务 JSON。复制与下载仅由你主动触发；请勿把真实令牌或敏感数据粘贴到不受信任的共享设备。',
+        faqs: [
+          {
+            question: '为什么顶层数组不能直接生成？',
+            answer:
+              '首版明确要求顶层 JSON 为 object，以便根类名对应一个确定的模型。若接口返回数组，请先把数组放进一个对象字段，例如 {"items": [...]}，生成后使用 List<Item>；工具也会对数组、null、字符串等非 object 顶层输入显示明确错误。',
+          },
+          {
+            question: '空数组、混合类型和 null 会怎样处理？',
+            answer:
+              '空数组没有元素可用于推断，因此生成 List<dynamic> 并提示；同一位置出现无法统一的对象、字符串、数字等混合类型时降级为 dynamic；只有 null 的字段使用 Object?。null 与一种具体类型共存时会保留该类型并标记可空，不会臆造不存在的类。',
+          },
+          {
+            question: '关闭可空字段后，为什么嵌套对象仍然是可空的？',
+            answer:
+              '字符串、数字、布尔和列表可以在缺失或 null 时使用空字符串、0、false 或空列表等合理默认值，但任意嵌套 object 无法可靠地凭空构造。为避免生成需要虚构必填数据或运行时必然失败的代码，这类字段仍保留可空类型并显示提示，使用前应先判空。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The JSON to Dart Model Generator turns valid top-level JSON objects into null-safe Dart data models entirely in your browser. It recursively recognizes nested objects, arrays, primitives, and missing fields, then emits plain final classes with hand-written fromJson / toJson, @JsonSerializable classes for json_serializable, or @freezed classes with the abstract class / mixin and factory structure. CamelCase fields, original JSON key mappings, Dart reserved words, invalid identifiers, and duplicate class names are handled for you, removing repetitive mapping boilerplate.',
+        coreFeatures: [
+          'Three output styles: plain Dart with final fields, const constructors, fromJson / toJson; json_serializable with @JsonSerializable, part directives and factories; freezed with @freezed, mixins, factories and @Default',
+          'Recursive nested classes and List<T>; object arrays merge by key union, and fields missing from some samples or observed as null remain nullable instead of becoming incorrectly required',
+          'Empty arrays and incompatible mixed values degrade safely to List<dynamic> / dynamic, while null-only values become Object?; integers use int, floats use double, and unsafe integers or mixed numeric values conservatively use num',
+          'Fields become camelCase; snake_case, hyphens, leading digits, punctuation, Dart keywords and reserved members are safely renamed. Serialization styles retain @JsonKey(name: ...), while plain Dart uses original keys directly',
+          'Configurable root class normalized to safe PascalCase; duplicate nested class and field names receive numeric suffixes, and identical input produces deterministic output',
+          'Format JSON, clear the editor, load a sample, copy complete code, or download a .dart file; character, node and depth limits protect the main thread, and errors show the original JSON.parse message',
+        ],
+        howToUse: [
+          'Paste a top-level JSON object on the left; optionally format it first or load the sample to see object-array merging',
+          'Enter a root class name and choose plain Dart, json_serializable, or freezed output',
+          'Configure nullable fields: enabled keeps missing / null fields nullable; disabled applies sensible scalar and collection defaults where possible, while nested objects remain nullable with a warning',
+          'Review type and naming notices, then copy or download the code. For generated-code styles, run your existing build_runner setup according to the emitted part directives',
+        ],
+        useCases: [
+          'Create Flutter / Dart data models from REST APIs, GraphQL responses, or local JSON samples',
+          'Convert backend snake_case, hyphenated, or punctuation-heavy JSON keys into idiomatic camelCase Dart fields',
+          'Draft annotations, constructors, and part declarations for json_serializable or freezed projects',
+          'Check nested structures and nullable fields before implementing networking, local caching, or test fixtures',
+        ],
+        privacyNote:
+          'All JSON parsing, type inference, name normalization, and code generation run locally on the current browser main thread. Input is not uploaded, no external API is called, no dependency is installed, and business JSON is not persisted. Copy and download happen only when requested; avoid pasting real tokens or sensitive data on shared or untrusted devices.',
+        faqs: [
+          {
+            question: 'Why is a top-level array not accepted?',
+            answer:
+              'This version intentionally requires a top-level object so the root class has one clear model. If an endpoint returns an array, wrap it in an object property such as {"items": [...]} and use the resulting List<Item>. Arrays, null, strings, and other non-object roots produce an explicit error.',
+          },
+          {
+            question: 'How are empty arrays, mixed values, and null handled?',
+            answer:
+              'An empty array provides no element evidence, so it becomes List<dynamic> with a warning. Incompatible values at the same position, such as an object and a string, degrade to dynamic; a null-only field becomes Object?. Null alongside one concrete type preserves that type and marks it nullable rather than inventing a class.',
+          },
+          {
+            question: 'Why do nested objects stay nullable when nullable fields are disabled?',
+            answer:
+              'Strings, numbers, booleans, and lists can use defaults such as an empty string, zero, false, or an empty list when missing or null. An arbitrary nested object cannot be constructed reliably without inventing required data. To avoid code that would fail at runtime, those fields remain nullable and a warning reminds you to check for null before use.',
           },
         ],
       },

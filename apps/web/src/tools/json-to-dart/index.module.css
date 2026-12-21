@@ -1,0 +1,277 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.configCard,
+.panel {
+  min-width: 0;
+  border-radius: 12px;
+}
+
+.configCard :global(.ant-card-body) {
+  padding: 18px 20px 14px;
+}
+
+.configGrid {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.65fr) minmax(390px, 1.7fr) minmax(150px, 0.65fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.rootField,
+.nullableField {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.styleField {
+  min-width: 0;
+}
+
+.fieldLabel {
+  display: block;
+  color: var(--app-text-secondary, rgba(0, 0, 0, 0.65));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.styleOptions {
+  display: flex;
+  width: 100%;
+}
+
+.styleOptions :global(.ant-radio-button-wrapper) {
+  flex: 1;
+  text-align: center;
+  padding-inline: 10px;
+}
+
+.nullableField {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 17px;
+}
+
+.fieldHint {
+  display: block;
+  margin-top: 3px;
+  color: var(--app-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.styleDescription {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--app-border-secondary, rgba(127, 127, 127, 0.14));
+  color: var(--app-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sampleActions,
+.outputActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.panel :global(.ant-card-head) {
+  min-height: 48px;
+  padding-inline: 16px;
+}
+
+.panel :global(.ant-card-head-title) {
+  padding-block: 12px;
+}
+
+.panel :global(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+}
+
+.panelTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.counter {
+  color: var(--app-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.editor {
+  min-height: 480px !important;
+  flex: 1;
+  resize: vertical;
+  border-radius: 8px;
+  padding: 14px !important;
+  font-family: var(--app-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace) !important;
+  font-size: 12.5px !important;
+  line-height: 1.7 !important;
+  tab-size: 2;
+}
+
+.codeBlock {
+  min-height: 480px;
+  max-height: 620px;
+  flex: 1;
+  margin: 0;
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--app-border-secondary, rgba(127, 127, 127, 0.14));
+  border-radius: 8px;
+  background: var(--color-fill-quaternary, rgba(127, 127, 127, 0.06));
+  color: var(--app-text-primary, rgba(0, 0, 0, 0.88));
+  font-family: var(--app-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+  white-space: pre;
+}
+
+.panelFooter {
+  margin-top: 10px;
+  color: var(--app-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.warningList {
+  max-height: 180px;
+  margin: 0;
+  overflow: auto;
+  padding-left: 18px;
+}
+
+.warningList li + li {
+  margin-top: 4px;
+}
+
+.notesContent {
+  display: grid;
+  gap: 4px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1180px) {
+  .configGrid {
+    grid-template-columns: minmax(150px, 0.6fr) minmax(360px, 1.4fr);
+  }
+
+  .nullableField {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .fieldHint {
+    display: inline;
+    margin-left: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .editor,
+  .codeBlock {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .configCard :global(.ant-card-body) {
+    padding: 16px;
+  }
+
+  .configGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .nullableField {
+    grid-column: auto;
+    justify-content: space-between;
+  }
+
+  .styleOptions {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .styleOptions :global(.ant-radio-button-wrapper) {
+    flex: 1 0 30%;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .sampleActions,
+  .outputActions {
+    width: 100%;
+  }
+
+  .sampleActions :global(.ant-btn),
+  .outputActions :global(.ant-btn) {
+    flex: 1;
+  }
+
+  .editor,
+  .codeBlock {
+    min-height: 320px;
+    font-size: 12px !important;
+  }
+
+  .panel :global(.ant-card-head) {
+    padding-inline: 12px;
+  }
+
+  .panel :global(.ant-card-body) {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
