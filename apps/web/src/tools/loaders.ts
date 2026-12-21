@@ -18,6 +18,7 @@ export const toolLoaders: Record<
 > = {
   'openapi-breaking-change-checker': () => import('./openapi-breaking-change-checker'),
   'github-actions-needs-checker': () => import('./github-actions-needs-checker'),
+  'git-numstat-hotspots': () => import('./git-numstat-hotspots'),
   'env-contract-diff': () => import('./env-contract-diff'),
   'time-interval-set-calculator': () => import('./time-interval-set-calculator'),
   'webauthn-authdata-decoder': () => import('./webauthn-authdata-decoder'),

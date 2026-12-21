@@ -46,6 +46,7 @@ import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-auth
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
 import { OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE } from './openapi-breaking-change-checker/constants';
 import { DEFAULT_SAMPLE_INPUT as GITHUB_ACTIONS_NEEDS_CHECKER_SAMPLE } from './github-actions-needs-checker/constants';
+import { DEFAULT_SAMPLE_INPUT as GIT_NUMSTAT_HOTSPOTS_SAMPLE } from './git-numstat-hotspots/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
@@ -198,6 +199,84 @@ export const tools: ToolMeta[] = [
           { question: 'Why is the displayed order labeled “partial order”?', answer: 'A complete topology cannot be guaranteed when needs references missing jobs, contains self-loops or multi-node cycles, uses an unparseable value type, or when a job transitively depends on one of these blocked jobs. The tool levels only the remaining determinable acyclic portion and lists unleveled jobs with reasons.' },
           { question: 'Are uses, if, matrices and needs.<id>.result treated as extra dependencies?', answer: 'No. Only jobs.<job_id>.needs is read. Reusable-workflow uses, conditions, matrix combinations and needs.<id>.result expressions are not expanded into nodes or edges; all combinations of a matrix still represent one job.' },
           { question: 'Does the topological order match actual GitHub Actions runtime?', answer: 'No. Levels describe static needs constraints: independent jobs at the same level can run in parallel. Actual execution also depends on runner availability, if conditions, needs results, concurrency, matrix size and reusable workflows, none of which are simulated here.', },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-numstat-hotspots',
+    name: 'Git Numstat 文件热点分析器',
+    nameEn: 'Git Numstat Hotspots',
+    description: '解析 git log --numstat 输出，按完整显示路径统计新增、删除、churn 与提交频次；识别二进制、重命名显示、空提交和解析行号，支持搜索、筛选、排序及完整 CSV/JSON 导出。',
+    descriptionEn: 'Parse git log --numstat output to aggregate additions, deletions, churn, and commit frequency by full displayed path. Detect binary files, rename displays, and empty commits with line-number diagnostics. Search, filter, sort, and export complete CSV/JSON reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-numstat-hotspots',
+    iconName: 'Flame',
+    tags: ['Git', 'git log', 'numstat', '文件热点', 'churn', '提交频次', '重命名', '本地解析'],
+    tagsEn: ['Git', 'git log', 'numstat', 'file hotspots', 'churn', 'commit frequency', 'rename', 'local parsing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_NUMSTAT_HOTSPOTS_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Git Numstat 文件热点分析器用于把一段 git log --numstat 文本转换为文件级改动统计表。它按 numstat 实际显示的完整路径独立聚合新增行、删除行、churn（新增加删除）、出现提交数、二进制条目和重命名显示，并可查看首末提交及提交块明细。它不会连接仓库、执行 Git、读取文件内容或跨提交追溯重命名，也不会把这些指标解释为缺陷率、代码质量、作者绩效或作者贡献。',
+        coreFeatures: [
+          '推荐使用罕见提交标记、哈希和 ISO 日期，同时兼容普通 commit 哈希头、短哈希起始行、RS 记录分隔符、Author/Date 元数据、提交说明及空提交边界；默认无 diff 的 merge 提交只计提交块，不虚构文件',
+          '解析新增/删除计数、二进制 - -、普通 old => new 与 dir/{old => new} 重命名显示，支持路径空格、引号、转义双引号、反斜杠、常见 C 转义和 Git 八进制 UTF-8；普通文件名中的 array=>map 不会误判为重命名',
+          '以解码后的完整显示路径作为聚合键，因此同一路径的普通、双引号及八进制表示会合并；原始路径表示保留在记录和 JSON 中。重命名显示不做新旧路径合并或跨提交追溯',
+          '同一提交内同一路径出现多次时，提交频次只增加一次而新增删除逐行累加；支持文件搜索、最少提交数、二进制/重命名筛选，以及按 churn、提交数、新增、删除、路径升降序排序和分页',
+          '无效计数、缺失路径、未闭合引号和无法识别的内容保留物理行号、提交上下文及原始行；错误与警告不会被静默吞掉，有效行继续解析。字符数和行数超限时整体拒绝，避免把截断结果当作完整统计',
+          'CSV 与 JSON 均导出全部已解析文件而不受搜索、筛选、排序或分页影响；JSON 还包含逐条文件记录、提交块、统计、诊断和指标口径。输入停止后延迟解析，减少大文本编辑时的重复计算',
+        ],
+        howToUse: [
+          '在自己的仓库中先确定要分析的提交范围，然后运行页面给出的推荐命令：git -c core.quotePath=false log --date=iso-strict --format=\'__GIT_NUMSTAT_HOTSPOT_COMMIT__ %H %ad\' --numstat。可用 -n、--since、--until、--author 或路径参数缩小范围；若不需要默认无补丁的 merge 提交，可自行添加 --no-merges',
+          '将完整标准输出粘贴到输入框，或点击「载入示例」。也兼容 git log --numstat 默认的 commit <hash> 头和每行以哈希开头的自定义格式；不要使用 --numstat -z，因为当前不支持 NUL 分隔路径',
+          '等待输入停止后的短暂解析，先查看提交块、路径数、新增、删除、churn 和错误/警告。打开「行号诊断」可回到原始物理行定位无效文件行或无法识别的提交块，打开「提交块明细」可核对空提交和 merge 提交',
+          '按完整路径搜索，设置最少提交数，筛选含二进制或重命名显示的条目，再选择排序指标和方向。表格分页只影响当前页面；打开「首末提交」可按日志遍历顺序查看该路径的首末哈希与可用日期',
+          '点击「完整 CSV」或「完整 JSON」导出全部解析结果。CSV 为每个显示路径输出一行，JSON 另含逐条记录与诊断；两者都不代表当前筛选结果，也不会补充 Git 仓库中的历史或作者信息',
+        ],
+        useCases: [
+          '在一次迭代、某个版本区间或指定目录的导出日志中，快速找出 churn 较高、重复出现在多个提交中的文件，作为代码评审和测试覆盖排查的线索',
+          '比较新增行、删除行与提交频次的不同排序，识别反复修改或集中删除的路径，再回到 Git 历史和源码确认具体原因，而不是仅凭行数判断质量',
+          '核对二进制资源、重命名显示、空提交和 merge 块在 numstat 输出中的记录情况，并通过行号诊断排查复制不完整、混入其他日志或格式不受支持的输入',
+          '将完整文件统计交给表格软件或本地脚本继续处理，或保存包含原始记录和诊断的 JSON 作为一次文本分析的可复核快照',
+        ],
+        privacyNote: '所有解析、聚合、筛选和导出均在当前浏览器本地完成，不上传粘贴内容，也不主动写入本地存储。工具不会执行 Git、访问仓库或读取路径指向的文件。日志路径、提交哈希、日期、原始行及导出文件可能包含内部项目信息，分享或下载到共享位置前请确认范围并按需脱敏。',
+        faqs: [
+          { question: 'Churn 和提交数应如何解释？', answer: 'Churn 是同一显示路径的新增行与删除行之和，二进制条目没有行数，因此只增加二进制出现次数。提交数是包含该路径有效 numstat 行的不同提交块数量；同一提交内重复出现只计一次提交，但每行的新增删除都会累加。它们只是改动规模和出现频率的线索，不是缺陷率、风险评分、作者贡献或代码质量结论。' },
+          { question: '为什么重命名前后的路径没有自动合并？', answer: '本工具没有仓库和后续历史上下文，也不做跨提交重命名追溯。numstat 中的 old => new 或 dir/{old => new} 作为当前显示字符串独立成组，下一次提交出现的新路径也是另一组。这样不会猜测 Git 的相似度或把历史旧名错误并入新名；需要完整文件谱系时，应在仓库中使用 git log --follow 等专门分析。' },
+          { question: '导出是否只包含当前表格结果？', answer: '不是。CSV 和 JSON 都导出全部已解析文件，不受搜索、最少提交数、类型筛选、排序、首末提交开关或分页影响。CSV 包含聚合指标及首末提交字段；JSON 还包含全部逐条文件记录、提交块、问题和统计。若只需要某个子集，可先在表格中查看筛选结果，再使用浏览器或表格软件处理完整导出。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Git Numstat Hotspots turns pasted git log --numstat text into file-level change statistics. It independently aggregates additions, deletions, churn (additions plus deletions), contributing commit count, binary entries, and rename displays by the full path shown by numstat. You can also inspect first/last commits and commit-block details. It never connects to a repository, runs Git, reads file contents, or traces renames across commits, and it does not interpret these metrics as defect rates, code quality, author performance, or author contribution.',
+        coreFeatures: [
+          'Use the recommended unique commit marker with hash and ISO dates, or parse ordinary commit hash headers, short-hash line beginnings, RS record separators, Author/Date metadata, commit messages, and empty commit boundaries. Merge commits without diffs count as blocks without invented files',
+          'Parse addition/deletion counts, binary - - entries, ordinary old => new and dir/{old => new} rename displays, quoted paths with spaces, escaped quotes and backslashes, common C escapes, and Git octal UTF-8. Ordinary filenames such as array=>map are not mislabeled as renames',
+          'Aggregate by the complete decoded display path, so plain, quoted, and octal representations of the same path merge. Raw path representations remain available in records and JSON; rename displays are not merged with old/new paths or traced across commits',
+          'Count a path only once per commit even if it occurs multiple times in that block, while accumulating every addition and deletion. Search paths, filter by minimum commits or binary/rename entries, sort by churn, commit count, additions, deletions, or path, and paginate results',
+          'Retain physical line numbers, commit context, and raw lines for invalid counts, missing paths, unterminated quotes, and unrecognized content. Errors and warnings are never silently discarded, and valid rows continue to parse. Character and line limits reject oversized input as a whole instead of presenting truncated statistics',
+          'Export all parsed files to CSV or JSON regardless of search, filters, sorting, or pagination. JSON additionally includes per-change records, commit blocks, statistics, diagnostics, and metric semantics. Parsing is debounced while large text is edited to avoid repeated work on every keystroke',
+        ],
+        howToUse: [
+          'Choose the commit range in your own repository and run the recommended command shown in the page: git -c core.quotePath=false log --date=iso-strict --format=\'__GIT_NUMSTAT_HOTSPOT_COMMIT__ %H %ad\' --numstat. Narrow it with -n, --since, --until, --author, or path arguments. Add --no-merges yourself if you want to omit merge commits that have no default patch output',
+          'Paste the complete standard output into the input, or load the sample. Ordinary git log --numstat commit <hash> headers and custom lines beginning with a hash are also accepted. Do not use --numstat -z because NUL-separated paths are not supported',
+          'Wait briefly for debounced parsing, then review commit blocks, path count, additions, deletions, churn, and errors/warnings. Open Line diagnostics to locate invalid file rows or unrecognized blocks by physical line; open Commit blocks to verify empty and merge commits',
+          'Search by full path, set the minimum commit count, filter for binary or rename displays, and choose a sort key and direction. Pagination affects only the visible table. Enable First/last commits to inspect hashes and available dates in log traversal order',
+          'Download complete CSV or JSON to export every parsed file. CSV has one row per displayed path, while JSON also includes per-change records and diagnostics. Neither export represents only the current filtered table, and neither adds repository history or author data',
+        ],
+        useCases: [
+          'Identify files with high churn or repeated changes across commits in an iteration, release range, or directory-specific log, then use them as leads for review and test-coverage investigation',
+          'Compare additions, deletions, and commit-frequency rankings to locate repeatedly modified or heavily deleted paths, and return to actual Git history and source code for causes rather than judging quality from line counts alone',
+          'Check how binary assets, rename displays, empty commits, and merge blocks appear in numstat output, and use line diagnostics to detect truncated copies, mixed log text, or unsupported formats',
+          'Send complete file statistics to spreadsheet tools or local scripts, or save JSON containing individual records and diagnostics as a reviewable snapshot of one text analysis',
+        ],
+        privacyNote: 'All parsing, aggregation, filtering, and exporting happen locally in the current browser. Pasted content is not uploaded or deliberately persisted to local storage. The tool does not run Git, access repositories, or read files named in the log. Paths, commit hashes, dates, raw lines, and exported files may reveal internal project information; review them before sharing or saving to shared locations and redact them as needed.',
+        faqs: [
+          { question: 'How should churn and commit count be interpreted?', answer: 'Churn is additions plus deletions for the same displayed path. Binary entries have no line counts and only increase the binary occurrence count. Commit count is the number of distinct parsed commit blocks containing a valid numstat row for that path. Multiple occurrences in one commit count once for frequency, but every row contributes additions and deletions. These are clues about change volume and frequency, not defect rates, risk scores, author contribution, or code-quality conclusions.' },
+          { question: 'Why are paths before and after a rename not merged automatically?', answer: 'The tool has no repository or subsequent history context and deliberately performs no cross-commit rename tracing. A numstat display such as old => new or dir/{old => new} forms its own group, and a new path in a later commit is another group. This avoids guessing Git similarity scores or incorrectly folding historical names into current names. Use a repository-aware command such as git log --follow when you need full file lineage.' },
+          { question: 'Do exports contain only the current table results?', answer: 'No. Both CSV and JSON export all parsed files, independent of search, minimum commits, kind filters, sorting, the first/last-commit switch, and pagination. CSV contains aggregate metrics and first/last commit fields; JSON additionally includes every individual file record, commit block, issue, and statistic. Inspect the filtered table first if you need a subset, then process the complete export in a spreadsheet or another tool.' },
         ],
       },
     },

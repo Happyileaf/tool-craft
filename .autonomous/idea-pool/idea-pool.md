@@ -473,7 +473,7 @@
 | 20261221102712 | SQLite WAL 帧与提交事务审计器（页号 / salt / 提交边界 / 校验异常） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102712.md) |
 | 20261221102714 | CAN candump 日志聚合器（帧 ID / 载荷频次 / 周期抖动 / 错误帧） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102714.md) |
 | 20261221102715 | CycloneDX SBOM 组件清单与引用完整性检查器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102715.md) |
-| 20261221102716 | Git numstat 历史变更热点分析器（文件 churn / 提交频次 / 二进制与重命名记录） | Web Tool | Existing Gap | Claimed | 2026-12-21 | trae-agent | [详情](./idea-details/20261221102716.md) |
+| 20261221102716 | Git numstat 历史变更热点分析器（文件 churn / 提交频次 / 二进制与重命名记录） | Web Tool | Existing Gap | In Progress | 2026-12-21 | trae-agent | [详情](./idea-details/20261221102716.md) |
 | 20261221121042 | .netrc 账户配置解析与安全诊断器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221121042.md) |
 | 20261221121043 | resolv.conf 解析与配置校验器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221121043.md) |
 
