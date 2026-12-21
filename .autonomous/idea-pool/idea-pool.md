@@ -479,4 +479,5 @@
 | 2026122122015802 | sshd_config 语法与 Match 区块检查器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/2026122122015802.md) |
 | 2026122122015803 | WireGuard wg-quick 配置静态校验器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/2026122122015803.md) |
 | 2026122122015804 | MP3 MPEG 音频帧头与 VBR 信息扫描器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/2026122122015804.md) |
+| 20261222000209 | OCI Image Layout 离线镜像完整性检查器（索引 / Manifest / Blob 引用与摘要校验） | Web Tool | Existing Gap | Pending | 2026-12-22 | | [详情](./idea-details/20261222000209.md) |
 
