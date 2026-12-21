@@ -16,13 +16,15 @@
     "antd": "^6.6.5",
     "bcryptjs": "^3.0.3",
     "clsx": "^2",
+    "fast-xml-parser": "^5.12.1",
     "geist": "^1.7.2",
     "lucide-react": "^1.47.0",
     "next": "^16.4.2",
     "qrcode": "^1.5.4",
     "react": "^19",
     "react-dom": "^19",
-    "tailwind-merge": "^3"
+    "tailwind-merge": "^3",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

@@ -1,0 +1,379 @@
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.editor {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.editorFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.characterCount {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.errorLine {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.alertSpacing {
+  margin-top: 6px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  min-width: 0;
+}
+
+.statCard :global(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 100%;
+  padding: 14px 16px;
+}
+
+.statLabel {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.statValue {
+  color: var(--ant-color-text);
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.statValue[data-tone='warning'] {
+  color: var(--ant-color-warning);
+}
+
+.statValue[data-tone='danger'] {
+  color: var(--ant-color-error);
+}
+
+.statValue[data-tone='success'] {
+  color: var(--ant-color-success);
+}
+
+.statHint {
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.exportBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.diagnosticGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.diagnosticCard {
+  min-width: 0;
+}
+
+.diagnosticCard :global(.ant-card-body) {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.diagnosticList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.diagnosticItem,
+.cycleItem {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.cycleItem {
+  align-items: flex-start;
+}
+
+.cyclePath {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.jobName,
+.jobNameDanger {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ant-color-fill-quaternary);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.jobName {
+  color: var(--ant-color-text);
+}
+
+.jobNameDanger {
+  color: var(--ant-color-error);
+  background: var(--ant-color-error-bg);
+}
+
+.pathArrow {
+  flex: none;
+  color: var(--ant-color-text-tertiary);
+  font-size: 10px;
+}
+
+.classificationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.classificationItem {
+  min-width: 0;
+  padding-right: 16px;
+  border-right: 1px solid var(--ant-color-border-secondary);
+}
+
+.classificationItem:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.classificationHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.classificationDescription {
+  display: block;
+  min-height: 34px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.jobChips,
+.levelJobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jobTag {
+  max-width: 100%;
+  margin-inline-end: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    monospace;
+}
+
+.emptyHint,
+.unknownHint {
+  font-size: 12px;
+}
+
+.unknownHint {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.55;
+}
+
+.topologyWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.levelRow {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary);
+}
+
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--ant-color-primary-bg);
+  color: var(--ant-color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.levelContent {
+  min-width: 0;
+}
+
+.levelRule {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.orderBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ant-color-border);
+}
+
+.orderList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+}
+
+.orderItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.orderIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ant-color-fill-secondary);
+  color: var(--ant-color-text-secondary);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.jobCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.blockedReason {
+  color: var(--ant-color-warning);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.needsCell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.monoText {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .statsGrid,
+  .diagnosticGrid,
+  .classificationGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .classificationItem {
+    padding-right: 0;
+    padding-bottom: 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--ant-color-border-secondary);
+  }
+
+  .classificationItem:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .classificationDescription {
+    min-height: 0;
+  }
+
+  .editorFooter {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .levelRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .levelBadge {
+    width: fit-content;
+    padding: 0 10px;
+  }
+}

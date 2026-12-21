@@ -1,0 +1,134 @@
+.tool {
+  width: 100%;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.command {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--ant-color-border-secondary, #d9d9d9);
+  border-radius: 6px;
+  background: var(--ant-color-fill-quaternary, #fafafa);
+  color: var(--ant-color-text-secondary, #595959);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.inputMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.statCard {
+  height: 100%;
+}
+
+.statLabel {
+  display: block;
+  font-size: 12px;
+}
+
+.statValue {
+  margin: 3px 0;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.statDetail {
+  display: block;
+  min-height: 30px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.additions {
+  color: var(--ant-color-success, #389e0d);
+  font-variant-numeric: tabular-nums;
+}
+
+.deletions {
+  color: var(--ant-color-error, #cf1322);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.searchInput {
+  flex: 1 1 280px;
+  min-width: 220px;
+}
+
+.numberInput {
+  width: 76px;
+}
+
+.kindSelect {
+  width: 172px;
+}
+
+.sortSelect {
+  width: 142px;
+}
+
+.directionSelect {
+  width: 92px;
+}
+
+.semantics {
+  margin-bottom: 12px;
+}
+
+.pathCell {
+  width: 100%;
+  min-width: 260px;
+}
+
+.rawPath,
+.dateText {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.rawLine {
+  display: block;
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
+.footerNote {
+  display: block;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .statValue {
+    font-size: 21px;
+  }
+
+  .searchInput {
+    flex-basis: 100%;
+  }
+}

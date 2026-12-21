@@ -44,6 +44,11 @@ import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validato
 import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
+import { OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE } from './openapi-breaking-change-checker/constants';
+import { DEFAULT_SAMPLE_INPUT as GITHUB_ACTIONS_NEEDS_CHECKER_SAMPLE } from './github-actions-needs-checker/constants';
+import { DEFAULT_SAMPLE_INPUT as GIT_NUMSTAT_HOTSPOTS_SAMPLE } from './git-numstat-hotspots/constants';
+import { DEFAULT_SAMPLE_INPUT as JUNIT_XML_SUMMARY_SAMPLE } from './junit-xml-summary/constants';
+import { DEFAULT_SAMPLE_INPUT as GITHUB_ACTIONS_MATRIX_EXPANDER_SAMPLE } from './github-actions-matrix-expander/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
@@ -58,6 +63,432 @@ import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-su
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'openapi-breaking-change-checker',
+    name: 'OpenAPI 破坏性变更检查器',
+    nameEn: 'OpenAPI Breaking Change Checker',
+    description: '对比新旧 OpenAPI 3.x JSON，仅检查 path + method 操作删除，以及保留操作新增必填参数或 optional → required；按 query/header/path/cookie 与 name 区分参数，支持同文件局部 $ref 和 Markdown/JSON 报告。',
+    descriptionEn: 'Compare old and new OpenAPI 3.x JSON for removed path + method operations and new required or optional-to-required parameters on retained operations. Distinguish parameters by query/header/path/cookie and name, resolve local $refs, and export Markdown/JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/openapi-breaking-change-checker',
+    iconName: 'Shuffle',
+    tags: ['OpenAPI', 'Swagger', '破坏性变更', 'API 兼容', '参数校验', 'JSON'],
+    tagsEn: ['OpenAPI', 'Swagger', 'Breaking Changes', 'API Compatibility', 'Parameters', 'JSON'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'OpenAPI 破坏性变更检查器用于比较新旧两份 OpenAPI 3.x JSON，并报告两类明确限定的变化：path + method 对应的操作被删除；保留操作中出现新增必填参数，或已有可选参数变为必填。参数以 query/header/path/cookie 位置和 name 共同识别，路径级参数会与操作级参数合并。支持路径项、操作和参数对象的同文件局部 $ref（#/...）。本工具不是完整的 OpenAPI 校验器或兼容性证明工具：未覆盖其他兼容规则，不等于完全兼容。',
+        coreFeatures: [
+          '按 path 与 HTTP method 精确匹配操作，区分删除端点、新增端点和新增方法；删除操作不再重复报告其内部参数变化',
+          '检查保留操作的新增必填参数及 optional → required 变化，以 in + name 识别 query、header、path、cookie 参数，并处理路径级参数覆盖',
+          '解析同文件 #/... 局部引用及 JSON Pointer 转义；外部引用、无效指针、循环引用、重复参数、非法 JSON 和缺失 paths 会在对应侧明确报错',
+          '提供变更统计、类型筛选、端点与参数搜索、新旧定义快照，以及不受筛选影响的完整 JSON 和 Markdown 复制/下载',
+        ],
+        howToUse: [
+          '在旧版和新版编辑框分别粘贴 OpenAPI 3.x JSON，也可点击“载入示例”；defaultInput 若由外部传入，会作为旧版初始内容',
+          '检查两侧的解析错误。存在无效 JSON、非法版本、缺失 paths、重复参数或无法解析的局部引用时，不会生成可能误导为“无变更”的比较结论',
+          '查看统计和明细表，按变更类型筛选，或搜索 path、method、参数名、参数位置及来源；展开一行可查看新旧定义与引用来源',
+          '复制或下载完整 JSON、Markdown 报告。导出包含范围声明、汇总、参数身份、required 状态和定义快照，且不受当前筛选条件影响',
+        ],
+        useCases: [
+          'API 版本发布前快速确认是否删除了仍被调用的 GET、POST 等具体操作，而不是只比较路径字符串',
+          '评审接口参数契约，发现新增的 query/header/path/cookie 必填项，或旧版可选参数在新版变为必填',
+          '在代码评审、变更单或发布说明中归档带端点、参数位置、名称和新旧定义的 JSON/Markdown 证据',
+        ],
+        privacyNote: 'JSON 解析、局部引用解析、比较、筛选和导出均在当前浏览器本地完成，不发起网络请求，也不使用 localStorage 保存输入。报告和导出会包含参数及操作定义快照，可能暴露内部接口、参数名或示例值；分享前请检查并自行脱敏。请勿在不可信设备或浏览器扩展环境中处理敏感规范。',
+        faqs: [
+          { question: '同名参数为什么要同时看 in 和 name？', answer: 'OpenAPI 允许同一个 name 出现在不同位置，例如 query token 与 header token 是两个独立参数。工具使用 query/header/path/cookie 位置加 name 作为身份，因此只有同一身份的 optional → required 才计为已有参数变必填；新位置上的必填同名参数计为新增必填。' },
+          { question: '旧版没有写 required: false，会被当成可选吗？', answer: '会。除 path 参数按规范必须为 required: true 外，required 省略时按 false 处理。因此旧版省略 required、新版显式设置 required: true 会报告为“可选参数变为必填”；旧版或新版 required 不是布尔值则会报错。' },
+          { question: '显示未发现变更是否代表 API 完全兼容？', answer: '不代表。工具只检查端点删除、保留操作新增必填参数和 optional → required，不检查请求体、响应结构、类型、枚举、认证、服务器、分页或其他兼容规则。即使结果为零，也仍需结合完整契约测试和其他兼容性检查。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'OpenAPI Breaking Change Checker compares old and new OpenAPI 3.x JSON documents for two explicitly scoped changes: removal of an operation identified by path + method, and, on retained operations, a newly required parameter or an optional parameter becoming required. Parameters are identified by query/header/path/cookie location plus name, and path-level parameters are merged with operation-level parameters. Same-file local $refs (#/...) for path items, operations, and parameter objects are supported. This is not a full OpenAPI validator or a proof of compatibility: other compatibility rules are not covered, and no findings do not mean full compatibility.',
+        coreFeatures: [
+          'Match operations by exact path and HTTP method to distinguish removed endpoints, added paths, and added methods without reporting parameter changes inside a removed operation',
+          'Detect new required parameters and optional-to-required changes on retained operations, using in + name for query, header, path, and cookie parameters with path-level override semantics',
+          'Resolve same-file #/... refs and JSON Pointer escaping; report malformed JSON, unsupported versions, missing paths, duplicate parameters, external refs, missing targets, and circular refs on the affected side',
+          'Show totals, type filters, endpoint/parameter search, and old/new definition snapshots; copy or download complete JSON and Markdown reports independent of current filters',
+        ],
+        howToUse: [
+          'Paste old and new OpenAPI 3.x JSON into their editors, or load the example. An externally supplied defaultInput initializes the old side',
+          'Review parsing errors on each side. Invalid JSON, unsupported versions, missing paths, duplicate parameters, or unresolved local refs prevent a comparison that could misleadingly imply no changes',
+          'Inspect statistics and the findings table; filter by type or search path, method, parameter name, location, and source. Expand a row to view old/new definitions and reference sources',
+          'Copy or download the complete JSON or Markdown report. Exports include the scope limitation, totals, parameter identities, required states, and definition snapshots, and are not narrowed by filters',
+        ],
+        useCases: [
+          'Before an API release, confirm that concrete GET, POST, or other operations were removed rather than merely comparing path strings',
+          'Review parameter contracts to find new required query/header/path/cookie entries or previously optional parameters that became required',
+          'Archive JSON or Markdown evidence with endpoints, parameter locations and names, and old/new definitions for code review, change tickets, or release notes',
+        ],
+        privacyNote: 'JSON parsing, local reference resolution, comparison, filtering, and export all run locally in your browser. No network requests are made and inputs are not stored in localStorage. Reports and exports contain operation and parameter definition snapshots, which may reveal internal endpoints, parameter names, or example values; review and redact them before sharing. Avoid processing sensitive specifications on untrusted devices or with untrusted browser extensions.',
+        faqs: [
+          { question: 'Why do both in and name matter for parameters?', answer: 'OpenAPI allows the same name in different locations; query token and header token are distinct parameters. The checker uses query/header/path/cookie location plus name as identity. Only an optional-to-required transition for the same identity is classified as became-required, while a required name in a new location is classified as newly required.' },
+          { question: 'Is an omitted required field treated as optional in the old document?', answer: 'Yes. Except for path parameters, which must be required: true by the specification, omitted required is treated as false. Thus an omitted old required followed by required: true is reported as optional-to-required, while a non-boolean required value causes an error.' },
+          { question: 'Do zero findings prove that the API is fully compatible?', answer: 'No. The checker covers only removed operations, new required parameters on retained operations, and optional-to-required changes. It does not inspect request bodies, responses, types, enums, authentication, servers, pagination, or other compatibility rules. Zero findings still require contract tests and additional compatibility checks.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'github-actions-needs-checker',
+    name: 'GitHub Actions needs 依赖与循环检查器',
+    nameEn: 'GitHub Actions Needs Dependency & Cycle Checker',
+    description: '解析 workflow 的 jobs.<id>.needs，检查缺失或重复依赖、自依赖与环，并计算 Job DAG 的拓扑层级和执行顺序。',
+    descriptionEn: 'Parse jobs.<id>.needs in a workflow to find missing or duplicate dependencies, self-loops and cycles, and calculate DAG levels and execution order.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/github-actions-needs-checker',
+    iconName: 'Link2',
+    tags: ['GitHub Actions', 'workflow', 'needs', 'Job 依赖', 'DAG', '循环检测', '拓扑排序'],
+    tagsEn: ['GitHub Actions', 'workflow', 'needs', 'job dependencies', 'DAG', 'cycle detection', 'topological sort'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GITHUB_ACTIONS_NEEDS_CHECKER_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器本地把单个 GitHub Actions workflow 的 jobs.<job_id>.needs 转成静态依赖图，列出直接依赖、下游 Job、拓扑层级和按层展开的顺序，并定位缺失 Job、重复 needs、自依赖与多节点环。它只检查 needs 关系，不运行 workflow，也不验证 Actions 的实际执行结果。',
+        coreFeatures: [
+          '同时识别字符串和字符串数组形式的 needs，重复声明会保留在原始明细中但不会重复建边；空数组正确视为入口',
+          '报告不存在的 Job、重复依赖、自依赖及所有已识别的简单环，并展示首尾闭合的 Job 路径；不受环旋转造成的重复报告干扰',
+          '按最长依赖路径计算第 0 层起的拓扑层级，区分入口、汇聚与孤立 Job；缺失、环或非法 needs 导致无法完整排序时，仅展示明确标注的可确定局部顺序',
+          '提供 Job 明细表、依赖边表、统计与错误卡片，以及同一份图结果驱动的 JSON 复制和 JSON/CSV 导出；YAML 语法错误及重复 Job key 会给出行列信息',
+        ],
+        howToUse: [
+          '粘贴单个 workflow YAML，确保顶层存在非空 jobs 映射；也可以点击“载入示例”查看完整发布流水线',
+          '查看统计卡片和诊断区域，先修正 YAML 语法、重复 Job key、缺失依赖、类型错误或循环路径',
+          '在拓扑层级中查看可并行的同层 Job 与按层展开的顺序，或切换到 Job 明细、依赖边检查直接 needs 和下游关系',
+          '复制或导出 JSON 以保留完整分析结果，或导出 CSV 用于表格复核；存在未分层 Job 时，不要把局部顺序当作完整执行计划',
+        ],
+        useCases: [
+          '推送 workflow 前检查 needs 中的 Job 名称拼写、重命名遗留和不存在的依赖目标',
+          '重构构建、测试、安全扫描与部署流水线时梳理上下游关系，发现间接循环和被阻塞的发布 Job',
+          '多人维护复杂 CI 配置时识别重复 needs、孤立任务以及可并行的同层 Job',
+          '代码评审或故障排查时导出依赖图快照，核对哪些 Job 位于关键依赖链上',
+        ],
+        privacyNote: '所有 YAML 解析、建图和导出均在当前浏览器页面内完成，不会上传 workflow，不请求 GitHub 或其他远程仓库，也不执行其中的表达式、Shell 命令或 Action。',
+        faqs: [
+          { question: '为什么页面给出的顺序被标记为“局部顺序”？', answer: '当 needs 指向不存在的 Job、出现自依赖或多节点环、存在无法解析的 needs 类型，或某个 Job 间接依赖这些异常节点时，无法为全部 Job 给出可靠拓扑。页面只对其余可确定的无环部分分层，并列出未分层 Job 及原因。' },
+          { question: 'uses、if、矩阵和 needs.<id>.result 会被当成额外依赖吗？', answer: '不会。本工具只读取 jobs.<job_id>.needs。reusable workflow 的 uses、条件表达式、矩阵组合以及 needs.<id>.result 均不展开为节点或边；矩阵中的多个运行组合仍只对应同一个 Job。' },
+          { question: '这里的拓扑顺序是否等同于 GitHub Actions 的真实运行时间？', answer: '不等同。层级只表示静态 needs 约束：同层且无依赖关系的 Job 具备并行条件。实际运行还受 runner 可用性、if 条件、needs 结果、concurrency、矩阵规模和 reusable workflow 等影响，本工具不模拟这些运行时行为。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turns the jobs.<job_id>.needs field of a single GitHub Actions workflow into a static dependency graph locally in your browser. It lists direct dependencies, downstream jobs, topological levels and a level-by-level order, and identifies missing jobs, duplicate needs, self-dependencies and multi-node cycles. It inspects only needs relationships; it does not run workflows or validate actual Actions execution results.',
+        coreFeatures: [
+          'Supports both string and string-array needs values. Repeated declarations remain visible in raw job details but do not create duplicate edges, and an empty array is correctly treated as an entry job.',
+          'Reports missing jobs, duplicate dependencies, self-loops and all discovered simple cycles with closed job paths, without duplicate reports caused only by rotating the starting node of a cycle.',
+          'Computes levels from zero using the longest dependency path and distinguishes entry, sink and isolated jobs. When missing references, cycles or invalid needs prevent a complete order, only explicitly labeled, determinable partial levels are shown.',
+          'Includes job and edge tables, summary and error cards, JSON copy, and JSON/CSV exports generated from the same graph result. YAML syntax errors and duplicate job keys include source positions when available.',
+        ],
+        howToUse: [
+          'Paste one workflow YAML document with a non-empty top-level jobs map, or click Load sample to inspect a complete release pipeline.',
+          'Review the summary and diagnostics, then fix YAML syntax, duplicate job keys, missing dependencies, invalid types or cycle paths.',
+          'Inspect parallel candidates and the level-by-level order in Topology, or open the Jobs and Edges tabs to review direct needs and downstream relationships.',
+          'Copy or export JSON for the full analysis, or export CSV for spreadsheet review. If jobs remain unleveled, do not treat the partial order as a complete execution plan.',
+        ],
+        useCases: [
+          'Check needs spelling, stale references after renames and nonexistent dependency targets before pushing a workflow.',
+          'Map upstream and downstream relationships while restructuring build, test, security and deployment pipelines, and find indirect cycles or blocked release jobs.',
+          'Identify duplicate needs, isolated jobs and same-level parallel candidates in collaboratively maintained CI configuration.',
+          'Export a dependency snapshot during code review or troubleshooting to verify which jobs belong to a critical dependency chain.',
+        ],
+        privacyNote: 'All YAML parsing, graph construction and exports happen in the current browser page. Your workflow is not uploaded, no GitHub or other remote repository is contacted, and no expressions, shell commands or actions from the workflow are executed.',
+        faqs: [
+          { question: 'Why is the displayed order labeled “partial order”?', answer: 'A complete topology cannot be guaranteed when needs references missing jobs, contains self-loops or multi-node cycles, uses an unparseable value type, or when a job transitively depends on one of these blocked jobs. The tool levels only the remaining determinable acyclic portion and lists unleveled jobs with reasons.' },
+          { question: 'Are uses, if, matrices and needs.<id>.result treated as extra dependencies?', answer: 'No. Only jobs.<job_id>.needs is read. Reusable-workflow uses, conditions, matrix combinations and needs.<id>.result expressions are not expanded into nodes or edges; all combinations of a matrix still represent one job.' },
+          { question: 'Does the topological order match actual GitHub Actions runtime?', answer: 'No. Levels describe static needs constraints: independent jobs at the same level can run in parallel. Actual execution also depends on runner availability, if conditions, needs results, concurrency, matrix size and reusable workflows, none of which are simulated here.', },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-numstat-hotspots',
+    name: 'Git Numstat 文件热点分析器',
+    nameEn: 'Git Numstat Hotspots',
+    description: '解析 git log --numstat 输出，按完整显示路径统计新增、删除、churn 与提交频次；识别二进制、重命名显示、空提交和解析行号，支持搜索、筛选、排序及完整 CSV/JSON 导出。',
+    descriptionEn: 'Parse git log --numstat output to aggregate additions, deletions, churn, and commit frequency by full displayed path. Detect binary files, rename displays, and empty commits with line-number diagnostics. Search, filter, sort, and export complete CSV/JSON reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-numstat-hotspots',
+    iconName: 'Flame',
+    tags: ['Git', 'git log', 'numstat', '文件热点', 'churn', '提交频次', '重命名', '本地解析'],
+    tagsEn: ['Git', 'git log', 'numstat', 'file hotspots', 'churn', 'commit frequency', 'rename', 'local parsing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_NUMSTAT_HOTSPOTS_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Git Numstat 文件热点分析器用于把一段 git log --numstat 文本转换为文件级改动统计表。它按 numstat 实际显示的完整路径独立聚合新增行、删除行、churn（新增加删除）、出现提交数、二进制条目和重命名显示，并可查看首末提交及提交块明细。它不会连接仓库、执行 Git、读取文件内容或跨提交追溯重命名，也不会把这些指标解释为缺陷率、代码质量、作者绩效或作者贡献。',
+        coreFeatures: [
+          '推荐使用罕见提交标记、哈希和 ISO 日期，同时兼容普通 commit 哈希头、短哈希起始行、RS 记录分隔符、Author/Date 元数据、提交说明及空提交边界；默认无 diff 的 merge 提交只计提交块，不虚构文件',
+          '解析新增/删除计数、二进制 - -、普通 old => new 与 dir/{old => new} 重命名显示，支持路径空格、引号、转义双引号、反斜杠、常见 C 转义和 Git 八进制 UTF-8；普通文件名中的 array=>map 不会误判为重命名',
+          '以解码后的完整显示路径作为聚合键，因此同一路径的普通、双引号及八进制表示会合并；原始路径表示保留在记录和 JSON 中。重命名显示不做新旧路径合并或跨提交追溯',
+          '同一提交内同一路径出现多次时，提交频次只增加一次而新增删除逐行累加；支持文件搜索、最少提交数、二进制/重命名筛选，以及按 churn、提交数、新增、删除、路径升降序排序和分页',
+          '无效计数、缺失路径、未闭合引号和无法识别的内容保留物理行号、提交上下文及原始行；错误与警告不会被静默吞掉，有效行继续解析。字符数和行数超限时整体拒绝，避免把截断结果当作完整统计',
+          'CSV 与 JSON 均导出全部已解析文件而不受搜索、筛选、排序或分页影响；JSON 还包含逐条文件记录、提交块、统计、诊断和指标口径。输入停止后延迟解析，减少大文本编辑时的重复计算',
+        ],
+        howToUse: [
+          '在自己的仓库中先确定要分析的提交范围，然后运行页面给出的推荐命令：git -c core.quotePath=false log --date=iso-strict --format=\'__GIT_NUMSTAT_HOTSPOT_COMMIT__ %H %ad\' --numstat。可用 -n、--since、--until、--author 或路径参数缩小范围；若不需要默认无补丁的 merge 提交，可自行添加 --no-merges',
+          '将完整标准输出粘贴到输入框，或点击「载入示例」。也兼容 git log --numstat 默认的 commit <hash> 头和每行以哈希开头的自定义格式；不要使用 --numstat -z，因为当前不支持 NUL 分隔路径',
+          '等待输入停止后的短暂解析，先查看提交块、路径数、新增、删除、churn 和错误/警告。打开「行号诊断」可回到原始物理行定位无效文件行或无法识别的提交块，打开「提交块明细」可核对空提交和 merge 提交',
+          '按完整路径搜索，设置最少提交数，筛选含二进制或重命名显示的条目，再选择排序指标和方向。表格分页只影响当前页面；打开「首末提交」可按日志遍历顺序查看该路径的首末哈希与可用日期',
+          '点击「完整 CSV」或「完整 JSON」导出全部解析结果。CSV 为每个显示路径输出一行，JSON 另含逐条记录与诊断；两者都不代表当前筛选结果，也不会补充 Git 仓库中的历史或作者信息',
+        ],
+        useCases: [
+          '在一次迭代、某个版本区间或指定目录的导出日志中，快速找出 churn 较高、重复出现在多个提交中的文件，作为代码评审和测试覆盖排查的线索',
+          '比较新增行、删除行与提交频次的不同排序，识别反复修改或集中删除的路径，再回到 Git 历史和源码确认具体原因，而不是仅凭行数判断质量',
+          '核对二进制资源、重命名显示、空提交和 merge 块在 numstat 输出中的记录情况，并通过行号诊断排查复制不完整、混入其他日志或格式不受支持的输入',
+          '将完整文件统计交给表格软件或本地脚本继续处理，或保存包含原始记录和诊断的 JSON 作为一次文本分析的可复核快照',
+        ],
+        privacyNote: '所有解析、聚合、筛选和导出均在当前浏览器本地完成，不上传粘贴内容，也不主动写入本地存储。工具不会执行 Git、访问仓库或读取路径指向的文件。日志路径、提交哈希、日期、原始行及导出文件可能包含内部项目信息，分享或下载到共享位置前请确认范围并按需脱敏。',
+        faqs: [
+          { question: 'Churn 和提交数应如何解释？', answer: 'Churn 是同一显示路径的新增行与删除行之和，二进制条目没有行数，因此只增加二进制出现次数。提交数是包含该路径有效 numstat 行的不同提交块数量；同一提交内重复出现只计一次提交，但每行的新增删除都会累加。它们只是改动规模和出现频率的线索，不是缺陷率、风险评分、作者贡献或代码质量结论。' },
+          { question: '为什么重命名前后的路径没有自动合并？', answer: '本工具没有仓库和后续历史上下文，也不做跨提交重命名追溯。numstat 中的 old => new 或 dir/{old => new} 作为当前显示字符串独立成组，下一次提交出现的新路径也是另一组。这样不会猜测 Git 的相似度或把历史旧名错误并入新名；需要完整文件谱系时，应在仓库中使用 git log --follow 等专门分析。' },
+          { question: '导出是否只包含当前表格结果？', answer: '不是。CSV 和 JSON 都导出全部已解析文件，不受搜索、最少提交数、类型筛选、排序、首末提交开关或分页影响。CSV 包含聚合指标及首末提交字段；JSON 还包含全部逐条文件记录、提交块、问题和统计。若只需要某个子集，可先在表格中查看筛选结果，再使用浏览器或表格软件处理完整导出。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Git Numstat Hotspots turns pasted git log --numstat text into file-level change statistics. It independently aggregates additions, deletions, churn (additions plus deletions), contributing commit count, binary entries, and rename displays by the full path shown by numstat. You can also inspect first/last commits and commit-block details. It never connects to a repository, runs Git, reads file contents, or traces renames across commits, and it does not interpret these metrics as defect rates, code quality, author performance, or author contribution.',
+        coreFeatures: [
+          'Use the recommended unique commit marker with hash and ISO dates, or parse ordinary commit hash headers, short-hash line beginnings, RS record separators, Author/Date metadata, commit messages, and empty commit boundaries. Merge commits without diffs count as blocks without invented files',
+          'Parse addition/deletion counts, binary - - entries, ordinary old => new and dir/{old => new} rename displays, quoted paths with spaces, escaped quotes and backslashes, common C escapes, and Git octal UTF-8. Ordinary filenames such as array=>map are not mislabeled as renames',
+          'Aggregate by the complete decoded display path, so plain, quoted, and octal representations of the same path merge. Raw path representations remain available in records and JSON; rename displays are not merged with old/new paths or traced across commits',
+          'Count a path only once per commit even if it occurs multiple times in that block, while accumulating every addition and deletion. Search paths, filter by minimum commits or binary/rename entries, sort by churn, commit count, additions, deletions, or path, and paginate results',
+          'Retain physical line numbers, commit context, and raw lines for invalid counts, missing paths, unterminated quotes, and unrecognized content. Errors and warnings are never silently discarded, and valid rows continue to parse. Character and line limits reject oversized input as a whole instead of presenting truncated statistics',
+          'Export all parsed files to CSV or JSON regardless of search, filters, sorting, or pagination. JSON additionally includes per-change records, commit blocks, statistics, diagnostics, and metric semantics. Parsing is debounced while large text is edited to avoid repeated work on every keystroke',
+        ],
+        howToUse: [
+          'Choose the commit range in your own repository and run the recommended command shown in the page: git -c core.quotePath=false log --date=iso-strict --format=\'__GIT_NUMSTAT_HOTSPOT_COMMIT__ %H %ad\' --numstat. Narrow it with -n, --since, --until, --author, or path arguments. Add --no-merges yourself if you want to omit merge commits that have no default patch output',
+          'Paste the complete standard output into the input, or load the sample. Ordinary git log --numstat commit <hash> headers and custom lines beginning with a hash are also accepted. Do not use --numstat -z because NUL-separated paths are not supported',
+          'Wait briefly for debounced parsing, then review commit blocks, path count, additions, deletions, churn, and errors/warnings. Open Line diagnostics to locate invalid file rows or unrecognized blocks by physical line; open Commit blocks to verify empty and merge commits',
+          'Search by full path, set the minimum commit count, filter for binary or rename displays, and choose a sort key and direction. Pagination affects only the visible table. Enable First/last commits to inspect hashes and available dates in log traversal order',
+          'Download complete CSV or JSON to export every parsed file. CSV has one row per displayed path, while JSON also includes per-change records and diagnostics. Neither export represents only the current filtered table, and neither adds repository history or author data',
+        ],
+        useCases: [
+          'Identify files with high churn or repeated changes across commits in an iteration, release range, or directory-specific log, then use them as leads for review and test-coverage investigation',
+          'Compare additions, deletions, and commit-frequency rankings to locate repeatedly modified or heavily deleted paths, and return to actual Git history and source code for causes rather than judging quality from line counts alone',
+          'Check how binary assets, rename displays, empty commits, and merge blocks appear in numstat output, and use line diagnostics to detect truncated copies, mixed log text, or unsupported formats',
+          'Send complete file statistics to spreadsheet tools or local scripts, or save JSON containing individual records and diagnostics as a reviewable snapshot of one text analysis',
+        ],
+        privacyNote: 'All parsing, aggregation, filtering, and exporting happen locally in the current browser. Pasted content is not uploaded or deliberately persisted to local storage. The tool does not run Git, access repositories, or read files named in the log. Paths, commit hashes, dates, raw lines, and exported files may reveal internal project information; review them before sharing or saving to shared locations and redact them as needed.',
+        faqs: [
+          { question: 'How should churn and commit count be interpreted?', answer: 'Churn is additions plus deletions for the same displayed path. Binary entries have no line counts and only increase the binary occurrence count. Commit count is the number of distinct parsed commit blocks containing a valid numstat row for that path. Multiple occurrences in one commit count once for frequency, but every row contributes additions and deletions. These are clues about change volume and frequency, not defect rates, risk scores, author contribution, or code-quality conclusions.' },
+          { question: 'Why are paths before and after a rename not merged automatically?', answer: 'The tool has no repository or subsequent history context and deliberately performs no cross-commit rename tracing. A numstat display such as old => new or dir/{old => new} forms its own group, and a new path in a later commit is another group. This avoids guessing Git similarity scores or incorrectly folding historical names into current names. Use a repository-aware command such as git log --follow when you need full file lineage.' },
+          { question: 'Do exports contain only the current table results?', answer: 'No. Both CSV and JSON export all parsed files, independent of search, minimum commits, kind filters, sorting, the first/last-commit switch, and pagination. CSV contains aggregate metrics and first/last commit fields; JSON additionally includes every individual file record, commit block, issue, and statistic. Inspect the filtered table first if you need a subset, then process the complete export in a spreadsheet or another tool.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'junit-xml-summary',
+    name: 'JUnit XML 测试报告汇总器',
+    nameEn: 'JUnit XML Test Report Summary',
+    description:
+      '粘贴多份 JUnit XML 或一次选择多个 .xml 文件，汇总 tests、passed、failures、errors、skipped、通过率与耗时，按文件、套件、classname 和最慢用例定位问题，查看完整失败堆栈，并导出 JSON / Markdown / CSV。',
+    descriptionEn:
+      'Paste multiple JUnit XML reports or select several .xml files to aggregate tests, passed, failures, errors, skipped, pass rates and durations. Explore files, suites, class names and slowest tests, inspect full failure stacks, and export JSON, Markdown or CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/junit-xml-summary',
+    iconName: 'FlaskConical',
+    tags: ['JUnit', 'XML', '测试报告', '失败堆栈', '测试耗时', 'CI', '多文件汇总', 'classname'],
+    tagsEn: ['JUnit', 'XML', 'test report', 'failure stack', 'test duration', 'CI', 'multiple reports', 'classname'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JUNIT_XML_SUMMARY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          '在浏览器本地解析一份或多份 JUnit XML（testsuites / testsuite / testcase），按实际用例状态重新计算总数、通过、失败、错误、跳过、未知状态与两种通过率，并按报告、文件、嵌套套件、classname 和耗时排行展示分布。支持组合筛选、failure/error 消息与完整堆栈展开、完整 JSON / Markdown 摘要及当前筛选用例 CSV，适合在不连接 CI 的情况下排查测试结果。',
+        coreFeatures: [
+          '多文本与多文件汇总：可在同一输入框粘贴多份 XML，也可选择最多 20 个 .xml 文件；单文件与合计上限均为 20 MiB，同名同内容文件去重，单个语法错误、非 JUnit 根节点、读取失败或超限输入只标记自身，不阻塞其他有效报告。',
+          '统计以实际 testcase 状态为准：区分 tests、passed、failures、errors、skipped 和未知状态；skipped 不计入 passed。通过率为 passed/tests，执行通过率为 passed/(tests-skipped)，并校验套件声明的 tests/failures/errors/skipped 与明细是否一致。',
+          '保留 file、classname、name、time 以及 failure/error 的 message、type 和堆栈正文；支持按状态、套件（包含全部子孙套件）和关键字组合过滤，关键字覆盖用例、类名、路径、消息及堆栈。',
+          '按文件、报告、全部嵌套套件和 classname 聚合，提供最慢套件与最慢用例前 10 名；可复制或下载完整 JSON、Markdown 摘要及当前筛选用例 CSV。system-out / system-err 正文不展示也不默认导出，仅保留是否存在。',
+          '所有耗时均明确标注为报告、套件或用例声明 time 的算术求和，不是墙钟时间；优先采用根报告或套件的 time，缺失时回退到后代与 testcase，非法或缺失值会提示且不会当作 0。',
+        ],
+        howToUse: [
+          '从测试运行器或 CI 制品中取得 JUnit XML，将一份或多份报告粘贴到文本框，或点击“选择多个 .xml 文件”。文件会与当前粘贴内容一起分析；可通过文件标签移除单项，或点击清空重置全部输入。',
+          '查看顶部的 tests、passed、failures、errors、skipped、通过率、执行通过率与耗时合计。若出现解析错误或计数字段不一致提示，按来源文件和套件路径核对；有效报告的统计不会被无效文件覆盖。',
+          '使用状态、套件和关键字筛选定位用例。展开失败或错误行查看 file、classname、name、time、message、type 与完整堆栈，也可查看 skipped 原因；在文件、套件、classname 表格和最慢排行中比较分布。',
+          '复制或导出完整 JSON / Markdown 以保留全部报告、套件、类、用例、错误和兼容性提示；需要当前筛选清单时导出 CSV。外发前检查堆栈、路径和错误消息中是否包含敏感信息。',
+        ],
+        useCases: [
+          '一次下载多个 CI 作业或多个模块的 JUnit XML 后，统一比较通过、失败、错误和跳过数量，而不是逐个打开报告。',
+          '测试失败后按 classname、套件、关键字或状态筛选，快速定位 assertion failure、运行时 error、失败消息与完整堆栈。',
+          '排查测试性能时查看最慢套件和 testcase；但请把耗时合计理解为声明值之和，不要将其视为并行任务的端到端墙钟时长。',
+          '将多份报告整理成 JSON、Markdown 或 CSV，用于缺陷分析、团队沟通或归档；本工具不会执行测试，也不会连接 CI。',
+        ],
+        privacyNote:
+          'XML 仅在当前浏览器页面内解析、筛选和生成下载，不上传服务器、不连接 CI，也不主动写入 localStorage。system-out / system-err 正文不会进入 JSON、Markdown 或 CSV；但 failure/error 的消息、堆栈、file、classname 和其他属性可能包含内部路径、代码片段或敏感数据，复制、下载及外发前仍需自行检查。',
+        faqs: [
+          {
+            question: '为什么 skipped 没有计入 passed？通过率如何计算？',
+            answer:
+              '本工具逐个检查 testcase：存在 error 或 failure 时分别计为 error/failed；存在 skipped 节点或明确跳过状态时计为 skipped；只有明确通过或没有失败/跳过标记的常规用例才计为 passed。总通过率为 passed/tests，执行通过率为 passed/(tests-skipped)，因此跳过不会抬高通过率。',
+          },
+          {
+            question: '多份报告的总耗时是 CI 的实际运行时长吗？',
+            answer:
+              '不是。总耗时是各报告、套件或 testcase 声明 time 的算术求和，不考虑并行、重叠执行、排队或重试，因此不是墙钟时间，也通常不等于 CI 作业耗时。缺少或非法 time 不会按 0 补齐；界面会提示耗时是否完整以及采用的时间层级，JSON 和 Markdown 也保留该说明。',
+          },
+          {
+            question: '为什么 XML 中声明的 failures 与顶部数字不同？',
+            answer:
+              '顶部数字由实际 testcase 及其 failure/error/skipped 状态重新计算，避免不同工具对聚合属性、嵌套套件或 skipped 的处理不一致。若 testsuite/testsuites 上的 tests、failures、errors、skipped 与明细不同，页面会显示兼容性警告，但不会用声明值覆盖实际明细。',
+          },
+          {
+            question: '支持哪些 XML，超大或损坏文件会怎样？会导出系统日志吗？',
+            answer:
+              '支持带 testsuites 或单个 testsuite 根节点的 JUnit XML，可含嵌套 testsuite、failure、error、skipped 和 CDATA 堆栈；同一粘贴内容中的多份 XML 文档也会分别解析。最多 20 个文件，单文件和合计上限均为 20 MiB。损坏 XML、非 JUnit 根、读取失败或超限项会按来源报错并跳过，其他有效输入继续汇总。system-out/system-err 正文不会展示或导出，只保留其是否存在的标记。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Parse one or more JUnit XML reports locally in the browser, including testsuites, testsuite and testcase elements. Recompute tests, passed, failures, errors, skipped, unknown status and two pass rates from actual case statuses, then explore reports, files, nested suites, class names and duration rankings. Combine filters, inspect failure/error messages and complete stacks, export full JSON or Markdown, and download CSV for the current test-case filter without connecting to CI.',
+        coreFeatures: [
+          'Combine pasted XML and multiple files: paste several documents into one editor or select up to 20 .xml files. Each file and the total input are capped at 20 MiB. Same-name, byte-identical files are deduplicated; malformed XML, non-JUnit roots, read failures and oversized inputs are isolated by source without blocking valid reports.',
+          'Count from actual testcase statuses: tests, passed, failures, errors, skipped and unknown remain distinct, and skipped is never counted as passed. Pass rate is passed/tests; executed pass rate is passed/(tests-skipped). Declared suite tests/failures/errors/skipped attributes are checked against case-derived counts.',
+          'Preserve file, classname, name and time plus failure/error message, type and stack text. Filter by status, suite including all descendants, and keywords across case names, class names, paths, messages and stacks.',
+          'Aggregate by file, report, every nested suite and classname, with top-ten slowest suites and cases. Copy or download complete JSON and Markdown summaries, or CSV for the currently filtered cases. system-out and system-err contents are neither displayed nor exported by default; only presence flags are retained.',
+          'Every duration is explicitly described as an arithmetic sum of report, suite or case time attributes, not wall-clock time. Root or suite times take precedence, falling back to descendants and testcase values when absent. Missing or invalid values produce warnings and are never silently treated as zero.',
+        ],
+        howToUse: [
+          'Obtain JUnit XML from your runner or CI artifacts. Paste one or more reports into the editor or choose multiple .xml files. Selected files are analyzed together with pasted content; remove a file tag to exclude it or use Clear to reset all inputs.',
+          'Review tests, passed, failures, errors, skipped, pass rates and duration sum. Resolve source-specific parse errors or count-mismatch warnings using the file and suite path; invalid inputs do not replace valid report statistics.',
+          'Filter by status, suite and keyword to locate tests. Expand a failed or errored row to inspect file, classname, name, time, message, type and complete stack, or read the skipped reason. Compare distributions in file, suite and class tables and the slowest rankings.',
+          'Copy or export complete JSON or Markdown to retain all reports, suites, classes, cases, issues and compatibility warnings. Export CSV for the current case selection when needed. Review stacks, paths and messages for sensitive information before sharing.',
+        ],
+        useCases: [
+          'Download JUnit XML from several CI jobs or modules and compare pass, failure, error and skip totals in one view instead of opening reports separately.',
+          'Filter by classname, suite, keyword or status after a failure to locate assertion failures, runtime errors, messages and full stacks quickly.',
+          'Investigate slow tests with suite and testcase rankings. Interpret duration totals as sums of declared values, not end-to-end wall time for parallel jobs.',
+          'Turn multiple reports into JSON, Markdown or CSV for defect analysis, team discussion or archival. The tool never executes tests or connects to CI.',
+        ],
+        privacyNote:
+          'XML is parsed, filtered and exported only in the current browser page. Nothing is uploaded, no CI connection is made, and reports are not intentionally persisted to localStorage. system-out and system-err contents are excluded from JSON, Markdown and CSV. However, failure/error messages, stacks, file paths, class names and other attributes may contain internal paths, source excerpts or sensitive data, so inspect them before copying, downloading or sharing.',
+        faqs: [
+          {
+            question: 'Why are skipped tests not counted as passed, and how are pass rates calculated?',
+            answer:
+              'Each testcase is inspected individually. An error or failure child takes precedence; a skipped child or explicit skipped status produces skipped; ordinary cases without failure or skip markers, or with an explicit passing status, count as passed. Overall pass rate is passed/tests and executed pass rate is passed/(tests-skipped), so skipped tests cannot inflate either rate.',
+          },
+          {
+            question: 'Is the total duration across reports the actual CI elapsed time?',
+            answer:
+              'No. It is an arithmetic sum of time attributes declared by reports, suites or testcases. Parallelism, overlap, queueing and retries are not accounted for, so it is not wall-clock time and usually differs from CI job duration. Missing or invalid times are not replaced with zero. The UI identifies duration completeness and source, and JSON and Markdown retain the same caveat.',
+          },
+          {
+            question: 'Why do declared failures sometimes differ from the top-level count?',
+            answer:
+              'Top-level counts are recomputed from actual testcase elements and their failure, error and skipped states to handle differences in runner aggregation, nested suites and skipped conventions. When tests, failures, errors or skipped attributes on testsuites or testsuite disagree with the details, a compatibility warning is shown; declared values never override case-derived statistics.',
+          },
+          {
+            question: 'Which XML is supported, what happens to broken or oversized files, and are system logs exported?',
+            answer:
+              'JUnit XML with a testsuites root or a single testsuite root is supported, including nested testsuites, failure, error, skipped and CDATA stacks. Multiple XML documents in one paste are parsed separately. Limits are 20 files and 20 MiB per file and in total. Malformed XML, non-JUnit roots, read failures and oversized inputs are reported by source and skipped while other valid inputs continue. system-out and system-err bodies are not shown or exported; only presence flags are retained.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'github-actions-matrix-expander',
+    name: 'GitHub Actions Matrix 展开器',
+    nameEn: 'GitHub Actions Matrix Expander',
+    description: '把 GitHub Actions strategy.matrix 的 YAML/JSON 静态展开为完整作业组合，支持笛卡尔积、部分键 exclude、按顺序合并或追加的 include、嵌套路径匹配、空维度与重复条目提示，并提供动态变量表及完整 JSON/CSV 复制下载。',
+    descriptionEn: 'Statically expand GitHub Actions strategy.matrix YAML or JSON into job combinations with Cartesian products, partial-key exclude rules, ordered include merges and additions, nested path matching, and empty-dimension handling. Inspect the dynamic variable table and copy or download the complete JSON/CSV list.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/github-actions-matrix-expander',
+    iconName: 'LayoutGrid',
+    tags: ['GitHub Actions', 'Matrix', 'CI/CD', 'YAML', 'JSON', '笛卡尔积'],
+    tagsEn: ['GitHub Actions', 'Matrix', 'CI/CD', 'YAML', 'JSON', 'Cartesian Product'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GITHUB_ACTIONS_MATRIX_EXPANDER_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'GitHub Actions Matrix 展开器用于在编写或排查工作流时，预先查看一个 strategy.matrix 最终会产生哪些变量组合。只需粘贴 matrix 字段本身，例如 os、node、exclude 和 include，工具会在浏览器本地解析 YAML 或 JSON，展示最终组合数、基础乘积、exclude 删除数、include 追加数，以及逐组变量表和 JSON/CSV 清单。它不是完整 workflow 解析器：不定位 jobs、不支持多 job 选择，也不执行 GitHub Actions。',
+        coreFeatures: [
+          '自动识别单个 YAML 或 JSON matrix 对象，重复键、非法语法、错误类型与多文档输入会给出明确错误',
+          '按声明顺序计算基础维度的笛卡尔积；空数组维度得到 0 个原组合并显示警告，而不是虚构空配置',
+          'exclude 在 include 前执行，支持部分键以及对象/数组的递归叶路径匹配；含未声明基础键的规则会跳过并警告，不删除组合',
+          'include 按官方基础顺序处理：可合并到所有兼容的保留原组合，额外键可覆盖此前 include 添加的同名字段；无法匹配时逐条追加，后续 include 不合并到追加项',
+          '完整保留顺序与重复条目，不去重；动态表格、统计和 JSON/CSV 导出使用同一份最终结果，支持复制及下载',
+        ],
+        howToUse: [
+          '复制某个 job 下 strategy.matrix 的值，只粘贴 os、node、include、exclude 等字段，不要带 strategy 或 jobs 外层',
+          '选择官方 include 示例或 exclude 示例快速体验，也可以直接输入自己的 YAML/JSON；修改后会自动重新展开',
+          '检查统计与警告，在变量表中查看每组配置；对象和数组单元格以 JSON 文本显示',
+          '切换 JSON 或 CSV，复制完整清单或下载文件；表格分页不会截断导出内容',
+        ],
+        useCases: [
+          '在提交 CI 配置前确认 os 与语言版本等维度会产生多少个 job',
+          '排查 exclude 为什么没有删除预期组合，或 include 的额外变量为什么合并到某些组合',
+          '把矩阵转换为测试平台、脚本或文档可使用的 JSON/CSV 数据集',
+          '验证官方 fruit/animal 示例及复杂对象、数组变量的路径匹配行为',
+        ],
+        privacyNote: '所有解析、展开和导出均在当前浏览器内完成，不会上传 matrix、workflow 片段或导出内容，也不会执行其中的命令和表达式。',
+        faqs: [
+          {
+            question: '为什么 include 没有覆盖原来的 os 或 fruit 值？',
+            answer: '基础维度键用于判断 include 是否与原组合兼容，不会作为额外字段覆盖原组合。例如原组合是 os: linux，而 include 写 os: windows，两者不兼容，该 include 会作为新组合追加。只有 reviewer、color 等非基础键会合并；它们可以覆盖此前 include 添加的同名字段。',
+          },
+          {
+            question: 'exclude 和 include 的执行顺序是什么？',
+            answer: '先计算基础笛卡尔积并执行 exclude，再处理 include。被排除的原组合不参与 include 合并，exclude 也不会删除后续追加的组合。include 按书写顺序逐条处理，并且只尝试合并到 exclude 后保留的原组合，不会合并到此前追加的新组合。',
+          },
+          {
+            question: '支持 ${{ }}、fromJSON、完整 workflow 或自动去重吗？',
+            answer: '均不在支持范围内。工具不会求值 ${{ }} 表达式或调用 GitHub 上下文，也不会从完整 workflow 的多个 job 中选择 matrix。最终清单严格保留展开顺序和全部条目，不做自动去重；重复的基础值或无法匹配的重复 include 会按原规则保留。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'GitHub Actions Matrix Expander previews the variable combinations produced by one strategy.matrix while you author or debug a workflow. Paste only the matrix value, such as os, node, exclude, and include. The tool parses YAML or JSON locally in your browser and shows the final job count, base product, excluded count, appended include count, a per-combination table, and JSON/CSV output. It is not a full workflow parser: it does not locate jobs, choose between multiple jobs, or run GitHub Actions.',
+        coreFeatures: [
+          'Automatically reads one YAML or JSON matrix object and reports duplicate keys, syntax errors, invalid types, and multiple documents clearly',
+          'Computes the Cartesian product in dimension declaration order; an empty array yields zero original combinations and a warning instead of a fictitious empty configuration',
+          'Runs exclude before include with partial-key and recursive object/array leaf-path matching; rules containing unknown base keys are skipped with a warning and remove nothing',
+          'Processes includes in basic official order: merge into every compatible retained original, let extra keys overwrite fields added by earlier includes, or append one entry when no original matches; later includes never merge into appended entries',
+          'Preserves order and every entry without deduplication; the dynamic table, statistics, and JSON/CSV exports all use the same final list and support copying and downloading',
+        ],
+        howToUse: [
+          'Copy the value of strategy.matrix from one job and paste only fields such as os, node, include, and exclude, without the strategy or jobs wrapper',
+          'Try the official include or exclude example, or enter your own YAML/JSON; expansion updates automatically as you edit',
+          'Review statistics and warnings, then inspect each configuration in the variable table; object and array cells appear as JSON text',
+          'Choose JSON or CSV, copy the complete list, or download a file; table pagination never truncates exports',
+        ],
+        useCases: [
+          'Check how many jobs dimensions such as operating systems and language versions will create before committing CI configuration',
+          'Debug why an exclude rule did not match or why include variables were merged into particular combinations',
+          'Convert a matrix into a JSON/CSV dataset for test runners, scripts, or documentation',
+          'Verify the official fruit/animal example and path matching for nested object and array values',
+        ],
+        privacyNote: 'All parsing, expansion, and export happen in your current browser. Matrix content, workflow fragments, and exported data are never uploaded, and commands or expressions in the input are never executed.',
+        faqs: [
+          {
+            question: 'Why did include not overwrite an original os or fruit value?',
+            answer: 'Base dimension keys filter which original combinations an include can match; they do not overwrite those keys. For example, os: windows conflicts with an original os: linux, so the include is appended as a new combination. Only non-base keys such as reviewer or color are merged, and those extra keys can overwrite fields added by earlier includes.',
+          },
+          {
+            question: 'In what order do exclude and include run?',
+            answer: 'The base Cartesian product is expanded and filtered by exclude before include is processed. Excluded originals cannot receive include merges, and exclude does not remove combinations appended later. Includes run in declaration order and only target retained original combinations, never combinations appended by earlier includes.',
+          },
+          {
+            question: 'Does it support ${{ }}, fromJSON, full workflows, or automatic deduplication?',
+            answer: 'No. The tool does not evaluate ${{ }} expressions or GitHub contexts, and it cannot select a matrix among multiple jobs in a full workflow. The final list preserves order and every entry without automatic deduplication; repeated base values and repeated unmatched includes remain subject to the normal expansion rules.',
+          },
+        ],
+      },
+    },
+  },
   {
     slug: 'env-contract-diff',
     name: '环境变量契约差异检查器',
