@@ -475,4 +475,8 @@
 | 20261221102715 | CycloneDX SBOM 组件清单与引用完整性检查器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102715.md) |
 | 20261221102716 | Git numstat 历史变更热点分析器（文件 churn / 提交频次 / 二进制与重命名记录） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102716.md) |
 | 20261221121043 | resolv.conf 解析与配置校验器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221121043.md) |
+| 2026122122015801 | fstab 挂载表解析与配置校验器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/2026122122015801.md) |
+| 2026122122015802 | sshd_config 语法与 Match 区块检查器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/2026122122015802.md) |
+| 2026122122015803 | WireGuard wg-quick 配置静态校验器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/2026122122015803.md) |
+| 2026122122015804 | MP3 MPEG 音频帧头与 VBR 信息扫描器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/2026122122015804.md) |
 
