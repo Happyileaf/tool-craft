@@ -569,4 +569,5 @@ export const toolLoaders: Record<
   'csv-column-projector': () => import('./csv-column-projector'),
   'conflict-marker-scanner': () => import('./conflict-marker-scanner'),
   'jest-json-summary': () => import('./jest-json-summary'),
+  'csv-group-aggregate': () => import('./csv-group-aggregate'),
 };

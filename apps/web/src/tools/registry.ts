@@ -37,6 +37,7 @@ import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merge/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_COLUMN_PROJECTOR_SAMPLE } from './csv-column-projector/constants';
+import { DEFAULT_SAMPLE_INPUT as CSV_GROUP_AGGREGATE_SAMPLE } from './csv-group-aggregate/constants';
 import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
 import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
@@ -53212,6 +53213,110 @@ C:\\Projects\\app\\index.ts`,
             question: 'Does it support plain console logs, multiple Jest runs or historical trends?',
             answer:
               'No. Plain colored console output is not a structured report, and JUnit XML, coverage JSON, multi-file merging and historical trends are unsupported. Mixed text extraction only attempts the first complete object after whole-input JSON parsing fails and cannot recover data from truncated logs. Inputs are limited to 5,000,000 characters or a 5 MiB file, with explicit errors. Large lists are paginated and long stacks render only in expanded rows.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csv-group-aggregate',
+    name: 'CSV 分组汇总器（多字段分组 / 求和计数均值 / CSV 导出）',
+    nameEn: 'CSV Group Aggregator',
+    description: '按 1–3 个字段对带表头的 CSV 分组，对任意列计数或非空计数，对数值列求和、均值、最小值和最大值；明确区分空值与非数值，支持稳定排序、分页预览及当前排序下的完整 CSV / JSON 导出。',
+    descriptionEn: 'Group headed CSV by one to three fields. Count rows or non-empty values on any column and sum, average, or find min/max on numeric columns. Empty and non-numeric values remain distinct, with stable sorting, paginated preview, and complete CSV / JSON exports in the current order.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-group-aggregate',
+    iconName: 'Sigma',
+    tags: ['CSV', '分组汇总', '聚合', '求和', '均值', '本地处理'],
+    tagsEn: ['CSV', 'Group By', 'Aggregation', 'Sum', 'Average', 'Local Processing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: CSV_GROUP_AGGREGATE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'CSV 分组汇总器用于把单份带表头的明细按一个或最多三个字段组合成唯一分组，并为每组生成记录数及多个指标。每项可选择计数、非空计数、求和、均值、最小值或最大值；同一目标列可以配置不同函数。它不是透视表，不做行列转置、图表、跨文件 JOIN、SQL、distinct 去重计数或复杂表达式，也不会修改原始明细。',
+        coreFeatures: [
+          '分组键严格按原始文本区分，不自动 trim、改大小写或做类型归一化；空字符串单独形成“（空）”组。首行必须是非空且不重复的表头，非法行列、缺失列、引号未闭合和超限输入会给出明确错误。',
+          '计数统计组内全部数据行；非空计数只排除空字符串，纯空白仍算非空。求和、均值、最小值和最大值先去除数值两端空白，再接受普通小数、正负号和科学计数法；空值与非数值分别计数并跳过，绝不静默当成 0。',
+          '表格展示每组的原始分组值、记录数、指标值和跳过数量。可配置 0–6 位小数，但只影响页面显示；空结果显示“—”，溢出结果留空并警告，不输出 NaN 或 Infinity。输入行数、有效聚合行数、分组数及按目标列去重的跳过值汇总一目了然。',
+          '支持任一分组键、记录数或聚合指标升/降序；同值保持首次出现的稳定顺序，空指标始终排在最后。预览可分页，复制、CSV 与 JSON 导出均包含当前排序下的全部组，而不是当前页；JSON 另含完整 metadata 和逐指标统计。',
+        ],
+        howToUse: [
+          '粘贴或上传单个 UTF-8 CSV，也可载入示例或清空。解析在后台执行；请先修正重复/空表头、列数异常、未闭合引号或超过 500 万字符、10 万数据行、100 万单元格上限的输入。',
+          '选择 1–3 个分组字段，再添加至少一个聚合项。计数和非空计数可用于任意列；只有包含至少一个可解析有限数值的列才能选择求和、均值、最小值或最大值。若某数值指标在所有组都没有有效值，工具会报错而不是生成全零结果。',
+          '点击“开始汇总”，核对记录数、有效值、空值和非数值跳过数量。调整小数位数只改变展示；在排序区选择字段和方向，分页查看结果。修改输入、分组或指标后需重新生成，避免把旧结果误认为新配置。',
+          '复制完整 CSV，或下载“原文件名-grouped.csv / .json”。CSV 带唯一结果表头，除指标值外还导出该指标的空值/非数值跳过列；JSON 使用行对象，并在 metadata 中记录排序、行数及各指标统计。数值导出不做显示性四舍五入，空指标导出为空单元格或 null。',
+        ],
+        useCases: [
+          '按地区和月份汇总销售明细的订单记录数、销售额合计、平均订单金额及最大/最小金额。',
+          '按团队、状态或负责人统计导出记录数和备注非空数量，并检查缺失或异常数值集中在哪些组。',
+          '将清洗后的单份业务明细快速形成每组一行的结果表，用于报表核对或再次导入其他表格工具。',
+        ],
+        privacyNote: '文件读取、CSV 解析、分组、聚合、排序和导出均在当前浏览器内完成，解析与聚合使用本地 Worker；不会上传 CSV、请求数据库或执行远程代码，也不主动把内容写入 localStorage。复制和下载结果仍可能包含敏感分组字段，分享前请检查，并留意剪贴板和浏览器下载目录的本机访问风险。',
+        faqs: [
+          {
+            question: '空字符串、纯空白和非数值分别如何处理？',
+            answer: '分组字段不会被自动 trim：空字符串显示为“（空）”，纯空白仍是另一个原始分组值。count 统计组内全部行，countNotEmpty 只排除空字符串，所以纯空白计入非空。数值聚合把空字符串及纯空白计为空值，把其他无法解析为有限数字的文本（如 abc、NaN、Infinity、千分位金额或货币符号）计为非数值；两者均不参与计算并分别记录跳过数。',
+          },
+          {
+            question: '为什么提示“没有任何可解析的有限数值”，而不是显示 0？',
+            answer: '如果某个求和、均值、最小值或最大值指标在整份数据中都没有有效数字，0 会把“没有可用观测”伪装成真实汇总，因此工具拒绝生成该结果。请更换目标列、修正数值格式，或改用计数/非空计数。个别组没有有效数字时允许生成其他组，该组指标为空并显示跳过数量，而不是 0。',
+          },
+          {
+            question: '“有效聚合行数”和“跳过的异常字段值数量”为什么不同？',
+            answer: '有效聚合行数是通过严格列数校验并实际进入分组的数据行数；当前异常行列会直接中止，因此它等于输入数据行数。跳过的字段值是指标单元格层面的统计：同一行的不同指标可以分别跳过，同一数值列配置多个函数时，顶部全局数值跳过数按不同目标列去重，而每个指标仍保留自己的完整计数。',
+          },
+          {
+            question: '导出只包含当前页吗？小数位和空值如何处理？',
+            answer: '不是。复制、CSV 和 JSON 都导出当前排序下的全部组，分页只影响表格预览。页面上的 0–6 位小数仅用于可读性，CSV/JSON 保留未按该设置四舍五入的计算结果；没有有效数值的指标在 CSV 中为空单元格、在 JSON 中为 null，不会写成 0、NaN 或 Infinity。CSV 每个指标附带相应跳过数量列，JSON 的 metadata 另外汇总输入行、分组和逐指标统计。',
+          },
+          {
+            question: '支持 distinct、透视表或多个文件关联吗？',
+            answer: '不支持。当前范围是单份 CSV 的分组聚合：没有 countDistinct、SQL 或复杂表达式，也不做透视表、图表、跨文件 JOIN、流式数据库或历史趋势。计数始终是组内记录数，非空计数按上述空字符串规则执行。大输入沿用现有 CSV 画像的字符、行和单元格上限，解析与聚合在 Worker 中运行。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'CSV Group Aggregator turns one headed detail CSV into unique groups defined by one to three fields, with a record count and multiple metrics per group. Each metric can count all rows, count non-empty values, sum, average, find the minimum, or find the maximum; different functions may use the same target column. It is not a pivot table and does not transpose rows and columns, draw charts, join files, execute SQL, provide distinct counts or complex expressions, or modify the original detail rows.',
+        coreFeatures: [
+          'Group keys are compared as original text without automatic trimming, case folding, or type normalization. Empty strings form a separate “(empty)” group. The first row must contain non-empty unique headers; invalid row widths, missing columns, unclosed quotes, and oversized inputs produce explicit errors.',
+          'Count includes every row in the group, while countNotEmpty excludes only empty strings and therefore treats whitespace-only text as non-empty. Numeric functions trim both ends before accepting ordinary decimals, signs, and scientific notation. Empty and non-numeric values are counted separately and skipped rather than silently converted to zero.',
+          'The table shows original group values, row counts, metric values, and skipped counts. A configurable 0–6 decimal display setting affects only the page. Unavailable values display a dash; overflowing sums or means stay empty with a warning instead of emitting NaN or Infinity. Input rows, valid aggregated rows, group count, and deduplicated skipped numeric values are summarized above the table.',
+          'Sort by any group key, record count, or metric ascending/descending. Ties retain first-appearance order and null metric values always sort last. Preview is paginated; copy, CSV, and JSON exports contain every group in the current order, not only the current page. JSON also includes complete metadata and per-metric statistics.',
+        ],
+        howToUse: [
+          'Paste or upload one UTF-8 CSV, load the example, or clear the editor. Parsing runs in the background. Correct empty/duplicate headers, inconsistent row widths, unclosed quotes, or inputs exceeding 5,000,000 characters, 100,000 data rows, and 1,000,000 cells before continuing.',
+          'Choose one to three group fields and add at least one metric. Count and countNotEmpty work on any column; sum, avg, min, and max are available only when the selected column contains at least one parseable finite number. If a numeric metric has no valid value anywhere, the tool reports an error instead of generating an all-zero result.',
+          'Click “Aggregate” and check record counts, valid values, empty values, and non-numeric skips. Changing decimal places affects display only. Choose a sort field and direction, then page through results. After changing input, groups, or metrics, run aggregation again so an old result cannot be mistaken for the new configuration.',
+          'Copy the complete CSV or download “original-name-grouped.csv / .json”. CSV has unique result headers and includes empty/non-numeric skip columns beside applicable metric values. JSON uses row objects and records sorting, row totals, and per-metric statistics in metadata. Exports retain unrounded numeric results; unavailable metrics become empty CSV cells or null in JSON.',
+        ],
+        useCases: [
+          'Summarize sales details by region and month with order counts, revenue totals, average order value, and minimum/maximum amounts.',
+          'Count exported records and non-empty notes by team, status, or owner, and identify groups with missing or invalid numeric values.',
+          'Turn a cleaned business detail file into one row per group for reconciliation or import into another spreadsheet tool.',
+        ],
+        privacyNote: 'File reading, CSV parsing, grouping, aggregation, sorting, and export run entirely in the current browser, with local Workers for parsing and aggregation. CSV content is not uploaded, sent to a database, or executed as remote code, and it is not intentionally written to localStorage. Copied and downloaded results may still contain sensitive group fields. Review them before sharing and remember that the clipboard and browser download directory may be accessible to other local users or programs.',
+        faqs: [
+          {
+            question: 'How are empty strings, whitespace, and non-numeric values handled?',
+            answer: 'Group fields are not trimmed: an empty string appears as “(empty)”, while whitespace-only text remains a distinct original group. count includes every row in the group; countNotEmpty excludes only empty strings, so whitespace counts as non-empty. Numeric aggregation classifies empty and whitespace-only fields as empty, and other text that is not a finite number—such as abc, NaN, Infinity, thousands-separated amounts, or currency symbols—as non-numeric. Both kinds are excluded from calculations and reported separately.',
+          },
+          {
+            question: 'Why does it say no parseable finite numeric values instead of showing zero?',
+            answer: 'If a sum, average, minimum, or maximum has no valid number anywhere in the input, zero would disguise the absence of observations as a real total. The tool rejects that metric. Choose another column, correct the numeric format, or use count/countNotEmpty. When only some groups lack valid numbers, other groups are still produced; the affected group shows an empty metric and skip counts rather than zero.',
+          },
+          {
+            question: 'Why do valid aggregated rows and skipped abnormal field values differ?',
+            answer: 'Valid aggregated rows are data rows that passed strict width validation and entered grouping. The current strict policy stops on an inconsistent row, so this equals the input data-row count. Skipped field values are metric-cell statistics: different metrics on the same row can skip independently. When one numeric column feeds several functions, the top-level numeric skip total deduplicates that target column, while each metric retains its own full counts.',
+          },
+          {
+            question: 'Does export contain only the current page, and how are decimals and nulls handled?',
+            answer: 'No. Copy, CSV, and JSON all export every group in the current sort order; pagination affects only preview. The 0–6 decimal display setting does not round exported values. Metrics without valid numbers are empty cells in CSV and null in JSON, never 0, NaN, or Infinity. CSV includes applicable skip-count columns, and JSON metadata additionally summarizes input rows, groups, and per-metric statistics.',
+          },
+          {
+            question: 'Are distinct counts, pivot tables, or multi-file joins supported?',
+            answer: 'No. This scope is single-CSV grouping and aggregation: there is no countDistinct, SQL, or complex expression support, and no pivot table, chart, cross-file JOIN, streaming database, or historical trend. Count always means group record count, and countNotEmpty follows the empty-string rule above. Large inputs reuse the existing CSV profile character, row, and cell limits, while parsing and aggregation run in a Worker.',
           },
         ],
       },
