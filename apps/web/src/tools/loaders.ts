@@ -568,4 +568,5 @@ export const toolLoaders: Record<
   'git-status-porcelain-parser': () => import('./git-status-porcelain-parser'),
   'csv-column-projector': () => import('./csv-column-projector'),
   'conflict-marker-scanner': () => import('./conflict-marker-scanner'),
+  'jest-json-summary': () => import('./jest-json-summary'),
 };

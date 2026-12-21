@@ -1,0 +1,300 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.intro {
+  margin: 0 !important;
+}
+
+.intro code,
+.mono {
+  font-family: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.privacy,
+.limitHint,
+.parseMeta {
+  color: var(--text-secondary, #8c8c8c);
+  font-size: 12px;
+}
+
+.inputActions,
+.filterBar,
+.exportBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inputActions {
+  margin-bottom: 10px;
+}
+
+.fileInput {
+  display: none;
+}
+
+.editor {
+  font-family: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace) !important;
+  font-size: 12px !important;
+}
+
+.parsing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.warningList {
+  margin: 0;
+  padding-left: 18px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(90px, 1fr));
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px;
+  border: 1px solid var(--border-color, #f0f0f0);
+  border-radius: 8px;
+  background: var(--background-secondary, #fafafa);
+  min-width: 0;
+}
+
+.statCard span,
+.durationGrid span,
+.snapshotGrid span {
+  color: var(--text-secondary, #8c8c8c);
+  font-size: 12px;
+}
+
+.statCard strong {
+  font-size: 22px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.statCard[data-tone="passed"] strong { color: #389e0d; }
+.statCard[data-tone="failed"] strong { color: #cf1322; }
+.statCard[data-tone="pending"] strong { color: #d46b08; }
+.statCard[data-tone="todo"] strong { color: #722ed1; }
+
+.reportedCounts {
+  margin: -6px 0 16px;
+  color: var(--text-secondary, #8c8c8c);
+  font-size: 12px;
+}
+
+.reportedCounts summary {
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.reportedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin-bottom: 8px;
+}
+
+.failureMessageHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.durationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.durationGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--background-secondary, #fafafa);
+}
+
+.durationGrid strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.durationGrid small {
+  color: var(--text-secondary, #8c8c8c);
+}
+
+.timeValue {
+  font-size: 13px !important;
+  overflow-wrap: anywhere;
+}
+
+.snapshotGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(100px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.snapshotGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.filterBar {
+  margin-bottom: 12px;
+}
+
+.searchInput {
+  flex: 1 1 360px;
+  max-width: 680px;
+}
+
+.statusSelect {
+  width: 170px;
+}
+
+.exportBar {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.nameCell,
+.statusCell,
+.durationCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nameCell strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.nameCell span,
+.statusCell small,
+.durationCell small {
+  color: var(--text-secondary, #8c8c8c);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.failureDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 8px 8px;
+}
+
+.detailMeta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 0;
+}
+
+.detailMeta > div {
+  min-width: 0;
+}
+
+.detailMeta dt {
+  color: var(--text-secondary, #8c8c8c);
+  font-size: 12px;
+}
+
+.detailMeta dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.stackPre {
+  margin: 0;
+  padding: 12px;
+  max-height: 380px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  border: 1px solid var(--border-color, #f0f0f0);
+  border-radius: 6px;
+  background: var(--background-secondary, #fafafa);
+  font-family: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.rankingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.rankRow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color, #f5f5f5);
+}
+
+.rankRow > span {
+  color: var(--text-secondary, #8c8c8c);
+}
+
+.rankRow code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rankRow strong {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .statsGrid { grid-template-columns: repeat(4, minmax(90px, 1fr)); }
+  .snapshotGrid { grid-template-columns: repeat(3, minmax(100px, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .statsGrid,
+  .reportedGrid,
+  .durationGrid,
+  .snapshotGrid,
+  .detailMeta,
+  .rankingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .searchInput,
+  .statusSelect {
+    width: 100%;
+    max-width: none;
+  }
+}

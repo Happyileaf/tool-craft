@@ -51,6 +51,7 @@ import { SAMPLE_INPUT as PYTHON_REQUIREMENTS_AUDIT_SAMPLE } from './python-requi
 import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-summary/constants';
 import { SAMPLE_INPUT as GIT_STATUS_PORCELAIN_SAMPLE } from './git-status-porcelain-parser/constants';
 import { SAMPLE_CONFLICT_TEXT as CONFLICT_MARKER_SCANNER_SAMPLE } from './conflict-marker-scanner/constants';
+import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -53101,6 +53102,116 @@ C:\\Projects\\app\\index.ts`,
           {
             question: 'What are the input limits, and are large texts truncated?',
             answer: 'Pasted text and each decoded file are limited to 1,000,000 characters. Local files are limited to 2 MiB each, 8 MiB in total, and 20 files per selection. Oversized input is rejected or marked unscanned rather than silently truncated. Regular text is scanned on the main thread after debounce; files are read sequentially and the event loop is yielded between files. Suspected binary files and UTF-8 decoding failures are reported separately.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'jest-json-summary',
+    name: 'Jest JSON 测试报告摘要器',
+    nameEn: 'Jest JSON Test Report Summary',
+    description:
+      '粘贴或上传 Jest --json 单次测试报告，汇总套件与用例的通过、失败、跳过、pending、TODO、耗时和快照，检索失败 fullName、testExecError、断言消息与堆栈，并导出 JSON/CSV。',
+    descriptionEn:
+      'Paste or upload a single Jest --json test report to summarize suite and test pass, fail, skipped, pending, TODO, duration and snapshots. Search failed fullName values, testExecError, assertion messages and stacks, then export JSON or CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/jest-json-summary',
+    iconName: 'FlaskConical',
+    tags: ['Jest', 'JavaScript', 'TypeScript', '测试报告', 'JSON', '失败堆栈', '快照', 'CI'],
+    tagsEn: ['Jest', 'JavaScript', 'TypeScript', 'test report', 'JSON', 'failure stack', 'snapshot', 'CI'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JEST_JSON_SUMMARY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Jest JSON 测试报告摘要器用于阅读一次 jest --json 运行产生的结构化结果。它以 testResults 中的套件和 assertionResults 用例为准，分别统计套件与用例状态，保留 fullName、套件路径、耗时、位置、failureMessages 和 testExecError，并提供快照计数、最慢排行、搜索筛选以及失败详情导出。工具只解析当前这份报告，不启动或复跑 Jest，不上传文件，也不合并多次 CI 运行或绘制历史趋势。',
+        coreFeatures: [
+          '按套件和用例两个层级汇总 total、passed、failed、skipped、pending、todo、unknown；disabled 计入 skipped 但保留原状态，缺失状态不会被当作通过。',
+          '单独保留套件级 testExecError 和没有失败断言时的套件级失败，展开失败行可查看完整 fullName、所属套件、标题、状态、耗时、位置及未经截断的 failureMessages / 堆栈。',
+          '读取顶层 startTime、可靠的 totalDuration / endTime-startTime、套件 perfStats.runtime / duration / 起止时间，以及 snapshot 中实际提供的快照与文件计数；缺少顶层完整起止时间时按套件最早开始至最晚结束估算墙钟耗时，无法确定的耗时显示“未提供”，不用 0 补齐。',
+          '支持按套件路径、fullName、祖先标题和失败消息搜索，按状态筛选；失败与用例表格分页，长堆栈仅在展开当前行时渲染，并可复制失败 JSON/文本或下载失败、用例 CSV 及完整摘要 JSON。',
+        ],
+        howToUse: [
+          '自行运行 jest --json --outputFile=jest-results.json，然后选择该文件或把完整 JSON 粘贴到输入框；也可以载入示例。普通彩色控制台文本不是完整 JSON，但在直接解析失败时会尝试提取首个完整 JSON 对象。',
+          '查看 success、套件/用例计数、端到端与套件耗时、开始时间和快照摘要。出现兼容性警告时，按字段路径确认哪些可选值被忽略；空 testResults 会单独提示不能视为通过。',
+          '在搜索框输入套件路径、fullName 或错误文本，并选择状态。打开失败详情核对消息与堆栈，也可在用例明细和套件汇总中定位记录；最慢排行基于报告实际提供的耗时。',
+          '导出当前筛选后的失败 JSON、文本或失败/用例 CSV，或下载包含全部套件、用例、失败和警告的完整摘要 JSON。CSV 带 UTF-8 BOM，导出前请检查堆栈中是否包含路径、代码或敏感信息。',
+        ],
+        useCases: [
+          'CI 测试失败后，从较大的 Jest JSON 输出中快速找到失败套件、失败用例 fullName、断言差异和首个堆栈位置。',
+          '排查测试耗时或快照变更时，查看套件/用例耗时排行与 added、matched、unmatched、updated、unchecked 等报告计数。',
+          '把单次运行的失败清单整理为 CSV 或 JSON，交给缺陷跟踪、CI 制品或团队沟通；当前筛选条件会影响失败和用例导出范围。',
+        ],
+        privacyNote:
+          '报告仅在当前浏览器页面内解析、筛选和导出，不会上传到服务器，也不会主动写入 localStorage。剪贴板和浏览器下载目录可能被本机其他程序或使用者访问；失败消息、堆栈、fullName 和绝对路径可能包含内部项目信息，外发前应自行脱敏。',
+        faqs: [
+          {
+            question: '为什么顶部 numPassedTests 等字段与明细统计有时不同？',
+            answer:
+              '本工具的套件和用例计数从 testResults / assertionResults 明细重新计算，以便区分 skipped、pending、todo 和未知状态，并保留被汇总字段遗漏的记录。顶层 numTotalTests、numPassedTests 等原始值仍会读取和校验，但不会覆盖明细统计。Jest 不同版本对 pending、todo、skipped 的聚合口径可能不同，因此不应把它们强行合并。',
+          },
+          {
+            question: '为什么没有总耗时，或者套件耗时合计不等于端到端耗时？',
+            answer:
+              'Jest 原始 JSON 不一定包含顶层 totalDuration 或 endTime。工具优先使用有效的 totalDuration / duration，其次顶层 startTime、endTime，顶层时间不完整时使用套件最早开始至最晚结束的范围；若只有套件耗时，则显示明确标注的套件求和。套件耗时优先使用 perfStats.runtime，其次 duration 或套件起止时间。并行执行时，各套件耗时之和会大于实际墙钟时间；任一套件缺少耗时时，合计显示“未提供”，避免把未知值当成 0。',
+          },
+          {
+            question: 'testExecError 和 assertionResults 中的失败有什么区别？',
+            answer:
+              'assertionResults 的 failed 表示某个测试断言或测试体失败，工具会保留该用例的 fullName、duration 和 failureMessages。testExecError 表示套件执行、加载或运行阶段的错误，可能没有任何失败断言，因此会作为独立的套件级失败列出。若套件 failed 但两者都没有，工具还会在有套件 message 时提供套件级失败条目。',
+          },
+          {
+            question: '支持普通控制台日志、多个 Jest 运行或历史趋势吗？',
+            answer:
+              '不支持把普通彩色控制台输出当作结构化报告，也不支持 JUnit XML、覆盖率 JSON、多个文件合并和历史趋势。混杂文本只在整段 JSON 解析失败时尝试提取首个完整对象，不保证能从截断日志中恢复数据。输入和文件上限均为 5,000,000 字符或 5 MiB，超限会明确报错；大列表使用分页，长堆栈只在展开行中渲染。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Jest JSON Test Report Summary helps you read structured results from a single jest --json run. It uses testResults suites and their assertionResults tests to count suite and test statuses separately, preserves fullName, suite path, duration, location, failureMessages and testExecError, and provides snapshot totals, slow-test rankings, search filters and failure exports. It only parses the current report: it does not run or rerun Jest, upload files, merge CI runs or chart historical trends.',
+        coreFeatures: [
+          'Count total, passed, failed, skipped, pending, todo and unknown at both suite and test level. disabled contributes to skipped while retaining its original status; missing statuses are never treated as passed.',
+          'Preserve suite-level testExecError and suite-only failures when no assertion failed. Expand a failure to inspect its full fullName, owning suite, title, status, duration, location and complete, untruncated failureMessages or stacks.',
+          'Read top-level startTime, reliable totalDuration or endTime-startTime, suite perfStats.runtime / duration / start and end times, and the snapshot counts actually supplied by the report. Without complete top-level timestamps, estimate wall time from the earliest suite start to the latest suite end. Unreliable or absent durations remain unavailable instead of becoming zero.',
+          'Search suite paths, fullName, ancestor titles and failure messages and filter by status. Failure and test tables are paginated, long stacks render only for expanded rows, and exports include failure JSON/text, failure or test CSV and complete summary JSON.',
+        ],
+        howToUse: [
+          'Run jest --json --outputFile=jest-results.json yourself, then select the file or paste its complete JSON. You can also load the sample. Plain colored console output is not a complete JSON report, but after direct parsing fails the tool tries to extract the first complete JSON object.',
+          'Review success, suite and test counts, end-to-end and suite durations, start time and snapshot summary. Compatibility warnings identify optional values that were ignored by path. An empty testResults array explicitly warns that the run cannot be considered passed.',
+          'Search by suite path, fullName or error text and choose a status. Open failure details to inspect messages and stacks, locate records in test and suite tables, and use the slow rankings based on durations actually present in the report.',
+          'Export filtered failure JSON, text, failure or test CSV, or download complete summary JSON containing all suites, tests, failures and warnings. CSV includes a UTF-8 BOM; review stacks before sharing because they can contain paths, source excerpts or sensitive data.',
+        ],
+        useCases: [
+          'After a CI failure, quickly locate failed suites, failing fullName values, assertion diffs and the first stack frame in a large Jest JSON report.',
+          'Investigate slow tests or snapshot changes with suite/test duration rankings and reported added, matched, unmatched, updated and unchecked snapshot counts.',
+          'Turn one run into a CSV or JSON failure inventory for issue tracking, CI artifacts or team discussion. Current filters determine the scope of failure and test exports.',
+        ],
+        privacyNote:
+          'Reports are parsed, filtered and exported only in the current browser page. Nothing is uploaded to a server or intentionally persisted to localStorage. Clipboard contents and browser downloads may be accessible to other local users or programs. Failure messages, stacks, fullName values and absolute paths can reveal internal project information; sanitize them before external sharing.',
+        faqs: [
+          {
+            question: 'Why do top-level numPassedTests and related fields sometimes differ from the detail counts?',
+            answer:
+              'Suite and test counts are recomputed from testResults / assertionResults so skipped, pending, todo and unknown remain distinguishable and records omitted from aggregate fields are still included. Original top-level values such as numTotalTests and numPassedTests are read and validated but do not override detail counts. Jest versions can aggregate pending, todo and skipped differently, so these states are not forcibly merged.',
+          },
+          {
+            question: 'Why is total duration unavailable, and why does the suite duration sum differ from end-to-end time?',
+            answer:
+              'Jest JSON does not always include top-level totalDuration or endTime. End-to-end time prefers a valid totalDuration / duration, then top-level startTime and endTime, then the earliest suite start to latest suite end when top-level timestamps are incomplete; when only suite durations exist, it shows an explicitly labelled suite sum. Suite duration prefers perfStats.runtime, then duration or suite start/end timestamps. With parallel workers, the sum of suite durations can exceed wall-clock time; if any suite duration is missing, the sum is unavailable rather than treating that value as zero.',
+          },
+          {
+            question: 'What is the difference between testExecError and an assertion failure?',
+            answer:
+              'A failed assertionResults entry means a test assertion or test body failed and retains that test fullName, duration and failureMessages. testExecError represents a suite loading, execution or runtime error and can occur without any failed assertion, so it is listed as an independent suite-level failure. If a failed suite has neither, a suite-level failure entry is also created when a suite message is available.',
+          },
+          {
+            question: 'Does it support plain console logs, multiple Jest runs or historical trends?',
+            answer:
+              'No. Plain colored console output is not a structured report, and JUnit XML, coverage JSON, multi-file merging and historical trends are unsupported. Mixed text extraction only attempts the first complete object after whole-input JSON parsing fails and cannot recover data from truncated logs. Inputs are limited to 5,000,000 characters or a 5 MiB file, with explicit errors. Large lists are paginated and long stacks render only in expanded rows.',
           },
         ],
       },
