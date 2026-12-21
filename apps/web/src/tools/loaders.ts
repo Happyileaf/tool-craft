@@ -185,6 +185,7 @@ export const toolLoaders: Record<
   'web-manifest-generator': () => import('./web-manifest-generator'),
   'soundex-codec': () => import('./soundex-codec'),
   'srt-vtt-converter': () => import('./srt-vtt-converter'),
+  'subtitle-qc': () => import('./subtitle-qc'),
   'uuid-v7-generator': () => import('./uuid-v7-generator'),
   'editorconfig-generator': () => import('./editorconfig-generator'),
   'uuencode-codec': () => import('./uuencode-codec'),

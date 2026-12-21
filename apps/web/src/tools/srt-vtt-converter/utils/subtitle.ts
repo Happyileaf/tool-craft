@@ -82,7 +82,7 @@ function parseTimestamp(token: string): { ms: number } | { error: string } {
 }
 
 /** 识别时间戳行，返回起止毫秒与右侧设置；非时间戳行或时间戳非法时返回 null/错误 */
-function parseTimingLine(
+export function parseTimingLine(
   line: string,
 ): { startMs: number; endMs: number; settings: string } | { error: string } | null {
   const arrowIndex = line.indexOf('-->');
@@ -116,8 +116,13 @@ function isHeaderBlockStart(line: string): boolean {
 }
 
 /** 按空行切块，返回每个块的起始行号（1 起，基于原始行）与行内容 */
-function splitBlocks(lines: string[]): Array<{ startLine: number; rows: string[] }> {
-  const blocks: Array<{ startLine: number; rows: string[] }> = [];
+export interface SubtitleBlock {
+  startLine: number;
+  rows: string[];
+}
+
+export function splitBlocks(lines: string[]): SubtitleBlock[] {
+  const blocks: SubtitleBlock[] = [];
   let rows: string[] = [];
   let startLine = 1;
   lines.forEach((line, index) => {
@@ -139,9 +144,7 @@ function splitBlocks(lines: string[]): Array<{ startLine: number; rows: string[]
  * 解析 VTT 的 cue 块：剥离 WEBVTT 头块与 NOTE/REGION/STYLE 块，
  * 返回剩余块（splitBlocks 的行号基于原始行，可直接沿用）。
  */
-function selectVttCueBlocks(
-  blocks: Array<{ startLine: number; rows: string[] }>,
-): Array<{ startLine: number; rows: string[] }> {
+export function selectVttCueBlocks(blocks: SubtitleBlock[]): SubtitleBlock[] {
   return blocks.filter((block, index) => {
     if (index === 0 && /^WEBVTT/.test(block.rows[0]!.trim())) return false;
     if (isHeaderBlockStart(block.rows[0]!)) return false;

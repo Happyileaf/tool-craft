@@ -15034,6 +15034,115 @@ info: request finished`,
     },
   },
   {
+    slug: 'subtitle-qc',
+    name: '字幕时间轴质量检查器',
+    nameEn: 'Subtitle Timeline Quality Checker',
+    description:
+      '检查 SRT 与 WebVTT 字幕的时间轴和阅读节奏：识别非法时间、结束早于开始、cue 重叠、异常过短或过长时长、相邻间隔过小、整体与单行 CPS 过高，以及数字序号不连续。可配置最短/最长时长、最大 CPS、最小间隔和是否检查序号，按错误、警告、提示分级汇总；每条问题展示规则、消息、原始正文与行号，点击可定位对应 cue，并导出完整 JSON/CSV 报告。支持粘贴和本地 .srt/.vtt 文件读取，内容仅在浏览器本地处理，不上传、不持久化，也不会自动修改字幕。',
+    descriptionEn:
+      'Check timing and reading pace issues in SRT and WebVTT subtitles: invalid timestamps, end-before-start ranges, overlaps, unusually short or long durations, tiny gaps, excessive total and per-line CPS, and non-consecutive numeric identifiers. Configure minimum/maximum duration, maximum CPS, minimum gap and sequence checks; review aggregated errors, warnings and info findings with the rule, message, original text and source line. Click an issue to inspect its cue, then export a complete JSON or CSV report. Paste text or read a local .srt/.vtt file. Everything stays in your browser: no uploads, persistence, automatic edits or online services.',
+    category: ToolCategoryEnum.TEXT_CONTENT,
+    path: '/tools/subtitle-qc',
+    iconName: 'ShieldCheck',
+    tags: ['字幕检查', 'SRT', 'WebVTT', '时间轴', 'CPS', '视频字幕', '质量报告'],
+    tagsEn: ['Subtitle QC', 'SRT', 'WebVTT', 'Timeline', 'CPS', 'Captions', 'Quality Report'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput:
+      '1\n00:00:00,200 --> 00:00:00,700\n这一条字幕非常短\n\n3\n00:00:00,760 --> 00:00:03,000\n这一条与上一条间隔很小，而且序号不连续\n\n4\n00:00:02,500 --> 00:00:09,800\nThis cue contains far too many characters to read comfortably in the available time.\n\n5\n00:00:10,000 --> 00:00:12,000\n<b>第二行较长的字幕 content</b>\n短行',
+    doc: {
+      zh: {
+        whatIsIt:
+          '字幕时间轴质量检查器用于在发布、烧录或交付字幕前发现时间轴与阅读节奏问题。它复用现有字幕转换器的时间行解析能力，逐条保留 cue 序号、起止毫秒、正文与原始行号，把确定的格式错误和可配置的体验阈值分开呈现。它是只读体检工具，不会自动偏移、重编号或改写字幕。',
+        coreFeatures: [
+          '时间轴检查：非法时间格式、缺少时间行、结束早于开始、cue 时间重叠及相邻间隔过小',
+          '时长与阅读速度：可配置最短/最长时长、整体 CPS 和每行 CPS；计数前去除 HTML、ASS 样式标记与空白',
+          '序号检查：检测 SRT 首个数字序号不是 1、后续跳号、重复或倒退；可完全关闭且不计入总数',
+          '分级定位：错误、警告、提示三级汇总，按级别筛选，显示受影响 cue、规则、消息、原文和行号，点击查看对应 cue',
+          '报告导出：JSON 保留结构化配置、统计和起止毫秒，CSV 可直接用表格软件打开；导出始终包含全部问题',
+          '本地输入：支持粘贴文本及读取本地 .srt/.vtt 文件，不保存文件或检查结果，零新增依赖',
+        ],
+        howToUse: [
+          '将 SRT/WebVTT 文本粘贴到输入框，或点击「上传 .srt / .vtt」选择本地文件；可切换自动识别或显式指定格式',
+          '在「检查规则」中调整最短/最长时长、最大 CPS、最小相邻间隔，以及是否检查序号连续性',
+          '停止输入约 300ms 后自动检查；结果区显示问题总数、各级数量和受影响 cue 数',
+          '使用级别分段控件筛选问题，点击任意问题在上方「定位字幕」中查看原始行号并高亮问题行',
+          '点击「导出 JSON」或「导出 CSV」保存完整报告；需要修改字幕时，请回到编辑器或使用格式转换/时间偏移工具',
+        ],
+        useCases: [
+          '字幕交付前排查重叠、闪帧、过短停留和时间轴区间倒置，减少播放器兼容问题',
+          '检查字幕阅读速度是否超出团队规范，定位整体文字过多或某一行特别长的 cue',
+          '合并多份字幕、手动调整时间或从视频平台导出后，检查序号和相邻间隔是否异常',
+          '把 JSON/CSV 报告交给译员、剪辑或质检人员复核，按原始行号快速回到字幕编辑器修改',
+        ],
+        privacyNote:
+          '字幕解析、规则计算和报告生成全部在当前浏览器页面完成。本地文件只通过浏览器 File API 读取文本，不上传服务器、不调用在线服务，也不写入 localStorage 或其他持久化存储；清空或关闭页面后内容不再保留。',
+        faqs: [
+          {
+            question: 'CPS 是如何计算的，标签和空格会算进去吗？',
+            answer:
+              'CPS 是可见字符数除以 cue 时长秒数。统计前会移除 HTML/VTT 标签、ASS 覆盖标记（如 {\\an8}）和 \\N 换行标记，并解码常见 HTML 实体；所有 Unicode 字符均计入，不按英文单词分词。整体 CPS 使用整个 cue 的可见文本，每行 CPS 则分别使用该正文行的字符数和同一 cue 时长。',
+          },
+          {
+            question: '为什么阈值问题和时间重叠的级别不同？',
+            answer:
+              '非法时间、结束早于开始和重叠通常会导致播放或解析异常，因此标为错误；时长过短/过长、间隔过小和整体 CPS 超标属于体验风险，标为警告；单行 CPS 与数字序号不连续标为提示。阈值只是可配置的启发式规则，并不代表所有发行平台都采用同一硬性标准。',
+          },
+          {
+            question: '为什么提示达到数量后只显示一部分？支持多大的字幕？',
+            answer:
+              '为避免一次渲染过多 DOM 导致页面卡顿，问题列表每页显示 500 条，可继续加载，导出报告仍包含全部问题。检查在主线程进行并对输入防抖，同时限制为 100 万字符、2MB 文件和 5000 个字幕块；超过限制时请拆分字幕文件后检查。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'The Subtitle Timeline Quality Checker finds timing and reading-pace issues before subtitles are published, burned in or delivered. It reuses the existing converter’s timing-line parser while preserving cue identifiers, start/end milliseconds, text and source line numbers. Deterministic format errors are separated from configurable experience thresholds. It is a read-only inspector: it never shifts, renumbers or rewrites subtitles.',
+        coreFeatures: [
+          'Timeline checks: invalid timestamps, missing timing lines, end-before-start ranges, overlapping cues and tiny gaps between adjacent cues',
+          'Duration and reading speed: configurable minimum/maximum duration plus total and per-line CPS, ignoring HTML and ASS styling markup and whitespace',
+          'Sequence checks: detects an SRT first numeric ID other than 1, gaps, duplicates and decreasing IDs; can be disabled and excluded from totals',
+          'Severity and navigation: aggregate errors, warnings and info, filter by level, inspect affected cues, rules, messages, source text and line numbers, and click an issue to view its cue',
+          'Report export: JSON preserves settings, counters and start/end milliseconds; CSV opens in spreadsheet apps and always includes every issue',
+          'Local input: paste text or read a local .srt/.vtt file without saving the file or results, with zero new dependencies',
+        ],
+        howToUse: [
+          'Paste SRT/WebVTT text or click Upload .srt / .vtt to choose a local file; keep automatic detection or explicitly select a format',
+          'In Check rules, adjust minimum/maximum duration, maximum CPS, minimum gap and whether sequence continuity is checked',
+          'Analysis runs automatically about 300ms after typing stops; the result panel shows total issues, each severity count and affected cues',
+          'Filter by severity and click an issue to inspect its original line numbers and highlighted source line under Locate cue',
+          'Click Export JSON or Export CSV to save the complete report. Edit subtitles in your editor or a conversion/time-shift tool when changes are needed',
+        ],
+        useCases: [
+          'Check deliveries for overlaps, frame-length flashes, very short dwell times and reversed ranges before playback issues reach viewers',
+          'Enforce a team reading-speed guideline by finding cues with excessive total text or one especially long line',
+          'Inspect sequence numbers and gaps after merging subtitles, manually adjusting timing or exporting from a video platform',
+          'Share JSON/CSV findings with translators, editors or QA reviewers and jump back to the source using original line numbers',
+        ],
+        privacyNote:
+          'Parsing, rule evaluation and report generation all run in the current browser page. Local files are read as text through the browser File API only. Nothing is uploaded, sent to an online service or written to localStorage or other persistent storage; clearing the tool or closing the page discards the content.',
+        faqs: [
+          {
+            question: 'How is CPS calculated, and are tags and spaces counted?',
+            answer:
+              'CPS equals visible characters divided by cue duration in seconds. Before counting, the tool removes HTML/VTT tags, ASS override blocks such as {\\an8}, and \\N line-break markers, and decodes common HTML entities. Every Unicode character counts; text is not tokenized into English words. Total CPS uses all visible cue text, while per-line CPS uses each source text line with the same cue duration.',
+          },
+          {
+            question: 'Why do threshold findings and overlaps have different severities?',
+            answer:
+              'Invalid timestamps, reversed ranges and overlaps often cause parsing or playback problems and are errors. Very short/long durations, tiny gaps and excessive total CPS are reading-experience risks and are warnings. Per-line CPS and non-consecutive numeric IDs are informational. The thresholds are configurable heuristics, not a universal hard standard for every distributor.',
+          },
+          {
+            question: 'Why are only some findings shown, and how large a subtitle can I check?',
+            answer:
+              'To avoid rendering too many DOM rows at once, the issue list shows 500 entries per page and can load more; exported reports still contain every issue. Analysis is debounced on the main thread and limited to 1 million input characters, a 2MB file and 5,000 cue blocks. Split larger subtitles into smaller files before checking them.',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'uuid-v7-generator',
     name: 'UUID v7 生成器与解析器',
     nameEn: 'UUID v7 Generator & Inspector',
