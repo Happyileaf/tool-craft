@@ -45,6 +45,7 @@ import { SAMPLE_HOSTS_INPUT } from './hosts-file-conflict-checker/constants';
 import { ATTESTED_SAMPLE_HEX as WEBAUTHN_AUTHDATA_SAMPLE } from './webauthn-authdata-decoder/constants';
 import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-calculator/constants';
 import { OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE } from './openapi-breaking-change-checker/constants';
+import { DEFAULT_SAMPLE_INPUT as GITHUB_ACTIONS_NEEDS_CHECKER_SAMPLE } from './github-actions-needs-checker/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
@@ -125,6 +126,78 @@ export const tools: ToolMeta[] = [
           { question: 'Why do both in and name matter for parameters?', answer: 'OpenAPI allows the same name in different locations; query token and header token are distinct parameters. The checker uses query/header/path/cookie location plus name as identity. Only an optional-to-required transition for the same identity is classified as became-required, while a required name in a new location is classified as newly required.' },
           { question: 'Is an omitted required field treated as optional in the old document?', answer: 'Yes. Except for path parameters, which must be required: true by the specification, omitted required is treated as false. Thus an omitted old required followed by required: true is reported as optional-to-required, while a non-boolean required value causes an error.' },
           { question: 'Do zero findings prove that the API is fully compatible?', answer: 'No. The checker covers only removed operations, new required parameters on retained operations, and optional-to-required changes. It does not inspect request bodies, responses, types, enums, authentication, servers, pagination, or other compatibility rules. Zero findings still require contract tests and additional compatibility checks.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'github-actions-needs-checker',
+    name: 'GitHub Actions needs 依赖与循环检查器',
+    nameEn: 'GitHub Actions Needs Dependency & Cycle Checker',
+    description: '解析 workflow 的 jobs.<id>.needs，检查缺失或重复依赖、自依赖与环，并计算 Job DAG 的拓扑层级和执行顺序。',
+    descriptionEn: 'Parse jobs.<id>.needs in a workflow to find missing or duplicate dependencies, self-loops and cycles, and calculate DAG levels and execution order.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/github-actions-needs-checker',
+    iconName: 'Link2',
+    tags: ['GitHub Actions', 'workflow', 'needs', 'Job 依赖', 'DAG', '循环检测', '拓扑排序'],
+    tagsEn: ['GitHub Actions', 'workflow', 'needs', 'job dependencies', 'DAG', 'cycle detection', 'topological sort'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GITHUB_ACTIONS_NEEDS_CHECKER_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: '在浏览器本地把单个 GitHub Actions workflow 的 jobs.<job_id>.needs 转成静态依赖图，列出直接依赖、下游 Job、拓扑层级和按层展开的顺序，并定位缺失 Job、重复 needs、自依赖与多节点环。它只检查 needs 关系，不运行 workflow，也不验证 Actions 的实际执行结果。',
+        coreFeatures: [
+          '同时识别字符串和字符串数组形式的 needs，重复声明会保留在原始明细中但不会重复建边；空数组正确视为入口',
+          '报告不存在的 Job、重复依赖、自依赖及所有已识别的简单环，并展示首尾闭合的 Job 路径；不受环旋转造成的重复报告干扰',
+          '按最长依赖路径计算第 0 层起的拓扑层级，区分入口、汇聚与孤立 Job；缺失、环或非法 needs 导致无法完整排序时，仅展示明确标注的可确定局部顺序',
+          '提供 Job 明细表、依赖边表、统计与错误卡片，以及同一份图结果驱动的 JSON 复制和 JSON/CSV 导出；YAML 语法错误及重复 Job key 会给出行列信息',
+        ],
+        howToUse: [
+          '粘贴单个 workflow YAML，确保顶层存在非空 jobs 映射；也可以点击“载入示例”查看完整发布流水线',
+          '查看统计卡片和诊断区域，先修正 YAML 语法、重复 Job key、缺失依赖、类型错误或循环路径',
+          '在拓扑层级中查看可并行的同层 Job 与按层展开的顺序，或切换到 Job 明细、依赖边检查直接 needs 和下游关系',
+          '复制或导出 JSON 以保留完整分析结果，或导出 CSV 用于表格复核；存在未分层 Job 时，不要把局部顺序当作完整执行计划',
+        ],
+        useCases: [
+          '推送 workflow 前检查 needs 中的 Job 名称拼写、重命名遗留和不存在的依赖目标',
+          '重构构建、测试、安全扫描与部署流水线时梳理上下游关系，发现间接循环和被阻塞的发布 Job',
+          '多人维护复杂 CI 配置时识别重复 needs、孤立任务以及可并行的同层 Job',
+          '代码评审或故障排查时导出依赖图快照，核对哪些 Job 位于关键依赖链上',
+        ],
+        privacyNote: '所有 YAML 解析、建图和导出均在当前浏览器页面内完成，不会上传 workflow，不请求 GitHub 或其他远程仓库，也不执行其中的表达式、Shell 命令或 Action。',
+        faqs: [
+          { question: '为什么页面给出的顺序被标记为“局部顺序”？', answer: '当 needs 指向不存在的 Job、出现自依赖或多节点环、存在无法解析的 needs 类型，或某个 Job 间接依赖这些异常节点时，无法为全部 Job 给出可靠拓扑。页面只对其余可确定的无环部分分层，并列出未分层 Job 及原因。' },
+          { question: 'uses、if、矩阵和 needs.<id>.result 会被当成额外依赖吗？', answer: '不会。本工具只读取 jobs.<job_id>.needs。reusable workflow 的 uses、条件表达式、矩阵组合以及 needs.<id>.result 均不展开为节点或边；矩阵中的多个运行组合仍只对应同一个 Job。' },
+          { question: '这里的拓扑顺序是否等同于 GitHub Actions 的真实运行时间？', answer: '不等同。层级只表示静态 needs 约束：同层且无依赖关系的 Job 具备并行条件。实际运行还受 runner 可用性、if 条件、needs 结果、concurrency、矩阵规模和 reusable workflow 等影响，本工具不模拟这些运行时行为。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Turns the jobs.<job_id>.needs field of a single GitHub Actions workflow into a static dependency graph locally in your browser. It lists direct dependencies, downstream jobs, topological levels and a level-by-level order, and identifies missing jobs, duplicate needs, self-dependencies and multi-node cycles. It inspects only needs relationships; it does not run workflows or validate actual Actions execution results.',
+        coreFeatures: [
+          'Supports both string and string-array needs values. Repeated declarations remain visible in raw job details but do not create duplicate edges, and an empty array is correctly treated as an entry job.',
+          'Reports missing jobs, duplicate dependencies, self-loops and all discovered simple cycles with closed job paths, without duplicate reports caused only by rotating the starting node of a cycle.',
+          'Computes levels from zero using the longest dependency path and distinguishes entry, sink and isolated jobs. When missing references, cycles or invalid needs prevent a complete order, only explicitly labeled, determinable partial levels are shown.',
+          'Includes job and edge tables, summary and error cards, JSON copy, and JSON/CSV exports generated from the same graph result. YAML syntax errors and duplicate job keys include source positions when available.',
+        ],
+        howToUse: [
+          'Paste one workflow YAML document with a non-empty top-level jobs map, or click Load sample to inspect a complete release pipeline.',
+          'Review the summary and diagnostics, then fix YAML syntax, duplicate job keys, missing dependencies, invalid types or cycle paths.',
+          'Inspect parallel candidates and the level-by-level order in Topology, or open the Jobs and Edges tabs to review direct needs and downstream relationships.',
+          'Copy or export JSON for the full analysis, or export CSV for spreadsheet review. If jobs remain unleveled, do not treat the partial order as a complete execution plan.',
+        ],
+        useCases: [
+          'Check needs spelling, stale references after renames and nonexistent dependency targets before pushing a workflow.',
+          'Map upstream and downstream relationships while restructuring build, test, security and deployment pipelines, and find indirect cycles or blocked release jobs.',
+          'Identify duplicate needs, isolated jobs and same-level parallel candidates in collaboratively maintained CI configuration.',
+          'Export a dependency snapshot during code review or troubleshooting to verify which jobs belong to a critical dependency chain.',
+        ],
+        privacyNote: 'All YAML parsing, graph construction and exports happen in the current browser page. Your workflow is not uploaded, no GitHub or other remote repository is contacted, and no expressions, shell commands or actions from the workflow are executed.',
+        faqs: [
+          { question: 'Why is the displayed order labeled “partial order”?', answer: 'A complete topology cannot be guaranteed when needs references missing jobs, contains self-loops or multi-node cycles, uses an unparseable value type, or when a job transitively depends on one of these blocked jobs. The tool levels only the remaining determinable acyclic portion and lists unleveled jobs with reasons.' },
+          { question: 'Are uses, if, matrices and needs.<id>.result treated as extra dependencies?', answer: 'No. Only jobs.<job_id>.needs is read. Reusable-workflow uses, conditions, matrix combinations and needs.<id>.result expressions are not expanded into nodes or edges; all combinations of a matrix still represent one job.' },
+          { question: 'Does the topological order match actual GitHub Actions runtime?', answer: 'No. Levels describe static needs constraints: independent jobs at the same level can run in parallel. Actual execution also depends on runner availability, if conditions, needs results, concurrency, matrix size and reusable workflows, none of which are simulated here.', },
         ],
       },
     },
