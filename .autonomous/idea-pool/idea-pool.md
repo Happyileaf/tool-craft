@@ -472,4 +472,10 @@
 | 20261220203408 | git status --porcelain 输出解析器（XY 状态 / 暂存未暂存 / 冲突与重命名统计） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/20261220203408.md) |
 | 20261220203409 | Jest JSON 测试报告摘要器（失败套件与断言 / 耗时排行 / 结果导出） | Web Tool | Existing Gap | In Progress | 2026-12-20 | trae-agent | [详情](./idea-details/20261220203409.md) |
 | 20261220203410 | GitHub Actions needs 依赖与循环检查器（Job DAG / 缺失依赖 / 拓扑层级） | Web Tool | Existing Gap | Pending | 2026-12-20 | - | [详情](./idea-details/20261220203410.md) |
+| 20261221102711 | pcapng 抓包容器块结构摘要器（接口 / 分组 / 时间范围 / 异常块） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102711.md) |
+| 20261221102712 | SQLite WAL 帧与提交事务审计器（页号 / salt / 提交边界 / 校验异常） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102712.md) |
+| 20261221102713 | GNU ld 链接映射内存占用分析器（区域余量 / 目标文件贡献 / 大符号排行） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102713.md) |
+| 20261221102714 | CAN candump 日志聚合器（帧 ID / 载荷频次 / 周期抖动 / 错误帧） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102714.md) |
+| 20261221102715 | CycloneDX SBOM 组件清单与引用完整性检查器 | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102715.md) |
+| 20261221102716 | Git numstat 历史变更热点分析器（文件 churn / 提交频次 / 二进制与重命名记录） | Web Tool | Existing Gap | Pending | 2026-12-21 | - | [详情](./idea-details/20261221102716.md) |
 
