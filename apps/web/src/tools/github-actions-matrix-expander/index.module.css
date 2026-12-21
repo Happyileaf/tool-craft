@@ -1,0 +1,231 @@
+.container {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.82fr) minmax(480px, 1.18fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.inputPanel,
+.outputPanel {
+  min-width: 0;
+}
+
+.outputPanel {
+  position: sticky;
+  top: 16px;
+}
+
+.cardTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+.editor {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace) !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+  tab-size: 2;
+}
+
+.inputFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.inputFooter > span {
+  max-width: 440px;
+}
+
+.mono,
+.cellValue,
+.complexValue,
+.rowNumber,
+.codeOutput {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary, #fafafa);
+}
+
+.statAccent {
+  border-color: var(--ant-color-primary-border, #91caff);
+  background: var(--ant-color-primary-bg, #e6f4ff);
+}
+
+.statValue {
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.statAccent .statValue {
+  color: var(--ant-color-primary, #1677ff);
+}
+
+.statLabel {
+  overflow: hidden;
+  color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table {
+  max-width: 100%;
+}
+
+.table :global(.ant-table-cell) {
+  max-width: 260px;
+}
+
+.rowNumber {
+  color: var(--ant-color-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 12px;
+}
+
+.cellValue,
+.complexValue {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.complexValue {
+  color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
+  font-size: 12px;
+}
+
+.outputBlock {
+  min-width: 0;
+}
+
+.outputHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.codeOutput {
+  max-height: 360px;
+  min-height: 88px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+  border-radius: 8px;
+  background: var(--ant-color-fill-quaternary, #fafafa);
+  color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.codeOutput:focus-visible {
+  outline: 2px solid var(--ant-color-primary, #1677ff);
+  outline-offset: 2px;
+}
+
+.errorText {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.formatSwitch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--ant-color-fill-secondary, rgba(0, 0, 0, 0.06));
+}
+
+.formatSwitch button {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.formatSwitch button:focus-visible {
+  outline: 2px solid var(--ant-color-primary, #1677ff);
+  outline-offset: 1px;
+}
+
+.formatSwitch .formatActive {
+  background: var(--ant-color-bg-container, #fff);
+  color: var(--ant-color-primary, #1677ff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.rulesCard {
+  grid-column: 1 / -1;
+}
+
+.rulesText {
+  margin: 10px 0 0 !important;
+  color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+@media (max-width: 1100px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .outputPanel {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inputFooter {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .inputFooter :global(.ant-btn) {
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formatSwitch button {
+    transition: none;
+  }
+}

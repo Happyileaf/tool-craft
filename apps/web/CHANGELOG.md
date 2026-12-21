@@ -4,8 +4,13 @@
 
 ## 日志
 
-## 2026-12-21 ：【Agent自主迭代】新增 Git 状态解析、CSV 列投影、冲突标记扫描、Jest 报告摘要与 CSV 分组汇总 5 个工具
+## 2026-12-21 ：【Agent自主迭代】新增 10 个研发诊断与数据处理工具（含 Git 状态、CSV、冲突扫描、测试报告、OpenAPI 与 GitHub Actions）
 
+- **新增**：OpenAPI 有限破坏性变更检查器（openapi-breaking-change-checker）— 比较两份 OpenAPI 3.x JSON 的操作删除、新增必填参数及可选改必填，合并路径级与操作级参数并解析同文件局部 `$ref`，导出 Markdown/JSON；不支持 YAML、Swagger 2.0、外部引用、请求体或响应 Schema 兼容性判断
+- **新增**：GitHub Actions needs 依赖与循环检查器（github-actions-needs-checker）— 解析字符串与数组 `needs`，展示依赖边、最长路径层级、入口/汇聚/孤立 Job，定位缺失、重复、自依赖及多节点环；不执行 workflow、不展开矩阵，也不把 `if`、reusable 或结果表达式误作依赖
+- **新增**：GitHub Actions Matrix 组合展开器（github-actions-matrix-expander）— 展开对象及数组变量的笛卡尔积，按官方规则处理 `exclude` 与顺序 `include`，输出最终组合数、逐组变量表和 JSON；不解析表达式、不运行 Actions，也不读取远端配置
+- **新增**：JUnit XML 测试报告汇总器（junit-xml-summary）— 合并粘贴或批量选择的多份 JUnit XML，统计用例状态、耗时、通过率、套件/类分布与最慢用例，集中检索 failure/error 消息及堆栈并导出 JSON/Markdown；耗时为报告求和而非墙钟时间，不执行测试或上传报告
+- **新增**：Git numstat 历史变更热点分析器（git-numstat-hotspots）— 按提交边界聚合文件提交频次、新增/删除行与 churn，识别二进制及重命名记录，保留异常行号并支持搜索、排序、最小提交数筛选和 CSV/JSON 导出；不执行 Git、不访问仓库或跨提交追溯重命名
 - **新增**：Git Status Porcelain 解析器（git-status-porcelain-parser）— 解析 porcelain v1 的 XY 状态、重命名/复制、未跟踪、忽略与冲突项，保留原始行号并提供逐行诊断、筛选及 JSON/CSV 导出；不执行 Git、不读取仓库
 - **新增**：CSV 列选择与顺序重排器（csv-column-projector）— 按名称或序号选择、搜索、去重并拖动排序列，输出保留字段文本的合法 CSV；支持引号、CRLF、字段内换行和异常行诊断，大文本在 Worker 中处理
 - **新增**：Git 合并冲突标记扫描器（conflict-marker-scanner）— 粘贴或批量选择文本文件，定位冲突标记、ours/theirs 区段与上下文，检测未闭合、缺失分隔、嵌套及乱序异常并导出 JSON/CSV；不执行三路合并
