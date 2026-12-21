@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 20261220203408 | git status --porcelain 输出解析器（XY 状态 / 暂存未暂存 / 冲突与重命名统计） | Web Tool | Existing Gap | `git-status-porcelain-parser` / [PR #367](https://github.com/Happyileaf/tool-craft/pull/367) | 2026-12-21 | [详情](./idea-details/20261220203408.md) |
+| 20261220203406 | CSV 列选择与顺序重排器（保留数据行 / 表头映射 / 新 CSV 导出） | Web Tool | Existing Gap | `csv-column-projector` / [PR #367](https://github.com/Happyileaf/tool-craft/pull/367) | 2026-12-21 | [详情](./idea-details/20261220203406.md) |
+| 20261220203407 | Git 合并冲突标记扫描器（多文件定位 / ours-theirs 块清单 / 未闭合诊断） | Web Tool | Existing Gap | `conflict-marker-scanner` / [PR #367](https://github.com/Happyileaf/tool-craft/pull/367) | 2026-12-21 | [详情](./idea-details/20261220203407.md) |
+| 20261220203409 | Jest JSON 测试报告摘要器（失败套件与断言 / 耗时排行 / 结果导出） | Web Tool | Existing Gap | `jest-json-summary` / [PR #367](https://github.com/Happyileaf/tool-craft/pull/367) | 2026-12-21 | [详情](./idea-details/20261220203409.md) |
+| 20261220082512 | CSV 分组汇总器（多字段分组 / 求和计数均值 / CSV 导出） | Web Tool | Existing Gap | `csv-group-aggregate` / [PR #367](https://github.com/Happyileaf/tool-craft/pull/367) | 2026-12-21 | [详情](./idea-details/20261220082512.md) |
 | 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | `cue-sheet-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121722020405.md) |
 | 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | `uf2-firmware-block-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121800020302.md) |
 | 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | `fat32-bpb-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121802012405.md) |
