@@ -4,6 +4,11 @@
 
 | ID | Idea | Type | Source | Result（工具 slug / PR） | 完成时间 | 详情 |
 |---|---|---|---|---|---|---|
+| 2026122002011702 | OpenAPI 有限破坏性变更检查器（端点删除 / 参数必填） | Web Tool | Existing Gap | `openapi-breaking-change-checker` / [PR #370](https://github.com/Happyileaf/tool-craft/pull/370) | 2026-12-21 | [详情](./idea-details/2026122002011702.md) |
+| 20261220203410 | GitHub Actions needs 依赖与循环检查器（Job DAG / 缺失依赖 / 拓扑层级） | Web Tool | Existing Gap | `github-actions-needs-checker` / [PR #370](https://github.com/Happyileaf/tool-craft/pull/370) | 2026-12-21 | [详情](./idea-details/20261220203410.md) |
+| 20261221102716 | Git numstat 历史变更热点分析器（文件 churn / 提交频次 / 二进制与重命名记录） | Web Tool | Existing Gap | `git-numstat-hotspots` / [PR #370](https://github.com/Happyileaf/tool-craft/pull/370) | 2026-12-21 | [详情](./idea-details/20261221102716.md) |
+| 2026121702010803 | JUnit XML 测试报告汇总器（失败用例 / 套件耗时 / 多报告合并） | Web Tool | Existing Gap | `junit-xml-summary` / [PR #370](https://github.com/Happyileaf/tool-craft/pull/370) | 2026-12-21 | [详情](./idea-details/2026121702010803.md) |
+| 2026121704012401 | GitHub Actions Matrix 组合展开器（include / exclude / 组合清单） | Web Tool | Existing Gap | `github-actions-matrix-expander` / [PR #370](https://github.com/Happyileaf/tool-craft/pull/370) | 2026-12-21 | [详情](./idea-details/2026121704012401.md) |
 | 2026121722020405 | CUE Sheet 音轨索引解析与校验器（FILE / TRACK / INDEX） | Web Tool | Existing Gap | `cue-sheet-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121722020405.md) |
 | 2026121800020302 | UF2 固件块解析与校验器 | Web Tool | Existing Gap | `uf2-firmware-block-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121800020302.md) |
 | 2026121802012405 | FAT32 引导扇区与 BIOS Parameter Block 只读解析器 | Web Tool | Existing Gap | `fat32-bpb-parser` / [PR #361](https://github.com/Happyileaf/tool-craft/pull/361) | 2026-12-20 | [详情](./idea-details/2026121802012405.md) |
