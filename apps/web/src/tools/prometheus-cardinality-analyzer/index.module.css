@@ -1,0 +1,259 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.intro {
+  margin-bottom: 0 !important;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.privacy,
+.exportHint {
+  color: var(--ant-color-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 12px;
+}
+
+.editor {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.editor textarea {
+  min-height: 190px;
+  tab-size: 2;
+}
+
+.inputActions,
+.exportActions,
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inputActions {
+  margin-bottom: 12px;
+}
+
+.inputFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--ant-color-text-tertiary, rgba(0, 0, 0, 0.45));
+  font-size: 12px;
+}
+
+.inlineAlert {
+  margin-top: 12px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statCard {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ant-color-border-secondary, rgba(5, 5, 5, 0.08));
+  border-radius: 10px;
+  background: var(--ant-color-bg-container, #fff);
+}
+
+.statLabel {
+  display: block;
+  min-height: 32px;
+  margin-bottom: 6px;
+  color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.statValue {
+  display: block;
+  overflow: hidden;
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.warning .statValue {
+  color: var(--ant-color-warning, #d46b08);
+}
+
+.error .statValue {
+  color: var(--ant-color-error, #cf1322);
+}
+
+.exportActions {
+  justify-content: flex-end;
+}
+
+.filters {
+  margin-bottom: 14px;
+}
+
+.searchInput {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.sortSelect {
+  flex: 0 0 230px;
+  width: 230px;
+}
+
+.metricName,
+.labelName {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.exportHint {
+  margin: 12px 0 0 !important;
+}
+
+.labelDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 4px 8px 8px;
+}
+
+.labelItem {
+  min-width: 0;
+}
+
+.labelHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.labelHeading :global(.ant-tag) {
+  margin-inline-end: 0;
+}
+
+.valueList {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.valueChip {
+  max-width: 100%;
+  padding: 2px 7px;
+  border: 1px solid var(--ant-color-border-secondary, rgba(5, 5, 5, 0.1));
+  border-radius: 5px;
+  background: var(--ant-color-fill-quaternary, rgba(0, 0, 0, 0.025));
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.moreButton {
+  height: auto;
+  padding: 1px 4px;
+  font-size: 12px;
+}
+
+.diagnosticList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.diagnosticItem {
+  min-width: 0;
+}
+
+.diagnosticHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.diagnosticHeading :global(.ant-tag) {
+  flex: none;
+  margin-inline-end: 0;
+}
+
+.rawLine {
+  display: block;
+  max-height: 120px;
+  margin: 7px 0 0;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--ant-color-fill-quaternary, rgba(0, 0, 0, 0.02));
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statCard {
+    padding: 12px;
+  }
+
+  .statLabel {
+    min-height: 0;
+  }
+
+  .filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sortSelect {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .inputFooter {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .exportActions {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  .exportActions :global(.ant-btn) {
+    flex: 1;
+  }
+}

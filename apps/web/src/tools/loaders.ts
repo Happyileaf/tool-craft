@@ -16,6 +16,11 @@ export const toolLoaders: Record<
   string,
   () => Promise<{ default: ComponentType<ToolComponentProps> }>
 > = {
+  'duplicate-file-finder': () => import('./duplicate-file-finder'),
+  'prometheus-cardinality-analyzer': () => import('./prometheus-cardinality-analyzer'),
+  'docker-image-history-analyzer': () => import('./docker-image-history-analyzer'),
+  'http-chunked-codec': () => import('./http-chunked-codec'),
+  'netrc-config-diagnostics': () => import('./netrc-config-diagnostics'),
   'env-contract-diff': () => import('./env-contract-diff'),
   'time-interval-set-calculator': () => import('./time-interval-set-calculator'),
   'webauthn-authdata-decoder': () => import('./webauthn-authdata-decoder'),

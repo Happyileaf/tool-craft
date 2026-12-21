@@ -53,11 +53,372 @@ import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-
 import { SAMPLE_INPUT as GIT_STATUS_PORCELAIN_SAMPLE } from './git-status-porcelain-parser/constants';
 import { SAMPLE_CONFLICT_TEXT as CONFLICT_MARKER_SCANNER_SAMPLE } from './conflict-marker-scanner/constants';
 import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-summary/constants';
+import { DEFAULT_SAMPLE_INPUT as PROMETHEUS_CARDINALITY_SAMPLE } from './prometheus-cardinality-analyzer/constants';
+import { DEFAULT_SAMPLE_INPUT as DOCKER_HISTORY_SAMPLE } from './docker-image-history-analyzer/constants';
+import { DEFAULT_SAMPLE_INPUT as HTTP_CHUNKED_SAMPLE } from './http-chunked-codec/constants';
+import { NETRC_DEFAULT_SAMPLE_INPUT } from './netrc-config-diagnostics/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
  */
 export const tools: ToolMeta[] = [
+  {
+    slug: 'duplicate-file-finder',
+    name: '重复文件查找器',
+    nameEn: 'Duplicate File Finder',
+    description: '选择本地文件或目录，先按大小预分组，再在 Worker 中计算 SHA-256，识别重复内容并统计冗余副本与可释放空间，支持筛选、排序及 CSV 导出。',
+    descriptionEn: 'Select local files or folders to pregroup by size and hash candidates with SHA-256 in a Worker. Identify duplicate content, count redundant copies and reclaimable space, then filter, sort, and export CSV.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/duplicate-file-finder',
+    iconName: 'FileSearch',
+    tags: ['重复文件', '文件去重', 'SHA-256', '空间统计', 'CSV', '本地计算'],
+    tagsEn: ['Duplicate Files', 'File Deduplication', 'SHA-256', 'Storage Stats', 'CSV', 'Local'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.WORKER,
+    doc: {
+      zh: {
+        whatIsIt: '重复文件查找器用于在一批本地文件中找出内容完全相同的副本。它先按文件大小筛选候选，只对同大小的文件计算 SHA-256，再以大小和哈希共同确认重复组，并估算每组保留一份时的冗余副本数与可释放空间。整个过程只读，不会删除、移动或重命名任何文件。',
+        coreFeatures: [
+          '支持多选文件或选择目录，展示浏览器能够提供的文件名与相对路径，并按大小进行第一轮预分组',
+          '在独立 Worker 中逐个计算候选文件的 SHA-256，显示扫描进度、读取失败、超限和未处理文件数量',
+          '按重复组展示大小、完整哈希、文件路径、保留标记和冗余标记，支持搜索、排序与只看重点结果',
+          '统计重复组数、冗余文件数及可释放字节数，导出包含分组、路径、大小、哈希和冗余标记的 UTF-8 BOM CSV',
+        ],
+        howToUse: [
+          '点击选择文件或目录，也可将文件拖入页面；浏览器通常只能提供相对路径，无法读取磁盘绝对路径',
+          '开始分析并等待大小预分组、哈希计算完成；如存在读取失败或超过 2 GiB 的候选文件，请展开问题列表核对',
+          '按可释放空间、文件大小、组内文件数或路径排序，搜索文件名、路径或哈希，并展开重复组核对副本',
+          '需要留存或进一步处理时复制结果或下载 CSV。导出包含当前筛选后的组及组内全部文件，不会执行任何清理操作',
+        ],
+        useCases: [
+          '整理下载目录、素材库或备份前，查找同名不同内容、不同目录中的相同文件',
+          '评估保留每组一份后可能减少的副本数量和占用字节，为后续人工清理提供依据',
+          '在交付或归档前核对多个目录中的重复资源，并通过 SHA-256 与路径清单辅助复核',
+        ],
+        privacyNote: '文件枚举、读取和 SHA-256 计算均在当前浏览器本地完成，不会上传文件内容、路径或哈希，也不会写入本地存储。工具没有删除、移动或修改文件的功能。可释放空间只是按冗余副本数乘以文件逻辑大小得到的估算，不等于稀疏文件、压缩、重删或文件系统快照场景下的实际回收量。',
+        faqs: [
+          { question: '为什么只计算部分文件的哈希？', answer: '大小唯一的文件不可能与其他文件形成重复组，因此工具只对同大小候选计算 SHA-256。这样可以减少读取量，同时不影响重复判断。' },
+          { question: '标记为“保留”的文件会被自动删除其他副本吗？', answer: '不会。第一行仅用于在结果和 CSV 中统一表示每组保留一份时的参考顺序，所有实际文件都保持原样。是否清理以及保留哪一份必须由你在文件管理器中自行决定。' },
+          { question: '为什么零字节文件的可释放空间为 0 B？', answer: '多个空文件的内容确实相同，但每个文件的逻辑大小为零，因此按“冗余副本数 × 文件大小”计算的空间估算为零。目录项和文件系统元数据仍可能占用少量空间。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Duplicate File Finder identifies exactly matching content across a selected set of local files. It first narrows candidates by size, hashes only same-size files with SHA-256, and confirms groups using both size and digest. It estimates redundant copies and reclaimable space when one copy per group is retained, without deleting, moving, or renaming anything.',
+        coreFeatures: [
+          'Select multiple files or a folder, inspect browser-provided names and relative paths, and pregroup candidates by size',
+          'Compute SHA-256 for candidates sequentially in a dedicated Worker, with progress plus read failures, oversized files, and omitted-file counts',
+          'Show size, full digest, paths, retention markers, and redundant markers for each group, with search and sorting controls',
+          'Count duplicate groups, redundant files, and reclaimable bytes, then export UTF-8 BOM CSV with group, path, size, digest, and redundancy fields',
+        ],
+        howToUse: [
+          'Choose files or a folder, or drag files into the page. Browsers generally expose relative paths rather than absolute disk paths',
+          'Start the scan and wait for size grouping and hashing. Review the issue list for unreadable files or candidates above the 2 GiB limit',
+          'Sort by reclaimable space, file size, number of files, or path; search names, paths, or digests and expand groups to inspect copies',
+          'Copy results or download CSV for later review. The export contains the currently filtered groups and every file in those groups; no cleanup action is performed',
+        ],
+        useCases: [
+          'Find identical files in different folders before organizing downloads, media assets, or backups',
+          'Estimate how many duplicate copies and bytes could be reduced by retaining one reference per group',
+          'Review repeated resources across delivery folders or archives using digest and path evidence',
+        ],
+        privacyNote: 'File enumeration, reading, and SHA-256 hashing run locally in your browser. File contents, paths, and hashes are not uploaded or persisted. The tool cannot delete, move, or modify files. Reclaimable space is an estimate based on redundant count multiplied by logical file size; actual reclamation may differ with sparse files, compression, deduplication, or snapshots.',
+        faqs: [
+          { question: 'Why are only some files hashed?', answer: 'A file with a unique size cannot belong to a duplicate group, so only same-size candidates need SHA-256. This reduces reading without changing duplicate detection results.' },
+          { question: 'Will files marked for retention cause other copies to be deleted?', answer: 'No. The first row is only a consistent reference for the retained flag in the UI and CSV. Every real file remains unchanged, and you must decide manually whether and which copies to remove.' },
+          { question: 'Why is reclaimable space 0 B for empty files?', answer: 'Empty files have identical content but zero logical length, so the estimate of redundant copies multiplied by file size is zero. Directory entries and filesystem metadata may still consume some space.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'prometheus-cardinality-analyzer',
+    name: 'Prometheus 指标基数分析器',
+    nameEn: 'Prometheus Cardinality Analyzer',
+    description: '解析单次 Prometheus / OpenMetrics 文本快照，按指标与完整标签集统计时间序列，分析每个标签的不同取值、最大基数、重复样本和无效行，支持筛选及 JSON / CSV 导出。',
+    descriptionEn: 'Parse a single Prometheus/OpenMetrics text snapshot to count series by metric and full label set, inspect distinct label values and maximum cardinality, and find duplicate samples and invalid lines. Includes filtering and JSON/CSV export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/prometheus-cardinality-analyzer',
+    iconName: 'Gauge',
+    tags: ['Prometheus', 'OpenMetrics', '指标基数', '时间序列', '标签分析', '可观测性'],
+    tagsEn: ['Prometheus', 'OpenMetrics', 'Cardinality', 'Time Series', 'Label Analysis', 'Observability'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: PROMETHEUS_CARDINALITY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Prometheus 指标基数分析器用于分析一次抓取得到的文本 exposition。它按指标名和排序后的完整标签集去重并统计序列数，再分别计算每个标签名的不同取值数量，帮助定位 user_id、request_id、path 等标签造成的维度膨胀。它只分析粘贴或上传的快照，不连接 Prometheus、不执行 PromQL，也不推断跨时间增长或整个集群的基数。',
+        coreFeatures: [
+          '解析常见指标名、标签转义、样本值与可选时间戳，忽略注释，并报告无效样本行；同指标重复完整标签集只计一个序列',
+          '展示每个指标的序列数、标签名数量、最大标签基数及全部标签的不同取值，支持指标名搜索和多种排序',
+          '汇总有效样本、重复样本、警告、错误、扫描行数与截断状态；诊断明细最多保留 50 条，但错误和警告总数完整统计',
+          '复制包含汇总、指标、标签值和诊断的完整 JSON，或导出当前筛选指标的逐标签 CSV；无标签指标也保留导出行',
+        ],
+        howToUse: [
+          '粘贴或上传 Prometheus 文本格式的单次抓取结果，也可载入示例；输入上限为 5,000,000 字符和 100,000 行',
+          '点击“分析快照”，查看总体统计和截断提示；输入修改后需重新分析，导出按钮会在结果过期时禁用',
+          '搜索指标名并按序列数、最大标签基数或名称排序，展开指标查看各标签的不同取值清单',
+          '展开警告与错误核对行号和截断后的原始行，再复制完整 JSON 或下载当前筛选结果的 CSV',
+        ],
+        useCases: [
+          '在编写或调整埋点前，检查单次暴露样本中哪些指标和标签具有较多不同取值',
+          '排查 path、status、method、user_id 等标签的维度分布，比较不同指标的序列规模',
+          '发现同一抓取文本中的重复标签集、非法样本值、缺失样本值或时间戳等格式问题',
+          '将脱敏后的基数统计或逐标签清单导出，用于性能讨论、工单和配置评审',
+        ],
+        privacyNote: '解析、聚合和导出均在当前浏览器本地完成，不上传 exposition 文本，也不写入本地存储。原始样本行可能包含账号、路径、实例地址或其他敏感标签值，分享诊断、JSON 或 CSV 前请自行检查并脱敏。结果仅覆盖实际扫描的单次快照；达到字符或行数上限时只统计已扫描部分。',
+        faqs: [
+          { question: '序列数是按样本行数直接计算吗？', answer: '不是。工具先按指标名和完整标签集识别序列，同一指标下标签名及标签值均相同的重复样本只计一条序列，并产生重复样本警告；不同指标或不同标签组合分别计数。' },
+          { question: '为什么没有提示“高基数”或推荐阈值？', answer: '基数是否过高取决于抓取规模、存储、查询模式和业务场景，工具不设置通用阈值，只提供序列数、不同标签值数量及排序，由你结合实际系统判断。le、quantile 等特殊标签也按普通标签统计。' },
+          { question: '支持哪些 Prometheus / OpenMetrics 语法？', answer: '当前面向常见文本 exposition：支持注释、合法指标名与标签名、标签值中的引号及反斜杠转义、常规数值、NaN、+Inf、-Inf 和可选时间戳。不解析 HELP/TYPE 元数据、 exemplar、原生直方图或 OpenMetrics 特有结构，也不执行 PromQL。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Prometheus Cardinality Analyzer inspects a single scrape in text exposition format. It deduplicates series by metric name and the complete sorted label set, then counts distinct values for each label name to help identify dimension growth caused by labels such as user_id, request_id, or path. It only analyzes pasted or uploaded snapshots; it does not connect to Prometheus, run PromQL, or infer growth over time or cluster-wide cardinality.',
+        coreFeatures: [
+          'Parse common metric names, label escapes, sample values, and optional timestamps while ignoring comments and reporting invalid sample lines. Repeated full label sets count as one series per metric',
+          'Show series count, label-name count, maximum label cardinality, and distinct values for every label; search metric names and sort by multiple modes',
+          'Summarize valid samples, duplicates, warnings, errors, scanned lines, and truncation. Only 50 diagnostic details are retained, while warning and error totals remain complete',
+          'Copy complete JSON containing summaries, metrics, label values, and diagnostics, or export one row per label for the filtered metrics, retaining a row for unlabelled metrics',
+        ],
+        howToUse: [
+          'Paste or upload a single Prometheus text scrape, or load the example. Input is limited to 5,000,000 characters and 100,000 lines',
+          'Click Analyze Snapshot and review totals and truncation notices. Re-run analysis after editing; export is disabled while results are stale',
+          'Search metric names and sort by series count, maximum label cardinality, or name. Expand a metric to inspect distinct values for each label',
+          'Expand warnings and errors to review line numbers and truncated raw lines, then copy full JSON or download CSV for the current filter',
+        ],
+        useCases: [
+          'Inspect which metrics and labels have many distinct values in one exposed sample before changing instrumentation',
+          'Compare dimension counts across metrics and examine labels such as path, status, method, and user_id',
+          'Find repeated label sets, missing sample values, invalid values or timestamps, and other common formatting problems in a scrape',
+          'Export redacted cardinality summaries or per-label rows for performance discussions, tickets, and configuration reviews',
+        ],
+        privacyNote: 'Parsing, aggregation, and export run locally in your browser. Exposition text is not uploaded or persisted. Raw sample lines can contain accounts, paths, instance addresses, and other sensitive label values, so inspect and redact diagnostics, JSON, and CSV before sharing. Results cover only the scanned portion of this single snapshot when character or line limits are reached.',
+        faqs: [
+          { question: 'Is the series count just the number of sample lines?', answer: 'No. The tool identifies a series by metric name and complete label set. Repeated samples with the same metric, label names, and values count once and produce a duplicate warning; different metrics or label combinations count separately.' },
+          { question: 'Why is there no high-cardinality threshold?', answer: 'Whether cardinality is excessive depends on scrape size, storage, query patterns, and the workload. The tool deliberately provides counts, distinct values, and sorting rather than a universal threshold. Special labels such as le and quantile are treated as ordinary labels.' },
+          { question: 'Which Prometheus/OpenMetrics syntax is supported?', answer: 'It targets common text exposition: comments, valid metric and label names, quoted and escaped label values, regular numbers, NaN, +Inf, -Inf, and optional timestamps. HELP/TYPE metadata, exemplars, native histograms, and OpenMetrics-specific structures are not parsed, and PromQL is not executed.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'docker-image-history-analyzer',
+    name: 'Docker 镜像历史层分析器',
+    nameEn: 'Docker Image History Analyzer',
+    description: '解析 docker history --no-trunc --format json 的 JSON Lines 或 JSON 数组，归一化 Size 单位，按构建指令分类、搜索和排序历史记录，定位大层并导出 CSV / JSON。',
+    descriptionEn: 'Parse JSON Lines or a JSON array from docker history --no-trunc --format json, normalize Size units, classify instructions, search and sort records, find large layers, and export CSV/JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/docker-image-history-analyzer',
+    iconName: 'Layers',
+    tags: ['Docker', '镜像层', 'docker history', 'Size', 'Dockerfile', '本地分析'],
+    tagsEn: ['Docker', 'Image Layers', 'docker history', 'Size', 'Dockerfile', 'Local Analysis'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: DOCKER_HISTORY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Docker 镜像历史层分析器用于整理 docker history 导出的构建历史。它兼容逐行 JSON 对象和整体 JSON 数组，保留输入行号或数组序号，解析十进制与二进制 Size 单位，并按 RUN、COPY/ADD、ENV、WORKDIR 等指令归类，帮助阅读镜像构成和定位较大的历史记录。它不会连接 Docker daemon，也不会拉取、删除或重建镜像。',
+        coreFeatures: [
+          '支持 docker history JSON Lines 与 JSON 数组，逐条报告语法错误、非对象记录、缺失字段和无效 Size，并保留原始记录供核对',
+          '将 B、kB/KB/MB/GB/TB 与 KiB/MiB/GiB/TiB 分别按 1000 和 1024 进制换算，统计可解析 Size 的总和、最大值和未知数量',
+          '按指令分类汇总记录数、Size 与占比，支持全文搜索、分类筛选、大小/时间排序及大层排名，展开查看完整 CreatedBy、ID、Tags 等字段',
+          '导出当前筛选和排序后的 CSV，或包含解析问题、分类汇总及原始字段的完整 JSON；CSV 对电子表格公式前缀做转义',
+        ],
+        howToUse: [
+          '运行 docker history <镜像> --no-trunc --format json，并将输出粘贴到输入框或上传文本文件；推荐 --no-trunc 以保留完整构建指令',
+          '点击“分析历史”，先查看解析错误与 Size 警告；JSON 数组必须整体合法，JSON Lines 则按原始行分别解析',
+          '搜索 CreatedBy、ID、标签或注释，按分类和大小筛选排序，点击记录行展开完整指令与原始元数据',
+          '下载当前结果 CSV 或完整 JSON。占比以所有可解析记录的 Size 总和为分母，Size 无效或缺失的记录不计入',
+        ],
+        useCases: [
+          '审查 Dockerfile 中 RUN、COPY、ADD 等指令对应的历史 Size，定位值得进一步检查的构建步骤',
+          '比较多个镜像或不同构建版本的 history 输出，整理指令类别与大层排名',
+          '在镜像优化讨论中导出层清单和完整 CreatedBy，保留行号或数组位置以便回到原始 JSON 核对',
+          '排查 docker history 输出中的坏行、缺失 CreatedBy、异常 Size 和字段类型问题',
+        ],
+        privacyNote: '所有解析、分类、统计和导出均在浏览器本地完成，不会上传 history 内容或连接 Docker。CreatedBy、标签、注释和原始 JSON 可能包含内部地址、账号、路径、密钥或其他敏感构建信息，分享前请检查并脱敏。history 的 Size 总和可能包含共享层及统计口径差异，既不等于压缩镜像大小或磁盘实际占用，也不代表可回收空间；不得仅凭本工具删除层或推断优化收益。',
+        faqs: [
+          { question: '为什么推荐使用 --no-trunc 和 --format json？', answer: '默认表格会截断 IMAGE、CREATED BY 等列且不适合稳定解析。--format json 保留结构化字段，--no-trunc 尽量保留完整指令；不同 Docker 版本输出的字段和时间格式可能不同，工具会原样保留无法统一的时间值。' },
+          { question: 'Size 总和为什么不能当作镜像大小？', answer: 'docker history 的 Size 可能反映构建历史中的层及共享或重复计入的内容，具体口径由 Docker 决定。这里的总和只是可解析 history Size 的算术合计，不是压缩包大小、唯一磁盘占用或清理后可释放空间。' },
+          { question: '无法识别的 CreatedBy 如何分类？', answer: '工具会去除常见的 /bin/sh -c 与 #(nop) 包装并根据指令关键字启发式分类。没有 RUN 前缀的普通 shell 命令通常归入 RUN；基础层 rootfs、空 CreatedBy 和未知指令可能归入基础层或其他。该分类仅用于浏览，不替代对原始 Dockerfile 和镜像配置的人工判断。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Docker Image History Analyzer turns docker history output into a searchable layer report. It supports JSON Lines and whole JSON arrays, preserves source line or array positions, converts decimal and binary Size units, and classifies instructions such as RUN, COPY/ADD, ENV, and WORKDIR to help inspect image composition and large history entries. It does not connect to a Docker daemon or pull, delete, or rebuild images.',
+        coreFeatures: [
+          'Parse docker history JSON Lines and JSON arrays, report syntax errors, non-object entries, missing fields, and invalid Size values, and retain raw records for inspection',
+          'Convert B, kB/KB/MB/GB/TB using powers of 1000 and KiB/MiB/GiB/TiB using powers of 1024; sum parseable sizes and show the maximum and unknown-size counts',
+          'Summarize count, Size, and share by instruction category; search, filter, sort, and rank large entries, then expand full CreatedBy, ID, Tags, and other metadata',
+          'Export filtered and sorted CSV or complete JSON with parse issues, category summaries, and original fields. CSV cells escape spreadsheet formula prefixes',
+        ],
+        howToUse: [
+          'Run docker history <image> --no-trunc --format json, then paste the output or upload a text file. --no-trunc preserves complete build commands',
+          'Click Analyze History and review parse errors and Size warnings. A JSON array must be valid as a whole, while JSON Lines are parsed independently by original line',
+          'Search CreatedBy, IDs, tags, or comments; filter by category and sort by size or time. Click a row to expand the full instruction and raw metadata',
+          'Download the current CSV or complete JSON. Percentages use the sum of all parseable sizes as the denominator; records with missing or invalid Size are excluded',
+        ],
+        useCases: [
+          'Inspect history Size associated with Dockerfile RUN, COPY, ADD, and other instructions and identify build steps worth closer review',
+          'Compare history from images or builds and organize instruction categories and large-layer rankings',
+          'Export layer lists with full CreatedBy and source positions for image-optimization discussions and raw JSON verification',
+          'Find malformed lines, missing CreatedBy, unusual Size values, and field-type problems in docker history output',
+        ],
+        privacyNote: 'Parsing, classification, statistics, and export run locally in your browser. History content is not uploaded and no Docker connection is made. CreatedBy, tags, comments, and raw JSON may contain internal addresses, credentials, paths, or other sensitive build information; inspect and redact before sharing. The sum of history Size values can include shared layers and accounting differences. It is neither compressed image size nor actual disk usage or reclaimable space; never delete layers or infer savings from this report alone.',
+        faqs: [
+          { question: 'Why use --no-trunc and --format json?', answer: 'The default table truncates columns such as IMAGE and CREATED BY and is unstable for parsing. JSON provides structured fields, while --no-trunc preserves complete commands where available. Docker versions may expose different fields and timestamp formats; values that cannot be normalized remain available as raw values.' },
+          { question: 'Why is the Size sum not the image size?', answer: 'Docker history Size can reflect layers and shared or repeatedly counted content according to Docker accounting. The sum here is only an arithmetic total of parseable history Size values, not archive size, unique disk usage, or space freed by cleanup.' },
+          { question: 'How are unrecognized CreatedBy values classified?', answer: 'The tool removes common /bin/sh -c and #(nop) wrappers and uses instruction keywords heuristically. Ordinary shell commands without a RUN prefix are generally classified as RUN; rootfs base layers, empty CreatedBy, and unknown instructions may become base or other. Treat categories as browsing aids, not replacements for the original Dockerfile and image configuration.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'http-chunked-codec',
+    name: 'HTTP Chunked 编解码器',
+    nameEn: 'HTTP Chunked Codec',
+    description: '解析并构造已与 HTTP 头部分离的 HTTP/1.1 chunked body，逐块查看大小、扩展、字节偏移、数据预览和 trailers，支持严格 CRLF 诊断、HEX、payload 提取及二进制下载。',
+    descriptionEn: 'Parse and build HTTP/1.1 chunked bodies after headers have been removed. Inspect sizes, extensions, byte offsets, data previews, and trailers; diagnose strict CRLF issues, view HEX, extract payloads, and download binary output.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/http-chunked-codec',
+    iconName: 'Braces',
+    tags: ['HTTP/1.1', 'Chunked', 'Trailers', 'CRLF', 'HEX', '报文调试'],
+    tagsEn: ['HTTP/1.1', 'Chunked', 'Trailers', 'CRLF', 'HEX', 'Packet Debugging'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: HTTP_CHUNKED_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'HTTP Chunked 编解码器用于调试 HTTP/1.1 Transfer-Encoding: chunked 的消息主体。解析模式按字节读取 chunk-size、chunk extensions、块数据、终止块和 trailer 字段，记录精确偏移及行号，并在截断或协议错误时保留已经确认的部分；构造模式按指定大小生成严格的 CRLF 分块报文。输入必须是已分离头部的 body，不包含请求起始行或响应头。',
+        coreFeatures: [
+          '逐块显示十六进制与十进制大小、完整扩展、size 行偏移、data 区间、完整性、转义文本和 HEX 预览',
+          '严格检查协议行 CRLF、chunk data 后的 CRLF、size 语法与溢出、扩展引号、trailer 语法、多余字节及资源上限，并区分错误与非规范 size 警告',
+          '提取完整拼接 payload，支持 UTF-8 / Latin-1、全文复制、HEX 复制及二进制下载；解析失败时仅导出已确认的数据字节',
+          '按块大小、扩展和 trailers 构造报文，自动验证往返解析，提供文本、CRLF 标记和 HEX 预览以及 .http / .bin 下载',
+        ],
+        howToUse: [
+          '从抓包或调试工具中复制已分离 headers 的 chunked body，或上传原始二进制文件；不要包含 HTTP 起始行和头部',
+          '文本粘贴默认按 UTF-8 编码，也可切换 Latin-1；若已把协议行显示为换行，可使用“文本换行转为 CRLF”，但这会转换整个文本，data 内需要保留的 LF 应通过文件字节输入',
+          '查看错误类别、字节偏移和协议行号，展开 chunk 与 trailer；需要提取内容时复制完整 payload 或下载二进制，预览长度不影响完整导出',
+          '切换到构造模式输入文本或上传 payload，设置每块字节数、扩展和 trailer，生成后检查往返结果，或一键把构造字节送入解析器',
+        ],
+        useCases: [
+          '排查 curl、代理、网关或抓包记录中 chunk-size 错误、CRLF 缺失、块截断和 trailing data',
+          '核对 chunk extension、最后零块和 trailer 字段，定位问题所在的字节偏移与协议行',
+          '从分块传输主体中提取原始 payload，同时保留二进制字节或 HEX 证据',
+          '构造带自定义扩展和 trailer 的测试报文，用于验证 HTTP 客户端、服务端或代理的解析行为',
+        ],
+        privacyNote: '所有编码、解析、构造和下载均在浏览器本地完成，不会发送 HTTP 请求或上传文件，也不会写入本地存储。报文和 trailer 可能含会话标识、内部路径或敏感业务数据，复制、下载和分享前请自行检查。默认限制为输入及输出线格式最多 4 MiB、payload 最多 2 MiB、2,000 个数据块和 100 个 trailer；达到限制时只处理或保留受限范围内的数据。',
+        faqs: [
+          { question: '为什么粘贴完整 HTTP 报文后解析失败？', answer: '本工具只处理已经与起始行和 headers 分离的 chunked body，首字节应是 chunk-size。完整请求或响应请先在原始 HTTP 报文工具中分离头部，再把 body 提供给这里。它不解析 Content-Length、HTTP/2 帧或 Content-Encoding 压缩。' },
+          { question: '为什么 LF 换行不能直接解析？', answer: 'HTTP/1.1 的 chunk-size、扩展和 trailer 协议行使用 CRLF，工具会拒绝裸 LF 等不规范换行。“文本换行转为 CRLF”会替换整个文本中的换行，只适合文本形式且不要求保留 data 内原始 LF 的场景；精确二进制数据请上传文件。' },
+          { question: '解析报错后还能下载 payload 吗？', answer: '可以，但只包括错误发生前已经完整确认的 chunk data。界面会明确标记不完整块和截断位置，下载内容不包含 size 行、扩展、CRLF 或未确认的半截数据；请结合错误信息判断这份 payload 是否完整。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'HTTP Chunked Codec debugs the body of an HTTP/1.1 Transfer-Encoding: chunked message. Parse mode reads chunk-size, extensions, data, the last chunk, and trailers byte by byte, reports exact offsets and line numbers, and retains confirmed content after truncation or protocol errors. Build mode creates strict CRLF-framed messages at a chosen chunk size. Input must be a body with headers already removed, without the request line or response headers.',
+        coreFeatures: [
+          'Show hexadecimal and decimal sizes, complete extensions, size-line offsets, data ranges, completeness, escaped text, and HEX previews for every chunk',
+          'Strictly validate protocol-line CRLF, CRLF after data, size syntax and overflow, quoted extensions, trailer syntax, trailing bytes, and resource limits; distinguish errors from non-minimal-size warnings',
+          'Extract the complete concatenated payload with UTF-8/Latin-1 selection, full text or HEX copy, and binary download. After a parse failure, export only confirmed data bytes',
+          'Build messages with chunk size, extensions, and trailers; automatically verify round-trip parsing and preview text, visible CRLF, or HEX, with .http/.bin downloads',
+        ],
+        howToUse: [
+          'Copy a chunked body with headers removed from a capture or debugger, or upload the original binary file. Do not include the HTTP start line or headers',
+          'Pasted text is encoded as UTF-8 by default and can switch to Latin-1. Convert text line breaks to CRLF only when appropriate; that action transforms the entire text, so upload bytes when LF inside data must be preserved',
+          'Review error categories, byte offsets, and protocol line numbers, then inspect chunks and trailers. Copy or download the full payload; preview limits do not affect export',
+          'Switch to Build mode to enter text or upload payload, set chunk size, extensions, and trailers, inspect the round trip, or send the constructed bytes directly to the parser',
+        ],
+        useCases: [
+          'Diagnose bad chunk sizes, missing CRLF, truncated chunks, and trailing data in curl, proxy, gateway, or packet-capture records',
+          'Verify chunk extensions, the zero last chunk, and trailer fields with byte offsets and protocol line numbers',
+          'Extract the original payload from a chunked body while preserving binary bytes or HEX evidence',
+          'Generate test messages with custom extensions and trailers for HTTP client, server, or proxy parser validation',
+        ],
+        privacyNote: 'Encoding, parsing, building, and downloading run locally in your browser. No HTTP request is sent, no file is uploaded, and nothing is persisted. Messages and trailers may contain session identifiers, internal paths, or sensitive business data; inspect them before sharing. Default limits are 4 MiB for input and wire output, 2 MiB for payload, 2,000 data chunks, and 100 trailers; processing and retention stop at those limits.',
+        faqs: [
+          { question: 'Why does a complete HTTP message fail to parse?', answer: 'This tool accepts only the chunked body after the start line and headers have been removed; the first byte must begin a chunk-size line. Use an HTTP message parser to separate the body first. Content-Length, HTTP/2 frames, and Content-Encoding decompression are outside its scope.' },
+          { question: 'Why can’t LF-only line breaks be parsed directly?', answer: 'HTTP/1.1 chunk-size, extension, and trailer protocol lines use CRLF, so bare LF is rejected. Convert text line breaks to CRLF transforms the entire input and is suitable only when preserving original LF inside data is unnecessary; upload a file for exact binary data.' },
+          { question: 'Can I download payload after a parse error?', answer: 'Yes, but it contains only complete chunk data confirmed before the error. The interface marks incomplete chunks and truncation. Downloads exclude framing, extensions, protocol CRLF, and unconfirmed partial data; use the diagnostics to decide whether the payload is complete.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'netrc-config-diagnostics',
+    name: '.netrc 配置诊断器',
+    nameEn: '.netrc Config Diagnostics',
+    description: '本地解析 machine、default、login、password、account 与 macdef，定位引号、转义、孤立字段、重复主机及 default 风险；密码默认遮蔽，导出始终脱敏且不包含宏正文。',
+    descriptionEn: 'Parse machine, default, login, password, account, and macdef locally to find quote, escape, orphan-field, duplicate-host, and default-entry issues. Passwords are masked by default, exports are always redacted, and macro bodies are excluded.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/netrc-config-diagnostics',
+    iconName: 'KeyRound',
+    tags: ['netrc', '凭据配置', '结构诊断', '密码脱敏', 'macdef', '本地分析'],
+    tagsEn: ['netrc', 'Credentials', 'Config Diagnostics', 'Password Masking', 'macdef', 'Local Analysis'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: NETRC_DEFAULT_SAMPLE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: '.netrc 配置诊断器用于静态检查 FTP、curl 等客户端可能使用的 netrc 文本。它按 machine、default 和 macdef 组织记录，识别 login、password、account 等字段及上下文问题，并提示重复 machine、重复字段、default 自动匹配和位置风险。工具不联网、不验证凭据，也不读取或修改真实用户目录中的 .netrc 文件。',
+        coreFeatures: [
+          '逐行解析机器条目、default、登录字段、account 与 macdef，保留记录和问题的行号、列号；支持双引号、反斜杠转义及 token 起始处的 # 注释',
+          '检查未闭合双引号、非法或末尾转义、缺少字段值、未知指令、孤立字段、缺失上下文及 macdef 结构，区分错误和警告',
+          '分别列出重复 machine、重复字段、重复或位置不当的 default，以及明文密码和 default 自动匹配风险；重复记录不自动合并或覆盖',
+          '搜索并按问题级别筛选，临时显示单个密码 15 秒；复制或下载当前筛选记录的 JSON / CSV，密码始终为掩码且不导出原始输入或 macdef 正文',
+        ],
+        howToUse: [
+          '粘贴 .netrc 内容，或点击本地导入选择不超过 1 MiB 的文本文件；也可载入全部使用虚构值的示例',
+          '查看顶部记录数、宏数量、错误和警告统计，展开每条记录核对字段、行列位置及具体修复建议',
+          '按主机、账号、宏名、行号或问题搜索，并切换到仅有问题、错误或警告视图；需要核对时可临时显示单个密码',
+          '复制或下载当前筛选记录的 JSON / CSV。导出只包含结构化字段值、脱敏密码和诊断，不含密码原文、原始输入或宏正文',
+        ],
+        useCases: [
+          '编辑 .netrc 后检查引号未闭合、漏写主机、字段缺少值或指令拼写等静态结构问题',
+          '排查同一主机存在多个 machine、同一记录重复 login/password，以及 default 条目可能被自动匹配的风险',
+          '在不暴露密码原文的前提下整理主机、账号、宏和诊断清单，便于说明配置问题或寻求协助',
+          '导入从受控环境复制的配置文本，检查 macdef 的归属和空宏等问题，而不执行其中的命令',
+        ],
+        privacyNote: '解析和导出均在当前浏览器本地完成，不上传文件或配置，不发送网络请求，也不写入本地存储。页面输入框仍包含原始配置，分享屏幕或浏览器内容前请注意；临时显示的密码会在 15 秒后或输入变化时重新隐藏。JSON / CSV 导出始终遮蔽密码，且不包含原始输入和 macdef 正文。工具不检查真实文件权限，也不验证主机、账号、密码或 account 是否有效。',
+        faqs: [
+          { question: '会验证密码或检查 .netrc 的 600 权限吗？', answer: '不会。工具只分析你主动粘贴或导入的文本，不连接主机、不验证凭据，也无法读取或检查操作系统中真实 ~/.netrc 的权限。文件权限和凭据有效性需要在对应系统与服务端另行确认。' },
+          { question: '为什么导出的密码不能显示原文？', answer: '这是工具的脱敏边界：界面允许短时查看单个密码以便人工核对，但所有复制、JSON 和 CSV 导出都只写固定掩码，同时排除原始输入和 macdef 正文。请通过安全的密码管理器或原文件处理需要迁移的凭据。' },
+          { question: '支持跨行引号、单引号和任意 netrc 扩展吗？', answer: '当前要求指令及其所需值位于同一物理行，支持双引号和反斜杠转义，不支持跨行引号或将单引号视为特殊引用。未知指令会产生诊断；不同 FTP / curl 客户端对扩展、重复记录覆盖和 default 查找顺序的实现可能不同，相关提示不代表唯一标准行为。' },
+        ],
+      },
+      en: {
+        whatIsIt: '.netrc Config Diagnostics statically checks netrc text used by FTP, curl, and other clients. It organizes records around machine, default, and macdef, recognizes login, password, account, and related context issues, and reports duplicate machines, duplicate fields, and automatic-default risks. It does not connect to hosts, validate credentials, or read and modify a real .netrc in your home directory.',
+        coreFeatures: [
+          'Parse machine entries, default, login fields, account, and macdef line by line with issue line/column positions. Supports double quotes, backslash escapes, and # comments at token starts',
+          'Detect unclosed quotes, invalid or trailing escapes, missing values, unknown directives, orphan fields, missing context, and macdef structure issues, with errors separated from warnings',
+          'List duplicate machines, duplicate fields, duplicate or poorly positioned default entries, plaintext-password risks, and automatic-default-match warnings without merging or overwriting records',
+          'Search and filter by severity, temporarily reveal one password for 15 seconds, and copy or download JSON/CSV for filtered records. Exports always mask passwords and exclude raw input and macro bodies',
+        ],
+        howToUse: [
+          'Paste .netrc content or import a text file up to 1 MiB. You can also load an example whose hosts and credentials are fictional',
+          'Review record, macro, error, and warning totals, then expand records to inspect fields, source positions, and remediation guidance',
+          'Search hosts, accounts, macro names, line numbers, or issues and switch to issue-only, error, or warning views. Temporarily reveal one password if needed for manual comparison',
+          'Copy or download JSON/CSV for the current filtered records. Exports contain structured values, masked passwords, and diagnostics only; password plaintext, raw input, and macro bodies are excluded',
+        ],
+        useCases: [
+          'Check edited .netrc text for unclosed quotes, missing machine context, absent field values, and directive spelling problems',
+          'Investigate repeated machine entries, duplicate login/password fields, and default entries that may match hosts automatically',
+          'Prepare a host, account, macro, and issue inventory without exposing password plaintext when discussing configuration problems',
+          'Inspect macdef ownership and empty macros in copied configuration text without executing any macro commands',
+        ],
+        privacyNote: 'Parsing and export run locally in your browser. Files and configuration are not uploaded, no network request is made, and nothing is persisted. The input textarea still contains the original configuration, so avoid exposing it during screen sharing. A revealed password is hidden again after 15 seconds or when input changes. JSON/CSV exports always mask passwords and exclude raw input and macdef bodies. Real file permissions and credential validity are not checked.',
+        faqs: [
+          { question: 'Does it validate passwords or verify .netrc mode 600?', answer: 'No. It analyzes only text you paste or import, does not connect to hosts or validate credentials, and cannot read or check permissions of the real ~/.netrc on your operating system. Verify permissions and credentials separately on the relevant systems.' },
+          { question: 'Why can’t exports contain the revealed password?', answer: 'Redaction is a deliberate boundary. The UI can briefly reveal one password for manual checking, but every copy, JSON, and CSV export writes a fixed mask and excludes raw input and macro bodies. Use a password manager or the original file when migrating secrets.' },
+          { question: 'Are multiline quotes, single quotes, and vendor extensions supported?', answer: 'Directives and required values must be on the same physical line. Double quotes and backslash escapes are supported; multiline quotes and special single-quote handling are not. Unknown directives produce diagnostics. Clients may implement extensions, duplicate-record precedence, and default lookup order differently, so warnings are not a claim of one universal behavior.' },
+        ],
+      },
+    },
+  },
   {
     slug: 'env-contract-diff',
     name: '环境变量契约差异检查器',

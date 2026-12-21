@@ -4,13 +4,18 @@
 
 ## 日志
 
-## 2026-12-21 ：【Agent自主迭代】新增 Git 状态解析、CSV 列投影、冲突标记扫描、Jest 报告摘要与 CSV 分组汇总 5 个工具
+## 2026-12-21 ：【Agent自主迭代】新增 Git/CSV/测试报告工具及重复文件、Prometheus、Docker、HTTP Chunked、netrc 等 10 个工具
 
 - **新增**：Git Status Porcelain 解析器（git-status-porcelain-parser）— 解析 porcelain v1 的 XY 状态、重命名/复制、未跟踪、忽略与冲突项，保留原始行号并提供逐行诊断、筛选及 JSON/CSV 导出；不执行 Git、不读取仓库
 - **新增**：CSV 列选择与顺序重排器（csv-column-projector）— 按名称或序号选择、搜索、去重并拖动排序列，输出保留字段文本的合法 CSV；支持引号、CRLF、字段内换行和异常行诊断，大文本在 Worker 中处理
 - **新增**：Git 合并冲突标记扫描器（conflict-marker-scanner）— 粘贴或批量选择文本文件，定位冲突标记、ours/theirs 区段与上下文，检测未闭合、缺失分隔、嵌套及乱序异常并导出 JSON/CSV；不执行三路合并
 - **新增**：Jest JSON 测试报告摘要器（jest-json-summary）— 汇总单次 Jest 报告的套件、用例状态、耗时与快照，检索失败名称、testExecError、断言消息和堆栈，支持筛选及 JSON/CSV 导出；不启动 Jest、不合并多次运行
 - **新增**：CSV 分组汇总器（csv-group-aggregate）— 按 1–3 个字段分组并执行计数、非空计数、求和、均值、最小值和最大值，区分空值与非数值，支持排序及完整 CSV/JSON 导出；解析与聚合在 Worker 中完成
+- **新增**：重复文件查找器（duplicate-file-finder）— 按大小预分组并在 Worker 中计算候选文件 SHA-256，识别重复内容、冗余副本与估算可释放空间，支持筛选、排序及 CSV 导出；只读本地文件，不执行清理
+- **新增**：Prometheus 指标基数分析器（prometheus-cardinality-analyzer）— 解析单次文本抓取快照，按指标与完整标签集统计序列及标签取值基数，报告重复样本和无效行，支持筛选排序及 JSON/CSV 导出；不连接 Prometheus、不执行 PromQL
+- **新增**：Docker 镜像历史层分析器（docker-image-history-analyzer）— 解析 docker history JSON Lines / JSON 数组，归一化 Size 单位并按构建指令分类，支持搜索、排序、大层排行及 CSV/JSON 导出；不连接 Docker，Size 总和不等于镜像体积或可回收空间
+- **新增**：HTTP Chunked 编解码器（http-chunked-codec）— 解析并构造已分离头部的 HTTP/1.1 chunked body，展示块扩展、trailers、字节偏移和严格 CRLF 诊断，支持 payload 提取、HEX 与二进制下载；不处理完整报文、HTTP/2 或解压
+- **新增**：.netrc 配置诊断器（netrc-config-diagnostics）— 解析 machine/default/login/password/account/macdef，定位词法、上下文、重复主机及 default 风险；密码默认遮蔽，导出始终脱敏且不含原始输入和 macdef 正文，不联网验证凭据或检查真实文件权限
 
 ## 2026-12-20 ：【Agent自主迭代】新增环境变量契约、时间区间、WebAuthn、Git 引用、hosts、CUE、UF2、FAT32、CSV 安全、DTMF，以及 Go/Python/Maven/strace/Server-Timing 等 20 个工具
 
