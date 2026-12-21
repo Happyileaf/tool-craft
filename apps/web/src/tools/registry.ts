@@ -59,6 +59,75 @@ import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-su
  */
 export const tools: ToolMeta[] = [
   {
+    slug: 'duplicate-file-finder',
+    name: '重复文件查找器',
+    nameEn: 'Duplicate File Finder',
+    description: '选择本地文件或目录，先按大小预分组，再在 Worker 中计算 SHA-256，识别重复内容并统计冗余副本与可释放空间，支持筛选、排序及 CSV 导出。',
+    descriptionEn: 'Select local files or folders to pregroup by size and hash candidates with SHA-256 in a Worker. Identify duplicate content, count redundant copies and reclaimable space, then filter, sort, and export CSV.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/duplicate-file-finder',
+    iconName: 'FileSearch',
+    tags: ['重复文件', '文件去重', 'SHA-256', '空间统计', 'CSV', '本地计算'],
+    tagsEn: ['Duplicate Files', 'File Deduplication', 'SHA-256', 'Storage Stats', 'CSV', 'Local'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.WORKER,
+    doc: {
+      zh: {
+        whatIsIt: '重复文件查找器用于在一批本地文件中找出内容完全相同的副本。它先按文件大小筛选候选，只对同大小的文件计算 SHA-256，再以大小和哈希共同确认重复组，并估算每组保留一份时的冗余副本数与可释放空间。整个过程只读，不会删除、移动或重命名任何文件。',
+        coreFeatures: [
+          '支持多选文件或选择目录，展示浏览器能够提供的文件名与相对路径，并按大小进行第一轮预分组',
+          '在独立 Worker 中逐个计算候选文件的 SHA-256，显示扫描进度、读取失败、超限和未处理文件数量',
+          '按重复组展示大小、完整哈希、文件路径、保留标记和冗余标记，支持搜索、排序与只看重点结果',
+          '统计重复组数、冗余文件数及可释放字节数，导出包含分组、路径、大小、哈希和冗余标记的 UTF-8 BOM CSV',
+        ],
+        howToUse: [
+          '点击选择文件或目录，也可将文件拖入页面；浏览器通常只能提供相对路径，无法读取磁盘绝对路径',
+          '开始分析并等待大小预分组、哈希计算完成；如存在读取失败或超过 2 GiB 的候选文件，请展开问题列表核对',
+          '按可释放空间、文件大小、组内文件数或路径排序，搜索文件名、路径或哈希，并展开重复组核对副本',
+          '需要留存或进一步处理时复制结果或下载 CSV。导出包含当前筛选后的组及组内全部文件，不会执行任何清理操作',
+        ],
+        useCases: [
+          '整理下载目录、素材库或备份前，查找同名不同内容、不同目录中的相同文件',
+          '评估保留每组一份后可能减少的副本数量和占用字节，为后续人工清理提供依据',
+          '在交付或归档前核对多个目录中的重复资源，并通过 SHA-256 与路径清单辅助复核',
+        ],
+        privacyNote: '文件枚举、读取和 SHA-256 计算均在当前浏览器本地完成，不会上传文件内容、路径或哈希，也不会写入本地存储。工具没有删除、移动或修改文件的功能。可释放空间只是按冗余副本数乘以文件逻辑大小得到的估算，不等于稀疏文件、压缩、重删或文件系统快照场景下的实际回收量。',
+        faqs: [
+          { question: '为什么只计算部分文件的哈希？', answer: '大小唯一的文件不可能与其他文件形成重复组，因此工具只对同大小候选计算 SHA-256。这样可以减少读取量，同时不影响重复判断。' },
+          { question: '标记为“保留”的文件会被自动删除其他副本吗？', answer: '不会。第一行仅用于在结果和 CSV 中统一表示每组保留一份时的参考顺序，所有实际文件都保持原样。是否清理以及保留哪一份必须由你在文件管理器中自行决定。' },
+          { question: '为什么零字节文件的可释放空间为 0 B？', answer: '多个空文件的内容确实相同，但每个文件的逻辑大小为零，因此按“冗余副本数 × 文件大小”计算的空间估算为零。目录项和文件系统元数据仍可能占用少量空间。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Duplicate File Finder identifies exactly matching content across a selected set of local files. It first narrows candidates by size, hashes only same-size files with SHA-256, and confirms groups using both size and digest. It estimates redundant copies and reclaimable space when one copy per group is retained, without deleting, moving, or renaming anything.',
+        coreFeatures: [
+          'Select multiple files or a folder, inspect browser-provided names and relative paths, and pregroup candidates by size',
+          'Compute SHA-256 for candidates sequentially in a dedicated Worker, with progress plus read failures, oversized files, and omitted-file counts',
+          'Show size, full digest, paths, retention markers, and redundant markers for each group, with search and sorting controls',
+          'Count duplicate groups, redundant files, and reclaimable bytes, then export UTF-8 BOM CSV with group, path, size, digest, and redundancy fields',
+        ],
+        howToUse: [
+          'Choose files or a folder, or drag files into the page. Browsers generally expose relative paths rather than absolute disk paths',
+          'Start the scan and wait for size grouping and hashing. Review the issue list for unreadable files or candidates above the 2 GiB limit',
+          'Sort by reclaimable space, file size, number of files, or path; search names, paths, or digests and expand groups to inspect copies',
+          'Copy results or download CSV for later review. The export contains the currently filtered groups and every file in those groups; no cleanup action is performed',
+        ],
+        useCases: [
+          'Find identical files in different folders before organizing downloads, media assets, or backups',
+          'Estimate how many duplicate copies and bytes could be reduced by retaining one reference per group',
+          'Review repeated resources across delivery folders or archives using digest and path evidence',
+        ],
+        privacyNote: 'File enumeration, reading, and SHA-256 hashing run locally in your browser. File contents, paths, and hashes are not uploaded or persisted. The tool cannot delete, move, or modify files. Reclaimable space is an estimate based on redundant count multiplied by logical file size; actual reclamation may differ with sparse files, compression, deduplication, or snapshots.',
+        faqs: [
+          { question: 'Why are only some files hashed?', answer: 'A file with a unique size cannot belong to a duplicate group, so only same-size candidates need SHA-256. This reduces reading without changing duplicate detection results.' },
+          { question: 'Will files marked for retention cause other copies to be deleted?', answer: 'No. The first row is only a consistent reference for the retained flag in the UI and CSV. Every real file remains unchanged, and you must decide manually whether and which copies to remove.' },
+          { question: 'Why is reclaimable space 0 B for empty files?', answer: 'Empty files have identical content but zero logical length, so the estimate of redundant copies multiplied by file size is zero. Directory entries and filesystem metadata may still consume some space.' },
+        ],
+      },
+    },
+  },
+  {
     slug: 'env-contract-diff',
     name: '环境变量契约差异检查器',
     nameEn: 'Env Contract Diff',
