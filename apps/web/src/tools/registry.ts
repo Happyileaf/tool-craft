@@ -47,6 +47,7 @@ import { DEFAULT_GROUP_A as TIME_INTERVAL_SAMPLE } from './time-interval-set-cal
 import { OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE } from './openapi-breaking-change-checker/constants';
 import { DEFAULT_SAMPLE_INPUT as GITHUB_ACTIONS_NEEDS_CHECKER_SAMPLE } from './github-actions-needs-checker/constants';
 import { DEFAULT_SAMPLE_INPUT as GIT_NUMSTAT_HOTSPOTS_SAMPLE } from './git-numstat-hotspots/constants';
+import { DEFAULT_SAMPLE_INPUT as JUNIT_XML_SUMMARY_SAMPLE } from './junit-xml-summary/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
@@ -277,6 +278,120 @@ export const tools: ToolMeta[] = [
           { question: 'How should churn and commit count be interpreted?', answer: 'Churn is additions plus deletions for the same displayed path. Binary entries have no line counts and only increase the binary occurrence count. Commit count is the number of distinct parsed commit blocks containing a valid numstat row for that path. Multiple occurrences in one commit count once for frequency, but every row contributes additions and deletions. These are clues about change volume and frequency, not defect rates, risk scores, author contribution, or code-quality conclusions.' },
           { question: 'Why are paths before and after a rename not merged automatically?', answer: 'The tool has no repository or subsequent history context and deliberately performs no cross-commit rename tracing. A numstat display such as old => new or dir/{old => new} forms its own group, and a new path in a later commit is another group. This avoids guessing Git similarity scores or incorrectly folding historical names into current names. Use a repository-aware command such as git log --follow when you need full file lineage.' },
           { question: 'Do exports contain only the current table results?', answer: 'No. Both CSV and JSON export all parsed files, independent of search, minimum commits, kind filters, sorting, the first/last-commit switch, and pagination. CSV contains aggregate metrics and first/last commit fields; JSON additionally includes every individual file record, commit block, issue, and statistic. Inspect the filtered table first if you need a subset, then process the complete export in a spreadsheet or another tool.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'junit-xml-summary',
+    name: 'JUnit XML 测试报告汇总器',
+    nameEn: 'JUnit XML Test Report Summary',
+    description:
+      '粘贴多份 JUnit XML 或一次选择多个 .xml 文件，汇总 tests、passed、failures、errors、skipped、通过率与耗时，按文件、套件、classname 和最慢用例定位问题，查看完整失败堆栈，并导出 JSON / Markdown / CSV。',
+    descriptionEn:
+      'Paste multiple JUnit XML reports or select several .xml files to aggregate tests, passed, failures, errors, skipped, pass rates and durations. Explore files, suites, class names and slowest tests, inspect full failure stacks, and export JSON, Markdown or CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/junit-xml-summary',
+    iconName: 'FlaskConical',
+    tags: ['JUnit', 'XML', '测试报告', '失败堆栈', '测试耗时', 'CI', '多文件汇总', 'classname'],
+    tagsEn: ['JUnit', 'XML', 'test report', 'failure stack', 'test duration', 'CI', 'multiple reports', 'classname'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JUNIT_XML_SUMMARY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          '在浏览器本地解析一份或多份 JUnit XML（testsuites / testsuite / testcase），按实际用例状态重新计算总数、通过、失败、错误、跳过、未知状态与两种通过率，并按报告、文件、嵌套套件、classname 和耗时排行展示分布。支持组合筛选、failure/error 消息与完整堆栈展开、完整 JSON / Markdown 摘要及当前筛选用例 CSV，适合在不连接 CI 的情况下排查测试结果。',
+        coreFeatures: [
+          '多文本与多文件汇总：可在同一输入框粘贴多份 XML，也可选择最多 20 个 .xml 文件；单文件与合计上限均为 20 MiB，同名同内容文件去重，单个语法错误、非 JUnit 根节点、读取失败或超限输入只标记自身，不阻塞其他有效报告。',
+          '统计以实际 testcase 状态为准：区分 tests、passed、failures、errors、skipped 和未知状态；skipped 不计入 passed。通过率为 passed/tests，执行通过率为 passed/(tests-skipped)，并校验套件声明的 tests/failures/errors/skipped 与明细是否一致。',
+          '保留 file、classname、name、time 以及 failure/error 的 message、type 和堆栈正文；支持按状态、套件（包含全部子孙套件）和关键字组合过滤，关键字覆盖用例、类名、路径、消息及堆栈。',
+          '按文件、报告、全部嵌套套件和 classname 聚合，提供最慢套件与最慢用例前 10 名；可复制或下载完整 JSON、Markdown 摘要及当前筛选用例 CSV。system-out / system-err 正文不展示也不默认导出，仅保留是否存在。',
+          '所有耗时均明确标注为报告、套件或用例声明 time 的算术求和，不是墙钟时间；优先采用根报告或套件的 time，缺失时回退到后代与 testcase，非法或缺失值会提示且不会当作 0。',
+        ],
+        howToUse: [
+          '从测试运行器或 CI 制品中取得 JUnit XML，将一份或多份报告粘贴到文本框，或点击“选择多个 .xml 文件”。文件会与当前粘贴内容一起分析；可通过文件标签移除单项，或点击清空重置全部输入。',
+          '查看顶部的 tests、passed、failures、errors、skipped、通过率、执行通过率与耗时合计。若出现解析错误或计数字段不一致提示，按来源文件和套件路径核对；有效报告的统计不会被无效文件覆盖。',
+          '使用状态、套件和关键字筛选定位用例。展开失败或错误行查看 file、classname、name、time、message、type 与完整堆栈，也可查看 skipped 原因；在文件、套件、classname 表格和最慢排行中比较分布。',
+          '复制或导出完整 JSON / Markdown 以保留全部报告、套件、类、用例、错误和兼容性提示；需要当前筛选清单时导出 CSV。外发前检查堆栈、路径和错误消息中是否包含敏感信息。',
+        ],
+        useCases: [
+          '一次下载多个 CI 作业或多个模块的 JUnit XML 后，统一比较通过、失败、错误和跳过数量，而不是逐个打开报告。',
+          '测试失败后按 classname、套件、关键字或状态筛选，快速定位 assertion failure、运行时 error、失败消息与完整堆栈。',
+          '排查测试性能时查看最慢套件和 testcase；但请把耗时合计理解为声明值之和，不要将其视为并行任务的端到端墙钟时长。',
+          '将多份报告整理成 JSON、Markdown 或 CSV，用于缺陷分析、团队沟通或归档；本工具不会执行测试，也不会连接 CI。',
+        ],
+        privacyNote:
+          'XML 仅在当前浏览器页面内解析、筛选和生成下载，不上传服务器、不连接 CI，也不主动写入 localStorage。system-out / system-err 正文不会进入 JSON、Markdown 或 CSV；但 failure/error 的消息、堆栈、file、classname 和其他属性可能包含内部路径、代码片段或敏感数据，复制、下载及外发前仍需自行检查。',
+        faqs: [
+          {
+            question: '为什么 skipped 没有计入 passed？通过率如何计算？',
+            answer:
+              '本工具逐个检查 testcase：存在 error 或 failure 时分别计为 error/failed；存在 skipped 节点或明确跳过状态时计为 skipped；只有明确通过或没有失败/跳过标记的常规用例才计为 passed。总通过率为 passed/tests，执行通过率为 passed/(tests-skipped)，因此跳过不会抬高通过率。',
+          },
+          {
+            question: '多份报告的总耗时是 CI 的实际运行时长吗？',
+            answer:
+              '不是。总耗时是各报告、套件或 testcase 声明 time 的算术求和，不考虑并行、重叠执行、排队或重试，因此不是墙钟时间，也通常不等于 CI 作业耗时。缺少或非法 time 不会按 0 补齐；界面会提示耗时是否完整以及采用的时间层级，JSON 和 Markdown 也保留该说明。',
+          },
+          {
+            question: '为什么 XML 中声明的 failures 与顶部数字不同？',
+            answer:
+              '顶部数字由实际 testcase 及其 failure/error/skipped 状态重新计算，避免不同工具对聚合属性、嵌套套件或 skipped 的处理不一致。若 testsuite/testsuites 上的 tests、failures、errors、skipped 与明细不同，页面会显示兼容性警告，但不会用声明值覆盖实际明细。',
+          },
+          {
+            question: '支持哪些 XML，超大或损坏文件会怎样？会导出系统日志吗？',
+            answer:
+              '支持带 testsuites 或单个 testsuite 根节点的 JUnit XML，可含嵌套 testsuite、failure、error、skipped 和 CDATA 堆栈；同一粘贴内容中的多份 XML 文档也会分别解析。最多 20 个文件，单文件和合计上限均为 20 MiB。损坏 XML、非 JUnit 根、读取失败或超限项会按来源报错并跳过，其他有效输入继续汇总。system-out/system-err 正文不会展示或导出，只保留其是否存在的标记。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Parse one or more JUnit XML reports locally in the browser, including testsuites, testsuite and testcase elements. Recompute tests, passed, failures, errors, skipped, unknown status and two pass rates from actual case statuses, then explore reports, files, nested suites, class names and duration rankings. Combine filters, inspect failure/error messages and complete stacks, export full JSON or Markdown, and download CSV for the current test-case filter without connecting to CI.',
+        coreFeatures: [
+          'Combine pasted XML and multiple files: paste several documents into one editor or select up to 20 .xml files. Each file and the total input are capped at 20 MiB. Same-name, byte-identical files are deduplicated; malformed XML, non-JUnit roots, read failures and oversized inputs are isolated by source without blocking valid reports.',
+          'Count from actual testcase statuses: tests, passed, failures, errors, skipped and unknown remain distinct, and skipped is never counted as passed. Pass rate is passed/tests; executed pass rate is passed/(tests-skipped). Declared suite tests/failures/errors/skipped attributes are checked against case-derived counts.',
+          'Preserve file, classname, name and time plus failure/error message, type and stack text. Filter by status, suite including all descendants, and keywords across case names, class names, paths, messages and stacks.',
+          'Aggregate by file, report, every nested suite and classname, with top-ten slowest suites and cases. Copy or download complete JSON and Markdown summaries, or CSV for the currently filtered cases. system-out and system-err contents are neither displayed nor exported by default; only presence flags are retained.',
+          'Every duration is explicitly described as an arithmetic sum of report, suite or case time attributes, not wall-clock time. Root or suite times take precedence, falling back to descendants and testcase values when absent. Missing or invalid values produce warnings and are never silently treated as zero.',
+        ],
+        howToUse: [
+          'Obtain JUnit XML from your runner or CI artifacts. Paste one or more reports into the editor or choose multiple .xml files. Selected files are analyzed together with pasted content; remove a file tag to exclude it or use Clear to reset all inputs.',
+          'Review tests, passed, failures, errors, skipped, pass rates and duration sum. Resolve source-specific parse errors or count-mismatch warnings using the file and suite path; invalid inputs do not replace valid report statistics.',
+          'Filter by status, suite and keyword to locate tests. Expand a failed or errored row to inspect file, classname, name, time, message, type and complete stack, or read the skipped reason. Compare distributions in file, suite and class tables and the slowest rankings.',
+          'Copy or export complete JSON or Markdown to retain all reports, suites, classes, cases, issues and compatibility warnings. Export CSV for the current case selection when needed. Review stacks, paths and messages for sensitive information before sharing.',
+        ],
+        useCases: [
+          'Download JUnit XML from several CI jobs or modules and compare pass, failure, error and skip totals in one view instead of opening reports separately.',
+          'Filter by classname, suite, keyword or status after a failure to locate assertion failures, runtime errors, messages and full stacks quickly.',
+          'Investigate slow tests with suite and testcase rankings. Interpret duration totals as sums of declared values, not end-to-end wall time for parallel jobs.',
+          'Turn multiple reports into JSON, Markdown or CSV for defect analysis, team discussion or archival. The tool never executes tests or connects to CI.',
+        ],
+        privacyNote:
+          'XML is parsed, filtered and exported only in the current browser page. Nothing is uploaded, no CI connection is made, and reports are not intentionally persisted to localStorage. system-out and system-err contents are excluded from JSON, Markdown and CSV. However, failure/error messages, stacks, file paths, class names and other attributes may contain internal paths, source excerpts or sensitive data, so inspect them before copying, downloading or sharing.',
+        faqs: [
+          {
+            question: 'Why are skipped tests not counted as passed, and how are pass rates calculated?',
+            answer:
+              'Each testcase is inspected individually. An error or failure child takes precedence; a skipped child or explicit skipped status produces skipped; ordinary cases without failure or skip markers, or with an explicit passing status, count as passed. Overall pass rate is passed/tests and executed pass rate is passed/(tests-skipped), so skipped tests cannot inflate either rate.',
+          },
+          {
+            question: 'Is the total duration across reports the actual CI elapsed time?',
+            answer:
+              'No. It is an arithmetic sum of time attributes declared by reports, suites or testcases. Parallelism, overlap, queueing and retries are not accounted for, so it is not wall-clock time and usually differs from CI job duration. Missing or invalid times are not replaced with zero. The UI identifies duration completeness and source, and JSON and Markdown retain the same caveat.',
+          },
+          {
+            question: 'Why do declared failures sometimes differ from the top-level count?',
+            answer:
+              'Top-level counts are recomputed from actual testcase elements and their failure, error and skipped states to handle differences in runner aggregation, nested suites and skipped conventions. When tests, failures, errors or skipped attributes on testsuites or testsuite disagree with the details, a compatibility warning is shown; declared values never override case-derived statistics.',
+          },
+          {
+            question: 'Which XML is supported, what happens to broken or oversized files, and are system logs exported?',
+            answer:
+              'JUnit XML with a testsuites root or a single testsuite root is supported, including nested testsuites, failure, error, skipped and CDATA stacks. Multiple XML documents in one paste are parsed separately. Limits are 20 files and 20 MiB per file and in total. Malformed XML, non-JUnit roots, read failures and oversized inputs are reported by source and skipped while other valid inputs continue. system-out and system-err bodies are not shown or exported; only presence flags are retained.',
+          },
         ],
       },
     },
