@@ -64,6 +64,95 @@ import { SAMPLE_INPUT as NODE_EXPORTS_RESOLVER_SAMPLE } from './node-exports-res
  */
 export const tools: ToolMeta[] = [
   {
+    slug: 'webhook-signature-diagnostics',
+    name: 'Webhook 验签失败诊断器',
+    nameEn: 'Webhook Signature Diagnostics',
+    description: '针对 GitHub、Stripe 与 Slack，按原始 body、时间戳和 secret 分步检查签名头、HMAC-SHA-256、时钟偏差及多个 v1 候选，区分格式错误、签名不匹配和过期重放风险。',
+    descriptionEn: 'Diagnose GitHub, Stripe, and Slack webhook failures from the raw body, timestamp, and secret. Inspect signature headers, HMAC-SHA-256, clock skew, and multiple v1 candidates while distinguishing format errors, mismatches, and stale-timestamp replay risk.',
+    category: ToolCategoryEnum.CRYPTO_ENCODING,
+    path: '/tools/webhook-signature-diagnostics',
+    iconName: 'Fingerprint',
+    tags: ['Webhook', '验签', 'GitHub', 'Stripe', 'Slack', 'HMAC', '时间戳', '原始请求体'],
+    tagsEn: ['Webhook', 'Signature Verification', 'GitHub', 'Stripe', 'Slack', 'HMAC', 'Timestamp', 'Raw Body'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt: 'Webhook 验签失败诊断器用于定位 GitHub、Stripe 和 Slack 的 HMAC-SHA-256 验签失败原因。它按各平台公式构造 signed payload，依次检查必需输入、时间戳、签名头格式、secret 编码、摘要计算和常量时间候选比较，并将“时间戳过期但签名匹配”“头部格式错误”和“签名不匹配”分别呈现。',
+        coreFeatures: [
+          '支持 GitHub X-Hub-Signature-256、Stripe Stripe-Signature 的 t 与多个 v1，以及 Slack X-Slack-Signature 和 X-Slack-Request-Timestamp。',
+          '逐阶段展示缺失输入、Unix 秒格式、时钟偏差、scheme、hex、HMAC 计算与候选匹配结果；允许覆盖诊断当前时间。',
+          '原始 body 不做 JSON 解析、格式化或 trim，空 body、空白和 Unicode 均按文本 UTF-8 字节参与计算。',
+          '提供虚构 secret 的一键示例、过期但匹配示例、可复制 signed payload，以及不含 secret 的 JSON/文本诊断报告。',
+        ],
+        howToUse: [
+          '选择回调平台，粘贴对应签名头 value；Stripe 请保留 t 和全部 v1，Slack 另填请求时间戳。',
+          '粘贴未经 JSON 格式化或首尾修改的原始请求体，再输入当前环境使用的 secret。空 body 可直接留空。',
+          '按需调整允许时钟偏差和诊断当前时间；修改输入后会自动重新计算，也可载入固定时间的测试示例。',
+          '查看失败阶段与建议，单独复制 signed payload 核对原文，或复制已排除 secret、原始签名头和 payload 的诊断报告。',
+        ],
+        useCases: [
+          '本地或测试环境中排查 GitHub sha256、Stripe v1、Slack v0 签名始终不一致。',
+          '确认框架 body parser、代理重写、末尾换行、Unicode 或字符编码是否可能改变签名原文。',
+          '区分 secret 用错、签名头复制不完整、scheme 不支持、时间戳单位错误和请求重放风险。',
+          '在不使用真实生产密钥的前提下，用固定时间和测试 secret 复现与记录诊断过程。',
+        ],
+        privacyNote: '所有解析、时间判断和 Web Crypto HMAC 计算均在当前浏览器主线程完成，不上传输入、不发送网络请求，也不写入 localStorage 等持久化存储。secret 使用密码输入框，不会显示在诊断摘要、JSON 或文本报告中；报告也不包含原始签名头和 signed payload。signed payload 可通过独立按钮复制，其中可能含敏感请求体，分享前需自行检查。本工具不验证平台公钥、真实请求来源或账户身份。',
+        faqs: [
+          {
+            question: '为什么签名显示匹配，仍然提示时间戳过期？',
+            answer: 'HMAC 只证明 secret、时间戳和 body 的计算结果一致，不代表请求仍然新鲜。时间戳早于当前时间超过允许偏差，或位于过远未来时，应按平台重放策略拒绝或进一步去重；修复时钟或重放问题不会改变签名本身的匹配结果。',
+          },
+          {
+            question: '为什么复制到工具的 JSON 请求体与服务端签名原文不同？',
+            answer: '框架解析并重新序列化 JSON、代理改写内容、字段顺序或空白变化、末尾换行丢失以及字符编码转换，都可能改变参与 HMAC 的字节。请在原始 body 被消费前获取文本或字节，并确保粘贴过程没有编辑器格式化或额外换行；本工具不会自动纠正这些差异。',
+          },
+          {
+            question: '工具会使用我的 secret 验证平台身份吗？',
+            answer: '不会。它仅使用你提供的 secret 在本地计算并比较 HMAC，不连接 GitHub、Stripe 或 Slack，也不验证平台公钥、真实请求来源或网络投递。生产环境仍应使用各平台官方 SDK/验签方法，并执行时间窗口与重放去重检查。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'Webhook Signature Diagnostics pinpoints HMAC-SHA-256 verification failures for GitHub, Stripe, and Slack. It builds each platform’s signed payload and checks required inputs, timestamp freshness, signature-header syntax, secret encoding, digest calculation, and constant-time candidate comparison. Stale-but-matching timestamps, malformed headers, and actual signature mismatches are reported separately.',
+        coreFeatures: [
+          'Supports GitHub X-Hub-Signature-256, Stripe Stripe-Signature with t and multiple v1 values, and Slack X-Slack-Signature with X-Slack-Request-Timestamp.',
+          'Shows required-input, Unix-second, clock-skew, scheme, hex, HMAC, and candidate-match stages; the diagnostic current time can be overridden.',
+          'Treats the body as raw text without JSON parsing, formatting, or trimming; empty, whitespace-only, and Unicode bodies participate as UTF-8 text bytes.',
+          'Includes one-click fictional-secret samples, a stale-but-matching sample, copyable signed payloads, and JSON/text reports without secrets.',
+        ],
+        howToUse: [
+          'Choose the platform and paste its signature-header value. Keep t and all v1 candidates for Stripe; enter the separate request timestamp for Slack.',
+          'Paste the raw request body without JSON formatting or trimming, then enter the secret used by that environment. Leave the body empty for an empty body.',
+          'Adjust the allowed clock skew and diagnostic current time if needed. Results update automatically, or load a fixed-time sample.',
+          'Inspect the failing stage and recommendation, copy the signed payload separately for byte comparison, or export a report that excludes secrets, raw headers, and payloads.',
+        ],
+        useCases: [
+          'Debug persistent GitHub sha256, Stripe v1, or Slack v0 mismatches locally or in staging.',
+          'Check whether body parsers, proxy rewrites, trailing newlines, Unicode, or character encoding changed the signed content.',
+          'Distinguish wrong secrets, incomplete headers, unsupported schemes, timestamp-unit mistakes, and replay risk.',
+          'Reproduce and document failures with fixed time and a test secret instead of real production credentials.',
+        ],
+        privacyNote: 'Parsing, timestamp checks, and Web Crypto HMAC operations run entirely in the current browser main thread. Inputs are not uploaded, no network requests are made, and nothing is persisted to localStorage or similar storage. The secret uses a password field and is absent from summaries, JSON, and text reports; reports also exclude raw signature headers and signed payloads. The signed payload has a separate copy button and may contain sensitive request data, so review it before sharing. This tool does not verify platform public keys, actual request origin, or account identity.',
+        faqs: [
+          {
+            question: 'Why is the signature matching while the timestamp is reported as stale?',
+            answer: 'An HMAC match only shows that the secret, timestamp, and body produce the same digest; it does not prove freshness. If the timestamp is older than the allowed skew or too far in the future, apply your replay policy or deduplicate the delivery. Fixing the clock or replay condition does not change the signature comparison itself.',
+          },
+          {
+            question: 'Why does the JSON body pasted here differ from the signed content on the server?',
+            answer: 'A framework may parse and reserialize JSON. Proxies, whitespace or key-order changes, removed trailing newlines, and character-encoding conversion can also change the signed bytes. Obtain the raw body before it is consumed and prevent editors from formatting it or adding newlines. This tool does not silently repair those differences.',
+          },
+          {
+            question: 'Does this tool use my secret to verify the platform identity?',
+            answer: 'No. It only computes and compares HMACs locally with the secret you provide. It does not contact GitHub, Stripe, or Slack and does not verify platform public keys, real request origin, or network delivery. Production systems should still use official verification guidance and enforce timestamp and replay-deduplication controls.',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'node-exports-resolver',
     name: 'Node.js exports 条件解析模拟器',
     nameEn: 'Node.js Exports Condition Resolver',

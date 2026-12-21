@@ -16,6 +16,7 @@ export const toolLoaders: Record<
   string,
   () => Promise<{ default: ComponentType<ToolComponentProps> }>
 > = {
+  'webhook-signature-diagnostics': () => import('./webhook-signature-diagnostics'),
   'duplicate-file-finder': () => import('./duplicate-file-finder'),
   'prometheus-cardinality-analyzer': () => import('./prometheus-cardinality-analyzer'),
   'docker-image-history-analyzer': () => import('./docker-image-history-analyzer'),
