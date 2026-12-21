@@ -1,0 +1,347 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inputFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.privacyNote {
+  max-width: 620px;
+  text-align: right;
+  color: var(--ant-color-text-tertiary);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 8px;
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.statCard strong {
+  color: var(--ant-color-text);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.statCard.error strong {
+  color: var(--ant-color-error);
+}
+
+.statCard.warning strong {
+  color: var(--ant-color-warning);
+}
+
+.statCard.info strong {
+  color: var(--ant-color-info);
+}
+
+.resultsTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resultsHint {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.searchInput {
+  max-width: 460px;
+  flex: 1 1 320px;
+}
+
+.filterSelect {
+  width: 190px;
+  flex: none;
+}
+
+.exportActions {
+  width: 100%;
+}
+
+.recordList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recordCard {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ant-color-border-secondary);
+  border-radius: 10px;
+  background: var(--ant-color-bg-container);
+}
+
+.recordHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.recordIdentity,
+.recordCounts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.recordName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 14px;
+}
+
+.lineBadge {
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.fieldItem {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--ant-color-fill-quaternary);
+}
+
+.fieldItem dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: var(--ant-color-text-secondary);
+  font-size: 11px;
+}
+
+.fieldLocation {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldItem dd {
+  margin: 0;
+}
+
+.fieldValueRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fieldValueRow code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mono,
+.passwordValue {
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+}
+
+.passwordValue {
+  letter-spacing: 0.04em;
+}
+
+.revealButton {
+  flex: none;
+  color: var(--ant-color-text-secondary);
+}
+
+.macroBlock {
+  margin: 8px 0 12px;
+  border: 1px dashed var(--ant-color-border);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.macroBlock summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+}
+
+.macroBody {
+  max-height: 280px;
+  overflow: auto;
+  margin: 10px 0 6px;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--ant-color-fill-quaternary);
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.macroHint {
+  color: var(--ant-color-text-tertiary);
+  font-size: 11px;
+}
+
+.issueList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issueItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--ant-color-text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.issueItem :global(.ant-tag) {
+  flex: none;
+  margin-inline-end: 0;
+}
+
+.issueLocation {
+  flex: none;
+  padding-top: 2px;
+  color: var(--ant-color-text-tertiary);
+  font-family: var(--font-mono, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.limitList {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+@media (max-width: 720px) {
+  .inputFooter,
+  .recordHeader {
+    flex-direction: column;
+  }
+
+  .privacyNote {
+    max-width: none;
+    text-align: left;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .searchInput,
+  .filterSelect {
+    width: 100%;
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .exportActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exportActions :global(.ant-btn) {
+    width: 100%;
+  }
+
+  .recordCard {
+    padding: 12px;
+  }
+
+  .fieldGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .issueItem {
+    flex-wrap: wrap;
+  }
+
+  .issueItem > span:last-child {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .exportActions {
+    grid-template-columns: 1fr;
+  }
+}

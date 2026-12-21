@@ -56,6 +56,7 @@ import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-su
 import { DEFAULT_SAMPLE_INPUT as PROMETHEUS_CARDINALITY_SAMPLE } from './prometheus-cardinality-analyzer/constants';
 import { DEFAULT_SAMPLE_INPUT as DOCKER_HISTORY_SAMPLE } from './docker-image-history-analyzer/constants';
 import { DEFAULT_SAMPLE_INPUT as HTTP_CHUNKED_SAMPLE } from './http-chunked-codec/constants';
+import { NETRC_DEFAULT_SAMPLE_INPUT } from './netrc-config-diagnostics/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -342,6 +343,78 @@ export const tools: ToolMeta[] = [
           { question: 'Why does a complete HTTP message fail to parse?', answer: 'This tool accepts only the chunked body after the start line and headers have been removed; the first byte must begin a chunk-size line. Use an HTTP message parser to separate the body first. Content-Length, HTTP/2 frames, and Content-Encoding decompression are outside its scope.' },
           { question: 'Why can’t LF-only line breaks be parsed directly?', answer: 'HTTP/1.1 chunk-size, extension, and trailer protocol lines use CRLF, so bare LF is rejected. Convert text line breaks to CRLF transforms the entire input and is suitable only when preserving original LF inside data is unnecessary; upload a file for exact binary data.' },
           { question: 'Can I download payload after a parse error?', answer: 'Yes, but it contains only complete chunk data confirmed before the error. The interface marks incomplete chunks and truncation. Downloads exclude framing, extensions, protocol CRLF, and unconfirmed partial data; use the diagnostics to decide whether the payload is complete.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'netrc-config-diagnostics',
+    name: '.netrc 配置诊断器',
+    nameEn: '.netrc Config Diagnostics',
+    description: '本地解析 machine、default、login、password、account 与 macdef，定位引号、转义、孤立字段、重复主机及 default 风险；密码默认遮蔽，导出始终脱敏且不包含宏正文。',
+    descriptionEn: 'Parse machine, default, login, password, account, and macdef locally to find quote, escape, orphan-field, duplicate-host, and default-entry issues. Passwords are masked by default, exports are always redacted, and macro bodies are excluded.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/netrc-config-diagnostics',
+    iconName: 'KeyRound',
+    tags: ['netrc', '凭据配置', '结构诊断', '密码脱敏', 'macdef', '本地分析'],
+    tagsEn: ['netrc', 'Credentials', 'Config Diagnostics', 'Password Masking', 'macdef', 'Local Analysis'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: NETRC_DEFAULT_SAMPLE_INPUT,
+    doc: {
+      zh: {
+        whatIsIt: '.netrc 配置诊断器用于静态检查 FTP、curl 等客户端可能使用的 netrc 文本。它按 machine、default 和 macdef 组织记录，识别 login、password、account 等字段及上下文问题，并提示重复 machine、重复字段、default 自动匹配和位置风险。工具不联网、不验证凭据，也不读取或修改真实用户目录中的 .netrc 文件。',
+        coreFeatures: [
+          '逐行解析机器条目、default、登录字段、account 与 macdef，保留记录和问题的行号、列号；支持双引号、反斜杠转义及 token 起始处的 # 注释',
+          '检查未闭合双引号、非法或末尾转义、缺少字段值、未知指令、孤立字段、缺失上下文及 macdef 结构，区分错误和警告',
+          '分别列出重复 machine、重复字段、重复或位置不当的 default，以及明文密码和 default 自动匹配风险；重复记录不自动合并或覆盖',
+          '搜索并按问题级别筛选，临时显示单个密码 15 秒；复制或下载当前筛选记录的 JSON / CSV，密码始终为掩码且不导出原始输入或 macdef 正文',
+        ],
+        howToUse: [
+          '粘贴 .netrc 内容，或点击本地导入选择不超过 1 MiB 的文本文件；也可载入全部使用虚构值的示例',
+          '查看顶部记录数、宏数量、错误和警告统计，展开每条记录核对字段、行列位置及具体修复建议',
+          '按主机、账号、宏名、行号或问题搜索，并切换到仅有问题、错误或警告视图；需要核对时可临时显示单个密码',
+          '复制或下载当前筛选记录的 JSON / CSV。导出只包含结构化字段值、脱敏密码和诊断，不含密码原文、原始输入或宏正文',
+        ],
+        useCases: [
+          '编辑 .netrc 后检查引号未闭合、漏写主机、字段缺少值或指令拼写等静态结构问题',
+          '排查同一主机存在多个 machine、同一记录重复 login/password，以及 default 条目可能被自动匹配的风险',
+          '在不暴露密码原文的前提下整理主机、账号、宏和诊断清单，便于说明配置问题或寻求协助',
+          '导入从受控环境复制的配置文本，检查 macdef 的归属和空宏等问题，而不执行其中的命令',
+        ],
+        privacyNote: '解析和导出均在当前浏览器本地完成，不上传文件或配置，不发送网络请求，也不写入本地存储。页面输入框仍包含原始配置，分享屏幕或浏览器内容前请注意；临时显示的密码会在 15 秒后或输入变化时重新隐藏。JSON / CSV 导出始终遮蔽密码，且不包含原始输入和 macdef 正文。工具不检查真实文件权限，也不验证主机、账号、密码或 account 是否有效。',
+        faqs: [
+          { question: '会验证密码或检查 .netrc 的 600 权限吗？', answer: '不会。工具只分析你主动粘贴或导入的文本，不连接主机、不验证凭据，也无法读取或检查操作系统中真实 ~/.netrc 的权限。文件权限和凭据有效性需要在对应系统与服务端另行确认。' },
+          { question: '为什么导出的密码不能显示原文？', answer: '这是工具的脱敏边界：界面允许短时查看单个密码以便人工核对，但所有复制、JSON 和 CSV 导出都只写固定掩码，同时排除原始输入和 macdef 正文。请通过安全的密码管理器或原文件处理需要迁移的凭据。' },
+          { question: '支持跨行引号、单引号和任意 netrc 扩展吗？', answer: '当前要求指令及其所需值位于同一物理行，支持双引号和反斜杠转义，不支持跨行引号或将单引号视为特殊引用。未知指令会产生诊断；不同 FTP / curl 客户端对扩展、重复记录覆盖和 default 查找顺序的实现可能不同，相关提示不代表唯一标准行为。' },
+        ],
+      },
+      en: {
+        whatIsIt: '.netrc Config Diagnostics statically checks netrc text used by FTP, curl, and other clients. It organizes records around machine, default, and macdef, recognizes login, password, account, and related context issues, and reports duplicate machines, duplicate fields, and automatic-default risks. It does not connect to hosts, validate credentials, or read and modify a real .netrc in your home directory.',
+        coreFeatures: [
+          'Parse machine entries, default, login fields, account, and macdef line by line with issue line/column positions. Supports double quotes, backslash escapes, and # comments at token starts',
+          'Detect unclosed quotes, invalid or trailing escapes, missing values, unknown directives, orphan fields, missing context, and macdef structure issues, with errors separated from warnings',
+          'List duplicate machines, duplicate fields, duplicate or poorly positioned default entries, plaintext-password risks, and automatic-default-match warnings without merging or overwriting records',
+          'Search and filter by severity, temporarily reveal one password for 15 seconds, and copy or download JSON/CSV for filtered records. Exports always mask passwords and exclude raw input and macro bodies',
+        ],
+        howToUse: [
+          'Paste .netrc content or import a text file up to 1 MiB. You can also load an example whose hosts and credentials are fictional',
+          'Review record, macro, error, and warning totals, then expand records to inspect fields, source positions, and remediation guidance',
+          'Search hosts, accounts, macro names, line numbers, or issues and switch to issue-only, error, or warning views. Temporarily reveal one password if needed for manual comparison',
+          'Copy or download JSON/CSV for the current filtered records. Exports contain structured values, masked passwords, and diagnostics only; password plaintext, raw input, and macro bodies are excluded',
+        ],
+        useCases: [
+          'Check edited .netrc text for unclosed quotes, missing machine context, absent field values, and directive spelling problems',
+          'Investigate repeated machine entries, duplicate login/password fields, and default entries that may match hosts automatically',
+          'Prepare a host, account, macro, and issue inventory without exposing password plaintext when discussing configuration problems',
+          'Inspect macdef ownership and empty macros in copied configuration text without executing any macro commands',
+        ],
+        privacyNote: 'Parsing and export run locally in your browser. Files and configuration are not uploaded, no network request is made, and nothing is persisted. The input textarea still contains the original configuration, so avoid exposing it during screen sharing. A revealed password is hidden again after 15 seconds or when input changes. JSON/CSV exports always mask passwords and exclude raw input and macdef bodies. Real file permissions and credential validity are not checked.',
+        faqs: [
+          { question: 'Does it validate passwords or verify .netrc mode 600?', answer: 'No. It analyzes only text you paste or import, does not connect to hosts or validate credentials, and cannot read or check permissions of the real ~/.netrc on your operating system. Verify permissions and credentials separately on the relevant systems.' },
+          { question: 'Why can’t exports contain the revealed password?', answer: 'Redaction is a deliberate boundary. The UI can briefly reveal one password for manual checking, but every copy, JSON, and CSV export writes a fixed mask and excludes raw input and macro bodies. Use a password manager or the original file when migrating secrets.' },
+          { question: 'Are multiline quotes, single quotes, and vendor extensions supported?', answer: 'Directives and required values must be on the same physical line. Double quotes and backslash escapes are supported; multiline quotes and special single-quote handling are not. Unknown directives produce diagnostics. Clients may implement extensions, duplicate-record precedence, and default lookup order differently, so warnings are not a claim of one universal behavior.' },
         ],
       },
     },
