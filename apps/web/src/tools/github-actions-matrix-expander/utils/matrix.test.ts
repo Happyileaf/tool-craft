@@ -122,13 +122,13 @@ exclude:
     expect(result.warnings.join('\n')).toContain('没有匹配任何原组合');
   });
 
-  it('exclude 引用非基础维度键时明确报错，include 的额外键则允许', () => {
-    expectError(
-      'os: [linux]\nexclude:\n  - browser: chrome\n',
-      '不是基础维度',
-    );
-    const result = expand('os: [linux]\ninclude:\n  - browser: chrome\n');
-    expect(result.expanded).toEqual([{ os: 'linux', browser: 'chrome' }]);
+  it('exclude 引用非基础维度键时跳过该条并警告，include 的额外键则允许', () => {
+    const result = expand('os: [linux]\nexclude:\n  - browser: chrome\n');
+    expect(result.expanded).toEqual([{ os: 'linux' }]);
+    expect(result.warnings.join('\n')).toContain('未在基础 matrix 中声明');
+    expect(result.warnings.join('\n')).toContain('已跳过');
+    const includeResult = expand('os: [linux]\ninclude:\n  - browser: chrome\n');
+    expect(includeResult.expanded).toEqual([{ os: 'linux', browser: 'chrome' }]);
   });
 });
 

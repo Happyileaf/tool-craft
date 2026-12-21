@@ -84,7 +84,7 @@ export const tools: ToolMeta[] = [
         coreFeatures: [
           '自动识别单个 YAML 或 JSON matrix 对象，重复键、非法语法、错误类型与多文档输入会给出明确错误',
           '按声明顺序计算基础维度的笛卡尔积；空数组维度得到 0 个原组合并显示警告，而不是虚构空配置',
-          'exclude 在 include 前执行，支持部分键以及对象/数组的递归叶路径匹配；引用未声明的基础维度会报错',
+          'exclude 在 include 前执行，支持部分键以及对象/数组的递归叶路径匹配；含未声明基础键的规则会跳过并警告，不删除组合',
           'include 按官方基础顺序处理：可合并到所有兼容的保留原组合，额外键可覆盖此前 include 添加的同名字段；无法匹配时逐条追加，后续 include 不合并到追加项',
           '完整保留顺序与重复条目，不去重；动态表格、统计和 JSON/CSV 导出使用同一份最终结果，支持复制及下载',
         ],
@@ -121,7 +121,7 @@ export const tools: ToolMeta[] = [
         coreFeatures: [
           'Automatically reads one YAML or JSON matrix object and reports duplicate keys, syntax errors, invalid types, and multiple documents clearly',
           'Computes the Cartesian product in dimension declaration order; an empty array yields zero original combinations and a warning instead of a fictitious empty configuration',
-          'Runs exclude before include with partial-key and recursive object/array leaf-path matching; unknown base keys in exclude produce an explicit error',
+          'Runs exclude before include with partial-key and recursive object/array leaf-path matching; rules containing unknown base keys are skipped with a warning and remove nothing',
           'Processes includes in basic official order: merge into every compatible retained original, let extra keys overwrite fields added by earlier includes, or append one entry when no original matches; later includes never merge into appended entries',
           'Preserves order and every entry without deduplication; the dynamic table, statistics, and JSON/CSV exports all use the same final list and support copying and downloading',
         ],

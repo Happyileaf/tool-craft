@@ -320,17 +320,14 @@ export function expandMatrix(input: unknown): MatrixAnalysis {
     return { ok: false, error: 'matrix 至少需要一个基础维度；仅有 exclude 不会产生组合。' };
   }
 
-  const excludeEntries = (excludeValue ?? []) as MatrixConfiguration[];
-  for (const [index, entry] of excludeEntries.entries()) {
-    for (const key of Object.keys(entry)) {
-      if (!dimensionNames.has(key)) {
-        return {
-          ok: false,
-          error: `exclude[${index}] 的键 "${key}" 不是基础维度；exclude 只能引用 matrix 中声明的向量。`,
-        };
-      }
+  const filters = (excludeValue ?? []) as MatrixConfiguration[];
+  const invalidExcludeIndexes = new Set<number>();
+  for (const [index, entry] of filters.entries()) {
+    if (Object.keys(entry).some((key) => !dimensionNames.has(key))) {
+      invalidExcludeIndexes.add(index);
     }
   }
+  const validFilters = filters.filter((_, index) => !invalidExcludeIndexes.has(index));
 
   // 无基础维度或任一维度为空时，原组合集合都是空集，不能从虚构的 [{}] 开始。
   const product =
@@ -341,18 +338,18 @@ export function expandMatrix(input: unknown): MatrixAnalysis {
 
   const original = product;
   const baseProduct = original.length;
-  const filters = (excludeValue ?? []) as MatrixConfiguration[];
   const unmatchedExcludeIndexes: number[] = [];
   const retainedIndexes: number[] = [];
 
   for (const [index, combination] of original.entries()) {
-    if (!filters.some((filter) => matchesFilter(combination, filter))) {
+    if (!validFilters.some((filter) => matchesFilter(combination, filter))) {
       retainedIndexes.push(index);
     }
   }
 
   if (original.length > 0) {
     for (const [filterIndex, filter] of filters.entries()) {
+      if (invalidExcludeIndexes.has(filterIndex)) continue;
       if (!original.some((combination) => matchesFilter(combination, filter))) {
         unmatchedExcludeIndexes.push(filterIndex + 1);
       }
@@ -398,6 +395,13 @@ export function expandMatrix(input: unknown): MatrixAnalysis {
   if (emptyDimensions.length > 0) {
     warnings.push(
       `维度 ${emptyDimensions.map((key) => `"${key}"`).join('、')} 是空数组，基础笛卡尔积为 0；如有 include，其条目会作为新组合逐条追加。`,
+    );
+  }
+  if (invalidExcludeIndexes.size > 0) {
+    const indexes = [...invalidExcludeIndexes].slice(0, 10).map((index) => index + 1).join('、');
+    const suffix = invalidExcludeIndexes.size > 10 ? ' 等' : '';
+    warnings.push(
+      `第 ${indexes}${suffix} 条 exclude 含有未在基础 matrix 中声明的键；该条不会匹配或删除任何原组合，已跳过。`,
     );
   }
   if (unmatchedExcludeIndexes.length > 0) {
