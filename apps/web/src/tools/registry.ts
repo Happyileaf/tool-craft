@@ -48,6 +48,7 @@ import { OPENAPI_BREAKING_CHANGE_DEFAULT_SAMPLE } from './openapi-breaking-chang
 import { DEFAULT_SAMPLE_INPUT as GITHUB_ACTIONS_NEEDS_CHECKER_SAMPLE } from './github-actions-needs-checker/constants';
 import { DEFAULT_SAMPLE_INPUT as GIT_NUMSTAT_HOTSPOTS_SAMPLE } from './git-numstat-hotspots/constants';
 import { DEFAULT_SAMPLE_INPUT as JUNIT_XML_SUMMARY_SAMPLE } from './junit-xml-summary/constants';
+import { DEFAULT_SAMPLE_INPUT as GITHUB_ACTIONS_MATRIX_EXPANDER_SAMPLE } from './github-actions-matrix-expander/constants';
 import { SAMPLE_TEMPLATE as ENV_CONTRACT_SAMPLE } from './env-contract-diff/constants';
 import { SAMPLE_INPUT as MAVEN_DEPENDENCY_TREE_SAMPLE } from './maven-dependency-tree-summary/constants';
 import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/constants';
@@ -391,6 +392,98 @@ export const tools: ToolMeta[] = [
             question: 'Which XML is supported, what happens to broken or oversized files, and are system logs exported?',
             answer:
               'JUnit XML with a testsuites root or a single testsuite root is supported, including nested testsuites, failure, error, skipped and CDATA stacks. Multiple XML documents in one paste are parsed separately. Limits are 20 files and 20 MiB per file and in total. Malformed XML, non-JUnit roots, read failures and oversized inputs are reported by source and skipped while other valid inputs continue. system-out and system-err bodies are not shown or exported; only presence flags are retained.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'github-actions-matrix-expander',
+    name: 'GitHub Actions Matrix 展开器',
+    nameEn: 'GitHub Actions Matrix Expander',
+    description: '把 GitHub Actions strategy.matrix 的 YAML/JSON 静态展开为完整作业组合，支持笛卡尔积、部分键 exclude、按顺序合并或追加的 include、嵌套路径匹配、空维度与重复条目提示，并提供动态变量表及完整 JSON/CSV 复制下载。',
+    descriptionEn: 'Statically expand GitHub Actions strategy.matrix YAML or JSON into job combinations with Cartesian products, partial-key exclude rules, ordered include merges and additions, nested path matching, and empty-dimension handling. Inspect the dynamic variable table and copy or download the complete JSON/CSV list.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/github-actions-matrix-expander',
+    iconName: 'LayoutGrid',
+    tags: ['GitHub Actions', 'Matrix', 'CI/CD', 'YAML', 'JSON', '笛卡尔积'],
+    tagsEn: ['GitHub Actions', 'Matrix', 'CI/CD', 'YAML', 'JSON', 'Cartesian Product'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GITHUB_ACTIONS_MATRIX_EXPANDER_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'GitHub Actions Matrix 展开器用于在编写或排查工作流时，预先查看一个 strategy.matrix 最终会产生哪些变量组合。只需粘贴 matrix 字段本身，例如 os、node、exclude 和 include，工具会在浏览器本地解析 YAML 或 JSON，展示最终组合数、基础乘积、exclude 删除数、include 追加数，以及逐组变量表和 JSON/CSV 清单。它不是完整 workflow 解析器：不定位 jobs、不支持多 job 选择，也不执行 GitHub Actions。',
+        coreFeatures: [
+          '自动识别单个 YAML 或 JSON matrix 对象，重复键、非法语法、错误类型与多文档输入会给出明确错误',
+          '按声明顺序计算基础维度的笛卡尔积；空数组维度得到 0 个原组合并显示警告，而不是虚构空配置',
+          'exclude 在 include 前执行，支持部分键以及对象/数组的递归叶路径匹配；含未声明基础键的规则会跳过并警告，不删除组合',
+          'include 按官方基础顺序处理：可合并到所有兼容的保留原组合，额外键可覆盖此前 include 添加的同名字段；无法匹配时逐条追加，后续 include 不合并到追加项',
+          '完整保留顺序与重复条目，不去重；动态表格、统计和 JSON/CSV 导出使用同一份最终结果，支持复制及下载',
+        ],
+        howToUse: [
+          '复制某个 job 下 strategy.matrix 的值，只粘贴 os、node、include、exclude 等字段，不要带 strategy 或 jobs 外层',
+          '选择官方 include 示例或 exclude 示例快速体验，也可以直接输入自己的 YAML/JSON；修改后会自动重新展开',
+          '检查统计与警告，在变量表中查看每组配置；对象和数组单元格以 JSON 文本显示',
+          '切换 JSON 或 CSV，复制完整清单或下载文件；表格分页不会截断导出内容',
+        ],
+        useCases: [
+          '在提交 CI 配置前确认 os 与语言版本等维度会产生多少个 job',
+          '排查 exclude 为什么没有删除预期组合，或 include 的额外变量为什么合并到某些组合',
+          '把矩阵转换为测试平台、脚本或文档可使用的 JSON/CSV 数据集',
+          '验证官方 fruit/animal 示例及复杂对象、数组变量的路径匹配行为',
+        ],
+        privacyNote: '所有解析、展开和导出均在当前浏览器内完成，不会上传 matrix、workflow 片段或导出内容，也不会执行其中的命令和表达式。',
+        faqs: [
+          {
+            question: '为什么 include 没有覆盖原来的 os 或 fruit 值？',
+            answer: '基础维度键用于判断 include 是否与原组合兼容，不会作为额外字段覆盖原组合。例如原组合是 os: linux，而 include 写 os: windows，两者不兼容，该 include 会作为新组合追加。只有 reviewer、color 等非基础键会合并；它们可以覆盖此前 include 添加的同名字段。',
+          },
+          {
+            question: 'exclude 和 include 的执行顺序是什么？',
+            answer: '先计算基础笛卡尔积并执行 exclude，再处理 include。被排除的原组合不参与 include 合并，exclude 也不会删除后续追加的组合。include 按书写顺序逐条处理，并且只尝试合并到 exclude 后保留的原组合，不会合并到此前追加的新组合。',
+          },
+          {
+            question: '支持 ${{ }}、fromJSON、完整 workflow 或自动去重吗？',
+            answer: '均不在支持范围内。工具不会求值 ${{ }} 表达式或调用 GitHub 上下文，也不会从完整 workflow 的多个 job 中选择 matrix。最终清单严格保留展开顺序和全部条目，不做自动去重；重复的基础值或无法匹配的重复 include 会按原规则保留。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'GitHub Actions Matrix Expander previews the variable combinations produced by one strategy.matrix while you author or debug a workflow. Paste only the matrix value, such as os, node, exclude, and include. The tool parses YAML or JSON locally in your browser and shows the final job count, base product, excluded count, appended include count, a per-combination table, and JSON/CSV output. It is not a full workflow parser: it does not locate jobs, choose between multiple jobs, or run GitHub Actions.',
+        coreFeatures: [
+          'Automatically reads one YAML or JSON matrix object and reports duplicate keys, syntax errors, invalid types, and multiple documents clearly',
+          'Computes the Cartesian product in dimension declaration order; an empty array yields zero original combinations and a warning instead of a fictitious empty configuration',
+          'Runs exclude before include with partial-key and recursive object/array leaf-path matching; rules containing unknown base keys are skipped with a warning and remove nothing',
+          'Processes includes in basic official order: merge into every compatible retained original, let extra keys overwrite fields added by earlier includes, or append one entry when no original matches; later includes never merge into appended entries',
+          'Preserves order and every entry without deduplication; the dynamic table, statistics, and JSON/CSV exports all use the same final list and support copying and downloading',
+        ],
+        howToUse: [
+          'Copy the value of strategy.matrix from one job and paste only fields such as os, node, include, and exclude, without the strategy or jobs wrapper',
+          'Try the official include or exclude example, or enter your own YAML/JSON; expansion updates automatically as you edit',
+          'Review statistics and warnings, then inspect each configuration in the variable table; object and array cells appear as JSON text',
+          'Choose JSON or CSV, copy the complete list, or download a file; table pagination never truncates exports',
+        ],
+        useCases: [
+          'Check how many jobs dimensions such as operating systems and language versions will create before committing CI configuration',
+          'Debug why an exclude rule did not match or why include variables were merged into particular combinations',
+          'Convert a matrix into a JSON/CSV dataset for test runners, scripts, or documentation',
+          'Verify the official fruit/animal example and path matching for nested object and array values',
+        ],
+        privacyNote: 'All parsing, expansion, and export happen in your current browser. Matrix content, workflow fragments, and exported data are never uploaded, and commands or expressions in the input are never executed.',
+        faqs: [
+          {
+            question: 'Why did include not overwrite an original os or fruit value?',
+            answer: 'Base dimension keys filter which original combinations an include can match; they do not overwrite those keys. For example, os: windows conflicts with an original os: linux, so the include is appended as a new combination. Only non-base keys such as reviewer or color are merged, and those extra keys can overwrite fields added by earlier includes.',
+          },
+          {
+            question: 'In what order do exclude and include run?',
+            answer: 'The base Cartesian product is expanded and filtered by exclude before include is processed. Excluded originals cannot receive include merges, and exclude does not remove combinations appended later. Includes run in declaration order and only target retained original combinations, never combinations appended by earlier includes.',
+          },
+          {
+            question: 'Does it support ${{ }}, fromJSON, full workflows, or automatic deduplication?',
+            answer: 'No. The tool does not evaluate ${{ }} expressions or GitHub contexts, and it cannot select a matrix among multiple jobs in a full workflow. The final list preserves order and every entry without automatic deduplication; repeated base values and repeated unmatched includes remain subject to the normal expansion rules.',
           },
         ],
       },

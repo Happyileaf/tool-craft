@@ -20,6 +20,7 @@ export const toolLoaders: Record<
   'github-actions-needs-checker': () => import('./github-actions-needs-checker'),
   'git-numstat-hotspots': () => import('./git-numstat-hotspots'),
   'junit-xml-summary': () => import('./junit-xml-summary'),
+  'github-actions-matrix-expander': () => import('./github-actions-matrix-expander'),
   'env-contract-diff': () => import('./env-contract-diff'),
   'time-interval-set-calculator': () => import('./time-interval-set-calculator'),
   'webauthn-authdata-decoder': () => import('./webauthn-authdata-decoder'),
