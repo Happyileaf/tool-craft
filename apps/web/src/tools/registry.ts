@@ -54,6 +54,7 @@ import { SAMPLE_INPUT as GIT_STATUS_PORCELAIN_SAMPLE } from './git-status-porcel
 import { SAMPLE_CONFLICT_TEXT as CONFLICT_MARKER_SCANNER_SAMPLE } from './conflict-marker-scanner/constants';
 import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-summary/constants';
 import { DEFAULT_SAMPLE_INPUT as PROMETHEUS_CARDINALITY_SAMPLE } from './prometheus-cardinality-analyzer/constants';
+import { DEFAULT_SAMPLE_INPUT as DOCKER_HISTORY_SAMPLE } from './docker-image-history-analyzer/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -196,6 +197,78 @@ export const tools: ToolMeta[] = [
           { question: 'Is the series count just the number of sample lines?', answer: 'No. The tool identifies a series by metric name and complete label set. Repeated samples with the same metric, label names, and values count once and produce a duplicate warning; different metrics or label combinations count separately.' },
           { question: 'Why is there no high-cardinality threshold?', answer: 'Whether cardinality is excessive depends on scrape size, storage, query patterns, and the workload. The tool deliberately provides counts, distinct values, and sorting rather than a universal threshold. Special labels such as le and quantile are treated as ordinary labels.' },
           { question: 'Which Prometheus/OpenMetrics syntax is supported?', answer: 'It targets common text exposition: comments, valid metric and label names, quoted and escaped label values, regular numbers, NaN, +Inf, -Inf, and optional timestamps. HELP/TYPE metadata, exemplars, native histograms, and OpenMetrics-specific structures are not parsed, and PromQL is not executed.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'docker-image-history-analyzer',
+    name: 'Docker 镜像历史层分析器',
+    nameEn: 'Docker Image History Analyzer',
+    description: '解析 docker history --no-trunc --format json 的 JSON Lines 或 JSON 数组，归一化 Size 单位，按构建指令分类、搜索和排序历史记录，定位大层并导出 CSV / JSON。',
+    descriptionEn: 'Parse JSON Lines or a JSON array from docker history --no-trunc --format json, normalize Size units, classify instructions, search and sort records, find large layers, and export CSV/JSON.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/docker-image-history-analyzer',
+    iconName: 'Layers',
+    tags: ['Docker', '镜像层', 'docker history', 'Size', 'Dockerfile', '本地分析'],
+    tagsEn: ['Docker', 'Image Layers', 'docker history', 'Size', 'Dockerfile', 'Local Analysis'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: DOCKER_HISTORY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Docker 镜像历史层分析器用于整理 docker history 导出的构建历史。它兼容逐行 JSON 对象和整体 JSON 数组，保留输入行号或数组序号，解析十进制与二进制 Size 单位，并按 RUN、COPY/ADD、ENV、WORKDIR 等指令归类，帮助阅读镜像构成和定位较大的历史记录。它不会连接 Docker daemon，也不会拉取、删除或重建镜像。',
+        coreFeatures: [
+          '支持 docker history JSON Lines 与 JSON 数组，逐条报告语法错误、非对象记录、缺失字段和无效 Size，并保留原始记录供核对',
+          '将 B、kB/KB/MB/GB/TB 与 KiB/MiB/GiB/TiB 分别按 1000 和 1024 进制换算，统计可解析 Size 的总和、最大值和未知数量',
+          '按指令分类汇总记录数、Size 与占比，支持全文搜索、分类筛选、大小/时间排序及大层排名，展开查看完整 CreatedBy、ID、Tags 等字段',
+          '导出当前筛选和排序后的 CSV，或包含解析问题、分类汇总及原始字段的完整 JSON；CSV 对电子表格公式前缀做转义',
+        ],
+        howToUse: [
+          '运行 docker history <镜像> --no-trunc --format json，并将输出粘贴到输入框或上传文本文件；推荐 --no-trunc 以保留完整构建指令',
+          '点击“分析历史”，先查看解析错误与 Size 警告；JSON 数组必须整体合法，JSON Lines 则按原始行分别解析',
+          '搜索 CreatedBy、ID、标签或注释，按分类和大小筛选排序，点击记录行展开完整指令与原始元数据',
+          '下载当前结果 CSV 或完整 JSON。占比以所有可解析记录的 Size 总和为分母，Size 无效或缺失的记录不计入',
+        ],
+        useCases: [
+          '审查 Dockerfile 中 RUN、COPY、ADD 等指令对应的历史 Size，定位值得进一步检查的构建步骤',
+          '比较多个镜像或不同构建版本的 history 输出，整理指令类别与大层排名',
+          '在镜像优化讨论中导出层清单和完整 CreatedBy，保留行号或数组位置以便回到原始 JSON 核对',
+          '排查 docker history 输出中的坏行、缺失 CreatedBy、异常 Size 和字段类型问题',
+        ],
+        privacyNote: '所有解析、分类、统计和导出均在浏览器本地完成，不会上传 history 内容或连接 Docker。CreatedBy、标签、注释和原始 JSON 可能包含内部地址、账号、路径、密钥或其他敏感构建信息，分享前请检查并脱敏。history 的 Size 总和可能包含共享层及统计口径差异，既不等于压缩镜像大小或磁盘实际占用，也不代表可回收空间；不得仅凭本工具删除层或推断优化收益。',
+        faqs: [
+          { question: '为什么推荐使用 --no-trunc 和 --format json？', answer: '默认表格会截断 IMAGE、CREATED BY 等列且不适合稳定解析。--format json 保留结构化字段，--no-trunc 尽量保留完整指令；不同 Docker 版本输出的字段和时间格式可能不同，工具会原样保留无法统一的时间值。' },
+          { question: 'Size 总和为什么不能当作镜像大小？', answer: 'docker history 的 Size 可能反映构建历史中的层及共享或重复计入的内容，具体口径由 Docker 决定。这里的总和只是可解析 history Size 的算术合计，不是压缩包大小、唯一磁盘占用或清理后可释放空间。' },
+          { question: '无法识别的 CreatedBy 如何分类？', answer: '工具会去除常见的 /bin/sh -c 与 #(nop) 包装并根据指令关键字启发式分类。没有 RUN 前缀的普通 shell 命令通常归入 RUN；基础层 rootfs、空 CreatedBy 和未知指令可能归入基础层或其他。该分类仅用于浏览，不替代对原始 Dockerfile 和镜像配置的人工判断。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'Docker Image History Analyzer turns docker history output into a searchable layer report. It supports JSON Lines and whole JSON arrays, preserves source line or array positions, converts decimal and binary Size units, and classifies instructions such as RUN, COPY/ADD, ENV, and WORKDIR to help inspect image composition and large history entries. It does not connect to a Docker daemon or pull, delete, or rebuild images.',
+        coreFeatures: [
+          'Parse docker history JSON Lines and JSON arrays, report syntax errors, non-object entries, missing fields, and invalid Size values, and retain raw records for inspection',
+          'Convert B, kB/KB/MB/GB/TB using powers of 1000 and KiB/MiB/GiB/TiB using powers of 1024; sum parseable sizes and show the maximum and unknown-size counts',
+          'Summarize count, Size, and share by instruction category; search, filter, sort, and rank large entries, then expand full CreatedBy, ID, Tags, and other metadata',
+          'Export filtered and sorted CSV or complete JSON with parse issues, category summaries, and original fields. CSV cells escape spreadsheet formula prefixes',
+        ],
+        howToUse: [
+          'Run docker history <image> --no-trunc --format json, then paste the output or upload a text file. --no-trunc preserves complete build commands',
+          'Click Analyze History and review parse errors and Size warnings. A JSON array must be valid as a whole, while JSON Lines are parsed independently by original line',
+          'Search CreatedBy, IDs, tags, or comments; filter by category and sort by size or time. Click a row to expand the full instruction and raw metadata',
+          'Download the current CSV or complete JSON. Percentages use the sum of all parseable sizes as the denominator; records with missing or invalid Size are excluded',
+        ],
+        useCases: [
+          'Inspect history Size associated with Dockerfile RUN, COPY, ADD, and other instructions and identify build steps worth closer review',
+          'Compare history from images or builds and organize instruction categories and large-layer rankings',
+          'Export layer lists with full CreatedBy and source positions for image-optimization discussions and raw JSON verification',
+          'Find malformed lines, missing CreatedBy, unusual Size values, and field-type problems in docker history output',
+        ],
+        privacyNote: 'Parsing, classification, statistics, and export run locally in your browser. History content is not uploaded and no Docker connection is made. CreatedBy, tags, comments, and raw JSON may contain internal addresses, credentials, paths, or other sensitive build information; inspect and redact before sharing. The sum of history Size values can include shared layers and accounting differences. It is neither compressed image size nor actual disk usage or reclaimable space; never delete layers or infer savings from this report alone.',
+        faqs: [
+          { question: 'Why use --no-trunc and --format json?', answer: 'The default table truncates columns such as IMAGE and CREATED BY and is unstable for parsing. JSON provides structured fields, while --no-trunc preserves complete commands where available. Docker versions may expose different fields and timestamp formats; values that cannot be normalized remain available as raw values.' },
+          { question: 'Why is the Size sum not the image size?', answer: 'Docker history Size can reflect layers and shared or repeatedly counted content according to Docker accounting. The sum here is only an arithmetic total of parseable history Size values, not archive size, unique disk usage, or space freed by cleanup.' },
+          { question: 'How are unrecognized CreatedBy values classified?', answer: 'The tool removes common /bin/sh -c and #(nop) wrappers and uses instruction keywords heuristically. Ordinary shell commands without a RUN prefix are generally classified as RUN; rootfs base layers, empty CreatedBy, and unknown instructions may become base or other. Treat categories as browsing aids, not replacements for the original Dockerfile and image configuration.' },
         ],
       },
     },
