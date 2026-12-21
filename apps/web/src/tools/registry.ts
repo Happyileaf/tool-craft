@@ -55,6 +55,7 @@ import { SAMPLE_CONFLICT_TEXT as CONFLICT_MARKER_SCANNER_SAMPLE } from './confli
 import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-summary/constants';
 import { DEFAULT_SAMPLE_INPUT as PROMETHEUS_CARDINALITY_SAMPLE } from './prometheus-cardinality-analyzer/constants';
 import { DEFAULT_SAMPLE_INPUT as DOCKER_HISTORY_SAMPLE } from './docker-image-history-analyzer/constants';
+import { DEFAULT_SAMPLE_INPUT as HTTP_CHUNKED_SAMPLE } from './http-chunked-codec/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -269,6 +270,78 @@ export const tools: ToolMeta[] = [
           { question: 'Why use --no-trunc and --format json?', answer: 'The default table truncates columns such as IMAGE and CREATED BY and is unstable for parsing. JSON provides structured fields, while --no-trunc preserves complete commands where available. Docker versions may expose different fields and timestamp formats; values that cannot be normalized remain available as raw values.' },
           { question: 'Why is the Size sum not the image size?', answer: 'Docker history Size can reflect layers and shared or repeatedly counted content according to Docker accounting. The sum here is only an arithmetic total of parseable history Size values, not archive size, unique disk usage, or space freed by cleanup.' },
           { question: 'How are unrecognized CreatedBy values classified?', answer: 'The tool removes common /bin/sh -c and #(nop) wrappers and uses instruction keywords heuristically. Ordinary shell commands without a RUN prefix are generally classified as RUN; rootfs base layers, empty CreatedBy, and unknown instructions may become base or other. Treat categories as browsing aids, not replacements for the original Dockerfile and image configuration.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'http-chunked-codec',
+    name: 'HTTP Chunked 编解码器',
+    nameEn: 'HTTP Chunked Codec',
+    description: '解析并构造已与 HTTP 头部分离的 HTTP/1.1 chunked body，逐块查看大小、扩展、字节偏移、数据预览和 trailers，支持严格 CRLF 诊断、HEX、payload 提取及二进制下载。',
+    descriptionEn: 'Parse and build HTTP/1.1 chunked bodies after headers have been removed. Inspect sizes, extensions, byte offsets, data previews, and trailers; diagnose strict CRLF issues, view HEX, extract payloads, and download binary output.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/http-chunked-codec',
+    iconName: 'Braces',
+    tags: ['HTTP/1.1', 'Chunked', 'Trailers', 'CRLF', 'HEX', '报文调试'],
+    tagsEn: ['HTTP/1.1', 'Chunked', 'Trailers', 'CRLF', 'HEX', 'Packet Debugging'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: HTTP_CHUNKED_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'HTTP Chunked 编解码器用于调试 HTTP/1.1 Transfer-Encoding: chunked 的消息主体。解析模式按字节读取 chunk-size、chunk extensions、块数据、终止块和 trailer 字段，记录精确偏移及行号，并在截断或协议错误时保留已经确认的部分；构造模式按指定大小生成严格的 CRLF 分块报文。输入必须是已分离头部的 body，不包含请求起始行或响应头。',
+        coreFeatures: [
+          '逐块显示十六进制与十进制大小、完整扩展、size 行偏移、data 区间、完整性、转义文本和 HEX 预览',
+          '严格检查协议行 CRLF、chunk data 后的 CRLF、size 语法与溢出、扩展引号、trailer 语法、多余字节及资源上限，并区分错误与非规范 size 警告',
+          '提取完整拼接 payload，支持 UTF-8 / Latin-1、全文复制、HEX 复制及二进制下载；解析失败时仅导出已确认的数据字节',
+          '按块大小、扩展和 trailers 构造报文，自动验证往返解析，提供文本、CRLF 标记和 HEX 预览以及 .http / .bin 下载',
+        ],
+        howToUse: [
+          '从抓包或调试工具中复制已分离 headers 的 chunked body，或上传原始二进制文件；不要包含 HTTP 起始行和头部',
+          '文本粘贴默认按 UTF-8 编码，也可切换 Latin-1；若已把协议行显示为换行，可使用“文本换行转为 CRLF”，但这会转换整个文本，data 内需要保留的 LF 应通过文件字节输入',
+          '查看错误类别、字节偏移和协议行号，展开 chunk 与 trailer；需要提取内容时复制完整 payload 或下载二进制，预览长度不影响完整导出',
+          '切换到构造模式输入文本或上传 payload，设置每块字节数、扩展和 trailer，生成后检查往返结果，或一键把构造字节送入解析器',
+        ],
+        useCases: [
+          '排查 curl、代理、网关或抓包记录中 chunk-size 错误、CRLF 缺失、块截断和 trailing data',
+          '核对 chunk extension、最后零块和 trailer 字段，定位问题所在的字节偏移与协议行',
+          '从分块传输主体中提取原始 payload，同时保留二进制字节或 HEX 证据',
+          '构造带自定义扩展和 trailer 的测试报文，用于验证 HTTP 客户端、服务端或代理的解析行为',
+        ],
+        privacyNote: '所有编码、解析、构造和下载均在浏览器本地完成，不会发送 HTTP 请求或上传文件，也不会写入本地存储。报文和 trailer 可能含会话标识、内部路径或敏感业务数据，复制、下载和分享前请自行检查。默认限制为输入及输出线格式最多 4 MiB、payload 最多 2 MiB、2,000 个数据块和 100 个 trailer；达到限制时只处理或保留受限范围内的数据。',
+        faqs: [
+          { question: '为什么粘贴完整 HTTP 报文后解析失败？', answer: '本工具只处理已经与起始行和 headers 分离的 chunked body，首字节应是 chunk-size。完整请求或响应请先在原始 HTTP 报文工具中分离头部，再把 body 提供给这里。它不解析 Content-Length、HTTP/2 帧或 Content-Encoding 压缩。' },
+          { question: '为什么 LF 换行不能直接解析？', answer: 'HTTP/1.1 的 chunk-size、扩展和 trailer 协议行使用 CRLF，工具会拒绝裸 LF 等不规范换行。“文本换行转为 CRLF”会替换整个文本中的换行，只适合文本形式且不要求保留 data 内原始 LF 的场景；精确二进制数据请上传文件。' },
+          { question: '解析报错后还能下载 payload 吗？', answer: '可以，但只包括错误发生前已经完整确认的 chunk data。界面会明确标记不完整块和截断位置，下载内容不包含 size 行、扩展、CRLF 或未确认的半截数据；请结合错误信息判断这份 payload 是否完整。' },
+        ],
+      },
+      en: {
+        whatIsIt: 'HTTP Chunked Codec debugs the body of an HTTP/1.1 Transfer-Encoding: chunked message. Parse mode reads chunk-size, extensions, data, the last chunk, and trailers byte by byte, reports exact offsets and line numbers, and retains confirmed content after truncation or protocol errors. Build mode creates strict CRLF-framed messages at a chosen chunk size. Input must be a body with headers already removed, without the request line or response headers.',
+        coreFeatures: [
+          'Show hexadecimal and decimal sizes, complete extensions, size-line offsets, data ranges, completeness, escaped text, and HEX previews for every chunk',
+          'Strictly validate protocol-line CRLF, CRLF after data, size syntax and overflow, quoted extensions, trailer syntax, trailing bytes, and resource limits; distinguish errors from non-minimal-size warnings',
+          'Extract the complete concatenated payload with UTF-8/Latin-1 selection, full text or HEX copy, and binary download. After a parse failure, export only confirmed data bytes',
+          'Build messages with chunk size, extensions, and trailers; automatically verify round-trip parsing and preview text, visible CRLF, or HEX, with .http/.bin downloads',
+        ],
+        howToUse: [
+          'Copy a chunked body with headers removed from a capture or debugger, or upload the original binary file. Do not include the HTTP start line or headers',
+          'Pasted text is encoded as UTF-8 by default and can switch to Latin-1. Convert text line breaks to CRLF only when appropriate; that action transforms the entire text, so upload bytes when LF inside data must be preserved',
+          'Review error categories, byte offsets, and protocol line numbers, then inspect chunks and trailers. Copy or download the full payload; preview limits do not affect export',
+          'Switch to Build mode to enter text or upload payload, set chunk size, extensions, and trailers, inspect the round trip, or send the constructed bytes directly to the parser',
+        ],
+        useCases: [
+          'Diagnose bad chunk sizes, missing CRLF, truncated chunks, and trailing data in curl, proxy, gateway, or packet-capture records',
+          'Verify chunk extensions, the zero last chunk, and trailer fields with byte offsets and protocol line numbers',
+          'Extract the original payload from a chunked body while preserving binary bytes or HEX evidence',
+          'Generate test messages with custom extensions and trailers for HTTP client, server, or proxy parser validation',
+        ],
+        privacyNote: 'Encoding, parsing, building, and downloading run locally in your browser. No HTTP request is sent, no file is uploaded, and nothing is persisted. Messages and trailers may contain session identifiers, internal paths, or sensitive business data; inspect them before sharing. Default limits are 4 MiB for input and wire output, 2 MiB for payload, 2,000 data chunks, and 100 trailers; processing and retention stop at those limits.',
+        faqs: [
+          { question: 'Why does a complete HTTP message fail to parse?', answer: 'This tool accepts only the chunked body after the start line and headers have been removed; the first byte must begin a chunk-size line. Use an HTTP message parser to separate the body first. Content-Length, HTTP/2 frames, and Content-Encoding decompression are outside its scope.' },
+          { question: 'Why can’t LF-only line breaks be parsed directly?', answer: 'HTTP/1.1 chunk-size, extension, and trailer protocol lines use CRLF, so bare LF is rejected. Convert text line breaks to CRLF transforms the entire input and is suitable only when preserving original LF inside data is unnecessary; upload a file for exact binary data.' },
+          { question: 'Can I download payload after a parse error?', answer: 'Yes, but it contains only complete chunk data confirmed before the error. The interface marks incomplete chunks and truncation. Downloads exclude framing, extensions, protocol CRLF, and unconfirmed partial data; use the diagnostics to decide whether the payload is complete.' },
         ],
       },
     },

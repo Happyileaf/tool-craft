@@ -19,6 +19,7 @@ export const toolLoaders: Record<
   'duplicate-file-finder': () => import('./duplicate-file-finder'),
   'prometheus-cardinality-analyzer': () => import('./prometheus-cardinality-analyzer'),
   'docker-image-history-analyzer': () => import('./docker-image-history-analyzer'),
+  'http-chunked-codec': () => import('./http-chunked-codec'),
   'env-contract-diff': () => import('./env-contract-diff'),
   'time-interval-set-calculator': () => import('./time-interval-set-calculator'),
   'webauthn-authdata-decoder': () => import('./webauthn-authdata-decoder'),
