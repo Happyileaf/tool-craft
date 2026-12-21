@@ -565,4 +565,9 @@ export const toolLoaders: Record<
   'strace-log-summary': () => import('./strace-log-summary'),
   'python-requirements-audit': () => import('./python-requirements-audit'),
   'go-panic-goroutine-summary': () => import('./go-panic-goroutine-summary'),
+  'git-status-porcelain-parser': () => import('./git-status-porcelain-parser'),
+  'csv-column-projector': () => import('./csv-column-projector'),
+  'conflict-marker-scanner': () => import('./conflict-marker-scanner'),
+  'jest-json-summary': () => import('./jest-json-summary'),
+  'csv-group-aggregate': () => import('./csv-group-aggregate'),
 };

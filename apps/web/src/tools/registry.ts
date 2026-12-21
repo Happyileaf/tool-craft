@@ -36,6 +36,8 @@ import { DEFAULT_SAMPLE_INPUT as LIGHTHOUSE_REPORT_SAMPLE } from './lighthouse-r
 import { DEFAULT_GITIGNORE } from './gitignore-match-debugger/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_SPLIT_MERGE_SAMPLE } from './csv-split-merge/constants';
 import { DEFAULT_SAMPLE_INPUT as CSV_PROFILE_SAMPLE } from './csv-profile/constants';
+import { DEFAULT_SAMPLE_INPUT as CSV_COLUMN_PROJECTOR_SAMPLE } from './csv-column-projector/constants';
+import { DEFAULT_SAMPLE_INPUT as CSV_GROUP_AGGREGATE_SAMPLE } from './csv-group-aggregate/constants';
 import { DEFAULT_LOCATION_CONFIG } from './nginx-location-tester/constants';
 import { DEFAULT_SAMPLE_INPUT as NPM_SCRIPTS_GRAPH_SAMPLE } from './npm-scripts-graph/constants';
 import { SAMPLE_REF_INPUT as GIT_REF_NAME_SAMPLE } from './git-ref-name-validator/constants';
@@ -48,6 +50,9 @@ import { SAMPLE_INPUT as SERVER_TIMING_SAMPLE } from './server-timing-parser/con
 import { SAMPLE_INPUT as STRACE_LOG_SAMPLE } from './strace-log-summary/constants';
 import { SAMPLE_INPUT as PYTHON_REQUIREMENTS_AUDIT_SAMPLE } from './python-requirements-audit/constants';
 import { SAMPLE_INPUT as GO_PANIC_GOROUTINE_SAMPLE } from './go-panic-goroutine-summary/constants';
+import { SAMPLE_INPUT as GIT_STATUS_PORCELAIN_SAMPLE } from './git-status-porcelain-parser/constants';
+import { SAMPLE_CONFLICT_TEXT as CONFLICT_MARKER_SCANNER_SAMPLE } from './conflict-marker-scanner/constants';
+import { DEFAULT_SAMPLE_INPUT as JEST_JSON_SUMMARY_SAMPLE } from './jest-json-summary/constants';
 
 /**
  * 已注册工具的元数据集合，覆盖站点当前提供的全部工具
@@ -52790,6 +52795,528 @@ C:\\Projects\\app\\index.ts`,
             question: 'Why are similar stacks not grouped, or why do groups split after disabling normalization?',
             answer:
               'In addition to the stack signature, the group key includes error kind, complete error message, and goroutine state, so differences in those fields prevent merging. By default, directory differences are ignored, arguments become ..., and source line numbers are normalized. Disabling an option makes differing full paths, arguments, or line numbers produce different signatures. Created-by data is excluded from the signature, while elision markers are included.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'git-status-porcelain-parser',
+    name: 'Git Status Porcelain 解析器',
+    nameEn: 'Git Status Porcelain Parser',
+    description: '解析 git status --porcelain=v1 输出中的 XY 状态、暂存与工作区变更、重命名/复制、未跟踪、忽略和冲突项，保留原始行号，提供逐行错误、统计、筛选及 JSON/CSV 导出。',
+    descriptionEn: 'Parse XY statuses, staged and worktree changes, renames/copies, untracked, ignored, and conflict entries from git status --porcelain=v1 output. Preserve original line numbers with per-line diagnostics, statistics, filtering, and JSON/CSV export.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/git-status-porcelain-parser',
+    iconName: 'FileText',
+    tags: ['Git', 'git status', 'porcelain v1', 'XY 状态', '冲突', '重命名', '开发者工具'],
+    tagsEn: ['Git', 'git status', 'porcelain v1', 'XY status', 'conflicts', 'rename', 'developer tools'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: GIT_STATUS_PORCELAIN_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Git Status Porcelain 解析器用于把 git status --porcelain=v1 的文本输出整理为可筛选、可核对的文件变更表。它读取 X/Y 两列状态，区分暂存区、工作区、未跟踪、忽略、重命名、复制和七种未合并冲突，并保留每个条目在粘贴文本中的原始行号与原始行。工具只进行本地静态文本解析，不执行 Git 或其他命令，不读取仓库、文件系统、分支或远程信息，也不判断差异内容是否正确。仅支持普通换行分隔的 v1 输出，不支持 --branch 分支头、porcelain v2 和 -z/NUL 格式。',
+        coreFeatures: [
+          '识别普通 XY 状态、混合暂存/工作区状态、?? 未跟踪、!! 忽略，以及 DD、AU、UD、UA、DU、AA、UU 七种未合并组合，并给出中文冲突类型',
+          '按「原路径 -> 新路径」解析 R/C 条目，区分原路径与新路径；支持引号内空格、箭头、转义双引号和 Git 八进制 UTF-8 路径解码，多候选箭头会保留原文并告警',
+          '保留原始物理行号和原始行，空行不打断行号；无效 XY、错误分隔符、缺失箭头或路径、未闭合引号、无效转义、分支头和 v2 行均有明确错误，有效行继续解析',
+          '统计有效条目、暂存、未暂存、新增、修改/类型变更、删除、重命名、复制、未跟踪、忽略、冲突及错误/告警数量，可按类别筛选并搜索路径、XY、冲突代码或原始行',
+          '复制或下载完整 JSON 报告，下载当前筛选后的 CSV；JSON 包含全部已处理条目、逐行问题和统计，不受筛选、搜索或分页影响，CSV 正确转义逗号、双引号和换行',
+          '提供示例、清空、包含/排除 !! 忽略项开关及输入字符数、行数上限保护；超限明确报错，不会把截断内容伪装成完整结果',
+        ],
+        howToUse: [
+          '在仓库中自行运行 git status --porcelain=v1；需要 !! 忽略项时使用 git status --porcelain=v1 --ignored，需要直接显示非 ASCII 原文时可加 -c core.quotePath=false。不要使用 --branch、--porcelain=v2 或 -z',
+          '将完整输出粘贴到输入框，也可点击「载入示例」查看各类状态；粘贴内容只在当前页面处理，清空按钮会同时重置筛选和搜索',
+          '先查看顶部错误/告警与统计卡片，再在文件条目表中核对原行号、XY、类型、原路径、新路径和原始行；有疑问时可到「逐行问题」查看具体原因',
+          '使用类型下拉框和搜索框缩小范围。默认不包含 !! 忽略项；打开「显式包含 !! 忽略项」开关后才解析，关闭时忽略行产生告警，不进入有效条目、普通统计或 CSV',
+          '复制/下载完整 JSON 用于归档或后续脚本处理，或下载当前筛选后的 CSV 用于表格查看。统计基于全部已解析条目，表格分页不会改变 CSV 的筛选数据范围',
+        ],
+        useCases: [
+          '在提交或代码评审前快速核对暂存区与工作区分别有哪些新增、修改、删除、重命名和未跟踪文件，避免遗漏或误提交',
+          '处理合并、变基或 cherry-pick 冲突时，集中查看 DD、AU、UD、UA、DU、AA、UU 等未合并状态及对应原始行号',
+          '分析自动化脚本、CI 日志或故障工单中附带的 porcelain 输出，将难以阅读的 XY 代码和转义路径转换为结构化表格',
+          '把状态结果导出为 JSON 供其他本地工具继续处理，或将筛选后的文件清单导出 CSV 用于变更记录和沟通',
+        ],
+        privacyNote:
+          '所有解析、统计、筛选和导出均在当前浏览器本地完成，不上传输入，也不主动写入本地存储。工具不会执行 Git、访问仓库或读取路径指向的文件。porcelain 输出可能包含仓库目录、文件名、分支相关错误文本等敏感信息，JSON 和 CSV 会保留解析路径及原始行；分享、下载到共享位置或发送给他人前请先确认并脱敏。',
+        faqs: [
+          {
+            question: '为什么 ## 分支头或 v2 行会报错？',
+            answer:
+              '本工具刻意只支持不带分支头的 porcelain v1 文件条目。请使用 git status --porcelain=v1，而不是 --branch、--porcelain=v2 或普通人类可读的 git status。无法识别的头部或 v2 行不会被猜测成文件条目，其他有效 v1 行仍会继续解析。',
+          },
+          {
+            question: '重命名/复制路径中的箭头和中文如何处理？',
+            answer:
+              'R/C 条目按「原路径 -> 新路径」拆分，并保留两端顺序。位于双引号内的 -> 不会被当作分隔符；未加引号且出现多个候选箭头时按第一个拆分并产生告警。Git 默认的八进制 UTF-8 转义及常见 C 风格转义会被解码，结束引号后的多余内容、无效转义和未闭合引号会逐行报错。',
+          },
+          {
+            question: '错误行、空行和 !! 忽略项会进入统计或导出吗？',
+            answer:
+              '错误行不会成为有效条目，也不会进入文件统计或 CSV，但其行号、原因和原始内容会保留在问题列表与 JSON 中。空行只计入空行数，不产生错误。!! 忽略项默认排除；关闭开关时这些行只产生告警并被跳过。冲突单独计数，不重复计入普通新增、删除、暂存或未暂存。',
+          },
+          {
+            question: 'JSON、CSV 和当前筛选是什么关系？',
+            answer:
+              '完整 JSON 始终包含全部已处理条目、错误/告警、统计和原始行号，不受类别筛选、搜索或分页影响。CSV 只包含当前类别与搜索条件筛选后的有效条目，不受分页影响，但会随筛选变化。输入超过字符或行数上限时会整体拒绝解析，以免把不完整结果误认为完整仓库状态。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Git Status Porcelain Parser turns pasted git status --porcelain=v1 output into a filterable, verifiable file-change table. It reads the X/Y status columns and distinguishes staged changes, worktree changes, untracked and ignored files, renames, copies, and seven unmerged conflict combinations while retaining the original physical line number and raw line for each entry. Parsing is static and local: it does not execute Git or other commands, read repositories, inspect filesystems, branches, or remotes, or verify diff contents. Only newline-delimited v1 output is supported; --branch headers, porcelain v2, and -z/NUL output are not supported.',
+        coreFeatures: [
+          'Recognize ordinary XY states, mixed staged/worktree states, ?? untracked, !! ignored, and DD, AU, UD, UA, DU, AA, UU unmerged combinations with Chinese conflict descriptions',
+          'Parse R/C entries as original path -> new path while preserving both sides; support spaces, arrows, escaped quotes, and Git octal UTF-8 sequences inside quoted paths, with raw-line warnings for multiple unquoted arrow candidates',
+          'Retain original physical line numbers and raw lines without letting blank lines shift numbering; clearly report invalid XY, bad separators, missing arrows or paths, unterminated quotes, invalid escapes, branch headers, and v2 rows while continuing valid lines',
+          'Count valid entries, staged and unstaged changes, additions, modifications/type changes, deletions, renames, copies, untracked, ignored, conflicts, errors, and warnings; filter by category and search paths, XY, conflict codes, or raw lines',
+          'Copy or download a complete JSON report or download the currently filtered CSV; JSON contains all processed entries, per-line issues, and statistics independent of filters, search, and pagination, while CSV escapes commas, quotes, and newlines correctly',
+          'Provide sample loading, clearing, an include/exclude !! ignored toggle, and character/line limits; oversized input fails explicitly instead of presenting truncated data as a complete result',
+        ],
+        howToUse: [
+          'Run git status --porcelain=v1 in your repository. Add --ignored for !! entries or -c core.quotePath=false to display non-ASCII paths directly. Do not use --branch, --porcelain=v2, or -z',
+          'Paste the complete output into the input, or load the sample to inspect common states. Input is processed only in the current page; clearing also resets filters and search',
+          'Review top-level errors/warnings and statistic cards first, then check original line numbers, XY codes, kinds, original and new paths, and raw lines in the entries table. Open Per-line issues for detailed causes',
+          'Use the category selector and search field to narrow the list. !! ignored entries are excluded by default; enabling the explicit include toggle parses them, while leaving it off makes ignored lines warnings only and excludes them from valid entries, ordinary statistics, and CSV',
+          'Copy or download complete JSON for archiving or downstream scripts, or download the currently filtered CSV for spreadsheet review. Statistics cover all parsed entries, and table pagination does not change the data set used for CSV export',
+        ],
+        useCases: [
+          'Before a commit or review, verify staged and unstaged additions, modifications, deletions, renames, and untracked files to avoid omissions or accidental commits',
+          'During merge, rebase, or cherry-pick conflict resolution, inspect DD, AU, UD, UA, DU, AA, UU, and other unmerged states together with their original line numbers',
+          'Analyze porcelain output embedded in automation logs, CI reports, or incident tickets by converting cryptic XY codes and escaped paths into a structured table',
+          'Export JSON for local scripts or save a filtered file list as CSV for change records and team communication',
+        ],
+        privacyNote:
+          'All parsing, statistics, filtering, and exporting happen locally in the current browser. Input is not uploaded or proactively persisted to local storage. The tool does not execute Git, access repositories, or read files named by the input. Porcelain output may reveal repository directories, filenames, or branch-related text; JSON and CSV retain parsed paths and raw lines, so inspect and redact sensitive content before sharing exports, downloading them to shared locations, or sending them to others.',
+        faqs: [
+          {
+            question: 'Why are ## branch headers or v2 lines reported as errors?',
+            answer:
+              'The tool intentionally supports only file entries from porcelain v1 without branch headers. Use git status --porcelain=v1 rather than --branch, --porcelain=v2, or human-readable git status. Unrecognized headers and v2 rows are not guessed into file entries, while other valid v1 lines continue to be parsed.',
+          },
+          {
+            question: 'How are arrows and non-ASCII characters in rename/copy paths handled?',
+            answer:
+              'R/C entries are split as original path -> new path without swapping the sides. Arrows inside double quotes are not treated as separators; multiple arrows in unquoted content use the first candidate and produce a warning. Git octal UTF-8 escapes and common C-style escapes are decoded. Extra content after a closing quote, invalid escapes, and unterminated quotes are reported per line.',
+          },
+          {
+            question: 'Do error rows, blank lines, and !! ignored entries enter statistics or exports?',
+            answer:
+              'Error rows do not become valid entries and are excluded from file statistics and CSV, but their line numbers, reasons, and raw content remain in issues and JSON. Blank lines only increase the blank-line count and do not produce errors. !! ignored entries are excluded by default; when inclusion is off they become warnings and are skipped. Conflicts are counted separately and not duplicated as ordinary additions, deletions, staged, or unstaged changes.',
+          },
+          {
+            question: 'How do JSON and CSV relate to the current filters?',
+            answer:
+              'Complete JSON always contains all processed entries, errors/warnings, statistics, and original line numbers, independent of category filters, search, and pagination. CSV contains only valid entries remaining after the current category and search filters and is unaffected by pagination but changes with those filters. Input above the character or line limit is rejected as a whole to avoid treating a partial parse as complete repository status.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csv-column-projector',
+    name: 'CSV 列选择与顺序重排器',
+    nameEn: 'CSV Column Selector & Reorderer',
+    description: '按表头名称或原始序号勾选、搜索、去重并拖动排序列，保留数据行与字段文本，导出合法的新 CSV；支持引号内逗号、双引号、CRLF、字段内换行和 BOM。',
+    descriptionEn: 'Select, search, deduplicate, and drag columns by header name or original position. Preserve rows and field text while exporting valid CSV with quoted commas, double quotes, CRLF, embedded newlines, and BOM support.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-column-projector',
+    iconName: 'Table2',
+    tags: ['CSV', '列提取', '列重排', '表头映射', 'RFC 4180', '本地处理'],
+    tagsEn: ['CSV', 'Column Selection', 'Column Reordering', 'Header Mapping', 'RFC 4180', 'Local Processing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: CSV_COLUMN_PROJECTOR_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'CSV 列选择与顺序重排器用于从带表头的 CSV 中保留指定字段，并按新顺序生成文件。它按原始列索引逐行映射，不按数据类型猜列，也不修改字段文本，不拆分或筛选数据行，不做记录比较、分组聚合、跨表 JOIN 或复杂数据清洗。空表头、重复表头和列数异常会明确报告；默认严格模式不会把错列数据当作成功结果导出。',
+        coreFeatures: [
+          '展示全部原始列及从 1 开始的序号，可按表头或序号搜索、按完整名称或序号添加、勾选、全选和清空；重复添加同一列自动去重并保留首次位置。',
+          '通过拖动或上移/下移按钮调整输出顺序；搜索和分页只影响原始列候选列表，不会丢失未出现在搜索结果中的已选列，预览与完整导出共用同一映射。',
+          '支持 UTF-8 BOM、CRLF/LF、引号内逗号、转义双引号和字段内换行；输出按 RFC 4180 转义，默认 CRLF 并保留源文件 BOM，可再次解析为相同字段值。',
+          '显示原始/输出列数、输入/保留/跳过行数及带物理行号的异常信息；预览前 8 行和最多 30 列，复制与下载始终包含全部输出数据，大文本解析与投影在 Worker 中执行。',
+        ],
+        howToUse: [
+          '粘贴或上传单个 UTF-8 CSV，也可载入示例或清空；首行必须是表头。输入超过上限、引号未闭合或表头无效时，按错误中的行号修正后再继续。',
+          '在原始列列表中搜索表头名称或原始序号并勾选，也可在添加框输入完整表头名称或从 1 开始的序号；直接输入数字且存在同名表头时优先按该名称匹配。',
+          '在输出顺序列表中拖动条目，或使用上移、下移和移除按钮。全选恢复全部原始列，清空选择后至少重新选择一列才能生成结果。',
+          '核对列数、行数和预览后，复制完整 CSV 或下载“原文件名-projected.csv”。关闭严格列数校验可跳过列数异常行，异常会逐行给出原因和行号，但不会补齐缺失列或截断正常行中的字段。',
+        ],
+        useCases: [
+          '删除邮箱、电话、备注等不需要随交付文件分享的敏感列，只保留必要字段。',
+          '把业务系统导出的字段调整为下游导入模板要求的顺序，避免手工复制错列。',
+          '从包含逗号、引号或多行备注的 CSV 中抽取指定列，并生成可被标准表格软件重新读取的文件。',
+        ],
+        privacyNote: '文件读取、CSV 解析、列映射、预览和导出均在当前浏览器及本地 Worker 中完成，不上传 CSV 内容，也不主动写入本地存储。复制和下载结果仍包含所选原始字段，分享前请确认其中不含敏感数据，并注意浏览器下载目录和剪贴板可能被本机其他程序访问。',
+        faqs: [
+          {
+            question: '为什么空表头或重复表头会阻止处理？',
+            answer: '空表头无法可靠地按名称识别；重复表头会使同名列的选择产生歧义，也无法确认要保留哪一个原始列。请先为每一列设置唯一且非空的表头。界面同时显示原始序号，但不会用自动改名掩盖重复定义。',
+          },
+          {
+            question: '严格模式和非严格模式有什么区别？',
+            answer: '严格模式遇到任何数据行列数与表头不一致都会停止，不生成看似成功的错列结果。关闭严格校验后，只有列数与表头完全一致的行会进入输出，异常行被跳过并显示物理行号、期望列数和实际列数；工具不会猜测缺失值或静默截断异常行。',
+          },
+          {
+            question: '搜索或翻页后，之前选的列会丢失吗？',
+            answer: '不会。搜索和分页仅筛选左侧候选列，右侧输出顺序始终保留全部已选列及其顺序。预览为避免卡顿只显示前若干行和列，但复制、下载使用完整映射与全部数据。',
+          },
+          {
+            question: '为什么大文件提示超过上限或处理中？',
+            answer: '为避免内存占用和界面卡死，沿用现有 CSV 画像工具的 5,000,000 字符、100,000 数据行以及表头和数据合计 1,000,000 单元格上限，超限输入会被整体拒绝而不是静默截断。解析、校验和投影在后台 Worker 中执行，处理期间复制和下载会等待最新结果。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'CSV Column Selector & Reorderer keeps chosen fields from a headed CSV and writes them in a new order. It maps every row by original column index rather than guessing from data types, and never edits field text, filters or splits rows, compares records, aggregates groups, joins tables, or performs complex cleaning. Empty headers, duplicate headers, and inconsistent row widths are reported clearly; strict mode never exports misaligned data as a successful result.',
+        coreFeatures: [
+          'Show every original column with its 1-based position; search by header or position, add by full name or number, toggle, select all, and clear. Adding a column twice deduplicates it and keeps its first position.',
+          'Drag rows or use up/down controls to change output order. Search and pagination affect only the candidate list, never selected columns hidden from search. Preview and full export share the same mapping.',
+          'Support UTF-8 BOM, CRLF/LF, quoted commas, escaped double quotes, and embedded newlines. Output follows RFC 4180 escaping, defaults to CRLF, and preserves the source BOM so it can be parsed back to the same field values.',
+          'Show original/output column counts, input/retained/skipped row counts, and physical-line diagnostics. Preview includes the first 8 rows and up to 30 columns, while copy and download always include all output data. Parsing and projection run in a Worker.',
+        ],
+        howToUse: [
+          'Paste or upload one UTF-8 CSV, load the example, or clear the editor. The first row must contain headers. If input exceeds a limit, a quote is unclosed, or a header is invalid, correct it using the reported line number.',
+          'Search the original-column list by header or position and check columns, or enter a full header name or 1-based position in the add box. Numeric text matches a same-named header first when one exists.',
+          'Drag entries in the output-order list or use up, down, and remove buttons. Select all restores every original column; after clearing the selection, choose at least one column before generating output.',
+          'Check counts and the preview, then copy the complete CSV or download “original-name-projected.csv”. Disable strict width validation to skip inconsistent rows: each is reported with its line and reason, without padding missing cells or silently truncating an anomalous row.',
+        ],
+        useCases: [
+          'Remove sensitive columns such as email, phone, or notes before sharing a delivery file.',
+          'Reorder fields exported by a business system to match a downstream import template without manual cell copying.',
+          'Extract selected columns from CSV containing commas, quotes, or multiline notes and produce a file that spreadsheet software can read again.',
+        ],
+        privacyNote: 'File reading, CSV parsing, mapping, preview, and export run in the current browser and a local Worker. CSV content is not uploaded or proactively persisted to local storage. Copied and downloaded results still contain the selected original fields, so verify they are safe to share. The clipboard and browser download directory may be accessible to other local programs.',
+        faqs: [
+          {
+            question: 'Why do empty or duplicate headers stop processing?',
+            answer: 'Empty headers cannot be reliably selected by name, and duplicate headers make same-name selection ambiguous because the intended original column is unclear. Give every column a unique, non-empty header. Original positions remain visible, but the tool does not silently rename duplicates.',
+          },
+          {
+            question: 'What is the difference between strict and non-strict validation?',
+            answer: 'In strict mode, any data row whose width differs from the headers stops processing instead of producing apparently successful misaligned output. When strict validation is off, only rows with exactly the header width are emitted. Inconsistent rows are skipped with physical line numbers and expected/actual widths; missing values are not guessed and anomalous rows are not silently truncated.',
+          },
+          {
+            question: 'Will searching or changing pages lose selected columns?',
+            answer: 'No. Search and pagination only filter the left candidate list. The right output-order list retains every selected column and its order. Preview is limited to the first rows and columns for responsiveness, but copy and download use the complete mapping and all data.',
+          },
+          {
+            question: 'Why is a large file rejected or still processing?',
+            answer: 'To avoid excessive memory use and a frozen interface, the existing CSV profile limits are reused: 5,000,000 characters, 100,000 data rows, and 1,000,000 cells across headers and data. Oversized input is rejected as a whole rather than silently truncated. Parsing, validation, and projection run in a background Worker; copy and download wait for the latest result while processing.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'conflict-marker-scanner',
+    name: 'Git 合并冲突标记扫描器',
+    nameEn: 'Git Merge Conflict Marker Scanner',
+    description: '粘贴或批量选择文本文件，逐行检查 Git 冲突的 <<<<<<<、=======、>>>>>>> 标记，保留物理行号、ours/theirs 区段与上下文，发现未闭合、缺失分隔、多余结束、嵌套及乱序标记，支持统计、筛选和 JSON/CSV 报告。',
+    descriptionEn: 'Paste text or select multiple files to scan Git conflict markers line by line. Preserve physical line numbers, ours/theirs ranges, and context while detecting unclosed blocks, missing separators, stray ends, nesting, and ordering errors. Includes statistics, filtering, and JSON/CSV reports.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/conflict-marker-scanner',
+    iconName: 'FileText',
+    tags: ['Git', '合并冲突', '冲突标记', '代码审查', '多行文件', '本地处理'],
+    tagsEn: ['Git', 'merge conflict', 'conflict markers', 'code review', 'multiple files', 'local processing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: CONFLICT_MARKER_SCANNER_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'Git 合并冲突标记扫描器用于检查粘贴文本或本地文本文件中遗留的冲突标记。它按物理行识别行首的 <<<<<<<、=======、>>>>>>>，记录开始、分隔和结束行、ours/theirs 内容范围及块前后上下文，并继续扫描后续内容。工具只做只读静态检查，不执行 Git、不读取仓库、不比较分支，也不提供三路合并或自动解决建议；即使文件已经没有冲突，也不能据此判断 Git 索引或工作区状态。',
+        coreFeatures: [
+          '支持单文件粘贴和一次最多 20 个本地文件；逐文件显示状态、物理行数、冲突块数和诊断，统计完整块、异常块、错误及疑似标记，并可只看异常或按文件名、标签、诊断搜索。',
+          '识别带可选标签的标准开始/结束标记，兼容 LF、CRLF、CR、UTF-8 BOM 和 UTF-16 LE BOM；展开冲突块可查看 ours/theirs 预览、省略行数以及块前后最多三行上下文。',
+          '检测缺少 ======= 或 >>>>>>>、额外分隔线、孤立结束标记、嵌套开始和错乱顺序；行内或缩进的相似字符、不完整长标记以及块外 ======= 会作为疑似项提示，不据此臆造冲突块。',
+          '复制或下载完整 JSON 报告，也可下载带 UTF-8 BOM 的 CSV 清单；导出始终包含全部已扫描文件、冲突块和诊断，不受当前搜索或筛选影响。内容仅在当前浏览器本地处理。',
+        ],
+        howToUse: [
+          '粘贴单个文件文本并填写可选文件名，或切换到多文件选择并添加文本文件；也可以载入固定示例后清空。修改粘贴内容后会自动重新扫描，空文本与无冲突文本分别显示。',
+          '先查看顶部统计和文件列表，再按需要开启“仅看异常文件”或搜索文件名、ours/theirs 标签和错误信息。二进制、解码失败、读取失败及超限文件会单独标记，不会中断其他文件。',
+          '展开文件和冲突块，核对开始/分隔/结束行、ours 与 theirs 的行数、标签、预览和上下文，以及每条诊断所在行。缺少分隔符时不会猜测如何划分两侧内容。',
+          '需要留存或交给其他工具处理时，复制完整 JSON、下载 JSON，或下载逐行列出块与问题的 CSV。报告包含代码片段预览和文件名，分享前请检查其中是否含敏感信息。',
+        ],
+        useCases: [
+          '提交或代码评审前，检查源代码、配置、文档和锁文件中是否残留手工编辑过的冲突标记。',
+          '一次扫描多个可能未解决的文本文件，按物理行号定位未闭合、缺分隔符、嵌套或顺序异常的合并现场。',
+          '将扫描得到的 JSON 或 CSV 清单交给 CI 脚本、审查流程或同事，再由开发者在编辑器中逐项解决。',
+        ],
+        privacyNote: '粘贴内容和所选文件只在当前浏览器中读取、解码和扫描，不会上传到服务器，也不会主动写入 localStorage。复制、下载及浏览器下载目录可能被本机其他程序或使用者访问；JSON 含文件名、标签、诊断和代码片段预览，CSV 含文件名与诊断，外发前应脱敏或确认可共享。',
+        faqs: [
+          {
+            question: '标准标记如何识别，为什么行内的 <<<<<<< 没有形成冲突块？',
+            answer: '开始和结束标记必须位于行首，后跟恰好七个 < 或 >，可带空格分隔的可选标签；======= 必须是行首七个 =。行内字符串、缩进标记和格式不完整的相似字符只列为疑似项。块外独立 ======= 也可能是 Markdown 分隔线，因此单独提示而不创建冲突块。',
+          },
+          {
+            question: '缺少分隔符或结束标记时，ours/theirs 如何计算？',
+            answer: '缺少 ======= 时无法可靠区分两侧，theirs 留空，已有行归入未分隔的 ours 预览并报告错误。缺少 >>>>>>> 时，当前块延伸到输入末尾；扫描器会明确标记未闭合，不会虚构结束行。嵌套开始和额外分隔线按异常诊断处理，外层块仍保留并继续寻找结束标记。',
+          },
+          {
+            question: '支持 diff3 的 ||||||| 基线或自动解决冲突吗？',
+            answer: '不支持三路合并，也不解析或重建 ||||||| 基线区段；本行首基线标记会作为疑似内容提示。本工具只检查冲突标记的结构，不选择 ours 或 theirs、不执行 Git 命令，也不能证明文件已在 Git 中标记为已解决。',
+          },
+          {
+            question: '输入和文件大小有什么限制，大文本会截断吗？',
+            answer: '粘贴文本及每个解码后的文件最多 1,000,000 字符；本地文件单文件最多 2 MiB、合计最多 8 MiB、一次最多 20 个。超限内容会被拒绝或标记为未扫描，不会静默截断。常规文本在主线程防抖扫描，文件逐个读取并在批次间让出事件循环；疑似二进制或 UTF-8 解码失败的文件会单独报错。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'Git Merge Conflict Marker Scanner checks pasted text or local text files for leftover conflict markers. It recognizes column-zero <<<<<<<, =======, and >>>>>>> line by line, records start, separator, and end lines, ours/theirs ranges, and surrounding context, then continues scanning later content. This is a read-only static check: it does not run Git, inspect repositories, compare branches, perform three-way merges, or suggest resolutions. A clean scan alone cannot prove the Git index or worktree is resolved.',
+        coreFeatures: [
+          'Paste one file or select up to 20 local files at once. Each file shows status, physical line count, conflict blocks, and diagnostics. Aggregate complete and abnormal blocks, errors, and suspicious markers; show only affected files or search by name, labels, and messages.',
+          'Recognize standard start/end markers with optional labels and support LF, CRLF, CR, UTF-8 BOM, and UTF-16 LE BOM. Expand a block to inspect ours/theirs previews, omitted-line counts, and up to three context lines before and after it.',
+          'Detect missing ======= or >>>>>>>, duplicate separators, stray end markers, nested starts, and ordering errors. Inline or indented lookalikes, incomplete long markers, and out-of-block ======= lines are surfaced as suspicious without inventing conflict blocks.',
+          'Copy or download a complete JSON report and download a UTF-8 BOM CSV inventory. Exports always include every scanned file, block, and diagnostic, independent of search or filtering. Content is processed locally in the current browser.',
+        ],
+        howToUse: [
+          'Paste one file and optionally enter its name, or switch to multi-file selection and choose text files. You can also load the fixed example or clear everything. Pasted input is rescanned automatically after a short debounce; empty and conflict-free files have distinct states.',
+          'Review the summary and file list, enable “only issues”, or search filenames, ours/theirs labels, and diagnostics as needed. Binary files, decoding or read failures, and oversized files are reported separately without stopping other files.',
+          'Expand a file and then a conflict block to inspect start/separator/end lines, ours/theirs counts, labels, previews, context, and line-specific diagnostics. When the separator is missing, the tool never guesses how to split the two sides.',
+          'Copy full JSON, download JSON, or download the row-oriented CSV for retention or automation. Reports contain filename metadata, labels, diagnostics, and code preview snippets; review them for secrets before sharing.',
+        ],
+        useCases: [
+          'Check source code, configuration, documentation, and lockfiles for manually edited leftover conflict markers before committing or reviewing code.',
+          'Scan several potentially unresolved text files at once and locate unclosed, separator-less, nested, or out-of-order conflict structures by physical line number.',
+          'Hand the JSON or CSV inventory to CI checks, a review workflow, or colleagues, then resolve each item in an editor with full repository context.',
+        ],
+        privacyNote: 'Pasted content and selected files are read, decoded, and scanned only in the current browser. Nothing is uploaded to a server or intentionally persisted to localStorage. Clipboard contents and browser downloads may be accessible to other local users or programs. JSON includes filenames, labels, diagnostics, and code preview snippets; CSV includes filenames and diagnostics. Sanitize reports or confirm they are safe to share before distribution.',
+        faqs: [
+          {
+            question: 'How are standard markers recognized, and why does an inline <<<<<<< not open a block?',
+            answer: 'Start and end markers must begin at column zero with exactly seven < or > characters, optionally followed by whitespace and a label; ======= must be seven = characters at column zero. Inline strings, indented markers, and incomplete lookalikes are listed only as suspicious. A standalone out-of-block ======= can also be a Markdown heading underline, so it produces a suspicious finding rather than a conflict block.',
+          },
+          {
+            question: 'How are ours/theirs ranges handled when a separator or end marker is missing?',
+            answer: 'Without =======, the two sides cannot be split reliably: theirs remains empty, available lines stay in an undivided ours preview, and an error is reported. Without >>>>>>>, the block extends to end of input and is explicitly marked unclosed instead of receiving a fabricated end line. Nested starts and duplicate separators are diagnosed while the outer block remains active and continues toward its end marker.',
+          },
+          {
+            question: 'Does it support diff3 ||||||| base sections or resolve conflicts automatically?',
+            answer: 'No three-way merge is performed, and ||||||| base sections are not parsed or reconstructed; a column-zero base marker is treated as suspicious content. The scanner checks marker structure only. It does not choose ours or theirs, run Git commands, or prove that a file has been marked resolved in Git.',
+          },
+          {
+            question: 'What are the input limits, and are large texts truncated?',
+            answer: 'Pasted text and each decoded file are limited to 1,000,000 characters. Local files are limited to 2 MiB each, 8 MiB in total, and 20 files per selection. Oversized input is rejected or marked unscanned rather than silently truncated. Regular text is scanned on the main thread after debounce; files are read sequentially and the event loop is yielded between files. Suspected binary files and UTF-8 decoding failures are reported separately.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'jest-json-summary',
+    name: 'Jest JSON 测试报告摘要器',
+    nameEn: 'Jest JSON Test Report Summary',
+    description:
+      '粘贴或上传 Jest --json 单次测试报告，汇总套件与用例的通过、失败、跳过、pending、TODO、耗时和快照，检索失败 fullName、testExecError、断言消息与堆栈，并导出 JSON/CSV。',
+    descriptionEn:
+      'Paste or upload a single Jest --json test report to summarize suite and test pass, fail, skipped, pending, TODO, duration and snapshots. Search failed fullName values, testExecError, assertion messages and stacks, then export JSON or CSV.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/jest-json-summary',
+    iconName: 'FlaskConical',
+    tags: ['Jest', 'JavaScript', 'TypeScript', '测试报告', 'JSON', '失败堆栈', '快照', 'CI'],
+    tagsEn: ['Jest', 'JavaScript', 'TypeScript', 'test report', 'JSON', 'failure stack', 'snapshot', 'CI'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    defaultSampleInput: JEST_JSON_SUMMARY_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Jest JSON 测试报告摘要器用于阅读一次 jest --json 运行产生的结构化结果。它以 testResults 中的套件和 assertionResults 用例为准，分别统计套件与用例状态，保留 fullName、套件路径、耗时、位置、failureMessages 和 testExecError，并提供快照计数、最慢排行、搜索筛选以及失败详情导出。工具只解析当前这份报告，不启动或复跑 Jest，不上传文件，也不合并多次 CI 运行或绘制历史趋势。',
+        coreFeatures: [
+          '按套件和用例两个层级汇总 total、passed、failed、skipped、pending、todo、unknown；disabled 计入 skipped 但保留原状态，缺失状态不会被当作通过。',
+          '单独保留套件级 testExecError 和没有失败断言时的套件级失败，展开失败行可查看完整 fullName、所属套件、标题、状态、耗时、位置及未经截断的 failureMessages / 堆栈。',
+          '读取顶层 startTime、可靠的 totalDuration / endTime-startTime、套件 perfStats.runtime / duration / 起止时间，以及 snapshot 中实际提供的快照与文件计数；缺少顶层完整起止时间时按套件最早开始至最晚结束估算墙钟耗时，无法确定的耗时显示“未提供”，不用 0 补齐。',
+          '支持按套件路径、fullName、祖先标题和失败消息搜索，按状态筛选；失败与用例表格分页，长堆栈仅在展开当前行时渲染，并可复制失败 JSON/文本或下载失败、用例 CSV 及完整摘要 JSON。',
+        ],
+        howToUse: [
+          '自行运行 jest --json --outputFile=jest-results.json，然后选择该文件或把完整 JSON 粘贴到输入框；也可以载入示例。普通彩色控制台文本不是完整 JSON，但在直接解析失败时会尝试提取首个完整 JSON 对象。',
+          '查看 success、套件/用例计数、端到端与套件耗时、开始时间和快照摘要。出现兼容性警告时，按字段路径确认哪些可选值被忽略；空 testResults 会单独提示不能视为通过。',
+          '在搜索框输入套件路径、fullName 或错误文本，并选择状态。打开失败详情核对消息与堆栈，也可在用例明细和套件汇总中定位记录；最慢排行基于报告实际提供的耗时。',
+          '导出当前筛选后的失败 JSON、文本或失败/用例 CSV，或下载包含全部套件、用例、失败和警告的完整摘要 JSON。CSV 带 UTF-8 BOM，导出前请检查堆栈中是否包含路径、代码或敏感信息。',
+        ],
+        useCases: [
+          'CI 测试失败后，从较大的 Jest JSON 输出中快速找到失败套件、失败用例 fullName、断言差异和首个堆栈位置。',
+          '排查测试耗时或快照变更时，查看套件/用例耗时排行与 added、matched、unmatched、updated、unchecked 等报告计数。',
+          '把单次运行的失败清单整理为 CSV 或 JSON，交给缺陷跟踪、CI 制品或团队沟通；当前筛选条件会影响失败和用例导出范围。',
+        ],
+        privacyNote:
+          '报告仅在当前浏览器页面内解析、筛选和导出，不会上传到服务器，也不会主动写入 localStorage。剪贴板和浏览器下载目录可能被本机其他程序或使用者访问；失败消息、堆栈、fullName 和绝对路径可能包含内部项目信息，外发前应自行脱敏。',
+        faqs: [
+          {
+            question: '为什么顶部 numPassedTests 等字段与明细统计有时不同？',
+            answer:
+              '本工具的套件和用例计数从 testResults / assertionResults 明细重新计算，以便区分 skipped、pending、todo 和未知状态，并保留被汇总字段遗漏的记录。顶层 numTotalTests、numPassedTests 等原始值仍会读取和校验，但不会覆盖明细统计。Jest 不同版本对 pending、todo、skipped 的聚合口径可能不同，因此不应把它们强行合并。',
+          },
+          {
+            question: '为什么没有总耗时，或者套件耗时合计不等于端到端耗时？',
+            answer:
+              'Jest 原始 JSON 不一定包含顶层 totalDuration 或 endTime。工具优先使用有效的 totalDuration / duration，其次顶层 startTime、endTime，顶层时间不完整时使用套件最早开始至最晚结束的范围；若只有套件耗时，则显示明确标注的套件求和。套件耗时优先使用 perfStats.runtime，其次 duration 或套件起止时间。并行执行时，各套件耗时之和会大于实际墙钟时间；任一套件缺少耗时时，合计显示“未提供”，避免把未知值当成 0。',
+          },
+          {
+            question: 'testExecError 和 assertionResults 中的失败有什么区别？',
+            answer:
+              'assertionResults 的 failed 表示某个测试断言或测试体失败，工具会保留该用例的 fullName、duration 和 failureMessages。testExecError 表示套件执行、加载或运行阶段的错误，可能没有任何失败断言，因此会作为独立的套件级失败列出。若套件 failed 但两者都没有，工具还会在有套件 message 时提供套件级失败条目。',
+          },
+          {
+            question: '支持普通控制台日志、多个 Jest 运行或历史趋势吗？',
+            answer:
+              '不支持把普通彩色控制台输出当作结构化报告，也不支持 JUnit XML、覆盖率 JSON、多个文件合并和历史趋势。混杂文本只在整段 JSON 解析失败时尝试提取首个完整对象，不保证能从截断日志中恢复数据。输入和文件上限均为 5,000,000 字符或 5 MiB，超限会明确报错；大列表使用分页，长堆栈只在展开行中渲染。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Jest JSON Test Report Summary helps you read structured results from a single jest --json run. It uses testResults suites and their assertionResults tests to count suite and test statuses separately, preserves fullName, suite path, duration, location, failureMessages and testExecError, and provides snapshot totals, slow-test rankings, search filters and failure exports. It only parses the current report: it does not run or rerun Jest, upload files, merge CI runs or chart historical trends.',
+        coreFeatures: [
+          'Count total, passed, failed, skipped, pending, todo and unknown at both suite and test level. disabled contributes to skipped while retaining its original status; missing statuses are never treated as passed.',
+          'Preserve suite-level testExecError and suite-only failures when no assertion failed. Expand a failure to inspect its full fullName, owning suite, title, status, duration, location and complete, untruncated failureMessages or stacks.',
+          'Read top-level startTime, reliable totalDuration or endTime-startTime, suite perfStats.runtime / duration / start and end times, and the snapshot counts actually supplied by the report. Without complete top-level timestamps, estimate wall time from the earliest suite start to the latest suite end. Unreliable or absent durations remain unavailable instead of becoming zero.',
+          'Search suite paths, fullName, ancestor titles and failure messages and filter by status. Failure and test tables are paginated, long stacks render only for expanded rows, and exports include failure JSON/text, failure or test CSV and complete summary JSON.',
+        ],
+        howToUse: [
+          'Run jest --json --outputFile=jest-results.json yourself, then select the file or paste its complete JSON. You can also load the sample. Plain colored console output is not a complete JSON report, but after direct parsing fails the tool tries to extract the first complete JSON object.',
+          'Review success, suite and test counts, end-to-end and suite durations, start time and snapshot summary. Compatibility warnings identify optional values that were ignored by path. An empty testResults array explicitly warns that the run cannot be considered passed.',
+          'Search by suite path, fullName or error text and choose a status. Open failure details to inspect messages and stacks, locate records in test and suite tables, and use the slow rankings based on durations actually present in the report.',
+          'Export filtered failure JSON, text, failure or test CSV, or download complete summary JSON containing all suites, tests, failures and warnings. CSV includes a UTF-8 BOM; review stacks before sharing because they can contain paths, source excerpts or sensitive data.',
+        ],
+        useCases: [
+          'After a CI failure, quickly locate failed suites, failing fullName values, assertion diffs and the first stack frame in a large Jest JSON report.',
+          'Investigate slow tests or snapshot changes with suite/test duration rankings and reported added, matched, unmatched, updated and unchecked snapshot counts.',
+          'Turn one run into a CSV or JSON failure inventory for issue tracking, CI artifacts or team discussion. Current filters determine the scope of failure and test exports.',
+        ],
+        privacyNote:
+          'Reports are parsed, filtered and exported only in the current browser page. Nothing is uploaded to a server or intentionally persisted to localStorage. Clipboard contents and browser downloads may be accessible to other local users or programs. Failure messages, stacks, fullName values and absolute paths can reveal internal project information; sanitize them before external sharing.',
+        faqs: [
+          {
+            question: 'Why do top-level numPassedTests and related fields sometimes differ from the detail counts?',
+            answer:
+              'Suite and test counts are recomputed from testResults / assertionResults so skipped, pending, todo and unknown remain distinguishable and records omitted from aggregate fields are still included. Original top-level values such as numTotalTests and numPassedTests are read and validated but do not override detail counts. Jest versions can aggregate pending, todo and skipped differently, so these states are not forcibly merged.',
+          },
+          {
+            question: 'Why is total duration unavailable, and why does the suite duration sum differ from end-to-end time?',
+            answer:
+              'Jest JSON does not always include top-level totalDuration or endTime. End-to-end time prefers a valid totalDuration / duration, then top-level startTime and endTime, then the earliest suite start to latest suite end when top-level timestamps are incomplete; when only suite durations exist, it shows an explicitly labelled suite sum. Suite duration prefers perfStats.runtime, then duration or suite start/end timestamps. With parallel workers, the sum of suite durations can exceed wall-clock time; if any suite duration is missing, the sum is unavailable rather than treating that value as zero.',
+          },
+          {
+            question: 'What is the difference between testExecError and an assertion failure?',
+            answer:
+              'A failed assertionResults entry means a test assertion or test body failed and retains that test fullName, duration and failureMessages. testExecError represents a suite loading, execution or runtime error and can occur without any failed assertion, so it is listed as an independent suite-level failure. If a failed suite has neither, a suite-level failure entry is also created when a suite message is available.',
+          },
+          {
+            question: 'Does it support plain console logs, multiple Jest runs or historical trends?',
+            answer:
+              'No. Plain colored console output is not a structured report, and JUnit XML, coverage JSON, multi-file merging and historical trends are unsupported. Mixed text extraction only attempts the first complete object after whole-input JSON parsing fails and cannot recover data from truncated logs. Inputs are limited to 5,000,000 characters or a 5 MiB file, with explicit errors. Large lists are paginated and long stacks render only in expanded rows.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'csv-group-aggregate',
+    name: 'CSV 分组汇总器（多字段分组 / 求和计数均值 / CSV 导出）',
+    nameEn: 'CSV Group Aggregator',
+    description: '按 1–3 个字段对带表头的 CSV 分组，对任意列计数或非空计数，对数值列求和、均值、最小值和最大值；明确区分空值与非数值，支持稳定排序、分页预览及当前排序下的完整 CSV / JSON 导出。',
+    descriptionEn: 'Group headed CSV by one to three fields. Count rows or non-empty values on any column and sum, average, or find min/max on numeric columns. Empty and non-numeric values remain distinct, with stable sorting, paginated preview, and complete CSV / JSON exports in the current order.',
+    category: ToolCategoryEnum.DATA_JSON,
+    path: '/tools/csv-group-aggregate',
+    iconName: 'Sigma',
+    tags: ['CSV', '分组汇总', '聚合', '求和', '均值', '本地处理'],
+    tagsEn: ['CSV', 'Group By', 'Aggregation', 'Sum', 'Average', 'Local Processing'],
+    isNew: true,
+    isPopular: false,
+    processing: ToolProcessingEnum.WORKER,
+    defaultSampleInput: CSV_GROUP_AGGREGATE_SAMPLE,
+    doc: {
+      zh: {
+        whatIsIt: 'CSV 分组汇总器用于把单份带表头的明细按一个或最多三个字段组合成唯一分组，并为每组生成记录数及多个指标。每项可选择计数、非空计数、求和、均值、最小值或最大值；同一目标列可以配置不同函数。它不是透视表，不做行列转置、图表、跨文件 JOIN、SQL、distinct 去重计数或复杂表达式，也不会修改原始明细。',
+        coreFeatures: [
+          '分组键严格按原始文本区分，不自动 trim、改大小写或做类型归一化；空字符串单独形成“（空）”组。首行必须是非空且不重复的表头，非法行列、缺失列、引号未闭合和超限输入会给出明确错误。',
+          '计数统计组内全部数据行；非空计数只排除空字符串，纯空白仍算非空。求和、均值、最小值和最大值先去除数值两端空白，再接受普通小数、正负号和科学计数法；空值与非数值分别计数并跳过，绝不静默当成 0。',
+          '表格展示每组的原始分组值、记录数、指标值和跳过数量。可配置 0–6 位小数，但只影响页面显示；空结果显示“—”，溢出结果留空并警告，不输出 NaN 或 Infinity。输入行数、有效聚合行数、分组数及按目标列去重的跳过值汇总一目了然。',
+          '支持任一分组键、记录数或聚合指标升/降序；同值保持首次出现的稳定顺序，空指标始终排在最后。预览可分页，复制、CSV 与 JSON 导出均包含当前排序下的全部组，而不是当前页；JSON 另含完整 metadata 和逐指标统计。',
+        ],
+        howToUse: [
+          '粘贴或上传单个 UTF-8 CSV，也可载入示例或清空。解析在后台执行；请先修正重复/空表头、列数异常、未闭合引号或超过 500 万字符、10 万数据行、100 万单元格上限的输入。',
+          '选择 1–3 个分组字段，再添加至少一个聚合项。计数和非空计数可用于任意列；只有包含至少一个可解析有限数值的列才能选择求和、均值、最小值或最大值。若某数值指标在所有组都没有有效值，工具会报错而不是生成全零结果。',
+          '点击“开始汇总”，核对记录数、有效值、空值和非数值跳过数量。调整小数位数只改变展示；在排序区选择字段和方向，分页查看结果。修改输入、分组或指标后需重新生成，避免把旧结果误认为新配置。',
+          '复制完整 CSV，或下载“原文件名-grouped.csv / .json”。CSV 带唯一结果表头，除指标值外还导出该指标的空值/非数值跳过列；JSON 使用行对象，并在 metadata 中记录排序、行数及各指标统计。数值导出不做显示性四舍五入，空指标导出为空单元格或 null。',
+        ],
+        useCases: [
+          '按地区和月份汇总销售明细的订单记录数、销售额合计、平均订单金额及最大/最小金额。',
+          '按团队、状态或负责人统计导出记录数和备注非空数量，并检查缺失或异常数值集中在哪些组。',
+          '将清洗后的单份业务明细快速形成每组一行的结果表，用于报表核对或再次导入其他表格工具。',
+        ],
+        privacyNote: '文件读取、CSV 解析、分组、聚合、排序和导出均在当前浏览器内完成，解析与聚合使用本地 Worker；不会上传 CSV、请求数据库或执行远程代码，也不主动把内容写入 localStorage。复制和下载结果仍可能包含敏感分组字段，分享前请检查，并留意剪贴板和浏览器下载目录的本机访问风险。',
+        faqs: [
+          {
+            question: '空字符串、纯空白和非数值分别如何处理？',
+            answer: '分组字段不会被自动 trim：空字符串显示为“（空）”，纯空白仍是另一个原始分组值。count 统计组内全部行，countNotEmpty 只排除空字符串，所以纯空白计入非空。数值聚合把空字符串及纯空白计为空值，把其他无法解析为有限数字的文本（如 abc、NaN、Infinity、千分位金额或货币符号）计为非数值；两者均不参与计算并分别记录跳过数。',
+          },
+          {
+            question: '为什么提示“没有任何可解析的有限数值”，而不是显示 0？',
+            answer: '如果某个求和、均值、最小值或最大值指标在整份数据中都没有有效数字，0 会把“没有可用观测”伪装成真实汇总，因此工具拒绝生成该结果。请更换目标列、修正数值格式，或改用计数/非空计数。个别组没有有效数字时允许生成其他组，该组指标为空并显示跳过数量，而不是 0。',
+          },
+          {
+            question: '“有效聚合行数”和“跳过的异常字段值数量”为什么不同？',
+            answer: '有效聚合行数是通过严格列数校验并实际进入分组的数据行数；当前异常行列会直接中止，因此它等于输入数据行数。跳过的字段值是指标单元格层面的统计：同一行的不同指标可以分别跳过，同一数值列配置多个函数时，顶部全局数值跳过数按不同目标列去重，而每个指标仍保留自己的完整计数。',
+          },
+          {
+            question: '导出只包含当前页吗？小数位和空值如何处理？',
+            answer: '不是。复制、CSV 和 JSON 都导出当前排序下的全部组，分页只影响表格预览。页面上的 0–6 位小数仅用于可读性，CSV/JSON 保留未按该设置四舍五入的计算结果；没有有效数值的指标在 CSV 中为空单元格、在 JSON 中为 null，不会写成 0、NaN 或 Infinity。CSV 每个指标附带相应跳过数量列，JSON 的 metadata 另外汇总输入行、分组和逐指标统计。',
+          },
+          {
+            question: '支持 distinct、透视表或多个文件关联吗？',
+            answer: '不支持。当前范围是单份 CSV 的分组聚合：没有 countDistinct、SQL 或复杂表达式，也不做透视表、图表、跨文件 JOIN、流式数据库或历史趋势。计数始终是组内记录数，非空计数按上述空字符串规则执行。大输入沿用现有 CSV 画像的字符、行和单元格上限，解析与聚合在 Worker 中运行。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt: 'CSV Group Aggregator turns one headed detail CSV into unique groups defined by one to three fields, with a record count and multiple metrics per group. Each metric can count all rows, count non-empty values, sum, average, find the minimum, or find the maximum; different functions may use the same target column. It is not a pivot table and does not transpose rows and columns, draw charts, join files, execute SQL, provide distinct counts or complex expressions, or modify the original detail rows.',
+        coreFeatures: [
+          'Group keys are compared as original text without automatic trimming, case folding, or type normalization. Empty strings form a separate “(empty)” group. The first row must contain non-empty unique headers; invalid row widths, missing columns, unclosed quotes, and oversized inputs produce explicit errors.',
+          'Count includes every row in the group, while countNotEmpty excludes only empty strings and therefore treats whitespace-only text as non-empty. Numeric functions trim both ends before accepting ordinary decimals, signs, and scientific notation. Empty and non-numeric values are counted separately and skipped rather than silently converted to zero.',
+          'The table shows original group values, row counts, metric values, and skipped counts. A configurable 0–6 decimal display setting affects only the page. Unavailable values display a dash; overflowing sums or means stay empty with a warning instead of emitting NaN or Infinity. Input rows, valid aggregated rows, group count, and deduplicated skipped numeric values are summarized above the table.',
+          'Sort by any group key, record count, or metric ascending/descending. Ties retain first-appearance order and null metric values always sort last. Preview is paginated; copy, CSV, and JSON exports contain every group in the current order, not only the current page. JSON also includes complete metadata and per-metric statistics.',
+        ],
+        howToUse: [
+          'Paste or upload one UTF-8 CSV, load the example, or clear the editor. Parsing runs in the background. Correct empty/duplicate headers, inconsistent row widths, unclosed quotes, or inputs exceeding 5,000,000 characters, 100,000 data rows, and 1,000,000 cells before continuing.',
+          'Choose one to three group fields and add at least one metric. Count and countNotEmpty work on any column; sum, avg, min, and max are available only when the selected column contains at least one parseable finite number. If a numeric metric has no valid value anywhere, the tool reports an error instead of generating an all-zero result.',
+          'Click “Aggregate” and check record counts, valid values, empty values, and non-numeric skips. Changing decimal places affects display only. Choose a sort field and direction, then page through results. After changing input, groups, or metrics, run aggregation again so an old result cannot be mistaken for the new configuration.',
+          'Copy the complete CSV or download “original-name-grouped.csv / .json”. CSV has unique result headers and includes empty/non-numeric skip columns beside applicable metric values. JSON uses row objects and records sorting, row totals, and per-metric statistics in metadata. Exports retain unrounded numeric results; unavailable metrics become empty CSV cells or null in JSON.',
+        ],
+        useCases: [
+          'Summarize sales details by region and month with order counts, revenue totals, average order value, and minimum/maximum amounts.',
+          'Count exported records and non-empty notes by team, status, or owner, and identify groups with missing or invalid numeric values.',
+          'Turn a cleaned business detail file into one row per group for reconciliation or import into another spreadsheet tool.',
+        ],
+        privacyNote: 'File reading, CSV parsing, grouping, aggregation, sorting, and export run entirely in the current browser, with local Workers for parsing and aggregation. CSV content is not uploaded, sent to a database, or executed as remote code, and it is not intentionally written to localStorage. Copied and downloaded results may still contain sensitive group fields. Review them before sharing and remember that the clipboard and browser download directory may be accessible to other local users or programs.',
+        faqs: [
+          {
+            question: 'How are empty strings, whitespace, and non-numeric values handled?',
+            answer: 'Group fields are not trimmed: an empty string appears as “(empty)”, while whitespace-only text remains a distinct original group. count includes every row in the group; countNotEmpty excludes only empty strings, so whitespace counts as non-empty. Numeric aggregation classifies empty and whitespace-only fields as empty, and other text that is not a finite number—such as abc, NaN, Infinity, thousands-separated amounts, or currency symbols—as non-numeric. Both kinds are excluded from calculations and reported separately.',
+          },
+          {
+            question: 'Why does it say no parseable finite numeric values instead of showing zero?',
+            answer: 'If a sum, average, minimum, or maximum has no valid number anywhere in the input, zero would disguise the absence of observations as a real total. The tool rejects that metric. Choose another column, correct the numeric format, or use count/countNotEmpty. When only some groups lack valid numbers, other groups are still produced; the affected group shows an empty metric and skip counts rather than zero.',
+          },
+          {
+            question: 'Why do valid aggregated rows and skipped abnormal field values differ?',
+            answer: 'Valid aggregated rows are data rows that passed strict width validation and entered grouping. The current strict policy stops on an inconsistent row, so this equals the input data-row count. Skipped field values are metric-cell statistics: different metrics on the same row can skip independently. When one numeric column feeds several functions, the top-level numeric skip total deduplicates that target column, while each metric retains its own full counts.',
+          },
+          {
+            question: 'Does export contain only the current page, and how are decimals and nulls handled?',
+            answer: 'No. Copy, CSV, and JSON all export every group in the current sort order; pagination affects only preview. The 0–6 decimal display setting does not round exported values. Metrics without valid numbers are empty cells in CSV and null in JSON, never 0, NaN, or Infinity. CSV includes applicable skip-count columns, and JSON metadata additionally summarizes input rows, groups, and per-metric statistics.',
+          },
+          {
+            question: 'Are distinct counts, pivot tables, or multi-file joins supported?',
+            answer: 'No. This scope is single-CSV grouping and aggregation: there is no countDistinct, SQL, or complex expression support, and no pivot table, chart, cross-file JOIN, streaming database, or historical trend. Count always means group record count, and countNotEmpty follows the empty-string rule above. Large inputs reuse the existing CSV profile character, row, and cell limits, while parsing and aggregation run in a Worker.',
           },
         ],
       },

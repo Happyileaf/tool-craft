@@ -5,6 +5,9 @@
 
 | ID | Idea | Type | Source | 阶段（评估/开发/验收） | Reject Reason | 处理时间 | 详情 |
 |---|---|---|---|---|---|---|---|
+| 20261104140124 | Mach-O / Fat Mach-O 文件头只读解析器（macOS 二进制 load commands 树） | Web Tool | Existing Gap | 评估 | 复杂度未通过（L）：完整范围同时覆盖 32/64 位、大小端、Fat/Universal 多切片、多类 load command、段与 section、未知命令及变长边界校验，超出本轮 S–M；可缩减为单一架构、基础 header 与少量固定 load command 后重新评估。 | 2026-12-21 | [详情](./idea-details/20261104140124.md) |
+| 20261108200229 | Bloom Filter 交互式模拟器（多哈希策略 / 假阳性率可视化） | Web Tool | Existing Gap | 评估 | 复杂度未通过（L）：参数推导、批量增查、双哈希派生、位图与槽位回放、负载率、理论及实测 FPR、双过滤器对照实验同时覆盖，超出本轮 S–M；可仅保留单过滤器参数计算、基础添加/查询和结果展示后重新评估。 | 2026-12-21 | [详情](./idea-details/20261108200229.md) |
+| 20261112200209 | 二叉堆与优先队列操作可视化器（插入 / 弹出 / 建堆 / 堆排序，sift-up 与 sift-down 全过程） | Web Tool | Existing Gap | 评估 | 复杂度未通过（L）：插入、弹出、Floyd 建堆、堆排序、数组/树双视图、sift 路径、比较/交换标记、单步/自动播放及操作统计同时实现，属于多操作算法加完整过程回放，超出本轮 S–M；可缩减为单步插入与弹出后重新评估。 | 2026-12-21 | [详情](./idea-details/20261112200209.md) |
 | 2026122000023401 | Parquet Footer 元数据只读查看器（Schema / Row Group / Column Chunk） | Web Tool | Existing Gap | 评估 | 范围与依赖未通过：FileMetaData、Schema 及 Row Group/Column Chunk 的完整读取依赖 Thrift Compact 协议和多种元数据结构；仓库无现成 Parquet/Thrift 解析能力。首轮同时保证容错、截断诊断和字段完整性达 L，新增解析器或重型依赖均不符合本轮 S–M 与轻量约束；可拆为固定最小测试集的 Thrift Compact 原始字段查看器后重新评估。 | 2026-12-20 | [详情](./idea-details/2026122000023401.md) |
 | 20261116200513 | CAN 2.0 总线帧字段与位时序 / 波特率计算器（含 CRC-15 与位填充计数） | Web Tool | External Reference | 评估 | 范围可验收性未通过：标准数据帧 DLC=0 的验收项合计 44 位却断言 47 位，且 CRC 场与位填充覆盖范围不清，导致 stuff bit、总位数和耗时断言相互依赖；应修正 ISO 11898-1 固定向量并拆分后重新立项。 | 2026-12-19 | [详情](./idea-details/20261116200513.md) |
 | 20261119020119 | 代理 ARP 与本地代理 ARP（Proxy ARP / Local Proxy ARP）报文构造与应答判定器（RFC 1027，含子网边界判定教学视图） | Web Tool | Existing Gap | 评估 | 查重未通过：现有 `arp-packet-codec` 已覆盖 ARP 解析、校验及请求/回复构造；代答条件判定适合作为该工具 Improvement，不应另立同核心工具。 | 2026-12-19 | [详情](./idea-details/20261119020119.md) |
