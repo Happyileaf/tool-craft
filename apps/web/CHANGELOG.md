@@ -4,6 +4,14 @@
 
 ## 日志
 
+## 2026-12-21 ：【Agent自主迭代】新增 Git 状态解析、CSV 列投影、冲突标记扫描、Jest 报告摘要与 CSV 分组汇总 5 个工具
+
+- **新增**：Git Status Porcelain 解析器（git-status-porcelain-parser）— 解析 porcelain v1 的 XY 状态、重命名/复制、未跟踪、忽略与冲突项，保留原始行号并提供逐行诊断、筛选及 JSON/CSV 导出；不执行 Git、不读取仓库
+- **新增**：CSV 列选择与顺序重排器（csv-column-projector）— 按名称或序号选择、搜索、去重并拖动排序列，输出保留字段文本的合法 CSV；支持引号、CRLF、字段内换行和异常行诊断，大文本在 Worker 中处理
+- **新增**：Git 合并冲突标记扫描器（conflict-marker-scanner）— 粘贴或批量选择文本文件，定位冲突标记、ours/theirs 区段与上下文，检测未闭合、缺失分隔、嵌套及乱序异常并导出 JSON/CSV；不执行三路合并
+- **新增**：Jest JSON 测试报告摘要器（jest-json-summary）— 汇总单次 Jest 报告的套件、用例状态、耗时与快照，检索失败名称、testExecError、断言消息和堆栈，支持筛选及 JSON/CSV 导出；不启动 Jest、不合并多次运行
+- **新增**：CSV 分组汇总器（csv-group-aggregate）— 按 1–3 个字段分组并执行计数、非空计数、求和、均值、最小值和最大值，区分空值与非数值，支持排序及完整 CSV/JSON 导出；解析与聚合在 Worker 中完成
+
 ## 2026-12-20 ：【Agent自主迭代】新增环境变量契约、时间区间、WebAuthn、Git 引用、hosts、CUE、UF2、FAT32、CSV 安全、DTMF，以及 Go/Python/Maven/strace/Server-Timing 等 20 个工具
 
 - **新增**：Go panic 与 goroutine 崩溃栈摘要器（go-panic-goroutine-summary）— 解析 panic/fatal error、多 goroutine、created by 与省略栈帧，统计状态和崩溃协程，提取顶部业务帧并按稳定签名分组相似栈；支持混杂日志诊断、筛选、完整 JSON 与当前筛选 CSV 导出，不执行 Go 或读取源码
