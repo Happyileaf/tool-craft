@@ -180,6 +180,7 @@ export const toolLoaders: Record<
   'dns-ptr-builder': () => import('./dns-ptr-builder'),
   'gitignore-generator': () => import('./gitignore-generator'),
   'flexbox-generator': () => import('./flexbox-generator'),
+  'css-grid-generator': () => import('./css-grid-generator'),
   'robots-txt-generator': () => import('./robots-txt-generator'),
   'sitemap-generator': () => import('./sitemap-generator'),
   'markdown-toc-generator': () => import('./markdown-toc-generator'),

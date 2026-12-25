@@ -53772,6 +53772,95 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'css-grid-generator',
+    name: 'CSS Grid 布局生成器',
+    nameEn: 'CSS Grid Layout Generator',
+    description:
+      '可视化编辑列/行轨道尺寸（fr、px、auto、minmax）与命名区域矩阵，实时预览网格排布，校验区域矩形并生成完整 CSS。',
+    descriptionEn:
+      'Edit column/row tracks (fr, px, auto, minmax) and named area templates visually, preview the grid live, validate area rectangles and copy complete CSS.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/css-grid-generator',
+    iconName: 'Grid3x3',
+    tags: ['CSS Grid', '网格布局', '前端', '响应式', '命名区域'],
+    tagsEn: ['CSS Grid', 'Grid Layout', 'Frontend', 'Responsive', 'Template Areas'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'CSS Grid 布局生成器提供两种建模方式：轨道模式逐条编辑 grid-template-columns / grid-template-rows 的尺寸（支持 fr、px、%、rem、auto、min-content 与 minmax），命名区域模式用文本矩阵绘制 grid-template-areas。工具实时渲染真实网格预览，校验矩阵是否为矩形、同名区域是否连续成矩形，并生成带命名区域工具类的规范 CSS。',
+        coreFeatures: [
+          '轨道编辑器：列 / 行轨道自由增删，支持 minmax(min, max) 常用写法与非法值回退提示',
+          '命名区域矩阵：兼容带引号与不带引号的行写法，. 表示空单元格',
+          '严格校验：非矩形矩阵、非法区域名、同名区域断开均有明确错误且不输出问题声明',
+          '实时预览：轨道模式渲染编号格子，区域模式按命名区域放置彩色块',
+        ],
+        howToUse: [
+          '选择「轨道模板」并编辑列轨道（必要时添加行轨道），或切换到「命名区域」绘制矩阵',
+          '设置 column-gap 与 row-gap，观察预览区的真实排布',
+          '若出现错误提示，按提示修正矩阵行列数或断开的同名区域',
+          '在「生成的 CSS」卡片复制结果，粘贴到项目样式表；命名区域附带 .grid-area-<名称> 类',
+        ],
+        useCases: [
+          '快速搭建整页骨架：header / sidebar / main / footer 的经典网格',
+          '学习 grid-template-columns 的 fr 与 minmax 弹性轨道计算',
+          '在写代码前用可视化方式验证命名区域矩阵是否合法',
+        ],
+        privacyNote:
+          '轨道、矩阵与 CSS 全部在浏览器本地计算，不发起任何网络请求，也不会上传你的布局内容。',
+        faqs: [
+          {
+            question: '为什么同名区域必须构成矩形？',
+            answer:
+              'CSS Grid 规范要求 grid-template-areas 中每个命名区域占据一个轴对齐的连续矩形；L 形、断开或缺失的区域无法由单个 grid-area 表达，因此工具会报错并跳过 areas 声明。',
+          },
+          {
+            question: '行轨道可以不填吗？',
+            answer:
+              '可以。行轨道列表为空时不输出 grid-template-rows，行高由内容与自动轨道决定；列轨道建议至少保留一条。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'CSS Grid Layout Generator offers two modeling modes. In track mode you edit grid-template-columns / grid-template-rows track sizes one by one (fr, px, %, rem, auto, min-content and minmax). In named-area mode you draw grid-template-areas as a text matrix. It renders a real grid preview, validates that the matrix is rectangular and each named area is one contiguous rectangle, then emits clean CSS with helper classes for named areas.',
+        coreFeatures: [
+          'Track editor: add/remove column and row tracks with minmax(min, max) support and invalid-value fallback warnings',
+          'Named-area matrix: accepts quoted and unquoted rows; use . for empty cells',
+          'Strict validation: non-rectangular matrices, invalid names and disconnected same-name areas produce clear errors and skip the broken declaration',
+          'Live preview: numbered cells in track mode, named blocks in area mode',
+        ],
+        howToUse: [
+          'Choose track mode and edit column tracks (add row tracks if needed), or switch to named areas and draw the matrix',
+          'Set column-gap and row-gap, then watch the real grid preview',
+          'Fix row counts or disconnected same-name areas when validation errors appear',
+          'Copy the output CSS into your stylesheet; named areas include .grid-area-<name> classes',
+        ],
+        useCases: [
+          'Scaffolding page skeletons: the classic header / sidebar / main / footer grid',
+          'Learning how fr units and minmax compute flexible tracks',
+          'Validating a named-area matrix visually before writing production CSS',
+        ],
+        privacyNote:
+          'Tracks, matrices and CSS are computed entirely in your browser. No network requests are made and your layout is never uploaded.',
+        faqs: [
+          {
+            question: 'Why must a named area form a rectangle?',
+            answer:
+              'The CSS Grid spec requires every named area in grid-template-areas to occupy one axis-aligned contiguous rectangle. L-shaped, split or missing regions cannot be represented by a single grid-area, so the tool reports an error and omits the areas declaration.',
+          },
+          {
+            question: 'Can I leave row tracks empty?',
+            answer:
+              'Yes. When the row track list is empty, grid-template-rows is omitted and row sizes follow content and implicit tracks. At least one column track is recommended.',
+          },
+        ],
+      },
+    },
+  },
 ];
 /**
  * 根据工具短标识查找对应的工具元数据
