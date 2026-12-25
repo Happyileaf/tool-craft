@@ -181,6 +181,7 @@ export const toolLoaders: Record<
   'gitignore-generator': () => import('./gitignore-generator'),
   'flexbox-generator': () => import('./flexbox-generator'),
   'css-grid-generator': () => import('./css-grid-generator'),
+  'css-keyframes-generator': () => import('./css-keyframes-generator'),
   'robots-txt-generator': () => import('./robots-txt-generator'),
   'sitemap-generator': () => import('./sitemap-generator'),
   'markdown-toc-generator': () => import('./markdown-toc-generator'),

@@ -53861,6 +53861,95 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'css-keyframes-generator',
+    name: 'CSS 关键帧动画生成器',
+    nameEn: 'CSS Keyframes Animation Generator',
+    description:
+      '勾选位移/缩放/旋转/透明度/背景色等属性，可视化编辑关键帧偏移与取值，配置时长、延迟、次数、方向与缓动，实时播放并生成完整 @keyframes 与 animation CSS。',
+    descriptionEn:
+      'Pick transform, opacity and color properties, edit keyframe offsets and values visually, configure duration, delay, iteration, direction and easing, preview playback and copy complete @keyframes + animation CSS.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/css-keyframes-generator',
+    iconName: 'Film',
+    tags: ['CSS 动画', 'keyframes', '前端动效', 'transform', 'animation'],
+    tagsEn: ['CSS Animation', 'keyframes', 'Motion', 'transform', 'animation'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'CSS 关键帧动画生成器让你用表单而非手写代码定义 @keyframes：勾选需要参与的属性（translateX/Y、scale、rotate、opacity、background-color），为每个关键帧设置 0–100% 偏移和属性值，配置 duration、delay、iteration-count（含 infinite）、direction、fill-mode 与 timing-function。预览区注入真实 @keyframes 并播放动画，支持暂停与重播，输出可直接粘贴的关键帧规则和选择器 animation 声明。',
+        coreFeatures: [
+          '多属性关键帧：变换类属性自动合并进同一个 transform，避免互相覆盖',
+          '关键帧管理：自由增删、偏移排序，相同偏移自动合并且后值覆盖',
+          '完整 animation 参数：时长、延迟、次数 / infinite、方向、填充模式与缓动函数',
+          '真实播放预览：注入生成的 @keyframes，支持播放 / 暂停 / 重新播放',
+        ],
+        howToUse: [
+          '勾选要做动画的属性，工具会为已有起止帧自动填入默认值',
+          '调整 0% 与 100% 帧的值，或添加 25% / 50% / 75% 等中间帧',
+          '设置时长、次数、方向与缓动，在预览区播放确认节奏',
+          '点击「复制 CSS」，把 @keyframes 与 .animated-box 规则粘贴到样式表',
+        ],
+        useCases: [
+          '快速验证一个旋转 + 位移 + 淡入的复合动画效果',
+          '学习 animation 各子属性与 keyframes 百分比的对应关系',
+          '为加载提示、悬浮反馈等微交互生成可直接使用的动画代码',
+        ],
+        privacyNote:
+          '关键帧、参数与 CSS 全部在浏览器本地生成，不发起网络请求，也不上传任何内容。',
+        faqs: [
+          {
+            question: '为什么位移和旋转写在同一个 transform 里？',
+            answer:
+              '同一个元素的 transform 是单一属性，若分别写 transform: translateX() 和 transform: rotate()，后者会覆盖前者。工具会把所有变换函数按固定顺序合并到一条 transform 声明中。',
+          },
+          {
+            question: '关键帧必须包含 0% 和 100% 吗？',
+            answer:
+              '不强制。缺少 0% 或 100% 时，浏览器会用元素自身的计算样式补全首尾；但为了结果明确，默认示例包含这两帧，关键帧少于两个时工具会给出提示。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'CSS Keyframes Animation Generator lets you define @keyframes through a form instead of hand-writing them. Pick animated properties (translateX/Y, scale, rotate, opacity, background-color), set 0–100% offsets and values per keyframe, and configure duration, delay, iteration-count (including infinite), direction, fill-mode and timing-function. The preview injects the real @keyframes and plays the animation with pause and replay controls, while the output gives you ready-to-paste keyframe rules and an animation declaration.',
+        coreFeatures: [
+          'Multi-property keyframes: transform-based properties are merged into one transform so they never override each other',
+          'Keyframe management: add/remove frames, offsets sort automatically, duplicate offsets merge with later values winning',
+          'Full animation parameters: duration, delay, count / infinite, direction, fill mode and easing',
+          'Real playback preview: injects the generated @keyframes with play / pause / replay controls',
+        ],
+        howToUse: [
+          'Check the properties to animate; default start/end values are filled for existing boundary frames',
+          'Tune the 0% and 100% values or add intermediate frames like 25% / 50% / 75%',
+          'Set duration, iterations, direction and easing, then preview the timing',
+          'Click "Copy CSS" and paste the @keyframes and .animated-box rules into your stylesheet',
+        ],
+        useCases: [
+          'Quickly validating a combined rotate + translate + fade animation',
+          'Learning how animation sub-properties map to keyframe percentages',
+          'Producing ready-to-use motion for loaders, hover feedback and other micro-interactions',
+        ],
+        privacyNote:
+          'Keyframes, parameters and CSS are generated entirely in your browser. No network requests and no uploads.',
+        faqs: [
+          {
+            question: 'Why are translate and rotate combined in one transform?',
+            answer:
+              'An element has a single transform property; writing transform: translateX() and transform: rotate() separately makes the second override the first. The tool merges every transform function into one transform declaration in a stable order.',
+          },
+          {
+            question: 'Must keyframes include 0% and 100%?',
+            answer:
+              'No. When 0% or 100% is missing, the browser fills the boundary from the element’s computed style. The default example includes both for clarity, and the tool warns when fewer than two keyframes remain.',
+          },
+        ],
+      },
+    },
+  },
 ];
 /**
  * 根据工具短标识查找对应的工具元数据
