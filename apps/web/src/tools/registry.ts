@@ -53683,8 +53683,96 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'flexbox-generator',
+    name: 'Flexbox 布局生成器',
+    nameEn: 'Flexbox Layout Generator',
+    description:
+      '可视化配置 flex-direction、justify-content、align-items、flex-wrap、gap 与子项 order/grow/shrink/basis，实时预览并生成可直接粘贴的 CSS。',
+    descriptionEn:
+      'Configure flex-direction, justify-content, align-items, flex-wrap, gap and per-item order/grow/shrink/basis visually, preview live, and copy ready-to-paste CSS.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/flexbox-generator',
+    iconName: 'Rows',
+    tags: ['Flexbox', 'CSS 布局', '前端', '响应式', '样式生成'],
+    tagsEn: ['Flexbox', 'CSS Layout', 'Frontend', 'Responsive', 'CSS Generator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'Flexbox 布局生成器通过表单与实时预览配置弹性盒容器：选择主轴方向、主轴与交叉轴对齐、换行方式与行列间距，调整子项数量，并可逐子项覆盖 order、flex-grow、flex-shrink 与 flex-basis；预览区用真实 CSS 渲染方块并支持切换容器宽度观察换行，最终一键复制规范的容器与子项 CSS。',
+        coreFeatures: [
+          '完整容器属性：direction / justify-content / align-items / wrap / row-gap / column-gap',
+          '逐子项覆盖：order、flex-grow、flex-shrink、flex-basis，仅非默认值输出对应规则',
+          '真实预览：方块按当前参数即时重排，支持窄 / 中 / 宽三种容器宽度',
+          '干净输出：缺省值不产生多余声明，生成结果可直接粘贴到样式表',
+        ],
+        howToUse: [
+          '在「容器属性」卡片中选择方向、对齐与换行，设置 gap 与子项数量',
+          '打开「逐子项覆盖」开关后，为需要特殊处理的子项设置 order / grow / shrink / basis',
+          '在预览区切换容器宽度，确认换行与对齐表现符合预期',
+          '在「生成的 CSS」卡片点击「复制 CSS」，粘贴到项目样式文件中',
+        ],
+        useCases: [
+          '学习 Flexbox 时通过可视化调整理解每个属性对布局的影响',
+          '快速搭建导航栏、卡片列表、居中容器等常见弹性布局',
+          '为某个子项设置不同的伸缩比例或排序，而不必手写调试',
+        ],
+        privacyNote:
+          '所有配置与 CSS 拼装均在你的浏览器本地完成，不发起任何网络请求，也不会上传任何内容。',
+        faqs: [
+          {
+            question: '为什么生成的 CSS 里没有某个子项的规则？',
+            answer:
+              '当子项的 order 为 0、flex-grow 为 0、flex-shrink 为 1、flex-basis 为 auto 等默认值时，生成器会省略对应规则，避免冗余；只有与默认不同的声明才会输出。',
+          },
+          {
+            question: '预览和最终 CSS 的表现一致吗？',
+            answer:
+              '一致。预览区直接把相同的属性应用到内联样式上，输出的 CSS 也使用同一套状态与取值；但预览只演示布局行为，不包含你项目中的其他样式覆盖。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Flexbox Layout Generator lets you configure a flex container through a form with live preview: choose direction, main/cross-axis alignment, wrapping and gaps, adjust item count, and override order, flex-grow, flex-shrink and flex-basis per item. The preview renders real CSS boxes and lets you switch container widths to inspect wrapping, then copy clean container and item CSS.',
+        coreFeatures: [
+          'Full container properties: direction / justify-content / align-items / wrap / row-gap / column-gap',
+          'Per-item overrides for order, flex-grow, flex-shrink and flex-basis; only non-default declarations are emitted',
+          'Real preview: boxes reflow instantly with narrow / medium / wide container widths',
+          'Clean output: default values produce no redundant declarations; paste the result straight into a stylesheet',
+        ],
+        howToUse: [
+          'Pick direction, alignment and wrapping in the container card, then set gaps and item count',
+          'Enable per-item overrides and set order / grow / shrink / basis for items that differ',
+          'Switch preview widths to confirm wrapping and alignment at different sizes',
+          'Click "Copy CSS" in the output card and paste it into your project stylesheet',
+        ],
+        useCases: [
+          'Learning Flexbox by seeing how each property changes the layout visually',
+          'Quickly building navbars, card rows, centered containers and other common flex patterns',
+          'Giving one item a different grow ratio or order without hand-writing and debugging CSS',
+        ],
+        privacyNote:
+          'All configuration and CSS assembly happens locally in your browser. No network requests are made and no content is uploaded.',
+        faqs: [
+          {
+            question: 'Why is there no rule for some items in the generated CSS?',
+            answer:
+              'Items at the defaults (order 0, flex-grow 0, flex-shrink 1, flex-basis auto) are omitted to keep the output lean. Only declarations that differ from defaults are emitted.',
+          },
+          {
+            question: 'Does the preview match the generated CSS exactly?',
+            answer:
+              'Yes. The preview applies the same state and values as inline styles, and the generated CSS is produced from that same state. The preview demonstrates layout behavior only; other styles in your own project may still override it.',
+          },
+        ],
+      },
+    },
+  },
 ];
-
 /**
  * 根据工具短标识查找对应的工具元数据
  *
