@@ -53950,6 +53950,95 @@ C:\\Projects\\app\\index.ts`,
       },
     },
   },
+  {
+    slug: 'nginx-server-generator',
+    name: 'nginx server 配置生成器',
+    nameEn: 'Nginx Server Block Generator',
+    description:
+      '表单化配置监听端口、server_name、HTTPS 证书与 HTTP 跳转、反向代理及常用代理头、静态根目录与资源缓存、gzip，实时生成规范缩进的 server 配置。',
+    descriptionEn:
+      'Configure listen port, server_name, TLS certificates with HTTP-to-HTTPS redirect, reverse proxy with common headers, static root with asset caching and gzip through a form, then copy cleanly indented server blocks.',
+    category: ToolCategoryEnum.DEV_CODE,
+    path: '/tools/nginx-server-generator',
+    iconName: 'Server',
+    tags: ['nginx', '运维部署', '反向代理', 'HTTPS', '配置生成'],
+    tagsEn: ['nginx', 'DevOps', 'Reverse Proxy', 'HTTPS', 'Config Generator'],
+    isPopular: false,
+    isNew: true,
+    processing: ToolProcessingEnum.MAINTHREAD,
+    doc: {
+      zh: {
+        whatIsIt:
+          'nginx server 配置生成器把常用部署场景沉淀为分组表单：基础监听端口与 server_name、HTTPS 证书路径及 80→443 跳转、反向代理 location/proxy_pass 与 Host/X-Real-IP/X-Forwarded-* 头、静态站点 root/index 与资源 expires 缓存、gzip 压缩类型与最小长度。工具对端口、域名、代理地址、证书路径和 expires 做实时校验，错误与警告直接展示，配置文本即时生成并可一键复制。',
+        coreFeatures: [
+          '反向代理模板：自动生成四个常用 proxy_set_header，可逐项开关',
+          'HTTPS 模板：443 ssl + http2、TLS 1.2/1.3，并可选独立的 80 跳转 server 块',
+          '静态站点：root/index 与带扩展名匹配的资源缓存 location + Cache-Control',
+          '即时校验：端口范围、server_name 合法性、proxy_pass URL、证书必填项与 expires 格式',
+        ],
+        howToUse: [
+          '在「基础监听与域名」填写端口（HTTP 模式）和一个或多个 server_name',
+          '按需开启 HTTPS 并填写证书路径；开启反向代理或静态站点分组',
+          '开启 gzip 并调整压缩类型与最小长度，在底部预览完整配置',
+          '修正红色错误提示后点击「复制配置」，粘贴到 nginx 配置目录并执行 nginx -t',
+        ],
+        useCases: [
+          '为 Node/Java/Go 后端快速生成带标准转发头的反向代理配置',
+          '给静态前端站点配置 HTTPS、资源长缓存与 gzip 压缩',
+          '在不记忆指令细节的情况下生成结构正确、缩进规范的 server 块',
+        ],
+        privacyNote:
+          '所有表单内容仅在你的浏览器中用于拼装配置文本，不发起网络请求、不上传服务器路径或域名。',
+        faqs: [
+          {
+            question: '生成的配置可以直接用于生产吗？',
+            answer:
+              '生成器覆盖常见单机 server 场景并保证结构与缩进正确，但无法覆盖所有定制指令。建议粘贴后先在目标机器运行 nginx -t 测试，再 reload；证书路径、安全响应头、限流等仍需按实际环境补充。',
+          },
+          {
+            question: '为什么开启 HTTPS 后不能编辑端口？',
+            answer:
+              'HTTPS 模式下主 server 固定为 listen 443 ssl（并启用 http2）；80 端口由可选的跳转 server 块使用。关闭 HTTPS 后即可恢复自定义 HTTP 端口。',
+          },
+        ],
+      },
+      en: {
+        whatIsIt:
+          'Nginx Server Block Generator turns common deployment setups into grouped forms: listen port and server_name, TLS certificate paths with an optional 80→443 redirect block, reverse-proxy location/proxy_pass with Host/X-Real-IP/X-Forwarded-* headers, static root/index with asset expires caching, and gzip types/min-length. It validates ports, host names, proxy URLs, certificate paths and expires values in real time, shows errors and warnings inline, and produces copy-ready configuration.',
+        coreFeatures: [
+          'Reverse-proxy template with the four standard proxy_set_header directives, each toggleable',
+          'HTTPS template: 443 ssl with http2 and TLS 1.2/1.3, plus an optional standalone port-80 redirect block',
+          'Static hosting: root/index and an extension-matched asset caching location with Cache-Control',
+          'Instant validation: port range, server_name syntax, proxy_pass URL, required certificate paths and expires format',
+        ],
+        howToUse: [
+          'Set the listen port (HTTP mode) and one or more server names in the basics card',
+          'Enable HTTPS and fill certificate paths if needed; turn on reverse proxy or static site groups',
+          'Enable gzip and tune types/min-length, then review the full config at the bottom',
+          'Resolve any red errors, click "Copy config", paste it into your nginx config directory and run nginx -t',
+        ],
+        useCases: [
+          'Quickly generating a reverse proxy with standard forwarding headers for Node/Java/Go backends',
+          'Configuring HTTPS, long-lived asset caching and gzip for a static frontend',
+          'Producing well-structured, correctly indented server blocks without memorizing directives',
+        ],
+        privacyNote:
+          'Form values are used only in your browser to assemble the config text. No network requests are made and server paths or domains are never uploaded.',
+        faqs: [
+          {
+            question: 'Is the generated config production-ready?',
+            answer:
+              'The generator covers common single-server scenarios with correct structure and indentation, but not every custom directive. Run nginx -t on the target machine before reloading, and supplement certificate paths, security headers or rate limiting for your environment.',
+          },
+          {
+            question: 'Why is the port field disabled with HTTPS enabled?',
+            answer:
+              'In HTTPS mode the main server is fixed to listen 443 ssl with http2, while port 80 belongs to the optional redirect block. Disable HTTPS to restore a custom HTTP port.',
+          },
+        ],
+      },
+    },
+  },
 ];
 /**
  * 根据工具短标识查找对应的工具元数据

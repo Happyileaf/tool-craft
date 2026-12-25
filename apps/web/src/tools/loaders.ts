@@ -182,6 +182,7 @@ export const toolLoaders: Record<
   'flexbox-generator': () => import('./flexbox-generator'),
   'css-grid-generator': () => import('./css-grid-generator'),
   'css-keyframes-generator': () => import('./css-keyframes-generator'),
+  'nginx-server-generator': () => import('./nginx-server-generator'),
   'robots-txt-generator': () => import('./robots-txt-generator'),
   'sitemap-generator': () => import('./sitemap-generator'),
   'markdown-toc-generator': () => import('./markdown-toc-generator'),
